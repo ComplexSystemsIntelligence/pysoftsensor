@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use pysoftsensor, please cite it as below, together with the book and the original publications of the methods you use."
+type: software
+title: "pysoftsensor: soft sensor development and operation in Python"
+version: "1.0.0"
+date-released: 2026-12-17
+license: MIT
+repository-code: "https://github.com/ComplexSystemsIntelligence/pysoftsensor"
+url: "https://complexsystemsintelligence.github.io/pysoftsensor/"
+authors:
+  - family-names: Abonyi
+    given-names: János
+    affiliation: "University of Pannonia, Veszprém, Hungary"
+    orcid: "https://orcid.org/0000-0001-8593-1493"
+  - family-names: Kummer
+    given-names: Alex
+    affiliation: "University of Pannonia, Veszprém, Hungary"
+    orcid: "https://orcid.org/0000-0002-6550-5101"
+  - family-names: Hanzelik
+    given-names: Pál Péter
+    orcid: "https://orcid.org/0000-0002-4518-2915"
+keywords:
+  - soft sensor
+  - inferential sensor
+  - virtual analyser
+  - partial least squares
+  - data reconciliation
+  - MLOps
+references:
+  - type: book
+    title: "Soft Sensors in Practice: A Lifecycle Methodology with Python"
+    authors:
+      - family-names: Abonyi
+        given-names: János
+      - family-names: Kummer
+        given-names: Alex
+      - family-names: Hanzelik
+        given-names: Pál Péter
+    publisher:
+      name: "University of Pannonia"
+    year: 2026
+    url: "https://complexsystemsintelligence.github.io/soft-sensors/"
