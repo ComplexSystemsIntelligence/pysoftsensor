@@ -1,0 +1,209 @@
+{
+ "LinearRegression": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "sklearn.linear_model",
+   "module_short": "sklearn.linear_model",
+   "name": "LinearRegression"
+  }
+ ],
+ "make_pipeline": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "sklearn.pipeline",
+   "module_short": "sklearn.pipeline",
+   "name": "make_pipeline"
+  }
+ ],
+ "np.arange": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "arange"
+  }
+ ],
+ "np.asarray": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "asarray"
+  }
+ ],
+ "np.exp": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "exp"
+  }
+ ],
+ "np.gradient": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "gradient"
+  }
+ ],
+ "np.hstack": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "hstack"
+  }
+ ],
+ "np.mean": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "mean"
+  }
+ ],
+ "np.ptp": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "ptp"
+  }
+ ],
+ "np.sqrt": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "numpy",
+   "module_short": "numpy",
+   "name": "sqrt"
+  }
+ ],
+ "pd.DataFrame": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pandas",
+   "module_short": "pandas",
+   "name": "DataFrame"
+  }
+ ],
+ "pd.set_option": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pandas",
+   "module_short": "pandas",
+   "name": "set_option"
+  }
+ ],
+ "plt.get_cmap": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matplotlib.pyplot",
+   "module_short": "matplotlib.pyplot",
+   "name": "get_cmap"
+  }
+ ],
+ "plt.subplots": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matplotlib.pyplot",
+   "module_short": "matplotlib.pyplot",
+   "name": "subplots"
+  }
+ ],
+ "plt.tight_layout": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "matplotlib.pyplot",
+   "module_short": "matplotlib.pyplot",
+   "name": "tight_layout"
+  }
+ ],
+ "pss.datasets.make_spectra": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pysoftsensor.datasets",
+   "module_short": "pysoftsensor.datasets",
+   "name": "make_spectra"
+  }
+ ],
+ "pss.models.PLSRegressor": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pysoftsensor.models",
+   "module_short": "pysoftsensor.models",
+   "name": "PLSRegressor"
+  }
+ ],
+ "pss.plotting.show_table": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pysoftsensor.plotting",
+   "module_short": "pysoftsensor.plotting",
+   "name": "show_table"
+  }
+ ],
+ "pss.prep.MSC": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pysoftsensor.prep",
+   "module_short": "pysoftsensor.prep",
+   "name": "MSC"
+  }
+ ],
+ "pss.prep.SNV": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pysoftsensor.prep",
+   "module_short": "pysoftsensor.prep",
+   "name": "SNV"
+  }
+ ],
+ "pss.prep.SavGol": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pysoftsensor.prep",
+   "module_short": "pysoftsensor.prep",
+   "name": "SavGol"
+  }
+ ],
+ "pss.set_style": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pysoftsensor",
+   "module_short": "pysoftsensor",
+   "name": "set_style"
+  }
+ ],
+ "warnings.filterwarnings": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "warnings",
+   "module_short": "warnings",
+   "name": "filterwarnings"
+  }
+ ]
+}

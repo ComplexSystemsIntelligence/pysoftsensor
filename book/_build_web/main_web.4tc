@@ -1,0 +1,522 @@
+\expandafter\ifx\csname doTocEntry\endcsname\relax \expandafter\endinput\fi
+\doTocEntry\toclikechapter{}{\csname a:TocLink\endcsname{2}{x2-1000}{QQ2-2-1}{Preface}}{14}\relax 
+\doTocEntry\tocchapter{}{\csname a:TocLink\endcsname{2}{Q1-2-2}{}{Preface}}{14}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{2}{x2-2000}{QQ2-2-3}{Who is this book for?}}{15}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{2}{x2-3000}{QQ2-2-4}{How the book is organised}}{16}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{2}{x2-4000}{QQ2-2-5}{The running cases}}{16}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{2}{x2-5000}{QQ2-2-6}{The pysoftsensor toolbox}}{17}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{2}{x2-6000}{QQ2-2-7}{Conventions}}{17}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{2}{x2-7000}{QQ2-2-8}{Acknowledgements}}{18}\relax 
+\doTocEntry\tocchapter{1}{\csname a:TocLink\endcsname{3}{x3-80001}{QQ2-3-9}{What a Soft Sensor Does}}{21}\relax 
+\doTocEntry\tocsection{1.1}{\csname a:TocLink\endcsname{3}{x3-90001.1}{QQ2-3-10}{The measurement gap}}{23}\relax 
+\doTocEntry\toclof{1.1}{\csname a:TocLink\endcsname{3}{x3-9001r1}{}{\ignorespaces The measurement gap. Routine measurements are available every few minutes; laboratory results are rare and arrive hours after sampling; the online analyser is frequent but fails and drifts. A soft sensor provides a continuous estimate with its uncertainty, which the laboratory results check and update.}}{figure}\relax 
+\doTocEntry\tocsection{1.2}{\csname a:TocLink\endcsname{3}{x3-100001.2}{QQ2-3-12}{What soft sensors are used for}}{26}\relax 
+\doTocEntry\tocsection{1.3}{\csname a:TocLink\endcsname{3}{x3-110001.3}{QQ2-3-13}{Types of soft sensors}}{27}\relax 
+\doTocEntry\tocsection{1.4}{\csname a:TocLink\endcsname{3}{x3-120001.4}{QQ2-3-14}{The lifecycle of a soft sensor}}{28}\relax 
+\doTocEntry\toclof{1.2}{\csname a:TocLink\endcsname{3}{x3-12005r2}{}{\ignorespaces The lifecycle of a soft sensor followed in this book. Development (Part II) ends with a release check; in operation (Part III), monitoring compares the estimate with laboratory results and the applicability domain, and adaptation ranges from a bias update to retraining.}}{figure}\relax 
+\doTocEntry\tocsection{1.5}{\csname a:TocLink\endcsname{3}{x3-130001.5}{QQ2-3-16}{Three running cases}}{32}\relax 
+\doTocEntry\toclof{1.3}{\csname a:TocLink\endcsname{3}{x3-13003r3}{}{\ignorespaces The Pannon Column debutanizer with its measured tags. The tray-6 temperature controller manipulates the reboiler duty; the butane content of the bottom product is measured three times a day in the laboratory and four times an hour by a gas chromatograph.}}{figure}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{3}{x3-13004}{}{../../examples/01_introduction/plot_01_introduction.py}}{35}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{3}{x3-13009}{}{../../examples/01_introduction/plot_01_introduction.py}}{35}\relax 
+\doTocEntry\toclof{1.4}{\csname a:TocLink\endcsname{3}{x3-13013r4}{}{\ignorespaces Two weeks of the Pannon Column. Top: the true butane content (grey), the laboratory results at their sampling times (orange) and the gas chromatograph (purple). Bottom: the bottom and tray-6 temperatures; the controller keeps the tray-6 temperature near its set point while the bottom temperature mirrors the composition.}}{figure}\relax 
+\doTocEntry\tocsection{1.6}{\csname a:TocLink\endcsname{3}{x3-140001.6}{QQ2-3-21}{A first soft sensor -- and why it is not enough}}{38}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{3}{x3-14001}{}{../../examples/01_introduction/plot_01_introduction.py}}{38}\relax 
+\doTocEntry\toclot{1.1}{\csname a:TocLink\endcsname{3}{x3-14009r1}{}{\ignorespaces The same PLS soft sensor judged in different ways: random 5-fold and forward-chaining (time-ordered) cross-validation on the development data (against laboratory results), and the error against the true composition in each month of operation. RMSE and bias in mol \%.}}{table}\relax 
+\doTocEntry\tocsection{1.7}{\csname a:TocLink\endcsname{3}{x3-150001.7}{QQ2-3-24}{The pysoftsensor package}}{42}\relax 
+\doTocEntry\toclot{1.2}{\csname a:TocLink\endcsname{3}{x3-15001r2}{}{\ignorespaces Modules of \code {pysoftsensor} and the chapters that introduce them.}}{}\relax 
+\doTocEntry\tocsection{1.8}{\csname a:TocLink\endcsname{3}{x3-160001.8}{QQ2-3-26}{Summary}}{47}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{3}{x3-17000}{QQ2-3-27}{Review questions}}{48}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{3}{Q1-3-28}{}{Review questions}}{48}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{3}{x3-18000}{QQ2-3-29}{Exercises}}{48}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{3}{Q1-3-30}{}{Exercises}}{48}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{3}{x3-19000}{QQ2-3-31}{Further reading}}{49}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{3}{Q1-3-32}{}{Further reading}}{49}\relax 
+\doTocEntry\tocchapter{2}{\csname a:TocLink\endcsname{4}{x4-200002}{QQ2-4-33}{The Nature of Industrial Process Data}}{51}\relax 
+\doTocEntry\tocsection{2.1}{\csname a:TocLink\endcsname{4}{x4-210002.1}{QQ2-4-34}{Where the data come from}}{53}\relax 
+\doTocEntry\toclof{2.1}{\csname a:TocLink\endcsname{4}{x4-21002r1}{}{\ignorespaces Data sources of a soft sensor along the ISA-95 levels. Inputs come from the historian, targets and checks from the laboratory information system, context from event records; the estimate returns to the control system, the advanced controller and the operators.}}{figure}\relax 
+\doTocEntry\tocsection{2.2}{\csname a:TocLink\endcsname{4}{x4-220002.2}{QQ2-4-36}{Sampling, compression and time stamps}}{56}\relax 
+\doTocEntry\tocsubsection{2.2.1}{\csname a:TocLink\endcsname{4}{x4-230002.2.1}{QQ2-4-37}{The historian}}{56}\relax 
+\doTocEntry\tocsubsection{2.2.2}{\csname a:TocLink\endcsname{4}{x4-240002.2.2}{QQ2-4-38}{The laboratory result has three time stamps}}{56}\relax 
+\doTocEntry\toclot{2.1}{\csname a:TocLink\endcsname{4}{x4-24001r1}{}{\ignorespaces The first laboratory results of the Pannon Column. The result becomes available one and a half to four hours after the sample was taken; the true composition at the sampling time is known only in the simulation.}}{table}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{4}{x4-24002}{}{../../examples/02_data/plot_02_data.py}}{60}\relax 
+\doTocEntry\tocsection{2.3}{\csname a:TocLink\endcsname{4}{x4-250002.3}{QQ2-4-41}{Small data from big data}}{60}\relax 
+\doTocEntry\tocsection{2.4}{\csname a:TocLink\endcsname{4}{x4-260002.4}{QQ2-4-42}{Dynamics, delays and feedback control}}{60}\relax 
+\doTocEntry\tocsubsection{2.4.1}{\csname a:TocLink\endcsname{4}{x4-270002.4.1}{QQ2-4-43}{Dynamics and delays}}{61}\relax 
+\doTocEntry\tocsubsection{2.4.2}{\csname a:TocLink\endcsname{4}{x4-280002.4.2}{QQ2-4-44}{Feedback control hides disturbances}}{61}\relax 
+\doTocEntry\toclof{2.2}{\csname a:TocLink\endcsname{4}{x4-28001r2}{}{\ignorespaces Feedback control in the Pannon Column over three weeks. The controlled tray-6 temperature (top) follows its set point (dashed) closely; the disturbances are visible in the manipulated reboiler duty (middle) and in the bottom composition (bottom), which the controller does not hold constant.}}{figure}\relax 
+\doTocEntry\tocsubsection{2.4.3}{\csname a:TocLink\endcsname{4}{x4-290002.4.3}{QQ2-4-46}{Collinearity}}{64}\relax 
+\doTocEntry\toclof{2.3}{\csname a:TocLink\endcsname{4}{x4-29003r3}{}{\ignorespaces Correlation matrix of the Pannon Column tags (development period, running data). Temperatures and flows form correlated blocks; the target (bottom butane content) correlates most with the bottom and tray-12 temperatures and negatively with them.}}{figure}\relax 
+\doTocEntry\tocsection{2.5}{\csname a:TocLink\endcsname{4}{x4-300002.5}{QQ2-4-48}{Operating modes and non-stationarity}}{67}\relax 
+\doTocEntry\toclof{2.4}{\csname a:TocLink\endcsname{4}{x4-30003r4}{}{\ignorespaces Scores of the first two principal components of the four temperatures and the pressure (hourly means) over eight months, coloured by month. The summer specification and the later feed change move the operating point into regions the first months never visited.}}{figure}\relax 
+\doTocEntry\tocsection{2.6}{\csname a:TocLink\endcsname{4}{x4-310002.6}{QQ2-4-50}{Data quality}}{70}\relax 
+\doTocEntry\toclot{2.2}{\csname a:TocLink\endcsname{4}{x4-31003r2}{}{\ignorespaces Quality report of the Pannon Column historian (first four months): share of missing values, spikes (Hampel identifier, 4$\sigma $, 1-hour window) and frozen values (unchanged for at least 2 hours), and the range of each tag.}}{table}\relax 
+\doTocEntry\tocsection{2.7}{\csname a:TocLink\endcsname{4}{x4-320002.7}{QQ2-4-52}{Benchmark datasets}}{74}\relax 
+\doTocEntry\toclot{2.3}{\csname a:TocLink\endcsname{4}{x4-32001r3}{}{\ignorespaces Public benchmark datasets used in soft sensor research.}}{}\relax 
+\doTocEntry\tocsection{2.8}{\csname a:TocLink\endcsname{4}{x4-330002.8}{QQ2-4-54}{Summary}}{78}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{4}{x4-34000}{QQ2-4-55}{Review questions}}{79}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{4}{Q1-4-56}{}{Review questions}}{79}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{4}{x4-35000}{QQ2-4-57}{Exercises}}{80}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{4}{Q1-4-58}{}{Exercises}}{80}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{4}{x4-36000}{QQ2-4-59}{Further reading}}{80}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{4}{Q1-4-60}{}{Further reading}}{80}\relax 
+\doTocEntry\tocchapter{3}{\csname a:TocLink\endcsname{5}{x5-370003}{QQ2-5-61}{Preparing Data: Cleaning, Alignment and Delays}}{83}\relax 
+\doTocEntry\tocsection{3.1}{\csname a:TocLink\endcsname{5}{x5-380003.1}{QQ2-5-62}{A preparation pipeline}}{84}\relax 
+\doTocEntry\toclof{3.1}{\csname a:TocLink\endcsname{5}{x5-38001r1}{}{\ignorespaces The data preparation pipeline of a soft sensor. The historian and the laboratory branches are cleaned separately; the alignment step joins them into the training table. Process knowledge contributes engineered features.}}{figure}\relax 
+\doTocEntry\tocsection{3.2}{\csname a:TocLink\endcsname{5}{x5-390003.2}{QQ2-5-64}{Cleaning the historian}}{88}\relax 
+\doTocEntry\tocsubsection{3.2.1}{\csname a:TocLink\endcsname{5}{x5-400003.2.1}{QQ2-5-65}{Physical limits}}{88}\relax 
+\doTocEntry\tocsubsection{3.2.2}{\csname a:TocLink\endcsname{5}{x5-410003.2.2}{QQ2-5-66}{Spikes: the Hampel identifier}}{88}\relax 
+\doTocEntry\toclof{3.2}{\csname a:TocLink\endcsname{5}{x5-41004r2}{}{\ignorespaces The Hampel identifier on one day of the reflux flow (window 1 h, threshold 4$\sigma $). Spikes (red) are replaced by the running median; the ordinary variations of the signal are untouched.}}{figure}\relax 
+\doTocEntry\tocsubsection{3.2.3}{\csname a:TocLink\endcsname{5}{x5-420003.2.3}{QQ2-5-68}{Frozen values and gaps}}{92}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{5}{x5-42001}{}{../../examples/03_preparation/plot_03_preparation.py}}{92}\relax 
+\doTocEntry\tocsection{3.3}{\csname a:TocLink\endcsname{5}{x5-430003.3}{QQ2-5-70}{Estimating delays}}{93}\relax 
+\doTocEntry\toclof{3.3}{\csname a:TocLink\endcsname{5}{x5-43001r3}{}{\ignorespaces Cross-correlation of the differenced reboiler duty with the differenced bottom temperature (left) and with the gas chromatograph reading (right). In the closed loop, the bottom temperature correlates with the duty instantaneously because the controller reacts to the temperature; the analyser reveals the true delay of the composition response plus its own analysis time.}}{figure}\relax 
+\doTocEntry\tocsection{3.4}{\csname a:TocLink\endcsname{5}{x5-440003.4}{QQ2-5-72}{Aligning laboratory results}}{96}\relax 
+\doTocEntry\toclof{3.4}{\csname a:TocLink\endcsname{5}{x5-44002r4}{}{\ignorespaces Aligning a laboratory result with the process history. Each input is averaged over a window of length *w* ending at the sampling time shifted back by the input's delay. Using a window at the result time – when the value appears in the LIMS – relates the quality to a process state hours later.}}{figure}\relax 
+\doTocEntry\toclof{3.5}{\csname a:TocLink\endcsname{5}{x5-44003r5}{}{\ignorespaces Effect of the averaging window on the error of a PLS soft sensor of the Pannon Column (forward-chaining cross-validation, error against the true composition at the sampling times). Windows of half an hour to an hour – comparable to the composition time constant – are best.}}{figure}\relax 
+\doTocEntry\tocsection{3.5}{\csname a:TocLink\endcsname{5}{x5-450003.5}{QQ2-5-75}{Laboratory gross errors}}{103}\relax 
+\doTocEntry\toclot{3.1}{\csname a:TocLink\endcsname{5}{x5-45001r1}{}{\ignorespaces Detecting laboratory gross errors in the development period with a Hampel identifier on the sequence of results (window of 9 results). The simulator knows which results are gross errors.}}{table}\relax 
+\doTocEntry\tocsection{3.6}{\csname a:TocLink\endcsname{5}{x5-460003.6}{QQ2-5-77}{Steady states and operating regimes}}{106}\relax 
+\doTocEntry\tocsubsection{3.6.1}{\csname a:TocLink\endcsname{5}{x5-470003.6.1}{QQ2-5-78}{Steady states}}{106}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{5}{x5-47002}{}{../../examples/03_preparation/plot_03_preparation.py}}{106}\relax 
+\doTocEntry\tocsubsection{3.6.2}{\csname a:TocLink\endcsname{5}{x5-480003.6.2}{QQ2-5-80}{Operating regimes}}{107}\relax 
+\doTocEntry\toclot{3.2}{\csname a:TocLink\endcsname{5}{x5-48002r2}{}{\ignorespaces Operating regimes identified by a Gaussian mixture model on the hourly tray and bottom temperatures (rows) against the true specification (columns), development period.}}{table}\relax 
+\doTocEntry\tocsection{3.7}{\csname a:TocLink\endcsname{5}{x5-490003.7}{QQ2-5-82}{Features from process knowledge}}{110}\relax 
+\doTocEntry\toclot{3.3}{\csname a:TocLink\endcsname{5}{x5-49003r3}{}{\ignorespaces Effect of physically motivated features on a PLS soft sensor of the Pannon Column (forward-chaining cross-validation on the development period, error against the true composition at the sampling times). PC: pressure-compensated temperatures; log: PLS on ln(C4) with the estimate transformed back.}}{table}\relax 
+\doTocEntry\tocsection{3.8}{\csname a:TocLink\endcsname{5}{x5-500003.8}{QQ2-5-84}{Summary}}{115}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{5}{x5-51000}{QQ2-5-85}{Review questions}}{116}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{5}{Q1-5-86}{}{Review questions}}{116}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{5}{x5-52000}{QQ2-5-87}{Exercises}}{116}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{5}{Q1-5-88}{}{Exercises}}{116}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{5}{x5-53000}{QQ2-5-89}{Further reading}}{117}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{5}{Q1-5-90}{}{Further reading}}{117}\relax 
+\doTocEntry\tocchapter{4}{\csname a:TocLink\endcsname{6}{x6-540004}{QQ2-6-91}{Choosing Inputs and Placing Sensors}}{119}\relax 
+\doTocEntry\tocsection{4.1}{\csname a:TocLink\endcsname{6}{x6-550004.1}{QQ2-6-92}{Why fewer inputs}}{121}\relax 
+\doTocEntry\tocsection{4.2}{\csname a:TocLink\endcsname{6}{x6-560004.2}{QQ2-6-93}{Candidates from process knowledge}}{121}\relax 
+\doTocEntry\tocsection{4.3}{\csname a:TocLink\endcsname{6}{x6-570004.3}{QQ2-6-94}{Filter methods: ranking inputs}}{122}\relax 
+\doTocEntry\toclot{4.1}{\csname a:TocLink\endcsname{6}{x6-57005r1}{}{\ignorespaces Ranking the candidate inputs of the Pannon Column (target: ln C4, development period). The four criteria agree on the top inputs – the pressure-compensated bottom and tray-12 temperatures – but differ in the middle; the Lasso keeps only a few inputs of each correlated group.}}{table}\relax 
+\doTocEntry\tocsection{4.4}{\csname a:TocLink\endcsname{6}{x6-580004.4}{QQ2-6-96}{Wrapper methods: selecting subsets}}{126}\relax 
+\doTocEntry\toclof{4.1}{\csname a:TocLink\endcsname{6}{x6-58001r1}{}{\ignorespaces Forward selection with forward-chaining cross-validation (PLS with up to three latent variables, target ln C4). After the first input the error hardly changes: further inputs fit noise and the differences are within the uncertainty of the validation.}}{figure}\relax 
+\doTocEntry\tocsubsection{4.4.1}{\csname a:TocLink\endcsname{6}{x6-590004.4.1}{QQ2-6-98}{Stability}}{129}\relax 
+\doTocEntry\toclot{4.2}{\csname a:TocLink\endcsname{6}{x6-59001r2}{}{\ignorespaces Forward selection (up to four inputs) repeated on three overlapping halves of the development period. Only the first input is stable; the rest change from period to period.}}{table}\relax 
+\doTocEntry\tocsection{4.5}{\csname a:TocLink\endcsname{6}{x6-600004.5}{QQ2-6-100}{Placing sensors}}{132}\relax 
+\doTocEntry\toclot{4.3}{\csname a:TocLink\endcsname{6}{x6-60003r3}{}{\ignorespaces Greedy sensor placement for ln C4 on the Pannon Column (covariance of hourly means, development period; measurement noise standard deviation 0.1 $^\circ $C for temperatures and 0.3 units for other tags). The first sensor explains 98 \% of the variance; further sensors add little.}}{table}\relax 
+\doTocEntry\tocsection{4.6}{\csname a:TocLink\endcsname{6}{x6-610004.6}{QQ2-6-102}{Summary}}{137}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{6}{x6-62000}{QQ2-6-103}{Review questions}}{138}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{6}{Q1-6-104}{}{Review questions}}{138}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{6}{x6-63000}{QQ2-6-105}{Exercises}}{138}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{6}{Q1-6-106}{}{Exercises}}{138}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{6}{x6-64000}{QQ2-6-107}{Further reading}}{139}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{6}{Q1-6-108}{}{Further reading}}{139}\relax 
+\doTocEntry\tocchapter{5}{\csname a:TocLink\endcsname{7}{x7-650005}{QQ2-7-109}{Data-Driven Model Families}}{141}\relax 
+\doTocEntry\tocsection{5.1}{\csname a:TocLink\endcsname{7}{x7-660005.1}{QQ2-7-110}{What the model has to do}}{143}\relax 
+\doTocEntry\tocsection{5.2}{\csname a:TocLink\endcsname{7}{x7-670005.2}{QQ2-7-111}{Linear latent-variable models}}{143}\relax 
+\doTocEntry\toclof{5.1}{\csname a:TocLink\endcsname{7}{x7-67005r1}{}{\ignorespaces PLS regression. Each latent variable is a weighted combination of the autoscaled inputs; the weights maximise its covariance with the target. After each component the explained part is removed from the inputs (deflation); the target is regressed on the scores.}}{figure}\relax 
+\doTocEntry\toclof{5.2}{\csname a:TocLink\endcsname{7}{x7-67008r2}{}{\ignorespaces Choosing the number of PLS latent variables for the Pannon Column (target ln C4, forward-chaining cross-validation). The error falls sharply up to the number of independent effects in the data; the one-standard-error rule (dashed) selects the smallest model close to the minimum.}}{figure}\relax 
+\doTocEntry\tocsection{5.3}{\csname a:TocLink\endcsname{7}{x7-680005.3}{QQ2-7-114}{Dynamic models}}{150}\relax 
+\doTocEntry\toclot{5.1}{\csname a:TocLink\endcsname{7}{x7-68005r1}{}{\ignorespaces Static versus dynamic (FIR) soft sensors for the melt index of the Pannon Polymer reactor (PLS on ln MI, forward-chaining cross-validation on the development period, error against the true MI at the sampling times). The lagged inputs approximate the residence-time mixing of the reactor.}}{table}\relax 
+\doTocEntry\tocsection{5.4}{\csname a:TocLink\endcsname{7}{x7-690005.4}{QQ2-7-116}{Nonlinear global models}}{154}\relax 
+\doTocEntry\tocsection{5.5}{\csname a:TocLink\endcsname{7}{x7-700005.5}{QQ2-7-117}{Local and just-in-time models}}{155}\relax 
+\doTocEntry\tocsection{5.6}{\csname a:TocLink\endcsname{7}{x7-710005.6}{QQ2-7-118}{Additive models}}{155}\relax 
+\doTocEntry\tocsection{5.7}{\csname a:TocLink\endcsname{7}{x7-720005.7}{QQ2-7-119}{Comparing the families}}{156}\relax 
+\doTocEntry\toclot{5.2}{\csname a:TocLink\endcsname{7}{x7-72001r2}{}{\ignorespaces Error (RMSE against the truth at the sampling times) of nine model families on the Pannon Column (C4, mol \%) and the Pannon Polymer reactor (MI, g/10 min, static inputs), with random 5-fold cross-validation (interpolation) and forward-chaining validation (extrapolation to later conditions). All models predict the logarithm of the target.}}{table}\relax 
+\doTocEntry\toclof{5.3}{\csname a:TocLink\endcsname{7}{x7-72002r3}{}{\ignorespaces Extrapolation. Models of ln C4 trained on winter operation only (blue points: laboratory results used for training) predict the summer operation (orange points), whose bottom temperatures lie outside the training range. The linear model follows the physics; the random forest is flat outside the data; the additive model extrapolates its edge slope.}}{figure}\relax 
+\doTocEntry\tocsection{5.8}{\csname a:TocLink\endcsname{7}{x7-730005.8}{QQ2-7-122}{Choosing a model family}}{162}\relax 
+\doTocEntry\toclot{5.3}{\csname a:TocLink\endcsname{7}{x7-73001r3}{}{\ignorespaces A practical comparison of model families for soft sensors.}}{}\relax 
+\doTocEntry\toclof{5.4}{\csname a:TocLink\endcsname{7}{x7-73002r4}{}{\ignorespaces A map of model families. Moving right adds flexibility; moving up increases the data needed for the model to stay reliable outside the training range. Hybrid and local models occupy the lower right: flexible, but anchored in physics or in the nearest data.}}{figure}\relax 
+\doTocEntry\tocsection{5.9}{\csname a:TocLink\endcsname{7}{x7-740005.9}{QQ2-7-125}{Summary}}{169}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{7}{x7-75000}{QQ2-7-126}{Review questions}}{170}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{7}{Q1-7-127}{}{Review questions}}{170}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{7}{x7-76000}{QQ2-7-128}{Exercises}}{170}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{7}{Q1-7-129}{}{Exercises}}{170}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{7}{x7-77000}{QQ2-7-130}{Further reading}}{171}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{7}{Q1-7-131}{}{Further reading}}{171}\relax 
+\doTocEntry\tocchapter{6}{\csname a:TocLink\endcsname{8}{x8-780006}{QQ2-8-132}{Hybrid and Semi-Mechanistic Models}}{173}\relax 
+\doTocEntry\tocsection{6.1}{\csname a:TocLink\endcsname{8}{x8-790006.1}{QQ2-8-133}{Why hybrid models}}{175}\relax 
+\doTocEntry\toclof{6.1}{\csname a:TocLink\endcsname{8}{x8-79005r1}{}{\ignorespaces Three hybrid model structures. (a) A data-driven model corrects a first-principles model; (b) a data-driven model provides the parameters of a first-principles model; (c) physics transforms the inputs and a simple model estimates the parameters.}}{figure}\relax 
+\doTocEntry\tocsection{6.2}{\csname a:TocLink\endcsname{8}{x8-800006.2}{QQ2-8-135}{The melt index of a polyethylene reactor}}{178}\relax 
+\doTocEntry\tocsection{6.3}{\csname a:TocLink\endcsname{8}{x8-810006.3}{QQ2-8-136}{A semi-mechanistic soft sensor}}{179}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{8}{x8-81002}{}{../../examples/06_hybrid/plot_06_hybrid.py}}{180}\relax 
+\doTocEntry\toclot{6.1}{\csname a:TocLink\endcsname{8}{x8-81019r1}{}{\ignorespaces Coefficients of the semi-mechanistic soft sensor (least squares on the mixed inputs, development period) and the kinetic constants of the simulator. The hydrogen exponent and the temperature coefficient are recovered closely; the comonomer coefficient is less certain because the comonomer ratio varies little.}}{table}\relax 
+\doTocEntry\tocsection{6.4}{\csname a:TocLink\endcsname{8}{x8-820006.4}{QQ2-8-139}{Comparison with data-driven soft sensors}}{183}\relax 
+\doTocEntry\toclot{6.2}{\csname a:TocLink\endcsname{8}{x8-82001r2}{}{\ignorespaces Melt index soft sensors of the Pannon Polymer reactor: forward-chaining validation on the development period, and extrapolation to an unseen grade (trained without grade D, tested on grade D). RMSE against the true MI [g/10 min].}}{table}\relax 
+\doTocEntry\toclof{6.2}{\csname a:TocLink\endcsname{8}{x8-82002r2}{}{\ignorespaces Operation of melt index soft sensors over two grade transitions (bias update after each laboratory result). The semi-mechanistic model follows the residence-time mixing of the reactor; the static model jumps with the recipe and lags behind the product.}}{figure}\relax 
+\doTocEntry\toclot{6.3}{\csname a:TocLink\endcsname{8}{x8-82003r3}{}{\ignorespaces Two months of operation of the melt index soft sensors after the development period, without and with the bias update, error against the true MI.}}{table}\relax 
+\doTocEntry\tocsection{6.5}{\csname a:TocLink\endcsname{8}{x8-830006.5}{QQ2-8-143}{State estimation and observers}}{192}\relax 
+\doTocEntry\tocsection{6.6}{\csname a:TocLink\endcsname{8}{x8-840006.6}{QQ2-8-144}{Physics-informed machine learning}}{192}\relax 
+\doTocEntry\tocsection{6.7}{\csname a:TocLink\endcsname{8}{x8-850006.7}{QQ2-8-145}{Summary}}{194}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{8}{x8-86000}{QQ2-8-146}{Review questions}}{195}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{8}{Q1-8-147}{}{Review questions}}{195}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{8}{x8-87000}{QQ2-8-148}{Exercises}}{195}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{8}{Q1-8-149}{}{Exercises}}{195}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{8}{x8-88000}{QQ2-8-150}{Further reading}}{196}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{8}{Q1-8-151}{}{Further reading}}{196}\relax 
+\doTocEntry\tocchapter{7}{\csname a:TocLink\endcsname{9}{x9-890007}{QQ2-9-152}{Recursive and Constrained Estimation}}{199}\relax 
+\doTocEntry\tocsection{7.1}{\csname a:TocLink\endcsname{9}{x9-900007.1}{QQ2-9-153}{Soft sensors as estimators}}{201}\relax 
+\doTocEntry\tocsection{7.2}{\csname a:TocLink\endcsname{9}{x9-910007.2}{QQ2-9-154}{Recursive least squares with forgetting}}{202}\relax 
+\doTocEntry\tocsection{7.3}{\csname a:TocLink\endcsname{9}{x9-920007.3}{QQ2-9-155}{Prior knowledge as constraints}}{203}\relax 
+\doTocEntry\tocsection{7.4}{\csname a:TocLink\endcsname{9}{x9-930007.4}{QQ2-9-156}{Estimating unmeasured inlet properties of a blending tank}}{205}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{9}{x9-93003}{}{../../examples/07_recursive/plot_07_recursive.py}}{206}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{9}{x9-93011}{}{../../examples/07_recursive/plot_07_recursive.py}}{206}\relax 
+\doTocEntry\toclot{7.1}{\csname a:TocLink\endcsname{9}{x9-93023r1}{}{\ignorespaces Estimation of the five inlet properties of the blending tank: sum of the RMS relative errors of the streams after the first 30 samples, and the largest relative error.}}{table}\relax 
+\doTocEntry\toclof{7.1}{\csname a:TocLink\endcsname{9}{x9-93024r1}{}{\ignorespaces Inlet properties of two streams of the blending tank and their recursive estimates. Unconstrained RLS (grey) leaves the physical range (dashed) when the flows carry little information; the projection keeps RLS-QP (vermilion) inside it.}}{figure}\relax 
+\doTocEntry\toclof{7.2}{\csname a:TocLink\endcsname{9}{x9-93025r2}{}{\ignorespaces Trace of the covariance matrix of the constrained RLS estimator with forgetting factor 0.95, without and with an upper bound on the trace. The legend gives the performance index of each estimator.}}{figure}\relax 
+\doTocEntry\tocsection{7.5}{\csname a:TocLink\endcsname{9}{x9-940007.5}{QQ2-9-162}{Activity times on an assembly line}}{215}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{9}{x9-94003}{}{../../examples/07_recursive/plot_07_recursive.py}}{216}\relax 
+\doTocEntry\toclof{7.3}{\csname a:TocLink\endcsname{9}{x9-94021r3}{}{\ignorespaces Activity times on the assembly line relative to their nominal values (left; dashed lines: truth) and relative operator times of three stations (right). The estimator follows the slower activities and separates the slower operator at station 2 from the activity times.}}{figure}\relax 
+\doTocEntry\toclot{7.2}{\csname a:TocLink\endcsname{9}{x9-94022r2}{}{\ignorespaces Estimated and true times of the two activities that slow down, and the relative operator time at station 2, after 151 and 1000 products. The true efficiency is normalised to a mean of one over the stations.}}{table}\relax 
+\doTocEntry\tocsection{7.6}{\csname a:TocLink\endcsname{9}{x9-950007.6}{QQ2-9-166}{A semi-mechanistic soft sensor with an extended Kalman filter}}{222}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{9}{x9-95004}{}{../../examples/07_recursive/plot_07_recursive.py}}{223}\relax 
+\doTocEntry\toclof{7.4}{\csname a:TocLink\endcsname{9}{x9-95017r4}{}{\ignorespaces Extended Kalman filter for the melt index of the Pannon Polymer reactor. Top: true melt index, its estimate and the laboratory results through five grade cycles. Bottom: the drifting intercept of the melt index correlation and its estimate with \(\pm 2\) standard deviations.}}{figure}\relax 
+\doTocEntry\tocsection{7.7}{\csname a:TocLink\endcsname{9}{x9-960007.7}{QQ2-9-169}{Choosing the estimator}}{226}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{9}{x9-97000}{QQ2-9-170}{Exercises}}{228}\relax 
+\doTocEntry\tocchapter{8}{\csname a:TocLink\endcsname{10}{x10-980008}{QQ2-10-171}{Data Reconciliation and Data Fusion}}{229}\relax 
+\doTocEntry\tocsection{8.1}{\csname a:TocLink\endcsname{10}{x10-990008.1}{QQ2-10-172}{Why measurements need reconciling}}{231}\relax 
+\doTocEntry\tocsection{8.2}{\csname a:TocLink\endcsname{10}{x10-1000008.2}{QQ2-10-173}{Gross errors in brief}}{232}\relax 
+\doTocEntry\toclof{8.1}{\csname a:TocLink\endcsname{10}{x10-100002r1}{}{\ignorespaces Data reconciliation of a mixer–splitter network over 200 hours. Top: the measured and reconciled flow of the biased meter F3 and its true value. Bottom: the p-value of the global test; after the bias appears at hour 100 the test rejects most of the time.}}{figure}\relax 
+\doTocEntry\tocsection{8.3}{\csname a:TocLink\endcsname{10}{x10-1010008.3}{QQ2-10-175}{Reconciliation and soft sensors}}{235}\relax 
+\doTocEntry\tocsection{8.4}{\csname a:TocLink\endcsname{10}{x10-1020008.4}{QQ2-10-176}{Fusing estimates of the same quantity}}{236}\relax 
+\doTocEntry\tocsubsection{8.4.1}{\csname a:TocLink\endcsname{10}{x10-1030008.4.1}{QQ2-10-177}{Inverse-variance weighting}}{237}\relax 
+\doTocEntry\toclot{8.1}{\csname a:TocLink\endcsname{10}{x10-103002r1}{}{\ignorespaces Fusing the gas chromatograph and the soft sensor of the Pannon Column over four months of operation (error against the true composition, mol \%). The analyser reading is held for at most 30 minutes; during outages the fused estimate falls back on the soft sensor. 'Available' is the share of time an estimate exists.}}{table}\relax 
+\doTocEntry\tocsubsection{8.4.2}{\csname a:TocLink\endcsname{10}{x10-1040008.4.2}{QQ2-10-179}{Spectra and process variables}}{240}\relax 
+\doTocEntry\toclot{8.2}{\csname a:TocLink\endcsname{10}{x10-104001r2}{}{\ignorespaces Fusing spectra and process variables (Pannon Spectra). Models trained on the first half of the record, tested on the second half after the lamp change; RMSE against the true concentration (w/w \%).}}{table}\relax 
+\doTocEntry\tocsection{8.5}{\csname a:TocLink\endcsname{10}{x10-1050008.5}{QQ2-10-181}{Summary}}{244}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{10}{x10-106000}{QQ2-10-182}{Review questions}}{245}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{10}{Q1-10-183}{}{Review questions}}{245}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{10}{x10-107000}{QQ2-10-184}{Exercises}}{245}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{10}{Q1-10-185}{}{Exercises}}{245}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{10}{x10-108000}{QQ2-10-186}{Further reading}}{246}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{10}{Q1-10-187}{}{Further reading}}{246}\relax 
+\doTocEntry\tocchapter{9}{\csname a:TocLink\endcsname{11}{x11-1090009}{QQ2-11-188}{Validation and Uncertainty}}{249}\relax 
+\doTocEntry\tocsection{9.1}{\csname a:TocLink\endcsname{11}{x11-1100009.1}{QQ2-11-189}{What validation must show}}{251}\relax 
+\doTocEntry\tocsection{9.2}{\csname a:TocLink\endcsname{11}{x11-1110009.2}{QQ2-11-190}{Splitting time-ordered data}}{251}\relax 
+\doTocEntry\toclof{9.1}{\csname a:TocLink\endcsname{11}{x11-111001r1}{}{\ignorespaces Validation schemes for time-ordered data. Random K-fold mixes past and future; blocked cross-validation with gaps reduces autocorrelation leakage but still trains on the future; forward chaining trains only on the past; an operation-like hold-out replays the end of the record with the real laboratory delays and adaptation.}}{figure}\relax 
+\doTocEntry\toclot{9.1}{\csname a:TocLink\endcsname{11}{x11-111002r1}{}{\ignorespaces The same soft sensor (PLS on ln C4) under different validation schemes, development period of the Pannon Column; error against the laboratory and against the truth at the sampling times (mol \%).}}{table}\relax 
+\doTocEntry\tocsection{9.3}{\csname a:TocLink\endcsname{11}{x11-1120009.3}{QQ2-11-193}{The laboratory is not the truth}}{258}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{11}{x11-112002}{}{../../examples/09_validation/plot_09_validation.py}}{259}\relax 
+\doTocEntry\tocsection{9.4}{\csname a:TocLink\endcsname{11}{x11-1130009.4}{QQ2-11-195}{Industrial accuracy indicators}}{259}\relax 
+\doTocEntry\toclot{9.2}{\csname a:TocLink\endcsname{11}{x11-113001r2}{}{\ignorespaces Industrial accuracy indicators of the column soft sensor (PLS on ln C4) over four months of operation with bias update, against the truth at the laboratory sampling times and against the laboratory itself. Tolerance $\pm $0.1 mol \%.}}{table}\relax 
+\doTocEntry\tocsection{9.5}{\csname a:TocLink\endcsname{11}{x11-1140009.5}{QQ2-11-197}{Prediction intervals}}{263}\relax 
+\doTocEntry\toclof{9.2}{\csname a:TocLink\endcsname{11}{x11-114007r2}{}{\ignorespaces Coverage of 90 \% prediction intervals over four months of operation of a linear-target PLS soft sensor of the column, judged against the true composition. A fixed split-conformal interval over-covers at first and under-covers after the process drifts; rolling conformal intervals with bias update stay close to the nominal level, widening when the sensor errs.}}{figure}\relax 
+\doTocEntry\tocsection{9.6}{\csname a:TocLink\endcsname{11}{x11-1150009.6}{QQ2-11-199}{Validating online analysers}}{266}\relax 
+\doTocEntry\toclof{9.3}{\csname a:TocLink\endcsname{11}{x11-115008r3}{}{\ignorespaces SPC evaluation of the Pannon Column gas chromatograph against the laboratory. The individuals (grey) and EWMA (blue) statistics of the analyser–laboratory difference stay within their limits until the planted calibration drift (shaded), when the EWMA chart signals persistently.}}{figure}\relax 
+\doTocEntry\toclot{9.3}{\csname a:TocLink\endcsname{11}{x11-115009r3}{}{\ignorespaces Summary of the analyser check: number of pairs, bias and standard deviation of the differences in the reference period, t-test of the bias, control limits of the individuals chart and the number of alarms.}}{table}\relax 
+\doTocEntry\tocsection{9.7}{\csname a:TocLink\endcsname{11}{x11-1160009.7}{QQ2-11-202}{The validation report}}{272}\relax 
+\doTocEntry\tocsection{9.8}{\csname a:TocLink\endcsname{11}{x11-1170009.8}{QQ2-11-203}{Summary}}{273}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{11}{x11-118000}{QQ2-11-204}{Review questions}}{274}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{11}{Q1-11-205}{}{Review questions}}{274}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{11}{x11-119000}{QQ2-11-206}{Exercises}}{274}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{11}{Q1-11-207}{}{Exercises}}{274}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{11}{x11-120000}{QQ2-11-208}{Further reading}}{275}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{11}{Q1-11-209}{}{Further reading}}{275}\relax 
+\doTocEntry\tocchapter{10}{\csname a:TocLink\endcsname{12}{x12-12100010}{QQ2-12-210}{Interpretable Soft Sensors}}{277}\relax 
+\doTocEntry\tocsection{10.1}{\csname a:TocLink\endcsname{12}{x12-12200010.1}{QQ2-12-211}{Why interpretability matters for soft sensors}}{278}\relax 
+\doTocEntry\tocsection{10.2}{\csname a:TocLink\endcsname{12}{x12-12300010.2}{QQ2-12-212}{Interpretable by construction}}{279}\relax 
+\doTocEntry\tocsubsection{10.2.1}{\csname a:TocLink\endcsname{12}{x12-12400010.2.1}{QQ2-12-213}{Linear models and contributions}}{279}\relax 
+\doTocEntry\toclof{10.1}{\csname a:TocLink\endcsname{12}{x12-124002r1}{}{\ignorespaces Input contributions to the column soft sensor (PLS on ln C4) over three days, relative to the training mean. The estimate (black) is the sum of the contributions; the rise of the butane content is attributed mainly to the bottom temperature.}}{figure}\relax 
+\doTocEntry\tocsubsection{10.2.2}{\csname a:TocLink\endcsname{12}{x12-12500010.2.2}{QQ2-12-215}{Latent variables}}{283}\relax 
+\doTocEntry\tocsubsection{10.2.3}{\csname a:TocLink\endcsname{12}{x12-12600010.2.3}{QQ2-12-216}{Additive models}}{283}\relax 
+\doTocEntry\toclof{10.2}{\csname a:TocLink\endcsname{12}{x12-126001r2}{}{\ignorespaces Shape functions of an additive soft sensor of the column (spline GAM on ln C4, development period). The bottom temperature has the expected strong negative, nearly linear effect; the effects of the other inputs, which are correlated with it, are small and less certain.}}{figure}\relax 
+\doTocEntry\tocsubsection{10.2.4}{\csname a:TocLink\endcsname{12}{x12-12700010.2.4}{QQ2-12-218}{Semi-mechanistic models}}{286}\relax 
+\doTocEntry\tocsection{10.3}{\csname a:TocLink\endcsname{12}{x12-12800010.3}{QQ2-12-219}{Post-hoc explanations}}{286}\relax 
+\doTocEntry\toclot{10.1}{\csname a:TocLink\endcsname{12}{x12-128002r1}{}{\ignorespaces Permutation importance (increase of RMSE in ln C4 when the input is shuffled, last third of the development data) for PLS and a random forest trained on the first two thirds. The two models distribute the importance differently among the correlated temperatures.}}{table}\relax 
+\doTocEntry\tocsection{10.4}{\csname a:TocLink\endcsname{12}{x12-12900010.4}{QQ2-12-221}{Checking a model against physics}}{290}\relax 
+\doTocEntry\toclot{10.2}{\csname a:TocLink\endcsname{12}{x12-129005r2}{}{\ignorespaces Sign check of the column soft sensor (PLS on ln C4): expected sign of the effect of each input on the butane content at constant other inputs, the sign of the model coefficient, and the sensitivity in ln C4 per unit change of the input.}}{table}\relax 
+\doTocEntry\tocsection{10.5}{\csname a:TocLink\endcsname{12}{x12-13000010.5}{QQ2-12-223}{Explaining the soft sensor to operators}}{293}\relax 
+\doTocEntry\tocsection{10.6}{\csname a:TocLink\endcsname{12}{x12-13100010.6}{QQ2-12-224}{Summary}}{294}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{12}{x12-132000}{QQ2-12-225}{Review questions}}{295}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{12}{Q1-12-226}{}{Review questions}}{295}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{12}{x12-133000}{QQ2-12-227}{Exercises}}{296}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{12}{Q1-12-228}{}{Exercises}}{296}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{12}{x12-134000}{QQ2-12-229}{Further reading}}{296}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{12}{Q1-12-230}{}{Further reading}}{296}\relax 
+\doTocEntry\tocchapter{11}{\csname a:TocLink\endcsname{13}{x13-13500011}{QQ2-13-231}{Deployment: From Notebook to Plant}}{299}\relax 
+\doTocEntry\tocsection{11.1}{\csname a:TocLink\endcsname{13}{x13-13600011.1}{QQ2-13-232}{What changes in operation}}{301}\relax 
+\doTocEntry\tocsection{11.2}{\csname a:TocLink\endcsname{13}{x13-13700011.2}{QQ2-13-233}{Deployment architectures}}{301}\relax 
+\doTocEntry\toclof{11.1}{\csname a:TocLink\endcsname{13}{x13-137003r1}{}{\ignorespaces A soft sensor deployed at the edge. The online runner reads live tags from the control system, computes the estimate with its interval and applicability flag, and passes it through fail-safe logic to the operator displays and the advanced controller; laboratory results return for monitoring and adaptation; approved versions come from the model registry.}}{figure}\relax 
+\doTocEntry\tocsection{11.3}{\csname a:TocLink\endcsname{13}{x13-13800011.3}{QQ2-13-235}{An edge framework for development and operation}}{305}\relax 
+\doTocEntry\toclof{11.2}{\csname a:TocLink\endcsname{13}{x13-138002r2}{}{\ignorespaces The edge--cloud framework for soft sensor development and operation. The edge device collects data and runs released models; the cloud develops, tests and registers new models and reports their performance; operators and laboratory staff receive validation requests when the estimates drift.}}{figure}\relax 
+\doTocEntry\tocsection{11.4}{\csname a:TocLink\endcsname{13}{x13-13900011.4}{QQ2-13-237}{One object for development and operation}}{308}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{13}{x13-139001}{}{../../examples/12_deployment/plot_12_deployment.py}}{309}\relax 
+\doTocEntry\toclot{11.1}{\csname a:TocLink\endcsname{13}{x13-139010r1}{}{\ignorespaces Consistency test of deployment: one day of the operation period replayed sample by sample through the loaded sensor on an online runner, compared with the batch estimate of the original object.}}{table}\relax 
+\doTocEntry\tocsection{11.5}{\csname a:TocLink\endcsname{13}{x13-14000011.5}{QQ2-13-240}{Interfaces}}{312}\relax 
+\doTocEntry\tocsection{11.6}{\csname a:TocLink\endcsname{13}{x13-14100011.6}{QQ2-13-241}{Fail-safe behaviour}}{313}\relax 
+\doTocEntry\toclot{11.2}{\csname a:TocLink\endcsname{13}{x13-141001r2}{}{\ignorespaces Fail-safe behaviour of a deployed soft sensor.}}{}\relax 
+\doTocEntry\tocsection{11.7}{\csname a:TocLink\endcsname{13}{x13-14200011.7}{QQ2-13-243}{Commissioning}}{317}\relax 
+\doTocEntry\tocsection{11.8}{\csname a:TocLink\endcsname{13}{x13-14300011.8}{QQ2-13-244}{Summary}}{319}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{13}{x13-144000}{QQ2-13-245}{Review questions}}{319}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{13}{Q1-13-246}{}{Review questions}}{319}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{13}{x13-145000}{QQ2-13-247}{Exercises}}{320}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{13}{Q1-13-248}{}{Exercises}}{320}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{13}{x13-146000}{QQ2-13-249}{Further reading}}{321}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{13}{Q1-13-250}{}{Further reading}}{321}\relax 
+\doTocEntry\tocchapter{12}{\csname a:TocLink\endcsname{14}{x14-14700012}{QQ2-14-251}{Monitoring a Soft Sensor in Operation}}{323}\relax 
+\doTocEntry\tocsection{12.1}{\csname a:TocLink\endcsname{14}{x14-14800012.1}{QQ2-14-252}{Two kinds of signals}}{324}\relax 
+\doTocEntry\tocsection{12.2}{\csname a:TocLink\endcsname{14}{x14-14900012.2}{QQ2-14-253}{The applicability domain}}{325}\relax 
+\doTocEntry\toclof{12.1}{\csname a:TocLink\endcsname{14}{x14-149004r1}{}{\ignorespaces Applicability domain of the column soft sensor over four months of operation: T$^2$ and SPE (hourly means, divided by their 99 \% limits) with the planted events. The heavier crude and several later operating points break the correlation structure of the training data and push the SPE to its limit; the drifting bottom thermocouple drives it far above.}}{figure}\relax 
+\doTocEntry\toclot{12.1}{\csname a:TocLink\endcsname{14}{x14-149005r1}{}{\ignorespaces Share of the time the inputs of the column soft sensor were outside the applicability domain (T$^2$ or SPE above its 99 \% limit), and the mean error against the truth, inside and outside the domain, by month of operation.}}{table}\relax 
+\doTocEntry\tocsection{12.3}{\csname a:TocLink\endcsname{14}{x14-15000012.3}{QQ2-14-256}{Input drift tests}}{332}\relax 
+\doTocEntry\toclot{12.2}{\csname a:TocLink\endcsname{14}{x14-150003r2}{}{\ignorespaces Population stability index of the four inputs of the column soft sensor for each month of operation, against the development period. Every month shows large shifts: the operating point of a process moves with seasons, feeds and specifications.}}{table}\relax 
+\doTocEntry\tocsection{12.4}{\csname a:TocLink\endcsname{14}{x14-15100012.4}{QQ2-14-258}{Residual control charts}}{336}\relax 
+\doTocEntry\toclof{12.2}{\csname a:TocLink\endcsname{14}{x14-151004r2}{}{\ignorespaces Residual control charts of the column soft sensor (no adaptation) over four months of laboratory results: Shewhart (top), EWMA with $\lambda $ = 0.2 (middle) and CUSUM with k = 0.5, h = 5 (bottom). $\sigma $ is estimated from the calibration residuals of the development period. The EWMA and CUSUM charts signal the slow drifts long before the Shewhart chart.}}{figure}\relax 
+\doTocEntry\toclot{12.3}{\csname a:TocLink\endcsname{14}{x14-151005r3}{}{\ignorespaces Share of laboratory results raising an alarm and the date of the first alarm for each chart, column soft sensor without adaptation.}}{table}\relax 
+\doTocEntry\tocsection{12.5}{\csname a:TocLink\endcsname{14}{x14-15200012.5}{QQ2-14-261}{Gross errors in operation}}{343}\relax 
+\doTocEntry\tocsection{12.6}{\csname a:TocLink\endcsname{14}{x14-15300012.6}{QQ2-14-262}{From signals to actions}}{344}\relax 
+\doTocEntry\toclof{12.3}{\csname a:TocLink\endcsname{14}{x14-153001r3}{}{\ignorespaces Monitoring signals of a deployed soft sensor, their typical causes and actions. Input-side signals (data health, applicability domain, drift) come at every time step; the residual chart confirms with laboratory results.}}{figure}\relax 
+\doTocEntry\tocsection{12.7}{\csname a:TocLink\endcsname{14}{x14-15400012.7}{QQ2-14-264}{Summary}}{348}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{14}{x14-155000}{QQ2-14-265}{Review questions}}{349}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{14}{Q1-14-266}{}{Review questions}}{349}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{14}{x14-156000}{QQ2-14-267}{Exercises}}{350}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{14}{Q1-14-268}{}{Exercises}}{350}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{14}{x14-157000}{QQ2-14-269}{Further reading}}{350}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{14}{Q1-14-270}{}{Further reading}}{350}\relax 
+\doTocEntry\tocchapter{13}{\csname a:TocLink\endcsname{15}{x15-15800013}{QQ2-15-271}{Continuous Validation of Analysers and Soft Sensors}}{353}\relax 
+\doTocEntry\tocsection{13.1}{\csname a:TocLink\endcsname{15}{x15-15900013.1}{QQ2-15-272}{Why validation must be continuous}}{355}\relax 
+\doTocEntry\toclof{13.1}{\csname a:TocLink\endcsname{15}{x15-159005r1}{}{\ignorespaces The hierarchy of variances in quality measurement. The repeatability of the laboratory limits the validation of the analyser and the soft sensor, and the error of the measurement used for control limits the variance of the product quality that the plant can achieve.}}{figure}\relax 
+\doTocEntry\tocsection{13.2}{\csname a:TocLink\endcsname{15}{x15-16000013.2}{QQ2-15-274}{Level 1: the laboratory in statistical control}}{358}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{15}{x15-160003}{}{../../examples/10_continuous/plot_10_continuous.py}}{358}\relax 
+\doTocEntry\toclof{13.2}{\csname a:TocLink\endcsname{15}{x15-160008r2}{}{\ignorespaces Quality-control samples of the laboratory on an I/MR chart with an EWMA chart overlaid (green). A shift of 0.8 standard deviations from 1 July (dotted line) stays inside the Shewhart limits; the EWMA crosses its limit after twelve days.}}{figure}\relax 
+\doTocEntry\tocsection{13.3}{\csname a:TocLink\endcsname{15}{x15-16100013.3}{QQ2-15-277}{Level 2: analyser and soft sensor against the laboratory}}{362}\relax 
+\doTocEntry\toclof{13.3}{\csname a:TocLink\endcsname{15}{x15-161003r3}{}{\ignorespaces Paired differences of the analyser (top) and the soft sensor (bottom) against the laboratory, with the limits of individuals charts set on the first 60 pairs and a running median. Shaded: the feed change, the calibration drift of the analyser and the thermocouple drift.}}{figure}\relax 
+\doTocEntry\tocsection{13.4}{\csname a:TocLink\endcsname{15}{x15-16200013.4}{QQ2-15-279}{Level 3: the validation triangle}}{365}\relax 
+\doTocEntry\toclof{13.4}{\csname a:TocLink\endcsname{15}{x15-162002r4}{}{\ignorespaces Simultaneous and indirect validation of the laboratory, the online analyser and the soft sensor. Each edge is a paired-difference comparison; the analyser--soft sensor edge needs no laboratory and is available continuously.}}{figure}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{15}{x15-162003}{}{../../examples/10_continuous/plot_10_continuous.py}}{368}\relax 
+\doTocEntry\toclof{13.5}{\csname a:TocLink\endcsname{15}{x15-162009r5}{}{\ignorespaces The validation triangle of the Pannon Column: daily mean differences of the three pairs. Tick marks above the curves mark the days on which the triangle names a suspect (blue: analyser, vermilion: soft sensor, green: laboratory).}}{figure}\relax 
+\doTocEntry\toclot{13.1}{\csname a:TocLink\endcsname{15}{x15-162010r1}{}{\ignorespaces Number of days per month on which the validation triangle names each measurement system as the suspect.}}{table}\relax 
+\doTocEntry\tocsection{13.5}{\csname a:TocLink\endcsname{15}{x15-16300013.5}{QQ2-15-284}{Level 4: the modified Harris index}}{374}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{15}{x15-163004}{}{../../examples/10_continuous/plot_10_continuous.py}}{375}\relax 
+\doTocEntry\toclof{13.6}{\csname a:TocLink\endcsname{15}{x15-163012r6}{}{\ignorespaces Modified Harris index of the analyser and the soft sensor against the laboratory over a moving window of 45 results. The index of the analyser rises during its calibration drift and falls after the recalibration; that of the bias-updated soft sensor stays low.}}{figure}\relax 
+\doTocEntry\toclot{13.2}{\csname a:TocLink\endcsname{15}{x15-163013r2}{}{\ignorespaces Root mean square residual against the laboratory and modified Harris index, by month, for the analyser and the soft sensor.}}{table}\relax 
+\doTocEntry\tocsection{13.6}{\csname a:TocLink\endcsname{15}{x15-16400013.6}{QQ2-15-288}{An automated validation report}}{381}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{15}{x15-165000}{QQ2-15-289}{Exercises}}{383}\relax 
+\doTocEntry\tocchapter{14}{\csname a:TocLink\endcsname{16}{x16-16600014}{QQ2-16-290}{Adaptation and Maintenance}}{385}\relax 
+\doTocEntry\tocsection{14.1}{\csname a:TocLink\endcsname{16}{x16-16700014.1}{QQ2-16-291}{Why soft sensors drift}}{386}\relax 
+\doTocEntry\tocsection{14.2}{\csname a:TocLink\endcsname{16}{x16-16800014.2}{QQ2-16-292}{Three levels of adaptation}}{387}\relax 
+\doTocEntry\toclot{14.1}{\csname a:TocLink\endcsname{16}{x16-168006r1}{}{\ignorespaces Four months of operation of the column soft sensor (log-PLS) with four adaptation strategies, scored against the true composition while the unit is running. Alarms: laboratory results raising an EWMA residual alarm.}}{table}\relax 
+\doTocEntry\toclot{14.2}{\csname a:TocLink\endcsname{16}{x16-168007r2}{}{\ignorespaces Monthly RMSE [mol \%] of the column soft sensor against the true composition for the four adaptation strategies.}}{table}\relax 
+\doTocEntry\toclof{14.1}{\csname a:TocLink\endcsname{16}{x16-168008r1}{}{\ignorespaces The column soft sensor in operation without adaptation (top) and with the bias update (bottom): estimate, laboratory results and the true composition (daily means), with the planted events shaded.}}{figure}\relax 
+\doTocEntry\tocsection{14.3}{\csname a:TocLink\endcsname{16}{x16-16900014.3}{QQ2-16-296}{Tuning the bias update}}{397}\relax 
+\doTocEntry\toclot{14.3}{\csname a:TocLink\endcsname{16}{x16-169001r3}{}{\ignorespaces RMSE [mol \%] of the column soft sensor in operation against the true composition, as a function of the gain of the bias update.}}{table}\relax 
+\doTocEntry\tocsection{14.4}{\csname a:TocLink\endcsname{16}{x16-17000014.4}{QQ2-16-298}{When adaptation hides a fault}}{400}\relax 
+\doTocEntry\toclot{14.4}{\csname a:TocLink\endcsname{16}{x16-170001r4}{}{\ignorespaces The drifting bottom thermocouple: mean error of the soft sensor against the true composition during the fault and in the weeks after the replacement, the bias accumulated by the bias update, the share of estimates outside the applicability domain during the fault, and the retraining times of the rule-based strategy.}}{table}\relax 
+\doTocEntry\tocsection{14.5}{\csname a:TocLink\endcsname{16}{x16-17100014.5}{QQ2-16-300}{Maintenance}}{403}\relax 
+\doTocEntry\tocsection{14.6}{\csname a:TocLink\endcsname{16}{x16-17200014.6}{QQ2-16-301}{Summary}}{405}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{16}{x16-173000}{QQ2-16-302}{Review questions}}{406}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{16}{Q1-16-303}{}{Review questions}}{406}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{16}{x16-174000}{QQ2-16-304}{Exercises}}{406}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{16}{Q1-16-305}{}{Exercises}}{406}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{16}{x16-175000}{QQ2-16-306}{Further reading}}{407}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{16}{Q1-16-307}{}{Further reading}}{407}\relax 
+\doTocEntry\tocchapter{15}{\csname a:TocLink\endcsname{17}{x17-17600015}{QQ2-17-308}{MLOps for Soft Sensors}}{409}\relax 
+\doTocEntry\tocsection{15.1}{\csname a:TocLink\endcsname{17}{x17-17700015.1}{QQ2-17-309}{Why soft sensors need MLOps}}{411}\relax 
+\doTocEntry\tocsection{15.2}{\csname a:TocLink\endcsname{17}{x17-17800015.2}{QQ2-17-310}{The lifecycle: CRISP-ML(Q) for soft sensors}}{411}\relax 
+\doTocEntry\toclof{15.1}{\csname a:TocLink\endcsname{17}{x17-178002r1}{}{\ignorespaces The lifecycle of a soft sensor after CRISP-ML(Q). Each phase ends with a deliverable; the model evaluation decides whether the sensor is deployed or the earlier phases are revisited; monitoring and maintenance return to data and model engineering when retraining is needed, and end with retirement.}}{figure}\relax 
+\doTocEntry\toclot{15.1}{\csname a:TocLink\endcsname{17}{x17-178003r1}{}{\ignorespaces The lifecycle of a soft sensor: phases, questions, deliverables and the chapters that treat them.}}{}\relax 
+\doTocEntry\tocsection{15.3}{\csname a:TocLink\endcsname{17}{x17-17900015.3}{QQ2-17-313}{The soft sensor card}}{418}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{17}{x17-179002}{}{../../examples/15_mlops/plot_15_mlops.py}}{418}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{17}{x17-179011}{}{../../examples/15_mlops/plot_15_mlops.py}}{418}\relax 
+\doTocEntry\tocsection{15.4}{\csname a:TocLink\endcsname{17}{x17-18000015.4}{QQ2-17-316}{The model registry}}{419}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{17}{x17-180001}{}{../../examples/15_mlops/plot_15_mlops.py}}{419}\relax 
+\doTocEntry\tocsection{15.5}{\csname a:TocLink\endcsname{17}{x17-18100015.5}{QQ2-17-318}{Releasing a new version}}{419}\relax 
+\doTocEntry\tocsection{15.6}{\csname a:TocLink\endcsname{17}{x17-18200015.6}{QQ2-17-319}{People and roles}}{420}\relax 
+\doTocEntry\tocsection{15.7}{\csname a:TocLink\endcsname{17}{x17-18300015.7}{QQ2-17-320}{Governance and regulation}}{421}\relax 
+\doTocEntry\tocsection{15.8}{\csname a:TocLink\endcsname{17}{x17-18400015.8}{QQ2-17-321}{Summary}}{423}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{17}{x17-185000}{QQ2-17-322}{Review questions}}{424}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{17}{Q1-17-323}{}{Review questions}}{424}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{17}{x17-186000}{QQ2-17-324}{Exercises}}{425}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{17}{Q1-17-325}{}{Exercises}}{425}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{17}{x17-187000}{QQ2-17-326}{Further reading}}{425}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{17}{Q1-17-327}{}{Further reading}}{425}\relax 
+\doTocEntry\tocchapter{16}{\csname a:TocLink\endcsname{18}{x18-18800016}{QQ2-18-328}{Case Study: The Pannon Column from Start to Finish}}{427}\relax 
+\doTocEntry\tocsection{16.1}{\csname a:TocLink\endcsname{18}{x18-18900016.1}{QQ2-18-329}{Charter}}{428}\relax 
+\doTocEntry\tocsection{16.2}{\csname a:TocLink\endcsname{18}{x18-19000016.2}{QQ2-18-330}{Data and preparation}}{429}\relax 
+\doTocEntry\toclot{16.1}{\csname a:TocLink\endcsname{18}{x18-190001r1}{}{\ignorespaces Data quality of the development period: share of missing, spike and frozen values for the tags considered as inputs.}}{table}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{18}{x18-190002}{}{../../examples/16_column/plot_16_column.py}}{432}\relax 
+\doTocEntry\tocsection{16.3}{\csname a:TocLink\endcsname{18}{x18-19100016.3}{QQ2-18-333}{Choosing the sensor}}{432}\relax 
+\doTocEntry\toclot{16.2}{\csname a:TocLink\endcsname{18}{x18-191001r2}{}{\ignorespaces Candidate soft sensors for the column: pooled forward-chaining predictions of the development period (5 folds, 6-sample gap), against the laboratory.}}{table}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{18}{x18-191002}{}{../../examples/16_column/plot_16_column.py}}{435}\relax 
+\doTocEntry\tocsection{16.4}{\csname a:TocLink\endcsname{18}{x18-19200016.4}{QQ2-18-336}{Operation against the acceptance criteria}}{435}\relax 
+\doTocEntry\toclot{16.3}{\csname a:TocLink\endcsname{18}{x18-192001r3}{}{\ignorespaces Monthly performance of the released column soft sensor (bias update) against the acceptance criteria: RMSE < 0.10 mol \% and |bias| < 0.05 mol \% against the true composition, at least 85 \% of the laboratory results inside the 90 \% interval; and the share of estimates outside the applicability domain.}}{table}\relax 
+\doTocEntry\tocsection{16.5}{\csname a:TocLink\endcsname{18}{x18-19300016.5}{QQ2-18-338}{Did the monitoring see the events?}}{438}\relax 
+\doTocEntry\toclot{16.4}{\csname a:TocLink\endcsname{18}{x18-193001r4}{}{\ignorespaces Planted events of the operation period and the reaction of the soft sensor's monitoring: share of the estimates outside the applicability domain during the event (all running time: about 25 \%), and hours from the start of the event until the first EWMA alarm on the laboratory residuals (within the event or the week after; a dash: no alarm).}}{table}\relax 
+\doTocEntry\tocsection{16.6}{\csname a:TocLink\endcsname{18}{x18-19400016.6}{QQ2-18-340}{Soft sensor, analyser and laboratory}}{441}\relax 
+\doTocEntry\toclof{16.1}{\csname a:TocLink\endcsname{18}{x18-194001r1}{}{\ignorespaces Daily mean differences between the gas chromatograph and the soft sensor (blue) and between the laboratory and the soft sensor (orange), with the planted analyser calibration drift and the thermocouple fault shaded. During the analyser drift only the chromatograph disagrees; during the thermocouple fault both disagree with the soft sensor.}}{figure}\relax 
+\doTocEntry\tocsection{16.7}{\csname a:TocLink\endcsname{18}{x18-19500016.7}{QQ2-18-342}{Lessons}}{444}\relax 
+\doTocEntry\tocsection{16.8}{\csname a:TocLink\endcsname{18}{x18-19600016.8}{QQ2-18-343}{Summary}}{445}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{18}{x18-197000}{QQ2-18-344}{Review questions}}{446}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{18}{Q1-18-345}{}{Review questions}}{446}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{18}{x18-198000}{QQ2-18-346}{Exercises}}{446}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{18}{Q1-18-347}{}{Exercises}}{446}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{18}{x18-199000}{QQ2-18-348}{Further reading}}{447}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{18}{Q1-18-349}{}{Further reading}}{447}\relax 
+\doTocEntry\tocchapter{17}{\csname a:TocLink\endcsname{19}{x19-20000017}{QQ2-19-350}{Case Study: Melt Index in Grade Transitions}}{449}\relax 
+\doTocEntry\tocsection{17.1}{\csname a:TocLink\endcsname{19}{x19-20100017.1}{QQ2-19-351}{The business case}}{451}\relax 
+\doTocEntry\tocsection{17.2}{\csname a:TocLink\endcsname{19}{x19-20200017.2}{QQ2-19-352}{Data and model}}{451}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{19}{x19-202001}{}{../../examples/17_polymer/plot_17_polymer.py}}{451}\relax 
+\doTocEntry\tocsection{17.3}{\csname a:TocLink\endcsname{19}{x19-20300017.3}{QQ2-19-354}{Validation across grades}}{452}\relax 
+\doTocEntry\toclot{17.1}{\csname a:TocLink\endcsname{19}{x19-203001r1}{}{\ignorespaces Validation of the melt index soft sensor by grade: relative RMSE (in the log scale, $\approx $ relative error) of the forward-chaining predictions of the development period, and of leave-one-grade-out predictions (trained on the other three grades).}}{table}\relax 
+\doTocEntry\tocsection{17.4}{\csname a:TocLink\endcsname{19}{x19-20400017.4}{QQ2-19-356}{Operation: a new catalyst batch}}{455}\relax 
+\doTocEntry\toclot{17.2}{\csname a:TocLink\endcsname{19}{x19-204001r2}{}{\ignorespaces Ten weeks of operation of the melt index soft sensor after the development period, including a new catalyst batch, without and with the bias update; error against the true MI and empirical coverage of the 90 \% interval.}}{table}\relax 
+\doTocEntry\tocsection{17.5}{\csname a:TocLink\endcsname{19}{x19-20500017.5}{QQ2-19-358}{When is the product on specification?}}{458}\relax 
+\doTocEntry\toclot{17.3}{\csname a:TocLink\endcsname{19}{x19-205001r3}{}{\ignorespaces Grade transitions of the operation period: hours from the start of the transition until the product is declared on specification ($\pm $8 \% of the target MI, held for one hour), by the true MI, by the soft sensor and by two consecutive laboratory results, and the lead of the soft sensor over the laboratory.}}{table}\relax 
+\doTocEntry\toclof{17.1}{\csname a:TocLink\endcsname{19}{x19-205002r1}{}{\ignorespaces One grade transition of the operation period: true melt index, soft sensor estimate with its 90 \% interval, laboratory results at their sampling times, and the $\pm $8 \% band of the new grade. The vertical lines mark the on-specification times of the true MI, the soft sensor and the laboratory rule.}}{figure}\relax 
+\doTocEntry\tocsection{17.6}{\csname a:TocLink\endcsname{19}{x19-20600017.6}{QQ2-19-361}{The card and the lessons}}{464}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{19}{x19-206001}{}{../../examples/17_polymer/plot_17_polymer.py}}{464}\relax 
+\doTocEntry\tocsection{17.7}{\csname a:TocLink\endcsname{19}{x19-20700017.7}{QQ2-19-363}{Summary}}{465}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{19}{x19-208000}{QQ2-19-364}{Review questions}}{466}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{19}{Q1-19-365}{}{Review questions}}{466}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{19}{x19-209000}{QQ2-19-366}{Exercises}}{466}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{19}{Q1-19-367}{}{Exercises}}{466}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{19}{x19-210000}{QQ2-19-368}{Further reading}}{467}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{19}{Q1-19-369}{}{Further reading}}{467}\relax 
+\doTocEntry\tocchapter{18}{\csname a:TocLink\endcsname{20}{x20-21100018}{QQ2-20-370}{Case Study: Spectroscopic Soft Sensors}}{469}\relax 
+\doTocEntry\tocsection{18.1}{\csname a:TocLink\endcsname{20}{x20-21200018.1}{QQ2-20-371}{From spectra to concentrations}}{470}\relax 
+\doTocEntry\toclof{18.1}{\csname a:TocLink\endcsname{20}{x20-212003r1}{}{\ignorespaces Spectra of the Pannon Spectra case, raw (left) and after first-derivative Savitzky–Golay filtering and standard normal variate scaling (right), coloured by the analyte concentration. Scatter and baseline dominate the raw spectra; after pre-processing the differences follow the composition.}}{figure}\relax 
+\doTocEntry\tocsection{18.2}{\csname a:TocLink\endcsname{20}{x20-21300018.2}{QQ2-20-373}{Pre-processing as part of the model}}{474}\relax 
+\doTocEntry\toclot{18.1}{\csname a:TocLink\endcsname{20}{x20-213005r1}{}{\ignorespaces PLS calibrations of the analyte concentration with different pre-processing: number of components chosen by cross-validation on the calibration set, RMSE against the true concentration on the validation set (same lamp) and after the lamp change, and the mean error after the lamp change [w/w \%].}}{table}\relax 
+\doTocEntry\tocsection{18.3}{\csname a:TocLink\endcsname{20}{x20-21400018.3}{QQ2-20-375}{Reading the regression vector}}{477}\relax 
+\doTocEntry\toclof{18.2}{\csname a:TocLink\endcsname{20}{x20-214001r2}{}{\ignorespaces Regression vector of the SG first-derivative + SNV calibration (top) and the derivatives of the pure-component spectra of the simulator (bottom). Some of the large weights sit on the analyte bands (around 1200, 1700 and 2100–2300 nm); the oscillating weights above 2400 nm, where no component absorbs, fit noise.}}{figure}\relax 
+\doTocEntry\tocsection{18.4}{\csname a:TocLink\endcsname{20}{x20-21500018.4}{QQ2-20-377}{Fusing spectra and process data}}{480}\relax 
+\doTocEntry\toclot{18.2}{\csname a:TocLink\endcsname{20}{x20-215001r2}{}{\ignorespaces Data fusion: RMSE [w/w \%] against the true concentration of calibrations using the process data alone, the pre-processed spectra alone, the spectra with temperature as an extra input, and the spectra with temperature and temperature $\times $ spectrum interaction terms (every tenth wavelength).}}{table}\relax 
+\doTocEntry\tocsection{18.5}{\csname a:TocLink\endcsname{20}{x20-21600018.5}{QQ2-20-379}{Maintaining a spectroscopic sensor}}{483}\relax 
+\doTocEntry\tocsection{18.6}{\csname a:TocLink\endcsname{20}{x20-21700018.6}{QQ2-20-380}{Summary}}{485}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{20}{x20-218000}{QQ2-20-381}{Review questions}}{486}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{20}{Q1-20-382}{}{Review questions}}{486}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{20}{x20-219000}{QQ2-20-383}{Exercises}}{486}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{20}{Q1-20-384}{}{Exercises}}{486}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{20}{x20-220000}{QQ2-20-385}{Further reading}}{487}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{20}{Q1-20-386}{}{Further reading}}{487}\relax 
+\doTocEntry\tocchapter{19}{\csname a:TocLink\endcsname{21}{x21-22100019}{QQ2-21-387}{Energy Monitoring with Soft Sensors}}{489}\relax 
+\doTocEntry\tocsection{19.1}{\csname a:TocLink\endcsname{21}{x21-22200019.1}{QQ2-21-388}{The energy target is a soft sensor}}{491}\relax 
+\doTocEntry\tocsection{19.2}{\csname a:TocLink\endcsname{21}{x21-22300019.2}{QQ2-21-389}{The Pannon Furnace}}{492}\relax 
+\doTocEntry\tocsection{19.3}{\csname a:TocLink\endcsname{21}{x21-22400019.3}{QQ2-21-390}{Operating regimes from time-series segmentation}}{492}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{21}{x21-224004}{}{../../examples/19_energy/plot_19_energy.py}}{493}\relax 
+\doTocEntry\toclof{19.1}{\csname a:TocLink\endcsname{21}{x21-224011r1}{}{\ignorespaces Feed rate and coil outlet temperature of the Pannon Furnace over one year, coloured by the operating regime found by segmentation and clustering; thin lines mark the segment boundaries.}}{figure}\relax 
+\doTocEntry\tocsection{19.4}{\csname a:TocLink\endcsname{21}{x21-22500019.4}{QQ2-21-393}{A best-practice energy target}}{496}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{21}{x21-225001}{}{../../examples/19_energy/plot_19_energy.py}}{496}\relax 
+\doTocEntry\toclot{19.1}{\csname a:TocLink\endcsname{21}{x21-225013r1}{}{\ignorespaces Three energy targets of the Pannon Furnace compared with the true duty of a clean furnace at design excess air: mean bias, RMS error, and the correlation of the daily deviation with the true excess duty.}}{table}\relax 
+\doTocEntry\toclof{19.2}{\csname a:TocLink\endcsname{21}{x21-225015r2}{}{\ignorespaces Daily fired duty of the furnace and its best-practice energy target (top), and the deviation from the target with the true excess duty of the simulation (bottom). The deviation grows with fouling, collapses after the cleaning in August and shows the excess-air episodes and the burner fault (shaded).}}{figure}\relax 
+\doTocEntry\tocsection{19.5}{\csname a:TocLink\endcsname{21}{x21-22600019.5}{QQ2-21-397}{Monitoring the deviation}}{502}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{21}{x21-226002}{}{../../examples/19_energy/plot_19_energy.py}}{502}\relax 
+\doTocEntry\toclof{19.3}{\csname a:TocLink\endcsname{21}{x21-226008r3}{}{\ignorespaces Cumulative excess fuel above the best-practice target (top) and EWMA chart of the daily deviation with its upper control limit (bottom). The slope of the cumulative curve is the rate of loss; it flattens after the cleaning in August and steepens again with renewed fouling and the autumn events.}}{figure}\relax 
+\doTocEntry\toclot{19.2}{\csname a:TocLink\endcsname{21}{x21-226009r2}{}{\ignorespaces Monthly mean deviation from the best-practice target, true excess duty, excess fuel and number of days with an EWMA alarm.}}{table}\relax 
+\doTocEntry\tocsection{19.6}{\csname a:TocLink\endcsname{21}{x21-22700019.6}{QQ2-21-401}{Root cause analysis}}{508}\relax 
+\doTocEntry\toclol{}{\csname a:TocLink\endcsname{21}{x21-227002}{}{../../examples/19_energy/plot_19_energy.py}}{508}\relax 
+\doTocEntry\toclot{19.3}{\csname a:TocLink\endcsname{21}{x21-227010r3}{}{\ignorespaces Ranking of candidate causes of the daily deviation from the energy target over the year: error reduction ratio of orthogonal least squares and permutation importance of a random forest.}}{table}\relax 
+\doTocEntry\toclof{19.4}{\csname a:TocLink\endcsname{21}{x21-227011r4}{}{\ignorespaces Daily deviation from the energy target against the furnace inlet temperature (left) and the excess oxygen (right). The deviation falls linearly with the inlet temperature, the signature of preheat-train fouling; excess oxygen above 3.5 vol\,\% adds a separate cluster of losses.}}{figure}\relax 
+\doTocEntry\tocsection{19.7}{\csname a:TocLink\endcsname{21}{x21-22800019.7}{QQ2-21-405}{Beyond the furnace}}{514}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{21}{x21-229000}{QQ2-21-406}{Exercises}}{515}\relax 
+\doTocEntry\tocchapter{20}{\csname a:TocLink\endcsname{22}{x22-23000020}{QQ2-22-407}{Soft Sensors beyond Process Plants}}{517}\relax 
+\doTocEntry\tocsection{20.1}{\csname a:TocLink\endcsname{22}{x22-23100020.1}{QQ2-22-408}{What carries over}}{518}\relax 
+\doTocEntry\toclot{20.1}{\csname a:TocLink\endcsname{22}{x22-231001r1}{}{\ignorespaces Soft sensors outside the process industries.}}{}\relax 
+\doTocEntry\tocsection{20.2}{\csname a:TocLink\endcsname{22}{x22-23200020.2}{QQ2-22-410}{Manufacturing lines and human work}}{521}\relax 
+\doTocEntry\tocsection{20.3}{\csname a:TocLink\endcsname{22}{x22-23300020.3}{QQ2-22-411}{Vehicles and mobile machines}}{521}\relax 
+\doTocEntry\tocsection{20.4}{\csname a:TocLink\endcsname{22}{x22-23400020.4}{QQ2-22-412}{Buildings and utilities}}{522}\relax 
+\doTocEntry\tocsection{20.5}{\csname a:TocLink\endcsname{22}{x22-23500020.5}{QQ2-22-413}{Bioprocesses}}{522}\relax 
+\doTocEntry\tocsection{20.6}{\csname a:TocLink\endcsname{22}{x22-23600020.6}{QQ2-22-414}{At the edge}}{523}\relax 
+\doTocEntry\tocsection{20.7}{\csname a:TocLink\endcsname{22}{x22-23700020.7}{QQ2-22-415}{Summary}}{524}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{22}{x22-238000}{QQ2-22-416}{Review questions}}{525}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{22}{Q1-22-417}{}{Review questions}}{525}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{22}{x22-239000}{QQ2-22-418}{Exercises}}{525}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{22}{Q1-22-419}{}{Exercises}}{525}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{22}{x22-240000}{QQ2-22-420}{Further reading}}{526}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{22}{Q1-22-421}{}{Further reading}}{526}\relax 
+\doTocEntry\tocchapter{21}{\csname a:TocLink\endcsname{23}{x23-24100021}{QQ2-23-422}{Soft Sensors in Industrial Practice}}{529}\relax 
+\doTocEntry\tocsection{21.1}{\csname a:TocLink\endcsname{23}{x23-24200021.1}{QQ2-23-423}{Where the value comes from}}{530}\relax 
+\doTocEntry\tocsection{21.2}{\csname a:TocLink\endcsname{23}{x23-24300021.2}{QQ2-23-424}{How much better is the information?}}{531}\relax 
+\doTocEntry\toclot{21.1}{\csname a:TocLink\endcsname{23}{x23-243001r1}{}{\ignorespaces Error of the information available about the current C4 content of the column's bottom product during four months of operation: the last reported laboratory result, the last chromatograph reading, and the soft sensor (bias update), against the true composition [mol \%].}}{table}\relax 
+\doTocEntry\toclot{21.2}{\csname a:TocLink\endcsname{23}{x23-243002r2}{}{\ignorespaces Illustrative economics of the same-limit rule: the shift of the average C4 content towards the specification limit allowed by reducing the standard deviation of the controlled quality, for a 1 \% violation rate (z = 2.33), and its annual value under the stated assumptions. All economic inputs are assumptions for the example, not data of a real plant.}}{table}\relax 
+\doTocEntry\tocsection{21.3}{\csname a:TocLink\endcsname{23}{x23-24400021.3}{QQ2-23-427}{The market}}{538}\relax 
+\doTocEntry\tocsection{21.4}{\csname a:TocLink\endcsname{23}{x23-24500021.4}{QQ2-23-428}{Vendor tools or open source?}}{539}\relax 
+\doTocEntry\toclot{21.3}{\csname a:TocLink\endcsname{23}{x23-245001r3}{}{\ignorespaces Vendor tools and open-source development of soft sensors.}}{}\relax 
+\doTocEntry\tocsection{21.5}{\csname a:TocLink\endcsname{23}{x23-24600021.5}{QQ2-23-430}{The team}}{541}\relax 
+\doTocEntry\tocsection{21.6}{\csname a:TocLink\endcsname{23}{x23-24700021.6}{QQ2-23-431}{Recurring mistakes}}{542}\relax 
+\doTocEntry\tocsection{21.7}{\csname a:TocLink\endcsname{23}{x23-24800021.7}{QQ2-23-432}{Summary}}{543}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{23}{x23-249000}{QQ2-23-433}{Review questions}}{544}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{23}{Q1-23-434}{}{Review questions}}{544}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{23}{x23-250000}{QQ2-23-435}{Exercises}}{545}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{23}{Q1-23-436}{}{Exercises}}{545}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{23}{x23-251000}{QQ2-23-437}{Further reading}}{545}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{23}{Q1-23-438}{}{Further reading}}{545}\relax 
+\doTocEntry\tocchapter{22}{\csname a:TocLink\endcsname{24}{x24-25200022}{QQ2-24-439}{Outlook}}{547}\relax 
+\doTocEntry\tocsection{22.1}{\csname a:TocLink\endcsname{24}{x24-25300022.1}{QQ2-24-440}{What will not change}}{548}\relax 
+\doTocEntry\tocsection{22.2}{\csname a:TocLink\endcsname{24}{x24-25400022.2}{QQ2-24-441}{Foundation models and time series}}{549}\relax 
+\doTocEntry\tocsection{22.3}{\csname a:TocLink\endcsname{24}{x24-25500022.3}{QQ2-24-442}{Large language models}}{549}\relax 
+\doTocEntry\tocsection{22.4}{\csname a:TocLink\endcsname{24}{x24-25600022.4}{QQ2-24-443}{Interpretable networks}}{550}\relax 
+\doTocEntry\tocsection{22.5}{\csname a:TocLink\endcsname{24}{x24-25700022.5}{QQ2-24-444}{Physics-informed learning}}{550}\relax 
+\doTocEntry\tocsection{22.6}{\csname a:TocLink\endcsname{24}{x24-25800022.6}{QQ2-24-445}{Industrialised MLOps}}{550}\relax 
+\doTocEntry\tocsection{22.7}{\csname a:TocLink\endcsname{24}{x24-25900022.7}{QQ2-24-446}{Open questions}}{551}\relax 
+\doTocEntry\tocsection{22.8}{\csname a:TocLink\endcsname{24}{x24-26000022.8}{QQ2-24-447}{Summary}}{553}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{24}{x24-261000}{QQ2-24-448}{Review questions}}{553}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{24}{Q1-24-449}{}{Review questions}}{553}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{24}{x24-262000}{QQ2-24-450}{Exercises}}{554}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{24}{Q1-24-451}{}{Exercises}}{554}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{24}{x24-263000}{QQ2-24-452}{Further reading}}{554}\relax 
+\doTocEntry\tocsection{}{\csname a:TocLink\endcsname{24}{Q1-24-453}{}{Further reading}}{554}\relax 
+\doTocEntry\tocappendix{A}{\csname a:TocLink\endcsname{25}{x25-264000A}{QQ2-25-454}{API Reference}}{557}\relax 
+\doTocEntry\tocsection{A.1}{\csname a:TocLink\endcsname{25}{x25-265000A.1}{QQ2-25-455}{Soft sensor object and simulated operation: \code  {pysoftsensor.core}}}{557}\relax 
+\doTocEntry\tocsection{A.2}{\csname a:TocLink\endcsname{25}{x25-266000A.2}{QQ2-25-456}{Running cases: \code  {pysoftsensor.datasets}}}{558}\relax 
+\doTocEntry\tocsection{A.3}{\csname a:TocLink\endcsname{25}{x25-267000A.3}{QQ2-25-457}{Data preparation: \code  {pysoftsensor.prep}}}{561}\relax 
+\doTocEntry\tocsection{A.4}{\csname a:TocLink\endcsname{25}{x25-268000A.4}{QQ2-25-458}{Input selection: \code  {pysoftsensor.select}}}{568}\relax 
+\doTocEntry\tocsection{A.5}{\csname a:TocLink\endcsname{25}{x25-269000A.5}{QQ2-25-459}{Models: \code  {pysoftsensor.models}}}{569}\relax 
+\doTocEntry\tocsection{A.6}{\csname a:TocLink\endcsname{25}{x25-270000A.6}{QQ2-25-460}{Recursive and constrained estimation: \code  {pysoftsensor.estimation}}}{571}\relax 
+\doTocEntry\tocsection{A.7}{\csname a:TocLink\endcsname{25}{x25-271000A.7}{QQ2-25-461}{Reconciliation and data fusion: \code  {pysoftsensor.reconcile}}}{574}\relax 
+\doTocEntry\tocsection{A.8}{\csname a:TocLink\endcsname{25}{x25-272000A.8}{QQ2-25-462}{Validation and continuous validation: \code  {pysoftsensor.validate}}}{576}\relax 
+\doTocEntry\tocsection{A.9}{\csname a:TocLink\endcsname{25}{x25-273000A.9}{QQ2-25-463}{Interpretability: \code  {pysoftsensor.explain}}}{579}\relax 
+\doTocEntry\tocsection{A.10}{\csname a:TocLink\endcsname{25}{x25-274000A.10}{QQ2-25-464}{Deployment: \code  {pysoftsensor.deploy}}}{581}\relax 
+\doTocEntry\tocsection{A.11}{\csname a:TocLink\endcsname{25}{x25-275000A.11}{QQ2-25-465}{Monitoring: \code  {pysoftsensor.monitor}}}{584}\relax 
+\doTocEntry\tocsection{A.12}{\csname a:TocLink\endcsname{25}{x25-276000A.12}{QQ2-25-466}{Adaptation: \code  {pysoftsensor.adapt}}}{586}\relax 
+\doTocEntry\tocsection{A.13}{\csname a:TocLink\endcsname{25}{x25-277000A.13}{QQ2-25-467}{Lifecycle records: \code  {pysoftsensor.lifecycle}}}{587}\relax 
+\doTocEntry\tocsection{A.14}{\csname a:TocLink\endcsname{25}{x25-278000A.14}{QQ2-25-468}{Figures: \code  {pysoftsensor.plotting}}}{588}\relax 
+\doTocEntry\tocappendix{B}{\csname a:TocLink\endcsname{26}{x26-279000B}{QQ2-26-469}{The Example Gallery}}{593}\relax 
+\doTocEntry\tocsection{B.1}{\csname a:TocLink\endcsname{26}{x26-280000B.1}{QQ2-26-470}{Soft sensors}}{593}\relax 
+\doTocEntry\tocsection{B.2}{\csname a:TocLink\endcsname{26}{x26-281000B.2}{QQ2-26-471}{Process data}}{594}\relax 
+\doTocEntry\tocsection{B.3}{\csname a:TocLink\endcsname{26}{x26-282000B.3}{QQ2-26-472}{Data preparation}}{595}\relax 
+\doTocEntry\tocsection{B.4}{\csname a:TocLink\endcsname{26}{x26-283000B.4}{QQ2-26-473}{Input selection}}{595}\relax 
+\doTocEntry\tocsection{B.5}{\csname a:TocLink\endcsname{26}{x26-284000B.5}{QQ2-26-474}{Data-driven models}}{596}\relax 
+\doTocEntry\tocsection{B.6}{\csname a:TocLink\endcsname{26}{x26-285000B.6}{QQ2-26-475}{Hybrid models}}{597}\relax 
+\doTocEntry\tocsection{B.7}{\csname a:TocLink\endcsname{26}{x26-286000B.7}{QQ2-26-476}{Recursive and constrained estimation}}{598}\relax 
+\doTocEntry\tocsection{B.8}{\csname a:TocLink\endcsname{26}{x26-287000B.8}{QQ2-26-477}{Reconciliation and data fusion}}{599}\relax 
+\doTocEntry\tocsection{B.9}{\csname a:TocLink\endcsname{26}{x26-288000B.9}{QQ2-26-478}{Validation}}{600}\relax 
+\doTocEntry\tocsection{B.10}{\csname a:TocLink\endcsname{26}{x26-289000B.10}{QQ2-26-479}{Continuous validation}}{600}\relax 
+\doTocEntry\tocsection{B.11}{\csname a:TocLink\endcsname{26}{x26-290000B.11}{QQ2-26-480}{Interpretability}}{601}\relax 
+\doTocEntry\tocsection{B.12}{\csname a:TocLink\endcsname{26}{x26-291000B.12}{QQ2-26-481}{Deployment}}{602}\relax 
+\doTocEntry\tocsection{B.13}{\csname a:TocLink\endcsname{26}{x26-292000B.13}{QQ2-26-482}{Monitoring}}{603}\relax 
+\doTocEntry\tocsection{B.14}{\csname a:TocLink\endcsname{26}{x26-293000B.14}{QQ2-26-483}{Adaptation}}{604}\relax 
+\doTocEntry\tocsection{B.15}{\csname a:TocLink\endcsname{26}{x26-294000B.15}{QQ2-26-484}{MLOps}}{605}\relax 
+\doTocEntry\tocsection{B.16}{\csname a:TocLink\endcsname{26}{x26-295000B.16}{QQ2-26-485}{Case study: distillation column}}{606}\relax 
+\doTocEntry\tocsection{B.17}{\csname a:TocLink\endcsname{26}{x26-296000B.17}{QQ2-26-486}{Case study: polymer reactor}}{607}\relax 
+\doTocEntry\tocsection{B.18}{\csname a:TocLink\endcsname{26}{x26-297000B.18}{QQ2-26-487}{Case study: spectroscopy}}{608}\relax 
+\doTocEntry\tocsection{B.19}{\csname a:TocLink\endcsname{26}{x26-298000B.19}{QQ2-26-488}{Energy monitoring}}{609}\relax 
+\doTocEntry\tocsection{B.20}{\csname a:TocLink\endcsname{26}{x26-299000B.20}{QQ2-26-489}{Beyond process plants}}{609}\relax 
+\doTocEntry\tocsection{B.21}{\csname a:TocLink\endcsname{26}{x26-300000B.21}{QQ2-26-490}{Industrial practice}}{610}\relax 
+\doTocEntry\tocsection{B.22}{\csname a:TocLink\endcsname{26}{x26-301000B.22}{QQ2-26-491}{Outlook}}{611}\relax 
+\doTocEntry\tocsection{B.23}{\csname a:TocLink\endcsname{26}{x26-302000B.23}{QQ2-26-492}{The running cases}}{612}\relax 
+\doTocEntry\tocappendix{C}{\csname a:TocLink\endcsname{27}{x27-303000C}{QQ2-27-493}{The Running Cases}}{615}\relax 
+\doTocEntry\tocsection{C.1}{\csname a:TocLink\endcsname{27}{x27-304000C.1}{QQ2-27-494}{The Pannon Column}}{615}\relax 
+\doTocEntry\toclot{C.1}{\csname a:TocLink\endcsname{27}{x27-304001r1}{}{\ignorespaces Tags of the Pannon Column.}}{table}\relax 
+\doTocEntry\toclot{C.2}{\csname a:TocLink\endcsname{27}{x27-304002r2}{}{\ignorespaces Planted events of the Pannon Column.}}{table}\relax 
+\doTocEntry\tocsection{C.2}{\csname a:TocLink\endcsname{27}{x27-305000C.2}{QQ2-27-497}{The Pannon Polymer reactor}}{621}\relax 
+\doTocEntry\toclot{C.3}{\csname a:TocLink\endcsname{27}{x27-305001r3}{}{\ignorespaces Grade recipes of the Pannon Polymer reactor.}}{table}\relax 
+\doTocEntry\toclot{C.4}{\csname a:TocLink\endcsname{27}{x27-305002r4}{}{\ignorespaces Tags of the Pannon Polymer reactor.}}{table}\relax 
+\doTocEntry\tocsection{C.3}{\csname a:TocLink\endcsname{27}{x27-306000C.3}{QQ2-27-500}{Pannon Spectra}}{627}\relax 
+\doTocEntry\toclot{C.5}{\csname a:TocLink\endcsname{27}{x27-306001r5}{}{\ignorespaces Process measurements of the Pannon Spectra case.}}{table}\relax 
+\doTocEntry\tocsection{C.4}{\csname a:TocLink\endcsname{27}{x27-307000C.4}{QQ2-27-502}{Benchmark data}}{630}\relax 
+\doTocEntry\tocsection{C.5}{\csname a:TocLink\endcsname{27}{x27-308000C.5}{QQ2-27-503}{The Pannon Furnace}}{630}\relax 
+\doTocEntry\toclot{C.6}{\csname a:TocLink\endcsname{27}{x27-308001r6}{}{\ignorespaces Tags of the Pannon Furnace.}}{table}\relax 
+\doTocEntry\toclot{C.7}{\csname a:TocLink\endcsname{27}{x27-308002r7}{}{\ignorespaces Planted events of the Pannon Furnace. Fouling of the preheat train grows continuously from the start and again after the cleaning.}}{table}\relax 
+\doTocEntry\tocsection{C.6}{\csname a:TocLink\endcsname{27}{x27-309000C.6}{QQ2-27-506}{The blending tank and the assembly line}}{636}\relax 
+\doTocEntry\toclot{C.8}{\csname a:TocLink\endcsname{27}{x27-309003r8}{}{\ignorespaces Activity types of the assembly line, their nominal times and the stations where they are performed.}}{table}\relax 
+\doTocEntry\tocappendix{D}{\csname a:TocLink\endcsname{28}{x28-310000D}{QQ2-28-508}{Mathematical Summary}}{641}\relax 
+\doTocEntry\tocsection{D.1}{\csname a:TocLink\endcsname{28}{x28-311000D.1}{QQ2-28-509}{Partial least squares}}{641}\relax 
+\doTocEntry\tocsection{D.2}{\csname a:TocLink\endcsname{28}{x28-312000D.2}{QQ2-28-510}{Residence-time mixing}}{642}\relax 
+\doTocEntry\tocsection{D.3}{\csname a:TocLink\endcsname{28}{x28-313000D.3}{QQ2-28-511}{Data reconciliation}}{643}\relax 
+\doTocEntry\tocsection{D.4}{\csname a:TocLink\endcsname{28}{x28-314000D.4}{QQ2-28-512}{Validation metrics}}{644}\relax 
+\doTocEntry\tocsection{D.5}{\csname a:TocLink\endcsname{28}{x28-315000D.5}{QQ2-28-513}{Conformal intervals}}{645}\relax 
+\doTocEntry\tocsection{D.6}{\csname a:TocLink\endcsname{28}{x28-316000D.6}{QQ2-28-514}{Applicability domain}}{645}\relax 
+\doTocEntry\tocsection{D.7}{\csname a:TocLink\endcsname{28}{x28-317000D.7}{QQ2-28-515}{Control charts}}{646}\relax 
+\doTocEntry\tocsection{D.8}{\csname a:TocLink\endcsname{28}{x28-318000D.8}{QQ2-28-516}{Drift statistics}}{647}\relax 
+\doTocEntry\tocsection{D.9}{\csname a:TocLink\endcsname{28}{x28-319000D.9}{QQ2-28-517}{Adaptation}}{647}\relax 
+\doTocEntry\tocsection{D.10}{\csname a:TocLink\endcsname{28}{x28-320000D.10}{QQ2-28-518}{The same-limit rule}}{648}\relax 
+\doTocEntry\tocappendix{E}{\csname a:TocLink\endcsname{29}{x29-321000E}{QQ2-29-519}{Glossary}}{651}\relax 
+\doTocEntry\toclikechapter{}{\csname a:TocLink\endcsname{30}{x30-322000}{QQ2-30-520}{Bibliography}}{655}\relax 
+\doTocEntry\tocchapter{}{\csname a:TocLink\endcsname{30}{Q1-30-521}{}{Bibliography}}{655}\relax 

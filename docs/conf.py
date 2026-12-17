@@ -22,10 +22,12 @@ extensions = [
     "sphinx.ext.viewcode",
     "numpydoc",
     "sphinx_copybutton",
+    "sphinx_design",
     "myst_parser",
+    "sphinx_gallery.gen_gallery",
 ]
 templates_path = ["_templates"]
-exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
+exclude_patterns = ["_build", "_gallery_src", "Thumbs.db", ".DS_Store"]
 source_suffix = {".rst": "restructuredtext", ".md": "markdown"}
 
 autosummary_generate = True
@@ -42,6 +44,51 @@ intersphinx_mapping = {
     "sklearn": ("https://scikit-learn.org/stable/", None),
 }
 
+# --- sphinx-gallery ---------------------------------------------------------
+# The example scripts carry "# [snippet:name]" / "# [/snippet:name]" markers from
+# which the book extracts its code listings. The gallery is built from a copy
+# without these lines.
+import re  # noqa: E402
+import shutil  # noqa: E402
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_SRC = os.path.join(_HERE, "..", "examples")
+_GAL = os.path.join(_HERE, "_gallery_src")
+_MARK = re.compile(r"^\s*# \[/?snippet:[^\]]*\]\s*\n", re.M)
+shutil.rmtree(_GAL, ignore_errors=True)
+shutil.copytree(_SRC, _GAL)
+for _root, _dirs, _files in os.walk(_GAL):
+    for _f in _files:
+        if _f.endswith(".py"):
+            _p = os.path.join(_root, _f)
+            with open(_p, encoding="utf-8") as _fh:
+                _text = _fh.read()
+            with open(_p, "w", encoding="utf-8") as _fh:
+                _fh.write(_MARK.sub("", _text))
+
+from sphinx_gallery.sorting import ExplicitOrder  # noqa: E402
+
+_ORDER = sorted(d for d in os.listdir(_SRC) if os.path.isdir(os.path.join(_SRC, d)) and d[:1].isalnum()
+                and not d.startswith("_"))
+sphinx_gallery_conf = {
+    "examples_dirs": "_gallery_src",
+    "gallery_dirs": "auto_examples",
+    "filename_pattern": r"/plot_",
+    "within_subsection_order": "FileNameSortKey",
+    "subsection_order": ExplicitOrder([f"_gallery_src/{d}" for d in _ORDER]),
+    "download_all_examples": True,
+    "remove_config_comments": True,
+    "image_scrapers": ("matplotlib",),
+    "capture_repr": ("_repr_html_", "__repr__"),
+    "reference_url": {"pysoftsensor": None},
+    "doc_module": ("pysoftsensor",),
+    "inspect_global_variables": False,
+    "promote_jupyter_magic": True,
+    "first_notebook_cell": "%pip install -q pysoftsensor",
+}
+# the interactive browser apps are served as static pages under /apps/
+html_extra_path = ["_extra"]
+
 html_theme = "pydata_sphinx_theme"
 html_static_path = ["_static"]
 html_css_files = ["custom.css"]
@@ -56,7 +103,7 @@ html_theme_options = {
     "logo": {"text": "pysoftsensor"},
     # common links of the ComplexSystemsIntelligence open-textbook series
     "external_links": [
-        {"name": "The book", "url": "https://complexsystemsintelligence.github.io/soft-sensors/"},
+        {"name": "The book", "url": "https://complexsystemsintelligence.github.io/pysoftsensor/book/"},
         {"name": "All textbooks", "url": "https://complexsystemsintelligence.github.io/#textbooks"},
     ],
     "navbar_end": ["theme-switcher", "navbar-icon-links"],

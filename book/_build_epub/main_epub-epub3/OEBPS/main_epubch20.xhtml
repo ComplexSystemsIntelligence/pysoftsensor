@@ -1,0 +1,484 @@
+<!DOCTYPE html> 
+<html lang='en' xmlns:epub='http://www.idpf.org/2007/ops' xmlns='http://www.w3.org/1999/xhtml'> 
+<head><title>20 Soft Sensors beyond Process Plants</title> 
+<meta charset='UTF-8' /> 
+<meta content='TeX4ht (http://www.cse.ohio-state.edu/~gurari/TeX4ht/)' name='generator' /> 
+<link href='main_epub.css' rel='stylesheet' type='text/css' /> 
+<link href='epub.css' rel='stylesheet' type='text/css' /> 
+</head><body>
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'></p></div>
+   <h2 class='chapterHead'><span class='titlemark'>Chapter 20</span><br /><a id='x22-23000020'></a>Soft Sensors beyond Process Plants</h2>
+   <div class='box roadmap'>
+<p class='indent'>   The soft sensor idea – estimate what you cannot measure from what
+you can, with a model – is older than its name in the process industries
+and reaches far beyond them. This chapter surveys four other fields in
+which the methodology of this book applies with small changes: discrete
+manufacturing and human work, vehicles and mobile machines, buildings and
+utilities, and bioprocesses. For each it names what is estimated, what is
+different about the data, and which of the earlier chapters carry over
+unchanged. It ends with the edge devices on which many of these sensors
+run.
+</p> 
+<p class='indent'>   <span class='ec-lmbx-10x-x-109'>By the end of the chapter, the reader </span>will be able to recognise soft
+sensor problems outside process plants; describe how event data, vibration signals
+and building data differ from process historian data; and transfer the lifecycle
+methodology of the book to such applications.
+   </p> 
+</div>
+                                                                     
+
+                                                                     
+<p class='noindent'></p> 
+
+ <table class='tabular' id='TBL-111'><colgroup id='TBL-111-1g'><col id='TBL-111-1' /><col id='TBL-111-2' /></colgroup><tr id='TBL-111-1-'><td class='td01' id='TBL-111-1-1' style='text-align:left;'><p class='indent'><span class='ec-lmbx-10'>Lifecycle
+stage</span>              </p> 
+</td><td class='td10' id='TBL-111-1-2' style='text-align:left;'> <p class='indent'><span class='ec-lmr-10'>Transfer
+  to
+  other
+  domains</span>                                                                 </p> 
+</td>
+</tr><tr id='TBL-111-2-'><td class='td01' id='TBL-111-2-1' style='text-align:left;'><p class='indent'><span class='ec-lmbx-10'>Good
+practice
+asks</span>                </p> 
+</td><td class='td10' id='TBL-111-2-2' style='text-align:left;'> <p class='indent'><span class='ec-lmr-10'>The
+  same
+  lifecycle
+  discipline
+  wherever
+  a
+  model
+  replaces
+  a
+  measurement.</span>                                                         </p> 
+</td>
+</tr><tr id='TBL-111-3-'><td class='td01' id='TBL-111-3-1' style='text-align:left;'><p class='indent'><span class='ec-lmbx-10'>Question</span>          </p> 
+</td><td class='td10' id='TBL-111-3-2' style='text-align:left;'> <p class='indent'><span class='ec-lmr-10'>Where
+  else
+  do
+  soft
+  sensors
+  appear,
+  and
+  what
+  changes
+  there?</span>                                                                   </p> 
+</td>
+</tr><tr id='TBL-111-4-'><td class='td01' id='TBL-111-4-1' style='text-align:left;'><p class='indent'><span class='ec-lmbx-10'>Input</span>              </p> 
+</td><td class='td10' id='TBL-111-4-2' style='text-align:left;'> <p class='indent'><span class='ec-lmr-10'>Examples
+  from
+  manufacturing,
+  vehicles,
+  buildings
+  and
+  environment.</span>                                                          </p> 
+</td>
+</tr><tr id='TBL-111-5-'><td class='td01' id='TBL-111-5-1' style='text-align:left;'><p class='indent'><span class='ec-lmbx-10'>Result</span>             </p> 
+</td><td class='td10' id='TBL-111-5-2' style='text-align:left;'> <p class='indent'><span class='ec-lmr-10'>A
+  map
+  of
+  applications
+  and
+  of
+  what
+  carries
+  over.</span>                                                                     </p> 
+</td>
+
+</tr><tr id='TBL-111-6-'><td class='td01' id='TBL-111-6-1' style='text-align:left;'><p class='indent'>               </p> 
+</td>
+   </tr></table>
+   <h3 class='sectionHead'><span class='titlemark'>20.1   </span> <a id='x22-23100020.1'></a>What carries over</h3>
+<p class='noindent'>Every soft sensor in this book has the same anatomy: an inexpensive, frequent,
+indirect measurement; an expensive, rare or impossible reference; and a model in
+                                                                     
+
+                                                                     
+between, which must be validated on later data, deployed with the same
+computations it was trained with, monitored against the reference when it is
+available and maintained as conditions change. None of this is specific to
+distillation columns or reactors. What changes from field to field is the nature of
+the signals – events instead of slowly varying measurements, vibrations sampled
+at kilohertz, building data with weekly and seasonal patterns, biological
+variability – and therefore the feature engineering, the dynamics and the
+reference.
+</p> 
+<p class='indent'>
+<a id='x22-231001r1'></a>
+   </p> 
+<!-- l. 24 --><div class='longtable'> <table class='longtable' id='TBL-112'><colgroup id='TBL-112-1g'><col id='TBL-112-1' /><col id='TBL-112-2' /><col id='TBL-112-3' /><col id='TBL-112-4' /><col id='TBL-112-5' /></colgroup>
+<tr id='TBL-112-1-'><td class='td01' id='TBL-112-1-1' style='text-align:left;'>
+<caption class='longtable'>
+<p class='indent'><span class='id'>Table 20.1: </span><span class='content'>Soft
+sensors
+outside
+the
+process
+industries.</span></p> 
+</caption>
+<p class='indent'>                     </p> 
+</td>
+</tr><tr id='TBL-112-2-'><td class='td01' colspan='3' id='TBL-112-2-1' style='text-align:left;'></td><span class='cmidrule'><!--  enable post-processing of cmidrule --></span>
+</tr><tr id='TBL-112-4-'><td class='td01' id='TBL-112-4-1' style='text-align:left;'>
+<p class='indent'>              </p> 
+</td>
+</tr><tr id='TBL-112-5-'><td class='td01' id='TBL-112-5-1' style='text-align:left;'>
+<div class='minipage'><p class='indent'>Field             </p> 
+</div>  </td><td class='td11' id='TBL-112-5-2' style='text-align:left;'>
+ <div class='minipage'><p class='indent'>Estimated
+quantity         </p> 
+</div>  </td><td class='td11' id='TBL-112-5-3' style='text-align:left;'>
+ <div class='minipage'><p class='indent'>Inputs           </p> 
+</div>  </td><td class='td11' id='TBL-112-5-4' style='text-align:left;'>
+ <div class='minipage'><p class='indent'>Reference       </p> 
+</div>  </td><td class='td10' id='TBL-112-5-5' style='text-align:left;'>
+ <div class='minipage'><p class='indent'>What
+differs            </p> 
+</div></td>
+</tr><tr id='TBL-112-6-'><td class='td01' colspan='3' id='TBL-112-6-1' style='text-align:left;'></td><span class='cmidrule'><!--  enable post-processing of cmidrule --></span>
+</tr><tr id='TBL-112-8-'><td class='td01' id='TBL-112-8-1' style='text-align:left;'>
+<p class='indent'>              </p> 
+</td>
+</tr><tr id='TBL-112-9-'><td class='td01' id='TBL-112-9-1' style='text-align:left;'>
+<p class='indent'>              </p> 
+</td>
+</tr><tr id='TBL-112-10-'><td class='td01' id='TBL-112-10-1' style='text-align:left;'>               </td><td class='td11' id='TBL-112-10-2' style='text-align:left;'>                </td><td class='td11' id='TBL-112-10-3' style='text-align:left;'>                </td><td class='td11' id='TBL-112-10-4' style='text-align:left;'>                </td><td class='td10' id='TBL-112-10-5' style='text-align:left;'></td></tr>
+<tr id='TBL-112-25-'><td class='td01' id='TBL-112-25-1' style='text-align:left;'>
+<p class='indent'>manufacturing
+lines                </p> 
+</td><td class='td11' id='TBL-112-25-2' style='text-align:left;'>
+ <p class='indent'>activity
+  times,
+  operator
+  performance,
+  faults              </p> 
+</td><td class='td11' id='TBL-112-25-3' style='text-align:left;'>
+ <p class='indent'>fixture
+  sensors,
+  positions,
+  PLC
+  events             </p> 
+</td><td class='td11' id='TBL-112-25-4' style='text-align:left;'>
+ <p class='indent'>time
+  studies,
+  product
+  records            </p> 
+</td><td class='td10' id='TBL-112-25-5' style='text-align:left;'>
+ <p class='indent'>event
+  data,
+  human
+  variability      </p> 
+</td>
+                                                                     
+
+                                                                     
+</tr><tr id='TBL-112-26-'><td class='td01' id='TBL-112-26-1' style='text-align:left;'>
+<p class='indent'>vehicles           </p> 
+</td><td class='td11' id='TBL-112-26-2' style='text-align:left;'>
+ <p class='indent'>road
+  quality,
+  loads,
+  tyre
+  forces              </p> 
+</td><td class='td11' id='TBL-112-26-3' style='text-align:left;'>
+ <p class='indent'>accelerometers,
+  gyroscopes,
+  CAN
+  bus                 </p> 
+</td><td class='td11' id='TBL-112-26-4' style='text-align:left;'>
+ <p class='indent'>expert
+  labels,
+  instrumented
+  tests               </p> 
+</td><td class='td10' id='TBL-112-26-5' style='text-align:left;'>
+ <p class='indent'>high-frequency
+  signals,
+  classification   </p> 
+</td>
+</tr><tr id='TBL-112-27-'><td class='td01' id='TBL-112-27-1' style='text-align:left;'>
+<p class='indent'>buildings
+and
+utilities            </p> 
+</td><td class='td11' id='TBL-112-27-2' style='text-align:left;'>
+ <p class='indent'>flows,
+  energy
+  use,
+  sensor
+  faults              </p> 
+</td><td class='td11' id='TBL-112-27-3' style='text-align:left;'>
+ <p class='indent'>temperatures,
+  valve
+  positions,
+  meters             </p> 
+</td><td class='td11' id='TBL-112-27-4' style='text-align:left;'>
+ <p class='indent'>portable
+  meters,
+  metering
+  campaigns        </p> 
+</td><td class='td10' id='TBL-112-27-5' style='text-align:left;'>
+ <p class='indent'>weather,
+  occupancy,
+  seasonality      </p> 
+</td>
+</tr><tr id='TBL-112-28-'><td class='td01' id='TBL-112-28-1' style='text-align:left;'>
+<p class='indent'>bioprocesses     </p> 
+</td><td class='td11' id='TBL-112-28-2' style='text-align:left;'>
+ <p class='indent'>biomass,
+  substrate,
+  product
+  titre                </p> 
+</td><td class='td11' id='TBL-112-28-3' style='text-align:left;'>
+ <p class='indent'>off-gas,
+  pH,
+  dissolved
+  oxygen,
+  feeds,
+  spectra            </p> 
+</td><td class='td11' id='TBL-112-28-4' style='text-align:left;'>
+ <p class='indent'>off-line
+  assays             </p> 
+</td><td class='td10' id='TBL-112-28-5' style='text-align:left;'>
+ <p class='indent'>batch
+  dynamics,
+  biological
+  variability      </p> 
+</td>
+</tr><tr id='TBL-112-31-'><td class='td01' id='TBL-112-31-1' style='text-align:left;'>
+<p class='indent'>              </p> 
+</td>
+</tr><tr id='TBL-112-32-'><td class='td01' id='TBL-112-32-1' style='text-align:left;'>
+<p class='indent'>              </p> 
+</td>
+</tr><tr id='TBL-112-33-'><td class='td01' id='TBL-112-33-1' style='text-align:left;'>
+<p class='indent'>              </p> 
+</td>
+   </tr>
+<tr id='TBL-112-20-'><td class='td01' colspan='3' id='TBL-112-20-1' style='text-align:left;'></td><span class='cmidrule'><!--  enable post-processing of cmidrule --></span>
+</tr><tr id='TBL-112-22-'><td class='td01' id='TBL-112-22-1' style='text-align:left;'>
+<p class='indent'>              </p> 
+</td>
+</tr><tr id='TBL-112-23-'><td class='td01' id='TBL-112-23-1' style='text-align:left;'>
+<p class='indent'>              </p> 
+</td>
+</tr><tr id='TBL-112-24-'><td class='td01' id='TBL-112-24-1' style='text-align:left;'>
+<p class='indent'>              </p> 
+</td>
+   </tr>
+   </table></div>
+                                                                     
+
+                                                                     
+<p class='noindent'>
+   </p> 
+
+   <h3 class='sectionHead'><span class='titlemark'>20.2   </span> <a id='x22-23200020.2'></a>Manufacturing lines and human work</h3>
+<p class='noindent'>In assembly, the quantity that is hard to measure is often a time: how long an
+operator needs for each activity on a product of a given complexity. [<a id='x22-232001'></a><a href='main_epubli2.xhtml#cite.0@ruppert2018'>17</a>] built a
+software sensor for activity-time monitoring in a wire-harness manufacturing
+process. Fixture sensors and an indoor positioning system record where operators
+are and which product they work on; merged with product data, they feed an
+activity-time model whose parameters are estimated recursively. Because the
+estimation problem can be ill-conditioned and raw sensor data poor, constraints
+on the parameters make the sensor robust – the same idea as the constrained
+recursive estimation of blending systems [<a id='x22-232002'></a><a href='main_epubli2.xhtml#cite.0@abonyi2019'>60</a>] and the physics checks of
+section <a href='main_epubch10.xhtml#x12-12900010.4'>10.4</a>. The tracked parameters then serve as performance indicators and
+fault signals. section <a href='main_epubch7.xhtml#x9-940007.5'>7.5</a> works through a simulated version of this sensor,
+including the separation of activity times from operator efficiencies by an equality
+constraint.
+</p> 
+<p class='indent'>   What differs from a process plant is the data: <span class='ec-lmbx-10x-x-109'>events </span>(a fixture closed, a
+product entered a station) rather than sampled signals, and the variability of
+human work. Feature engineering turns event streams into durations and counts;
+validation must respect the grouping of data by operator and product type, much
+as the column’s data were split by time (section <a href='main_epubch9.xhtml#x11-1110009.2'>9.2</a>).
+</p> 
+<p class='noindent'>
+   </p> 
+
+   <h3 class='sectionHead'><span class='titlemark'>20.3   </span> <a id='x22-23300020.3'></a>Vehicles and mobile machines</h3>
+<p class='noindent'>Vehicles are full of soft sensors – estimates of slip, tyre forces, loads, battery state
+– and their vibrations carry information about the road. [<a id='x22-233001'></a><a href='main_epubli2.xhtml#cite.0@nagy2023'>18</a>] developed a
+low-cost, multi-sensor road quality monitoring system for passenger cars:
+accelerometers and gyroscopes at several points of the vehicle, signals resampled
+by spatial frequency to remove the dependence on speed, features from the power
+spectrum and principal component analysis, and a decision-tree classifier
+assigning road sections to four quality classes, tested on real roads. The
+study also examined how much the sensors on the axle add to those
+in the cabin – the sensor placement question of section <a href='main_epubch4.xhtml#x6-600004.5'>4.5</a> in a new
+setting.
+</p> 
+<p class='indent'>   Vibration soft sensors share a toolbox: windowing, spectral and wavelet
+                                                                     
+
+                                                                     
+features, order tracking, and increasingly deep networks trained on raw signals.
+The Python package of Bosch Research for vibrational soft sensors is an example
+of tooling specific to this domain [<a id='x22-233002'></a><a href='main_epubli2.xhtml#cite.0@softsensorbosch'>114</a>]. The lifecycle steps of this book – forward
+validation, deployment with identical feature code, monitoring of the input
+distribution – apply unchanged; the applicability domain is computed on the
+spectral features.
+</p> 
+<p class='noindent'>
+   </p> 
+
+   <h3 class='sectionHead'><span class='titlemark'>20.4   </span> <a id='x22-23400020.4'></a>Buildings and utilities</h3>
+<p class='noindent'>Building automation systems measure temperatures and valve positions
+everywhere but flows and energies rarely. <span class='ec-lmbx-10x-x-109'>Virtual sensors </span>estimate the missing
+quantities – a water flow from a valve position and a pressure difference, a
+cooling load from temperatures – and serve as back-ups for faulty physical
+sensors. [<a id='x22-234001'></a><a href='main_epubli2.xhtml#cite.0@li2011virtual'>115</a>] reviewed virtual sensing in building systems, from physical
+to data-driven models. Wastewater treatment is a similar field with a
+longer tradition of soft sensors: [<a id='x22-234002'></a><a href='main_epubli2.xhtml#cite.0@haimi2013'>116</a>] survey data-derived soft sensors for
+biological treatment plants, where nutrients, sludge properties and effluent
+quality are estimated from online measurements of flows, oxygen and redox
+potential.
+</p> 
+<p class='indent'>   The data of buildings and utilities are dominated by <span class='ec-lmbx-10x-x-109'>weather and use</span>: daily
+and weekly patterns, seasons, holidays. A validation that does not span a full
+season is optimistic (section <a href='main_epubch2.xhtml#x4-300002.5'>2.5</a>), and a sensor trained in winter needs an
+applicability domain that warns in summer. Energy baselines of buildings and
+plants are soft sensors of the same kind; chapter <a href='main_epubch19.xhtml#x21-22100019'>19</a> develops them for a process
+furnace.
+</p> 
+<p class='noindent'>
+   </p> 
+
+   <h3 class='sectionHead'><span class='titlemark'>20.5   </span> <a id='x22-23500020.5'></a>Bioprocesses</h3>
+<p class='noindent'>Fermentations and cell cultures were among the first applications of soft sensors:
+biomass, substrate and product concentrations are measured off-line, hours apart,
+while off-gas composition, oxygen uptake, base addition and increasingly spectra
+are measured online. [<a id='x22-235001'></a><a href='main_epubli2.xhtml#cite.0@luttmann2012'>117</a>] give a status report and recommendations for soft
+                                                                     
+
+                                                                     
+sensors in bioprocessing, and simulated industrial-scale benchmarks such as that
+of [<a id='x22-235002'></a><a href='main_epubli2.xhtml#cite.0@goldrick2019'>34</a>] allow methods to be compared on realistic data. A recent fermentation
+soft sensor combined drift-triggered retraining with an MLOps pipeline
+[<a id='x22-235003'></a><a href='main_epubli2.xhtml#cite.0@mlopssoft2025'>89</a>].
+</p> 
+<p class='indent'>   Bioprocess data come in <span class='ec-lmbx-10x-x-109'>batches</span>: each run is a short trajectory from
+inoculation to harvest, and the natural unit of validation is the batch, not the
+sample – leave-batch-out validation instead of forward chaining within a
+run. Hybrid models built on mass balances (chapter <a href='main_epubch6.xhtml#x8-780006'>6</a>) are especially
+effective, because the balances hold in every batch while the kinetics
+vary.
+</p> 
+<p class='noindent'>
+   </p> 
+
+   <h3 class='sectionHead'><span class='titlemark'>20.6   </span> <a id='x22-23600020.6'></a>At the edge</h3>
+<p class='noindent'>Many of these sensors run where the data are produced: on a vehicle’s control
+unit, a building controller or an industrial edge computer [<a id='x22-236001'></a><a href='main_epubli2.xhtml#cite.0@shi2016'>85</a>]. Edge deployment
+brings constraints – memory, computing power, intermittent connectivity – and
+benefits: low latency, local operation when the network is down, and no need to
+move raw high-frequency data. [<a id='x22-236002'></a><a href='main_epubli2.xhtml#cite.0@hanzelik2022'>86</a>] described an edge-computing framework for
+the whole lifecycle of industrial software sensors, with model development and
+version control in the cloud and estimation at the edge. The deployment
+chapter’s rules (chapter <a href='main_epubch11.xhtml#x13-13500011'>11</a>) apply with more force: one definition of the
+features for training and operation, a replay test, defined fail-safe behaviour
+– and, for fleets of devices, a registry that knows which version runs
+where.
+</p> 
+<p class='noindent'><span class='ec-lmbx-10x-x-109'>The method in brief</span>
+</p> 
+<p class='indent'>   <span class='ec-lmbx-10x-x-109'>Transferring the methodology to a new field.</span>
+</p> 
+<p class='indent'>
+     </p> 
+<dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Identify the reference: what is measured rarely, expensively or not at
+     all, and how it is labelled.
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Characterise the inputs: sampled or event data, frequency, dynamics,
+     patterns of use and weather.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Choose the validation unit: time blocks, batches, operators, vehicles
+                                                                     
+
+                                                                     
+     or buildings – whatever the sensor must generalise across.
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Keep   the   lifecycle:   one   feature   definition,   validated   intervals,
+     monitoring of inputs and residuals, versioning and ownership.</dd></dl>
+<p class='noindent'><span class='ec-lmbx-10x-x-109'>Sample prompts for an AI assistant</span>
+   </p> 
+
+     <ul class='itemize1'>
+     <li class='itemize'><span class='ec-lmri-10x-x-109'>“We  want  to  estimate  [quantity]  in  [machine  or  building]  from
+     [available signals]. Map this to a soft sensor problem: reference, inputs,
+     features, validation unit, and the main risks.”</span>
+     </li>
+     <li class='itemize'><span class='ec-lmri-10x-x-109'>“Write  Python  code  that  resamples  vehicle  acceleration  signals  by
+     distance  travelled  instead  of  time  and  computes  power-spectrum
+     features for a road-quality classifier.”</span></li></ul>
+<p class='noindent'>
+   </p> 
+
+   <h3 class='sectionHead'><span class='titlemark'>20.7   </span> <a id='x22-23700020.7'></a>Summary</h3>
+     <ul class='itemize1'>
+     <li class='itemize'>The  soft  sensor  anatomy  –  indirect  measurement,  rare  reference,
+     validated  model  –  appears  in  manufacturing,  vehicles,  buildings,
+     utilities and bioprocesses.
+     </li>
+     <li class='itemize'>Event data, high-frequency vibrations, weather-driven building data
+     and batch bioprocesses need their own features and validation units.
+     </li>
+     <li class='itemize'>Activity-time sensors on production lines and road-quality sensors on
+     vehicles are examples from the authors’ own work.
+     </li>
+     <li class='itemize'>Edge  deployment  makes  the  rules  of  deployment  and  versioning
+     stricter, not looser.</li></ul>
+<p class='noindent'>
+   </p> 
+
+   <h3 class='likesectionHead'><a id='x22-238000'></a>Review questions</h3>
+<p><a id='Q1-22-417'></a>
+</p><p class='noindent'>
+     </p> 
+<dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>What are the inputs and the reference of a road-quality soft sensor?
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Why must a bioprocess soft sensor be validated by leaving out whole
+     batches?
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>What makes building data different from process historian data?
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Which steps of the soft sensor lifecycle are the same on an edge device
+     as on a server?</dd></dl>
+<p class='noindent'>
+   </p> 
+
+   <h3 class='likesectionHead'><a id='x22-239000'></a>Exercises</h3>
+<p><a id='Q1-22-419'></a>
+</p><p class='noindent'>
+     </p> 
+<dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>A soft sensor charter. </span>Write a charter (section <a href='main_epubch16.xhtml#x18-18900016.1'>16.1</a>) for a virtual
+     flow sensor in a building’s heating system.
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>Batch validation. </span>Explain how <span class='ec-lmtt-10x-x-109'>BlockedTimeSplit </span>would have to be
+     replaced for a fermentation soft sensor, and write a grouped splitter
+     for scikit-learn.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>Speed independence. </span>Simulate a road profile and a vehicle as a
+     mass–spring–damper  system  driven  at  two  speeds,  and  show  that
+                                                                     
+
+                                                                     
+     spectra over spatial frequency coincide while spectra over time do not.</dd></dl>
+<p class='noindent'>
+   </p> 
+
+   <h3 class='likesectionHead'><a id='x22-240000'></a>Further reading</h3>
+<p><a id='Q1-22-421'></a>
+</p><p class='noindent'>[<a id='x22-240001'></a><a href='main_epubli2.xhtml#cite.0@ruppert2018'>17</a>] and [<a id='x22-240002'></a><a href='main_epubli2.xhtml#cite.0@nagy2023'>18</a>] present the manufacturing and vehicle examples of this
+chapter; [<a id='x22-240003'></a><a href='main_epubli2.xhtml#cite.0@li2011virtual'>115</a>] review virtual sensors in buildings, [<a id='x22-240004'></a><a href='main_epubli2.xhtml#cite.0@haimi2013'>116</a>] soft sensors in
+wastewater treatment, and [<a id='x22-240005'></a><a href='main_epubli2.xhtml#cite.0@luttmann2012'>117</a>] in bioprocessing. [<a id='x22-240006'></a><a href='main_epubli2.xhtml#cite.0@shi2016'>85</a>] and [<a id='x22-240007'></a><a href='main_epubli2.xhtml#cite.0@hanzelik2022'>86</a>] cover edge
+computing.
+                                                                     
+
+                                                                     
+   </p> 
+<!-- l. 1 --><div class='crosslinks'><p class='noindent'></p></div>
+    
+</body> 
+</html>

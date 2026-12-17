@@ -27,6 +27,7 @@ from . import (
                adapt,
                datasets,
                deploy,
+               estimation,
                explain,
                lifecycle,
                models,
@@ -44,5 +45,5 @@ from .plotting import set_style
 __version__ = "1.0.0"
 __all__ = ["SoftSensor", "simulate_operation", "OperationResult", "SoftSensorCard",
            "ModelRegistry", "set_style", "datasets", "prep", "select", "models", "reconcile",
-           "validate", "explain", "monitor", "adapt", "lifecycle", "deploy", "plotting",
+           "validate", "explain", "monitor", "adapt", "estimation", "lifecycle", "deploy", "plotting",
            "__version__"]

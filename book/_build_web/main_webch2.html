@@ -1,0 +1,656 @@
+<!DOCTYPE html> 
+<html lang='en' xml:lang='en'> 
+<head><title>2 The Nature of Industrial Process Data</title> 
+<meta charset='utf-8' /> 
+<meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' /> 
+<meta content='width=device-width,initial-scale=1' name='viewport' /> 
+<link href='main_web.css' rel='stylesheet' type='text/css' /> 
+<meta content='main_web.tex' name='src' /> 
+</head><body>
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='main_webch3.html'>next</a>] [<a href='main_webch1.html'>prev</a>] [<a href='main_webch1.html#tailmain_webch1.html'>prev-tail</a>] [<a href='#tailmain_webch2.html'>tail</a>] [<a href='main_web.html#main_webch2.html'>up</a>] </p></div>
+   <h2 class='chapterHead'><span class='titlemark'>Chapter 2</span><br /><a id='x4-200002'></a>The Nature of Industrial Process Data</h2>
+   <div class='box roadmap'>
+<!-- l. 7 --><p class='indent'>   Machine learning textbooks start from a table of independent samples with a
+label in the last column. A process plant delivers nothing of the kind: a historian
+full of autocorrelated, compressed signals sampled every few seconds, a
+laboratory table with a few hundred results recorded hours after the samples
+were taken, control loops that hide disturbances, and operating modes
+that change the relationships between variables. This chapter describes
+where process data come from and what makes them different, so that the
+methods of the following chapters can be chosen for the data we actually
+have.
+</p><!-- l. 9 --><p class='indent'>   <span class='ec-lmbx-10x-x-109'>By the end of the chapter, the reader </span>will be able to describe the data
+sources of a plant along the ISA-95 levels; explain sampling, compression and the
+three time stamps of a laboratory result; recognise the effects of feedback control,
+delays and collinearity on data-driven models; identify operating modes and
+non-stationarity; and estimate how much information a soft sensor project really
+has.
+</p>
+   </div>
+                                                                     
+
+                                                                     
+<!-- l. 13 --><p class='nopar'></p>
+ <table class='tabular' id='TBL-9'><colgroup id='TBL-9-1g'><col id='TBL-9-1' /><col id='TBL-9-2' /></colgroup><tr id='TBL-9-1-'><td class='td01' id='TBL-9-1-1' style='text-align:left;'><!-- l. 13 --><p class='noindent'><span class='ec-lmbx-10'>Lifecycle
+stage</span>              </p></td><td class='td10' id='TBL-9-1-2' style='text-align:left;'> <!-- l. 13 --><p class='noindent'><span class='ec-lmr-10'>Data
+  understanding</span>                                                         </p></td>
+</tr><tr id='TBL-9-2-'><td class='td01' id='TBL-9-2-1' style='text-align:left;'><!-- l. 13 --><p class='noindent'><span class='ec-lmbx-10'>Good
+practice
+asks</span>                </p></td><td class='td10' id='TBL-9-2-2' style='text-align:left;'> <!-- l. 13 --><p class='noindent'><span class='ec-lmr-10'>Knowledge
+  of
+  how
+  every
+  data
+  source
+  is
+  produced,
+  stored
+  and
+  timestamped.</span>                                                          </p></td>
+</tr><tr id='TBL-9-3-'><td class='td01' id='TBL-9-3-1' style='text-align:left;'><!-- l. 13 --><p class='noindent'><span class='ec-lmbx-10'>Question</span>          </p></td><td class='td10' id='TBL-9-3-2' style='text-align:left;'> <!-- l. 13 --><p class='noindent'><span class='ec-lmr-10'>What
+  do
+  the
+  historian,
+  the
+  laboratory
+  system
+  and
+  the
+  analyser
+  really
+  record?</span>                                                                  </p></td>
+</tr><tr id='TBL-9-4-'><td class='td01' id='TBL-9-4-1' style='text-align:left;'><!-- l. 13 --><p class='noindent'><span class='ec-lmbx-10'>Input</span>              </p></td><td class='td10' id='TBL-9-4-2' style='text-align:left;'> <!-- l. 13 --><p class='noindent'><span class='ec-lmr-10'>Historian
+  export,
+  laboratory
+  table,
+  analyser
+  readings,
+  event
+  log.</span>                                                                       </p></td>
+</tr><tr id='TBL-9-5-'><td class='td01' id='TBL-9-5-1' style='text-align:left;'><!-- l. 13 --><p class='noindent'><span class='ec-lmbx-10'>Result</span>             </p></td><td class='td10' id='TBL-9-5-2' style='text-align:left;'> <!-- l. 13 --><p class='noindent'><span class='ec-lmr-10'>A
+  data
+  inventory
+  with
+  sampling,
+  delays,
+  compression
+  and
+  quality
+  issues.</span>                                                                   </p></td>
+
+</tr><tr id='TBL-9-6-'><td class='td01' id='TBL-9-6-1' style='text-align:left;'><!-- l. 13 --><p class='noindent'>               </p></td>
+   </tr></table>
+                                                                     
+
+                                                                     
+   <h3 class='sectionHead'><span class='titlemark'>2.1   </span> <a id='x4-210002.1'></a>Where the data come from</h3>
+<!-- l. 18 --><p class='nopar'>The information systems of a plant are organised in levels, described by the
+ISA-95 standard (IEC 62264, [<a id='x4-21001'></a><a href='main_webli2.html#cite.0@iec62264'>30</a>]) from the physical process up to enterprise
+planning (fig. <a href='#x4-21002r1'>2.1</a>). For soft sensors three stores matter:
+</p>
+     <ul class='itemize1'>
+     <li class='itemize'>The <span class='ec-lmbx-10x-x-109'>process historian </span>stores the signals of the control system (DCS,
+     SCADA, PLCs): measured values, set points, controller outputs, valve
+     positions, often thousands of tags at intervals of seconds to minutes,
+     for many years. It is the source of the soft sensor’s inputs.
+     </li>
+     <li class='itemize'>The <span class='ec-lmbx-10x-x-109'>laboratory information management system </span>(LIMS) stores
+     the laboratory results with their sample identifiers, analysis methods
+     and time stamps. It is the source of the target.
+     </li>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>Event records </span>– alarm and event logs, shift logs, maintenance orders,
+     production plans – give the context: why the process behaved as it
+     did, when an instrument was replaced, when a new grade started.</li></ul>
+   <figure class='figure'> 
+
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+<!-- l. 29 --><p class='noindent'><img alt='PIC' height='360' src='figures/concepts/02-architecture.png' width='360' /> <a id='x4-21002r1'></a>
+</p>
+<figcaption class='caption'><span class='id'><span class='ec-lmbx-10'>Figure 2.1. </span></span><span class='content'><span class='ec-lmr-10'>Data sources of a soft sensor along the ISA-95 levels. Inputs come
+from the historian, targets and checks from the laboratory information system,
+context from event records; the estimate returns to the control system, the advanced
+controller and the operators.</span>                                             </span></figcaption><!-- tex4ht:label?: x4-21002r1  -->
+                                                                     
+
+                                                                     
+   </figure>
+<!-- l. 31 --><p class='indent'>   A soft sensor closes a loop through these levels: it reads the historian and
+the laboratory system and writes its estimate back to Level 2, where
+it is displayed, archived and possibly used by an advanced controller.
+This placement has consequences that a purely data-scientific view easily
+misses: the soft sensor must run with the reliability of a control system
+component, it must use only information that exists at the time of the
+estimate, and its output becomes part of the data it will later be retrained
+on.
+</p>
+   <h3 class='sectionHead'><span class='titlemark'>2.2   </span> <a id='x4-220002.2'></a>Sampling, compression and time stamps</h3>
+<!-- l. 35 --><p class='nopar'>
+</p>
+   <h4 class='subsectionHead'><span class='titlemark'>2.2.1   </span> <a id='x4-230002.2.1'></a>The historian</h4>
+<!-- l. 37 --><p class='nopar'>Historians rarely store every sample. To save space they apply <span class='ec-lmbx-10x-x-109'>compression</span>:
+a new value is stored only when it deviates from the line through the
+previous stored values by more than a dead band (swinging-door and similar
+algorithms), and the values in between are reconstructed by interpolation
+when the data are exported. Compression is harmless for trends, but it
+removes noise, creates artificial straight segments and changes the apparent
+dynamics of the signals; [<a id='x4-23001'></a><a href='main_webli2.html#cite.0@thornhill2004'>31</a>] showed that it can distort data-driven analyses
+such as correlation and spectral analysis. Before exporting data for a
+soft sensor project it is worth checking the compression settings of the
+relevant tags, and exporting averages over intervals rather than interpolated
+snapshots.
+</p><!-- l. 39 --><p class='nopar'>
+</p>
+   <h4 class='subsectionHead'><span class='titlemark'>2.2.2   </span> <a id='x4-240002.2.2'></a>The laboratory result has three time stamps</h4>
+<!-- l. 41 --><p class='nopar'>A laboratory result carries at least three times: the <span class='ec-lmbx-10x-x-109'>sampling time </span>(when
+the sample was taken from the process), the <span class='ec-lmbx-10x-x-109'>analysis time </span>and the
+                                                                     
+
+                                                                     
+<span class='ec-lmbx-10x-x-109'>entry time </span>(when the result became available in the LIMS). Only the
+sampling time tells which process state the sample represents; only the
+entry time tells when the result could have been used. Confusing the two
+is one of the most common and most damaging errors in soft sensor
+development:
+</p>
+     <ul class='itemize1'>
+     <li class='itemize'>If the model is trained on the process data at the <span class='ec-lmbx-10x-x-109'>entry time</span>, it learns
+     the relation between quality and a process state that occurred hours
+     later – a relation that does not exist.
+     </li>
+     <li class='itemize'>If the sampling time recorded in the LIMS is the <span class='ec-lmri-10x-x-109'>planned </span>rather than
+     the actual time, the alignment is off by the delay of the operator’s
+     round.
+     </li>
+     <li class='itemize'>In operation, a result can be used for monitoring or adaptation only
+     after its entry time; simulations of adaptive soft sensors that use results
+     at their sampling time are too optimistic.</li></ul>
+   <div class='table'>
+                                                                     
+
+                                                                     
+<!-- l. 52 --><p class='indent'>   </p><figure class='float'>
+                                                                     
+
+                                                                     
+<a id='x4-24001r1'></a>
+<figcaption class='caption'><span class='id'><span class='ec-lmbx-10'>Table 2.1. </span></span><span class='content'><span class='ec-lmr-10'>The first laboratory results of the Pannon Column. The result becomes
+available  one  and  a  half  to  four  hours  after  the  sample  was  taken;  the  true
+composition at the sampling time is known only in the simulation.</span>             </span></figcaption><!-- tex4ht:label?: x4-24001r1  -->
+<div class='tabular'>
+ <table class='tabular' id='TBL-10'><colgroup id='TBL-10-1g'><col id='TBL-10-1' /><col id='TBL-10-2' /><col id='TBL-10-3' /><col id='TBL-10-4' /><col id='TBL-10-5' /><col id='TBL-10-6' /></colgroup><tr id='TBL-10-1-'><td class='td11' id='TBL-10-1-1' style='text-align:left; white-space:nowrap;'>  </td><td class='td11' id='TBL-10-1-2' style='text-align:left; white-space:nowrap;'> sample_time          </td><td class='td11' id='TBL-10-1-3' style='text-align:left; white-space:nowrap;'> result_time            </td><td class='td11' id='TBL-10-1-4' style='text-align:right; white-space:nowrap;'> delay [h]  </td><td class='td11' id='TBL-10-1-5' style='text-align:right; white-space:nowrap;'> value  </td><td class='td11' id='TBL-10-1-6' style='text-align:right; white-space:nowrap;'> true  </td>
+</tr><tr id='TBL-10-2-'><td class='td11' id='TBL-10-2-1' style='text-align:left; white-space:nowrap;'> 0  </td><td class='td11' id='TBL-10-2-2' style='text-align:left; white-space:nowrap;'> 2026-01-01 06:03:06  </td><td class='td11' id='TBL-10-2-3' style='text-align:left; white-space:nowrap;'> 2026-01-01 08:39:42  </td><td class='td11' id='TBL-10-2-4' style='text-align:right; white-space:nowrap;'>     2.61  </td><td class='td11' id='TBL-10-2-5' style='text-align:right; white-space:nowrap;'>  1.47  </td><td class='td11' id='TBL-10-2-6' style='text-align:right; white-space:nowrap;'> 1.38  </td></tr><tr id='TBL-10-3-'><td class='td11' id='TBL-10-3-1' style='text-align:left; white-space:nowrap;'> 1 </td><td class='td11' id='TBL-10-3-2' style='text-align:left; white-space:nowrap;'> 2026-01-01 14:05:28 </td><td class='td11' id='TBL-10-3-3' style='text-align:left; white-space:nowrap;'> 2026-01-01 17:16:31 </td><td class='td11' id='TBL-10-3-4' style='text-align:right; white-space:nowrap;'> 3.18 </td><td class='td11' id='TBL-10-3-5' style='text-align:right; white-space:nowrap;'> 1.24 </td><td class='td11' id='TBL-10-3-6' style='text-align:right; white-space:nowrap;'> 1.25</td>
+</tr><tr id='TBL-10-4-'><td class='td11' id='TBL-10-4-1' style='text-align:left; white-space:nowrap;'> 2  </td><td class='td11' id='TBL-10-4-2' style='text-align:left; white-space:nowrap;'> 2026-01-01 21:58:42  </td><td class='td11' id='TBL-10-4-3' style='text-align:left; white-space:nowrap;'> 2026-01-01 23:47:58  </td><td class='td11' id='TBL-10-4-4' style='text-align:right; white-space:nowrap;'>     1.82  </td><td class='td11' id='TBL-10-4-5' style='text-align:right; white-space:nowrap;'>  1.23  </td><td class='td11' id='TBL-10-4-6' style='text-align:right; white-space:nowrap;'> 1.22  </td>
+</tr><tr id='TBL-10-5-'><td class='td11' id='TBL-10-5-1' style='text-align:left; white-space:nowrap;'> 3  </td><td class='td11' id='TBL-10-5-2' style='text-align:left; white-space:nowrap;'> 2026-01-02 06:05:50  </td><td class='td11' id='TBL-10-5-3' style='text-align:left; white-space:nowrap;'> 2026-01-02 07:46:33  </td><td class='td11' id='TBL-10-5-4' style='text-align:right; white-space:nowrap;'>     1.68  </td><td class='td11' id='TBL-10-5-5' style='text-align:right; white-space:nowrap;'>   1.5  </td><td class='td11' id='TBL-10-5-6' style='text-align:right; white-space:nowrap;'> 1.47  </td>
+</tr><tr id='TBL-10-6-'><td class='td11' id='TBL-10-6-1' style='text-align:left; white-space:nowrap;'> 4  </td><td class='td11' id='TBL-10-6-2' style='text-align:left; white-space:nowrap;'> 2026-01-02 14:08:50  </td><td class='td11' id='TBL-10-6-3' style='text-align:left; white-space:nowrap;'> 2026-01-02 17:30:28  </td><td class='td11' id='TBL-10-6-4' style='text-align:right; white-space:nowrap;'>     3.36  </td><td class='td11' id='TBL-10-6-5' style='text-align:right; white-space:nowrap;'>  1.31  </td><td class='td11' id='TBL-10-6-6' style='text-align:right; white-space:nowrap;'> 1.34  </td>
+</tr><tr id='TBL-10-7-'><td class='td11' id='TBL-10-7-1' style='text-align:left; white-space:nowrap;'> 5  </td><td class='td11' id='TBL-10-7-2' style='text-align:left; white-space:nowrap;'> 2026-01-02 22:14:46  </td><td class='td11' id='TBL-10-7-3' style='text-align:left; white-space:nowrap;'> 2026-01-03 01:46:30  </td><td class='td11' id='TBL-10-7-4' style='text-align:right; white-space:nowrap;'>     3.53  </td><td class='td11' id='TBL-10-7-5' style='text-align:right; white-space:nowrap;'>  1.47  </td><td class='td11' id='TBL-10-7-6' style='text-align:right; white-space:nowrap;'> 1.49  </td>
+</tr></table>                                                                          </div>
+                                                                     
+
+                                                                     
+   </figure>
+   </div>
+   <!-- l. 54 --><pre class='lstinputlisting' id='listing-5'><span class='label'><a id='x4-24003r30'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>d</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= (column.lab.result_time - column.lab.sample_time) / pd.Timedelta(hours=1)</span> 
+</span><span class='label'><a id='x4-24004r31'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>n_lab</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>n_proc =</span> </span><span style='color:#285780'><span class='ec-lmtk-10x-x-90'>len</span></span><span style='color:#000000'><span class='ec-lmtt-9'>(</span></span><span style='color:#000000'><span class='ec-lmtt-9'>column</span></span><span style='color:#000000'><span class='ec-lmtt-9'>.</span></span><span style='color:#000000'><span class='ec-lmtt-9'>lab</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> </span><span style='color:#285780'><span class='ec-lmtk-10x-x-90'>len</span></span><span style='color:#000000'><span class='ec-lmtt-9'>(</span></span><span style='color:#000000'><span class='ec-lmtt-9'>column</span></span><span style='color:#000000'><span class='ec-lmtt-9'>.</span></span><span style='color:#000000'><span class='ec-lmtt-9'>process</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span>
+   </pre>
+                                                              <!-- l. 54 --><p class='noindent'><span class='ec-lmr-8'>Example
+                                                    </span><span class='ec-lmtt-8'>02_data/plot_02_data</span><span class='ec-lmr-8'>:</span>
+<a href='https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/02_data/plot_02_data.html'><span class='ec-lmr-8'>gallery</span></a> <!-- l. 54 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mo class='MathClass-bin' stretchy='false'>⋅</mo></math>
+                                                                <a href='https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/02_data/plot_02_data.ipynb'><span class='ec-lmr-8'>Colab</span></a>
+</p><!-- l. 56 --><p class='indent'>   In the column record the laboratory delay ranges from 1.5 to 4.0 hours with a
+median of 2.8 hours. The <span class='ec-lmtt-10x-x-109'>pysoftsensor </span>functions take this into account:
+<span class='ec-lmtt-10x-x-109'>prep.align_lab </span>builds the training data from the process history before the
+<span class='ec-lmbx-10x-x-109'>sampling </span>time, and <span class='ec-lmtt-10x-x-109'>simulate_operation </span>uses a laboratory result only after its
+<span class='ec-lmbx-10x-x-109'>result </span>time.
+</p>
+   <h3 class='sectionHead'><span class='titlemark'>2.3   </span> <a id='x4-250002.3'></a>Small data from big data</h3>
+<!-- l. 60 --><p class='nopar'>A historian export looks like big data. The column record has 69,120 time stamps
+of twelve tags – but only 684 laboratory results. Every supervised model
+learns from the latter. Moreover, neighbouring laboratory results are not
+independent: the process changes slowly, and the effective number of independent
+observations is smaller still. A useful rule of thumb is to count operating
+conditions rather than samples: how many distinct feed qualities, throughputs,
+grades and seasons does the record contain? A model can interpolate
+between them; it cannot be expected to extrapolate beyond them. This
+is why the choice of inputs and model structure, which encode prior
+knowledge, matters so much more for soft sensors than for data-rich
+applications.
+</p><!-- l. 62 --><p class='nopar'>
+</p>
+   <h3 class='sectionHead'><span class='titlemark'>2.4   </span> <a id='x4-260002.4'></a>Dynamics, delays and feedback control</h3>
+                                                                     
+
+                                                                     
+<!-- l. 64 --><p class='nopar'>
+</p>
+   <h4 class='subsectionHead'><span class='titlemark'>2.4.1   </span> <a id='x4-270002.4.1'></a>Dynamics and delays</h4>
+<!-- l. 66 --><p class='nopar'>Process variables respond to changes with <span class='ec-lmbx-10x-x-109'>dead time </span>(transport delay) and
+<span class='ec-lmbx-10x-x-109'>time constants </span>(inertia of holdups). In the column, a change of the reboiler
+duty reaches the bottom composition after about fifteen minutes of transport
+delay and then settles with a time constant of about forty minutes; the
+laboratory sample, in turn, describes the composition at one instant. A soft
+sensor that uses the instantaneous input values ignores this; one that averages
+the inputs over a window ending at the sampling time, or shifts each input by
+its delay, respects it. chapter <a href='main_webch3.html#x5-370003'>3</a> shows how to estimate the delays from
+data.
+</p><!-- l. 68 --><p class='nopar'>
+</p>
+   <h4 class='subsectionHead'><span class='titlemark'>2.4.2   </span> <a id='x4-280002.4.2'></a>Feedback control hides disturbances</h4>
+<!-- l. 70 --><p class='nopar'>Most interesting process variables are controlled. A controller holds its controlled
+variable at the set point by moving a manipulated variable; disturbances
+therefore appear not in the controlled variable but in the manipulated one and in
+variables outside the loop. fig. <a href='#x4-28001r2'>2.2</a> shows this in the column: the tray-6
+temperature stays close to its set point, while the reboiler duty moves to
+compensate the feed changes.
+</p>
+   <figure class='figure'> 
+
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+<!-- l. 72 --><p class='noindent'><img alt='PIC' height='360' src='figures/02_data/plot_02_data_1.png' width='360' /> <a id='x4-28001r2'></a>
+</p>
+<figcaption class='caption'><span class='id'><span class='ec-lmbx-10'>Figure 2.2.  </span></span><span class='content'><span class='ec-lmr-10'>Feedback  control  in  the  Pannon  Column  over  three  weeks.  The
+controlled  tray-6  temperature  (top)  follows  its  set  point  (dashed)  closely;  the
+disturbances are visible in the manipulated reboiler duty (middle) and in the bottom
+composition (bottom), which the controller does not hold constant.</span>            </span></figcaption><!-- tex4ht:label?: x4-28001r2  -->
+                                                                     
+
+                                                                     
+   </figure>
+<!-- l. 74 --><p class='indent'>   For a data-driven soft sensor this has two consequences. First, the
+<span class='ec-lmbx-10x-x-109'>correlation structure of closed-loop data reflects the controller as much
+as the process</span>: the relation between the reboiler duty and the composition in
+the historian is shaped by how the controller reacts to disturbances, and it
+changes when the controller is retuned. Inputs that are controller outputs or set
+points are therefore risky (chapter <a href='main_webch4.html#x6-540004'>4</a>). Second, a controlled variable carries little
+information about the target <span class='ec-lmri-10x-x-109'>because </span>it is controlled – its variation is mostly
+noise around the set point.
+</p>
+   <h4 class='subsectionHead'><span class='titlemark'>2.4.3   </span> <a id='x4-290002.4.3'></a>Collinearity</h4>
+<!-- l. 78 --><p class='nopar'>Process variables are strongly correlated: temperatures along a column, flows
+linked by mass balances, pressures linked by hydraulics. fig. <a href='#x4-29003r3'>2.3</a> shows the
+correlation matrix of the column’s tags. Ordinary least squares on such inputs
+gives unstable coefficients with large variances; latent-variable methods such as
+PLS, which project the inputs onto a few directions, were developed exactly for
+this situation [<a id='x4-29001'></a><a href='main_webli2.html#cite.0@kresta1994'>11</a>, <a id='x4-29002'></a><a href='main_webli2.html#cite.0@wold2001'>19</a>].
+</p>
+   <figure class='figure'> 
+
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+<!-- l. 80 --><p class='noindent'><img alt='PIC' height='360' src='figures/02_data/plot_02_data_2.png' width='360' /> <a id='x4-29003r3'></a>
+</p>
+<figcaption class='caption'><span class='id'><span class='ec-lmbx-10'>Figure 2.3. </span></span><span class='content'><span class='ec-lmr-10'>Correlation matrix of the Pannon Column tags (development period,
+running data). Temperatures and flows form correlated blocks; the target (bottom
+butane content) correlates most with the bottom and tray-12 temperatures and
+negatively with them.</span>                                                  </span></figcaption><!-- tex4ht:label?: x4-29003r3  -->
+                                                                     
+
+                                                                     
+   </figure>
+   <h3 class='sectionHead'><span class='titlemark'>2.5   </span> <a id='x4-300002.5'></a>Operating modes and non-stationarity</h3>
+<!-- l. 84 --><p class='nopar'>A process rarely operates in one state for long. <span class='ec-lmbx-10x-x-109'>Operating modes </span>– product
+grades, seasonal specifications, throughput levels, feed sources – change the
+relations between variables. Between the modes there are <span class='ec-lmbx-10x-x-109'>transitions</span>, which are
+rare, short and often the most important periods for quality. Within a mode,
+slow <span class='ec-lmbx-10x-x-109'>drifts </span>– catalyst deactivation, fouling, instrument ageing – change the
+process continuously [<a id='x4-30001'></a><a href='main_webli2.html#cite.0@kadlec2009'>3</a>, <a id='x4-30002'></a><a href='main_webli2.html#cite.0@kadlec2011'>5</a>].
+</p><!-- l. 86 --><p class='indent'>   The column has two specifications (winter and summer, with different tray-6
+set points), an unmeasured change of the feed in the operation period, reboiler
+fouling with a cleaning shutdown, and a drifting thermocouple. A principal
+component analysis of the temperatures shows how the operating point moves
+over the year (fig. <a href='#x4-30003r4'>2.4</a>): the score of the first component separates the
+summer specification, and the second component drifts after the feed
+change.
+</p>
+   <figure class='figure'> 
+
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+<!-- l. 88 --><p class='noindent'><img alt='PIC' height='360' src='figures/02_data/plot_02_data_3.png' width='360' /> <a id='x4-30003r4'></a>
+</p>
+<figcaption class='caption'><span class='id'><span class='ec-lmbx-10'>Figure 2.4. </span></span><span class='content'><span class='ec-lmr-10'>Scores of the first two principal components of the four temperatures
+and the pressure (hourly means) over eight months, coloured by month. The summer
+specification and the later feed change move the operating point into regions the
+first months never visited.</span>                                               </span></figcaption><!-- tex4ht:label?: x4-30003r4  -->
+                                                                     
+
+                                                                     
+   </figure>
+<!-- l. 90 --><p class='indent'>   Non-stationarity is the main reason why soft sensors degrade, and it cannot
+be removed by better modelling alone: a model can only represent the conditions
+it has seen. The practical answers are to include physically meaningful inputs
+that carry the effect of the change (chapter <a href='main_webch4.html#x6-540004'>4</a>), to use model structures
+that extrapolate sensibly (chapter <a href='main_webch6.html#x8-780006'>6</a>), to monitor whether the current
+inputs are inside the region of the training data (chapter <a href='main_webch12.html#x14-14700012'>12</a>) and to adapt
+(chapter <a href='main_webch14.html#x16-16600014'>14</a>).
+</p>
+   <h3 class='sectionHead'><span class='titlemark'>2.6   </span> <a id='x4-310002.6'></a>Data quality</h3>
+<!-- l. 94 --><p class='nopar'>Industrial data contain characteristic defects [<a id='x4-31001'></a><a href='main_webli2.html#cite.0@kadlec2009'>3</a>, <a id='x4-31002'></a><a href='main_webli2.html#cite.0@pearson2002'>32</a>]:
+</p>
+     <ul class='itemize1'>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>Missing   values   </span>–   communication   losses,   historian   outages,
+     instruments out of service.
+     </li>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>Outliers  and  spikes  </span>–  electrical  interference,  instrument  faults,
+     transcription errors.
+     </li>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>Frozen  values  </span>–  a  transmitter  or  a  communication  link  stops
+     updating, and the historian repeats the last value for hours.
+     </li>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>Drift and bias </span>– slow changes of sensor calibration.
+     </li>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>Gross  errors  in  the  laboratory  data  </span>–  mislabelled  samples,
+     contamination, wrong dilution.</li></ul>
+<!-- l. 109 --><p class='indent'>   A first quality report of the column historian (table <a href='#x4-31003r2'>2.2</a>) shows all of these.
+chapter <a href='main_webch3.html#x5-370003'>3</a> deals with them systematically.
+</p>
+                                                                     
+
+                                                                     
+   <div class='table'>
+                                                                     
+
+                                                                     
+<!-- l. 111 --><p class='indent'>   </p><figure class='float'>
+                                                                     
+
+                                                                     
+<a id='x4-31003r2'></a>
+<figcaption class='caption'><span class='id'><span class='ec-lmbx-10'>Table 2.2.    </span></span><span class='content'><span class='ec-lmr-10'>Quality    report    of    the    Pannon    Column    historian    (first
+four    months):    share    of    missing    values,    spikes    (Hampel    identifier,
+4</span><!-- l. 111 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mi>σ</mi></math><span class='ec-lmr-10'>,
+1-hour window) and frozen values (unchanged for at least 2 hours), and the range
+of each tag.</span>                                                           </span></figcaption><!-- tex4ht:label?: x4-31003r2  -->
+<div class='tabular'>
+ <table class='tabular' id='TBL-11'><colgroup id='TBL-11-1g'><col id='TBL-11-1' /><col id='TBL-11-2' /><col id='TBL-11-3' /><col id='TBL-11-4' /><col id='TBL-11-5' /><col id='TBL-11-6' /><col id='TBL-11-7' /></colgroup><tr id='TBL-11-1-'><td class='td11' id='TBL-11-1-1' style='text-align:left; white-space:nowrap;'>          </td><td class='td11' id='TBL-11-1-2' style='text-align:right; white-space:nowrap;'> missing %  </td><td class='td11' id='TBL-11-1-3' style='text-align:right; white-space:nowrap;'> spikes %  </td><td class='td11' id='TBL-11-1-4' style='text-align:right; white-space:nowrap;'> frozen %  </td><td class='td11' id='TBL-11-1-5' style='text-align:right; white-space:nowrap;'> min  </td><td class='td11' id='TBL-11-1-6' style='text-align:right; white-space:nowrap;'> median  </td><td class='td11' id='TBL-11-1-7' style='text-align:right; white-space:nowrap;'> max  </td>
+</tr><tr id='TBL-11-2-'><td class='td11' id='TBL-11-2-1' style='text-align:left; white-space:nowrap;'> F_feed      </td><td class='td11' id='TBL-11-2-2' style='text-align:right; white-space:nowrap;'>        0  </td><td class='td11' id='TBL-11-2-3' style='text-align:right; white-space:nowrap;'>     1.15  </td><td class='td11' id='TBL-11-2-4' style='text-align:right; white-space:nowrap;'>       0  </td><td class='td11' id='TBL-11-2-5' style='text-align:right; white-space:nowrap;'>   0  </td><td class='td11' id='TBL-11-2-6' style='text-align:right; white-space:nowrap;'>     49  </td><td class='td11' id='TBL-11-2-7' style='text-align:right; white-space:nowrap;'>  135  </td>
+</tr><tr id='TBL-11-3-'><td class='td11' id='TBL-11-3-1' style='text-align:left; white-space:nowrap;'> T_feed      </td><td class='td11' id='TBL-11-3-2' style='text-align:right; white-space:nowrap;'>        0  </td><td class='td11' id='TBL-11-3-3' style='text-align:right; white-space:nowrap;'>     0.91  </td><td class='td11' id='TBL-11-3-4' style='text-align:right; white-space:nowrap;'>       0  </td><td class='td11' id='TBL-11-3-5' style='text-align:right; white-space:nowrap;'> 57.8  </td><td class='td11' id='TBL-11-3-6' style='text-align:right; white-space:nowrap;'>    64.3  </td><td class='td11' id='TBL-11-3-7' style='text-align:right; white-space:nowrap;'> 69.1  </td>
+</tr><tr id='TBL-11-4-'><td class='td11' id='TBL-11-4-1' style='text-align:left; white-space:nowrap;'> P_top       </td><td class='td11' id='TBL-11-4-2' style='text-align:right; white-space:nowrap;'>        0  </td><td class='td11' id='TBL-11-4-3' style='text-align:right; white-space:nowrap;'>     0.86  </td><td class='td11' id='TBL-11-4-4' style='text-align:right; white-space:nowrap;'>     0.61  </td><td class='td11' id='TBL-11-4-5' style='text-align:right; white-space:nowrap;'> 9.95  </td><td class='td11' id='TBL-11-4-6' style='text-align:right; white-space:nowrap;'>    10.4  </td><td class='td11' id='TBL-11-4-7' style='text-align:right; white-space:nowrap;'> 11.1  </td>
+</tr><tr id='TBL-11-5-'><td class='td11' id='TBL-11-5-1' style='text-align:left; white-space:nowrap;'> T_top       </td><td class='td11' id='TBL-11-5-2' style='text-align:right; white-space:nowrap;'>        0  </td><td class='td11' id='TBL-11-5-3' style='text-align:right; white-space:nowrap;'>     0.95  </td><td class='td11' id='TBL-11-5-4' style='text-align:right; white-space:nowrap;'>       0  </td><td class='td11' id='TBL-11-5-5' style='text-align:right; white-space:nowrap;'>   0  </td><td class='td11' id='TBL-11-5-6' style='text-align:right; white-space:nowrap;'>    52.8  </td><td class='td11' id='TBL-11-5-7' style='text-align:right; white-space:nowrap;'>  134  </td>
+</tr><tr id='TBL-11-6-'><td class='td11' id='TBL-11-6-1' style='text-align:left; white-space:nowrap;'> F_reflux    </td><td class='td11' id='TBL-11-6-2' style='text-align:right; white-space:nowrap;'>        0  </td><td class='td11' id='TBL-11-6-3' style='text-align:right; white-space:nowrap;'>     1.06  </td><td class='td11' id='TBL-11-6-4' style='text-align:right; white-space:nowrap;'>       0  </td><td class='td11' id='TBL-11-6-5' style='text-align:right; white-space:nowrap;'>   0  </td><td class='td11' id='TBL-11-6-6' style='text-align:right; white-space:nowrap;'>    36.5  </td><td class='td11' id='TBL-11-6-7' style='text-align:right; white-space:nowrap;'> 95.7  </td>
+</tr><tr id='TBL-11-7-'><td class='td11' id='TBL-11-7-1' style='text-align:left; white-space:nowrap;'> T_tray6    </td><td class='td11' id='TBL-11-7-2' style='text-align:right; white-space:nowrap;'>        0  </td><td class='td11' id='TBL-11-7-3' style='text-align:right; white-space:nowrap;'>     0.95  </td><td class='td11' id='TBL-11-7-4' style='text-align:right; white-space:nowrap;'>       0  </td><td class='td11' id='TBL-11-7-5' style='text-align:right; white-space:nowrap;'> 96.6  </td><td class='td11' id='TBL-11-7-6' style='text-align:right; white-space:nowrap;'>    98.8  </td><td class='td11' id='TBL-11-7-7' style='text-align:right; white-space:nowrap;'>  105  </td>
+</tr><tr id='TBL-11-8-'><td class='td11' id='TBL-11-8-1' style='text-align:left; white-space:nowrap;'> T_tray12   </td><td class='td11' id='TBL-11-8-2' style='text-align:right; white-space:nowrap;'>        0  </td><td class='td11' id='TBL-11-8-3' style='text-align:right; white-space:nowrap;'>     0.94  </td><td class='td11' id='TBL-11-8-4' style='text-align:right; white-space:nowrap;'>       0  </td><td class='td11' id='TBL-11-8-5' style='text-align:right; white-space:nowrap;'>  107  </td><td class='td11' id='TBL-11-8-6' style='text-align:right; white-space:nowrap;'>    111  </td><td class='td11' id='TBL-11-8-7' style='text-align:right; white-space:nowrap;'>  119  </td>
+</tr><tr id='TBL-11-9-'><td class='td11' id='TBL-11-9-1' style='text-align:left; white-space:nowrap;'> T_bottom  </td><td class='td11' id='TBL-11-9-2' style='text-align:right; white-space:nowrap;'>        0  </td><td class='td11' id='TBL-11-9-3' style='text-align:right; white-space:nowrap;'>      0.9  </td><td class='td11' id='TBL-11-9-4' style='text-align:right; white-space:nowrap;'>       0  </td><td class='td11' id='TBL-11-9-5' style='text-align:right; white-space:nowrap;'>  118  </td><td class='td11' id='TBL-11-9-6' style='text-align:right; white-space:nowrap;'>    123  </td><td class='td11' id='TBL-11-9-7' style='text-align:right; white-space:nowrap;'>  133  </td>
+</tr><tr id='TBL-11-10-'><td class='td11' id='TBL-11-10-1' style='text-align:left; white-space:nowrap;'> Q_reb       </td><td class='td11' id='TBL-11-10-2' style='text-align:right; white-space:nowrap;'>        0  </td><td class='td11' id='TBL-11-10-3' style='text-align:right; white-space:nowrap;'>     0.97  </td><td class='td11' id='TBL-11-10-4' style='text-align:right; white-space:nowrap;'>       0  </td><td class='td11' id='TBL-11-10-5' style='text-align:right; white-space:nowrap;'> 6.47  </td><td class='td11' id='TBL-11-10-6' style='text-align:right; white-space:nowrap;'>    9.98  </td><td class='td11' id='TBL-11-10-7' style='text-align:right; white-space:nowrap;'> 14.1  </td>
+</tr><tr id='TBL-11-11-'><td class='td11' id='TBL-11-11-1' style='text-align:left; white-space:nowrap;'> F_bottom  </td><td class='td11' id='TBL-11-11-2' style='text-align:right; white-space:nowrap;'>        0  </td><td class='td11' id='TBL-11-11-3' style='text-align:right; white-space:nowrap;'>     1.12  </td><td class='td11' id='TBL-11-11-4' style='text-align:right; white-space:nowrap;'>       0  </td><td class='td11' id='TBL-11-11-5' style='text-align:right; white-space:nowrap;'>   0  </td><td class='td11' id='TBL-11-11-6' style='text-align:right; white-space:nowrap;'>    37.3  </td><td class='td11' id='TBL-11-11-7' style='text-align:right; white-space:nowrap;'>  108  </td>
+</tr><tr id='TBL-11-12-'><td class='td11' id='TBL-11-12-1' style='text-align:left; white-space:nowrap;'> L_sump     </td><td class='td11' id='TBL-11-12-2' style='text-align:right; white-space:nowrap;'>        0  </td><td class='td11' id='TBL-11-12-3' style='text-align:right; white-space:nowrap;'>       1  </td><td class='td11' id='TBL-11-12-4' style='text-align:right; white-space:nowrap;'>       0  </td><td class='td11' id='TBL-11-12-5' style='text-align:right; white-space:nowrap;'> 36.2  </td><td class='td11' id='TBL-11-12-6' style='text-align:right; white-space:nowrap;'>    49.5  </td><td class='td11' id='TBL-11-12-7' style='text-align:right; white-space:nowrap;'> 61.8  </td>
+
+</tr></table>                                                                  </div>
+                                                                     
+
+                                                                     
+   </figure>
+   </div>
+   <h3 class='sectionHead'><span class='titlemark'>2.7   </span> <a id='x4-320002.7'></a>Benchmark datasets</h3>
+<!-- l. 115 --><p class='nopar'>Besides the simulated cases of this book, a handful of public datasets are widely
+used to compare soft sensor methods (table <a href='#x4-32001r3'>2.3</a>). They are valuable for
+comparison but limited for methodology: they are short, they have no
+time stamps or no laboratory delays, and the true value of the target is
+unknown.
+</p><!-- l. 117 --><p class='indent'>
+<a id='x4-32001r3'></a>
+</p>   <!-- l. 122 --><div class='longtable'> <table class='longtable' id='TBL-12'><colgroup id='TBL-12-1g'><col id='TBL-12-1' /><col id='TBL-12-2' /><col id='TBL-12-3' /><col id='TBL-12-4' /></colgroup>
+                                                                     
+
+                                                                     
+<tr id='TBL-12-1-'><td class='td01' id='TBL-12-1-1' style='text-align:left;'>
+<caption class='longtable'>
+<!-- l. 122 --><p class='noindent'><span class='id'>Table 2.3: </span><span class='content'>Public
+benchmark
+datasets
+used
+in
+soft
+sensor
+research.</span></p></caption>
+<!-- l. 123 --><p class='noindent'>                          </p></td>
+</tr><tr id='TBL-12-2-'><td class='td01' colspan='3' id='TBL-12-2-1' style='text-align:left;'></td><span class='cmidrule'><!--  enable post-processing of cmidrule --></span>
+</tr><tr id='TBL-12-4-'><td class='td01' id='TBL-12-4-1' style='text-align:left;'>
+<!-- l. 123 --><p class='noindent'>                 </p></td>
+</tr><tr id='TBL-12-5-'><td class='td01' id='TBL-12-5-1' style='text-align:left;'>
+<div class='minipage'><!-- l. 125 --><p class='noindent'>Dataset               </p></div>  </td><td class='td11' id='TBL-12-5-2' style='text-align:left;'>
+ <div class='minipage'><!-- l. 127 --><p class='noindent'>Description          </p></div>  </td><td class='td11' id='TBL-12-5-3' style='text-align:left;'>
+ <div class='minipage'><!-- l. 129 --><p class='noindent'>Size                   </p></div>  </td><td class='td10' id='TBL-12-5-4' style='text-align:left;'>
+ <div class='minipage'><!-- l. 131 --><p class='noindent'>Source                </p></div></td>
+</tr><tr id='TBL-12-6-'><td class='td01' colspan='3' id='TBL-12-6-1' style='text-align:left;'></td><span class='cmidrule'><!--  enable post-processing of cmidrule --></span>
+</tr><tr id='TBL-12-8-'><td class='td01' id='TBL-12-8-1' style='text-align:left;'>
+<!-- l. 133 --><p class='noindent'>                 </p></td>
+</tr><tr id='TBL-12-9-'><td class='td01' id='TBL-12-9-1' style='text-align:left;'>
+<!-- l. 134 --><p class='noindent'>                 </p></td>
+</tr><tr id='TBL-12-10-'><td class='td01' id='TBL-12-10-1' style='text-align:left;'>                  </td><td class='td11' id='TBL-12-10-2' style='text-align:left;'>                   </td><td class='td11' id='TBL-12-10-3' style='text-align:left;'>                   </td><td class='td10' id='TBL-12-10-4' style='text-align:left;'></td></tr>
+<tr id='TBL-12-25-'><td class='td01' id='TBL-12-25-1' style='text-align:left;'>
+<!-- l. 149 --><p class='noindent'>Debutanizer          </p></td><td class='td11' id='TBL-12-25-2' style='text-align:left;'>
+ <!-- l. 149 --><p class='noindent'>butane
+  content
+  of
+  the
+  bottom
+  product
+  from
+  7
+  temperatures,
+  flows
+  and
+  a
+  pressure                </p></td><td class='td11' id='TBL-12-25-3' style='text-align:left;'>
+ <!-- l. 149 --><p class='noindent'>2
+  394
+  samples                </p></td><td class='td10' id='TBL-12-25-4' style='text-align:left;'>
+ <!-- l. 149 --><p class='noindent'>[<a id='x4-32002'></a><a href='main_webli2.html#cite.0@fortuna2007'>10</a>];
+  OpenML
+  23516                 </p></td>
+                                                                     
+
+                                                                     
+</tr><tr id='TBL-12-26-'><td class='td01' id='TBL-12-26-1' style='text-align:left;'>
+<!-- l. 150 --><p class='noindent'>Sulphur
+recovery
+unit                     </p></td><td class='td11' id='TBL-12-26-2' style='text-align:left;'>
+ <!-- l. 150 --><p class='noindent'>H<!-- l. 150 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math>S
+  and
+  SO<!-- l. 150 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math>
+  in
+  the
+  tail
+  gas
+  from
+  5
+  gas
+  and
+  air
+  flows                    </p></td><td class='td11' id='TBL-12-26-3' style='text-align:left;'>
+ <!-- l. 150 --><p class='noindent'>10
+  081
+  samples                </p></td><td class='td10' id='TBL-12-26-4' style='text-align:left;'>
+ <!-- l. 150 --><p class='noindent'>[<a href='main_webli2.html#cite.0@fortuna2007'>10</a>];
+  OpenML
+  23515                 </p></td>
+</tr><tr id='TBL-12-27-'><td class='td01' id='TBL-12-27-1' style='text-align:left;'>
+<!-- l. 151 --><p class='noindent'>Tennessee
+Eastman               </p></td><td class='td11' id='TBL-12-27-2' style='text-align:left;'>
+ <!-- l. 151 --><p class='noindent'>simulated
+  chemical
+  plant
+  with
+  41
+  measured
+  and
+  12
+  manipulated
+  variables,
+  21
+  faults                   </p></td><td class='td11' id='TBL-12-27-3' style='text-align:left;'>
+ <!-- l. 151 --><p class='noindent'>simulator              </p></td><td class='td10' id='TBL-12-27-4' style='text-align:left;'>
+ <!-- l. 151 --><p class='noindent'>[<a id='x4-32003'></a><a href='main_webli2.html#cite.0@downs1993'>33</a>]                    </p></td>
+</tr><tr id='TBL-12-28-'><td class='td01' id='TBL-12-28-1' style='text-align:left;'>
+<!-- l. 152 --><p class='noindent'>IndPenSim            </p></td><td class='td11' id='TBL-12-28-2' style='text-align:left;'>
+ <!-- l. 152 --><p class='noindent'>industrial-scale
+  penicillin
+  fermentation
+  simulation,
+  100
+  batches
+  with
+  Raman
+  spectra                 </p></td><td class='td11' id='TBL-12-28-3' style='text-align:left;'>
+ <!-- l. 152 --><p class='noindent'>simulator              </p></td><td class='td10' id='TBL-12-28-4' style='text-align:left;'>
+ <!-- l. 152 --><p class='noindent'>[<a id='x4-32004'></a><a href='main_webli2.html#cite.0@goldrick2019'>34</a>]                    </p></td>
+</tr><tr id='TBL-12-31-'><td class='td01' id='TBL-12-31-1' style='text-align:left;'>
+<!-- l. 153 --><p class='noindent'>                 </p></td>
+</tr><tr id='TBL-12-32-'><td class='td01' id='TBL-12-32-1' style='text-align:left;'>
+<!-- l. 153 --><p class='noindent'>                 </p></td>
+</tr><tr id='TBL-12-33-'><td class='td01' id='TBL-12-33-1' style='text-align:left;'>
+<!-- l. 153 --><p class='noindent'>                 </p></td>
+   </tr>
+<tr id='TBL-12-20-'><td class='td01' colspan='3' id='TBL-12-20-1' style='text-align:left;'></td><span class='cmidrule'><!--  enable post-processing of cmidrule --></span>
+</tr><tr id='TBL-12-22-'><td class='td01' id='TBL-12-22-1' style='text-align:left;'>
+<!-- l. 147 --><p class='noindent'>                 </p></td>
+</tr><tr id='TBL-12-23-'><td class='td01' id='TBL-12-23-1' style='text-align:left;'>
+<!-- l. 148 --><p class='noindent'>                 </p></td>
+</tr><tr id='TBL-12-24-'><td class='td01' id='TBL-12-24-1' style='text-align:left;'>
+<!-- l. 148 --><p class='noindent'>                 </p></td>
+   </tr>
+   </table></div>
+<!-- l. 155 --><p class='indent'>   The two Fortuna datasets can be loaded with <span class='ec-lmtt-10x-x-109'>pss.datasets.load_debutanizer()</span>
+and <span class='ec-lmtt-10x-x-109'>pss.datasets.load_sru() </span>when an internet connection is available; they
+are not redistributed with the package.
+</p><!-- l. 157 --><p class='nopar'><span class='ec-lmbx-10x-x-109'>The method in brief</span>
+</p><!-- l. 159 --><p class='indent'>   <span class='ec-lmbx-10x-x-109'>Taking stock of a soft sensor dataset.</span>
+</p><!-- l. 162 --><p class='indent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>List the data sources: historian tags (with units, ranges, compression
+     settings), laboratory results (with sampling and entry times, methods),
+     analysers, event records.
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Count  the  laboratory  results,  and  count  the  distinct  operating
+     conditions they cover.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Mark controlled variables, set points and controller outputs among the
+     candidate inputs.
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Plot the target and the main inputs over the whole record with the
+     known events; look for modes, transitions and drifts.
+     </dd><dt class='enumerate-enumitem'>
+   5. </dt><dd class='enumerate-enumitem'>Produce a quality report: missing, spiky and frozen values per tag;
+     gross errors in the laboratory data.</dd></dl>
+<!-- l. 177 --><p class='nopar'><span class='ec-lmbx-10x-x-109'>Sample prompts for an AI assistant</span>
+</p>
+                                                                     
+
+                                                                     
+     <ul class='itemize1'>
+     <li class='itemize'><span class='ec-lmri-10x-x-109'>“Here  is  an  excerpt  of  our  LIMS  export  [paste].  Which  column  is
+     the sampling time and which the entry time? Point out anything that
+     suggests planned instead of actual sampling times.”</span>
+     </li>
+     <li class='itemize'><span class='ec-lmri-10x-x-109'>“Our historian uses swinging-door compression with these dead bands
+     [paste]. Which tags are likely to be distorted for a soft sensor with
+     a 30-minute averaging window, and what export settings would you
+     request? Say where you are unsure.”</span></li></ul>
+<!-- l. 188 --><p class='nopar'>
+</p>
+   <h3 class='sectionHead'><span class='titlemark'>2.8   </span> <a id='x4-330002.8'></a>Summary</h3>
+     <ul class='itemize1'>
+     <li class='itemize'>Inputs come from the historian, targets from the laboratory system,
+     context from event records; the soft sensor writes back to the control
+     level and must meet its reliability.
+     </li>
+     <li class='itemize'>Historian  compression  distorts  signals;  export  averages  and  check
+     compression settings.
+     </li>
+     <li class='itemize'>A laboratory result has a sampling time and an entry time. Train on
+     the process state at the sampling time; use the result in operation only
+     after the entry time.
+     </li>
+     <li class='itemize'>Industrial  datasets  are  big  in  time  stamps  and  small  in  labelled,
+     independent information.
+     </li>
+     <li class='itemize'>Delays  and  time  constants  call  for  windows  and  shifts;  feedback
+     control hides disturbances in manipulated variables and changes data
+     correlations; process variables are collinear.
+     </li>
+     <li class='itemize'>Operating   modes,   transitions   and   drifts   make   process   data
+     non-stationary – the main cause of soft sensor degradation.
+     </li>
+     <li class='itemize'>Missing, spiky, frozen and drifting values and laboratory gross errors
+     are the rule.</li></ul>
+<!-- l. 207 --><p class='nopar'>
+</p>
+   <h3 class='likesectionHead'><a id='x4-34000'></a>Review questions</h3>
+<p><a id='Q1-4-56'></a>
+</p><!-- l. 211 --><p class='nopar'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Which ISA-95 levels hold the inputs, the targets and the context of a
+     soft sensor?
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>How can historian compression distort a data-driven analysis?
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>What goes wrong if a model is trained on process data at the entry
+     time of the laboratory results?
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Why is a controlled variable often a poor input of a soft sensor, and
+     why is a controller output a risky one?
+     </dd><dt class='enumerate-enumitem'>
+   5. </dt><dd class='enumerate-enumitem'>Why does collinearity make ordinary least squares unreliable?
+     </dd><dt class='enumerate-enumitem'>
+   6. </dt><dd class='enumerate-enumitem'>What is the difference between an operating mode, a transition and a
+     drift?</dd></dl>
+<!-- l. 226 --><p class='nopar'>
+                                                                     
+
+                                                                     
+</p>
+   <h3 class='likesectionHead'><a id='x4-35000'></a>Exercises</h3>
+<p><a id='Q1-4-58'></a>
+</p><!-- l. 230 --><p class='nopar'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>Wrong time stamp. </span>Align the column laboratory results with the
+     process  data  at  their  <span class='ec-lmtt-10x-x-109'>result_time </span>instead  of  their  <span class='ec-lmtt-10x-x-109'>sample_time</span>
+     and  fit  the  PLS  model  of  section <a href='main_webch1.html#x3-140001.6'>1.6</a>.  Compare  the  time-ordered
+     cross-validation error with the correct alignment.
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>Controller retuning. </span>Fit a soft sensor that uses <span class='ec-lmtt-10x-x-109'>Q_reb </span>as an input
+     on the first two months and test it on months three and four. Then
+     explain what would happen if the tray-6 temperature controller were
+     retuned.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>Effective  sample  size. </span>Compute  the  autocorrelation  of  the  true
+     bottom  composition  at  the  laboratory  sampling  times.  What  lag
+     separates nearly independent samples?
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>Benchmarks.  </span>Load  the  debutanizer  benchmark  (internet  access
+     needed) and compare its input correlation matrix with fig. <a href='#x4-29003r3'>2.3</a>.</dd></dl>
+<!-- l. 241 --><p class='nopar'>
+</p>
+   <h3 class='likesectionHead'><a id='x4-36000'></a>Further reading</h3>
+<p><a id='Q1-4-60'></a>
+</p><!-- l. 244 --><p class='nopar'>[<a id='x4-36001'></a><a href='main_webli2.html#cite.0@kadlec2009'>3</a>] characterise process data from the soft sensor developer’s point of view; [<a id='x4-36002'></a><a href='main_webli2.html#cite.0@qin2014'>35</a>]
+discusses process data analytics more broadly and [<a id='x4-36003'></a><a href='main_webli2.html#cite.0@ge2013'>36</a>] reviews data-based process
+monitoring. [<a id='x4-36004'></a><a href='main_webli2.html#cite.0@thornhill2004'>31</a>] analyse the effects of historian compression. On the information
+architecture of plants see the ISA-95 standard [<a id='x4-36005'></a><a href='main_webli2.html#cite.0@iec62264'>30</a>]. The benchmark datasets are
+described in [<a id='x4-36006'></a><a href='main_webli2.html#cite.0@fortuna2007'>10</a>], [<a id='x4-36007'></a><a href='main_webli2.html#cite.0@downs1993'>33</a>] and [<a id='x4-36008'></a><a href='main_webli2.html#cite.0@goldrick2019'>34</a>].
+                                                                     
+
+                                                                     
+</p>
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='main_webch3.html'>next</a>] [<a href='main_webch1.html'>prev</a>] [<a href='main_webch1.html#tailmain_webch1.html'>prev-tail</a>] [<a href='main_webch2.html'>front</a>] [<a href='main_web.html#main_webch2.html'>up</a>] </p></div>
+<!-- l. 1 --><p class='indent'>   <a id='tailmain_webch2.html'></a>  </p> 
+</body> 
+</html>

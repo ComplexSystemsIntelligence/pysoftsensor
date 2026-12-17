@@ -1,4 +1,4 @@
-<a href="https://uni-pannon.hu/en/"><img src="https://raw.githubusercontent.com/ComplexSystemsIntelligence/soft-sensors/main/assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" height="56"></a>
+<a href="https://uni-pannon.hu/en/"><img src="https://raw.githubusercontent.com/ComplexSystemsIntelligence/pysoftsensor/main/docs/_static/pe-logo.svg" alt="University of Pannonia" height="56"></a>
 
 # pysoftsensor
 
@@ -7,7 +7,7 @@ laboratory table to a monitored, self-maintaining estimator running next to the 
 
 [![tests](https://github.com/ComplexSystemsIntelligence/pysoftsensor/actions/workflows/ci.yml/badge.svg)](https://github.com/ComplexSystemsIntelligence/pysoftsensor/actions/workflows/ci.yml)
 [![docs](https://img.shields.io/badge/docs-online-285780)](https://complexsystemsintelligence.github.io/pysoftsensor/)
-[![book](https://img.shields.io/badge/book-Soft%20Sensors%20in%20Practice-E07B39)](https://complexsystemsintelligence.github.io/soft-sensors/)
+[![book](https://img.shields.io/badge/book-Soft%20Sensors%20in%20Python-D55E00)](https://complexsystemsintelligence.github.io/pysoftsensor/book/)
 [![license](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
 A *soft sensor* (inferential sensor, virtual analyser) estimates a quality variable that is
@@ -66,11 +66,18 @@ bias   RMSE=0.062  bias=-0.008  R2=0.988  EWMA alarms=47  outside domain=26 %
 
 ## The book
 
-The methodology behind the package is explained in the open textbook
-**[Soft Sensors in Practice: A Lifecycle Methodology with Python](https://complexsystemsintelligence.github.io/soft-sensors/)**
-(János Abonyi, Alex Kummer, Pál Péter Hanzelik; University of Pannonia, 2026), with runnable
-Colab notebooks and browser apps.  Every figure and number in the book is computed with
-`pysoftsensor`.
+The methodology behind the package is explained in the companion open book
+**Soft Sensors in Python: A lifecycle methodology with pysoftsensor**
+(János Abonyi, Alex Kummer, Pál Péter Hanzelik; University of Pannonia, 2026; CC BY 4.0):
+[web edition](https://complexsystemsintelligence.github.io/pysoftsensor/book/), [PDF](https://complexsystemsintelligence.github.io/pysoftsensor/pysoftsensor-book.pdf),
+[EPUB](https://complexsystemsintelligence.github.io/pysoftsensor/pysoftsensor-book.epub).
+Every computed figure, table and code listing of the book comes from a script of the
+[example gallery](https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/index.html),
+each of which also runs as a notebook in Google Colab; nine browser apps accompany the chapters.
+
+The book sources are in [`book/`](book/): LaTeX chapters, the figure and table builder that runs the
+examples, the cover, and the EPUB and web editions (`book/build.sh`).  The book text is licensed
+under CC BY 4.0, the code under MIT.
 
 ## Citing
 

@@ -1,0 +1,119 @@
+{
+ "pd.DataFrame": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pandas",
+   "module_short": "pandas",
+   "name": "DataFrame"
+  }
+ ],
+ "pd.set_option": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pandas",
+   "module_short": "pandas",
+   "name": "set_option"
+  }
+ ],
+ "pss.datasets.ACTIVITY_NOMINAL": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pysoftsensor.datasets",
+   "module_short": "pysoftsensor.datasets",
+   "name": "ACTIVITY_NOMINAL"
+  }
+ ],
+ "pss.datasets.ACTIVITY_NOMINAL.index": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pysoftsensor.datasets.ACTIVITY_NOMINAL",
+   "module_short": "pysoftsensor.datasets.ACTIVITY_NOMINAL",
+   "name": "index"
+  }
+ ],
+ "pss.datasets.POLYMER_GRADES": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pysoftsensor.datasets",
+   "module_short": "pysoftsensor.datasets",
+   "name": "POLYMER_GRADES"
+  }
+ ],
+ "pss.datasets.STATION_ACTIVITIES.items": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pysoftsensor.datasets.STATION_ACTIVITIES",
+   "module_short": "pysoftsensor.datasets.STATION_ACTIVITIES",
+   "name": "items"
+  }
+ ],
+ "pss.datasets.make_assembly_line": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pysoftsensor.datasets",
+   "module_short": "pysoftsensor.datasets",
+   "name": "make_assembly_line"
+  }
+ ],
+ "pss.datasets.make_column": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pysoftsensor.datasets",
+   "module_short": "pysoftsensor.datasets",
+   "name": "make_column"
+  }
+ ],
+ "pss.datasets.make_furnace": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pysoftsensor.datasets",
+   "module_short": "pysoftsensor.datasets",
+   "name": "make_furnace"
+  }
+ ],
+ "pss.datasets.make_polymer": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pysoftsensor.datasets",
+   "module_short": "pysoftsensor.datasets",
+   "name": "make_polymer"
+  }
+ ],
+ "pss.datasets.make_spectra": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pysoftsensor.datasets",
+   "module_short": "pysoftsensor.datasets",
+   "name": "make_spectra"
+  }
+ ],
+ "pss.plotting.show_table": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "pysoftsensor.plotting",
+   "module_short": "pysoftsensor.plotting",
+   "name": "show_table"
+  }
+ ],
+ "warnings.filterwarnings": [
+  {
+   "is_class": false,
+   "is_explicit": false,
+   "module": "warnings",
+   "module_short": "warnings",
+   "name": "filterwarnings"
+  }
+ ]
+}

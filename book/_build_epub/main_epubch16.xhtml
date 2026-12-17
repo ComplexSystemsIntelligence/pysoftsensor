@@ -1,0 +1,477 @@
+<!DOCTYPE html> 
+<html lang='en' xmlns:epub='http://www.idpf.org/2007/ops' xmlns='http://www.w3.org/1999/xhtml'> 
+<head><title>16 Case Study: The Pannon Column from Start to Finish</title> 
+<meta charset='UTF-8' /> 
+<meta content='TeX4ht (http://www.cse.ohio-state.edu/~gurari/TeX4ht/)' name='generator' /> 
+<link href='main_epub.css' rel='stylesheet' type='text/css' /> 
+<link href='epub.css' rel='stylesheet' type='text/css' /> 
+</head><body>
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'></p></div>
+   <h2 class='chapterHead'><span class='titlemark'>Chapter 16</span><br /><a id='x18-18800016'></a>Case Study: The Pannon Column from Start to Finish</h2>
+   <div class='box roadmap'>
+<p class='indent'>   The Pannon Column has accompanied every chapter, each time from the
+angle of one method. This chapter runs through its whole lifecycle in one pass, as
+a project would: the charter and its acceptance criteria, the data preparation, the
+choice among candidate sensors, the release, and four months of operation in
+which the sensor is judged against its acceptance criteria and its monitoring
+against the events planted in the simulator. It is meant as a template: the same
+sequence, with other data, is the skeleton of an industrial soft sensor
+project.
+</p> 
+<p class='indent'>   <span class='ec-lmbx-10x-x-109'>By the end of the chapter, the reader </span>will be able to carry a soft sensor
+project through all lifecycle phases; select a sensor from candidates against
+acceptance criteria; evaluate a monitoring scheme by the events it detects; and
+use a soft sensor, an online analyser and the laboratory to check one
+another.
+   </p> 
+</div>
+                                                                     
+
+                                                                     
+<p class='noindent'></p> 
+
+ <table class='tabular' id='TBL-87'><colgroup id='TBL-87-1g'><col id='TBL-87-1' /><col id='TBL-87-2' /></colgroup><tr id='TBL-87-1-'><td class='td01' id='TBL-87-1-1' style='text-align:left;'><p class='indent'><span class='ec-lmbx-10'>Lifecycle
+stage</span>              </p> 
+</td><td class='td10' id='TBL-87-1-2' style='text-align:left;'> <p class='indent'><span class='ec-lmr-10'>The
+  whole
+  lifecycle
+  on
+  one
+  unit</span>                                                                      </p> 
+</td>
+</tr><tr id='TBL-87-2-'><td class='td01' id='TBL-87-2-1' style='text-align:left;'><p class='indent'><span class='ec-lmbx-10'>Good
+practice
+asks</span>                </p> 
+</td><td class='td10' id='TBL-87-2-2' style='text-align:left;'> <p class='indent'><span class='ec-lmr-10'>All
+  stages
+  applied
+  consistently
+  and
+  documented.</span>                                                           </p> 
+</td>
+</tr><tr id='TBL-87-3-'><td class='td01' id='TBL-87-3-1' style='text-align:left;'><p class='indent'><span class='ec-lmbx-10'>Question</span>          </p> 
+</td><td class='td10' id='TBL-87-3-2' style='text-align:left;'> <p class='indent'><span class='ec-lmr-10'>How
+  does
+  the
+  methodology
+  work
+  end
+  to
+  end
+  on
+  a
+  distillation
+  column?</span>                                                                 </p> 
+</td>
+</tr><tr id='TBL-87-4-'><td class='td01' id='TBL-87-4-1' style='text-align:left;'><p class='indent'><span class='ec-lmbx-10'>Input</span>              </p> 
+</td><td class='td10' id='TBL-87-4-2' style='text-align:left;'> <p class='indent'><span class='ec-lmr-10'>Eight
+  months
+  of
+  column
+  data.</span>                                                                     </p> 
+</td>
+</tr><tr id='TBL-87-5-'><td class='td01' id='TBL-87-5-1' style='text-align:left;'><p class='indent'><span class='ec-lmbx-10'>Result</span>             </p> 
+</td><td class='td10' id='TBL-87-5-2' style='text-align:left;'> <p class='indent'><span class='ec-lmr-10'>A
+  released,
+  monitored
+  and
+  maintained
+  soft
+  sensor
+  with
+  its
+  record.</span>                                                                  </p> 
+</td>
+
+</tr><tr id='TBL-87-6-'><td class='td01' id='TBL-87-6-1' style='text-align:left;'><p class='indent'>               </p> 
+</td>
+   </tr></table>
+   <h3 class='sectionHead'><span class='titlemark'>16.1   </span> <a id='x18-18900016.1'></a>Charter</h3>
+<p class='noindent'>The debutaniser separates butanes from the gasoline fraction; the butane content
+of the bottom product (C4, mol %) must stay below the specification of the
+gasoline pool, while every unnecessary tenth of a percent below it costs reboiler
+                                                                     
+
+                                                                     
+steam and gasoline volume. A gas chromatograph analyses the bottom product
+four times an hour; the laboratory measures it three times a day (section <a href='main_epubch1.xhtml#x3-130001.5'>1.5</a>).
+The soft sensor’s <span class='ec-lmbx-10x-x-109'>role </span>is threefold:
+   </p> 
+
+     <ul class='itemize1'>
+     <li class='itemize'>to give a continuous estimate while the chromatograph is out of service
+     – several days a year;
+     </li>
+     <li class='itemize'>to check the chromatograph’s plausibility, because a drifting analyser
+     misleads the controller and the operators without anyone noticing;
+     </li>
+     <li class='itemize'>to give operators a trend between analyser cycles that reacts to the
+     temperatures immediately.</li></ul>
+<p class='indent'>   The <span class='ec-lmbx-10x-x-109'>acceptance criteria</span>, fixed before modelling, follow from these roles:
+over each month of operation, RMSE against the reference below 0.10 mol % and
+absolute bias below 0.05 mol %; at least 85 % of the laboratory results inside the
+nominal 90 % interval (a wider interval is acceptable for a back-up, a
+narrower one is not); and every estimate outside the validated input region
+flagged.
+</p> 
+<p class='noindent'>
+   </p> 
+
+   <h3 class='sectionHead'><span class='titlemark'>16.2   </span> <a id='x18-19000016.2'></a>Data and preparation</h3>
+<p class='noindent'>Four months of historian data (5-minute averages of twelve tags), 332 laboratory
+results and the chromatograph readings form the development period, January to
+April. The preparation follows chapter <a href='main_epubch3.xhtml#x5-370003'>3</a>: quality report and cleaning, the
+logarithm of the target, alignment of each laboratory result with the 30-minute
+process average before its sampling time, and removal of laboratory gross
+errors.
+   </p> 
+<div class='table'>
+                                                                     
+
+                                                                     
+<p class='indent'>   </p> 
+<figure class='float'>
+                                                                     
+
+                                                                     
+<a id='x18-190001r1'></a>
+<figcaption class='caption'><span class='id'><span class='ec-lmbx-10'>Table 16.1. </span></span><span class='content'><span class='ec-lmr-10'>Data quality of the development period: share of missing, spike and
+frozen values for the tags considered as inputs.</span>                              </span></figcaption><!-- tex4ht:label?: x18-190001r1  -->
+<div class='tabular'>
+ <table class='tabular' id='TBL-88'><colgroup id='TBL-88-1g'><col id='TBL-88-1' /><col id='TBL-88-2' /><col id='TBL-88-3' /><col id='TBL-88-4' /></colgroup><tr id='TBL-88-1-'><td class='td11' id='TBL-88-1-1' style='text-align:left; white-space:nowrap;'>          </td><td class='td11' id='TBL-88-1-2' style='text-align:right; white-space:nowrap;'> missing %  </td><td class='td11' id='TBL-88-1-3' style='text-align:right; white-space:nowrap;'> spikes %  </td><td class='td11' id='TBL-88-1-4' style='text-align:right; white-space:nowrap;'> frozen %  </td>
+</tr><tr id='TBL-88-2-'><td class='td11' id='TBL-88-2-1' style='text-align:left; white-space:nowrap;'> T_tray6    </td><td class='td11' id='TBL-88-2-2' style='text-align:right; white-space:nowrap;'>        0  </td><td class='td11' id='TBL-88-2-3' style='text-align:right; white-space:nowrap;'>     0.95  </td><td class='td11' id='TBL-88-2-4' style='text-align:right; white-space:nowrap;'>       0  </td>
+</tr><tr id='TBL-88-3-'><td class='td11' id='TBL-88-3-1' style='text-align:left; white-space:nowrap;'> T_tray12   </td><td class='td11' id='TBL-88-3-2' style='text-align:right; white-space:nowrap;'>        0  </td><td class='td11' id='TBL-88-3-3' style='text-align:right; white-space:nowrap;'>     0.94  </td><td class='td11' id='TBL-88-3-4' style='text-align:right; white-space:nowrap;'>       0  </td>
+</tr><tr id='TBL-88-4-'><td class='td11' id='TBL-88-4-1' style='text-align:left; white-space:nowrap;'> T_bottom  </td><td class='td11' id='TBL-88-4-2' style='text-align:right; white-space:nowrap;'>        0  </td><td class='td11' id='TBL-88-4-3' style='text-align:right; white-space:nowrap;'>      0.9  </td><td class='td11' id='TBL-88-4-4' style='text-align:right; white-space:nowrap;'>       0  </td>
+</tr><tr id='TBL-88-5-'><td class='td11' id='TBL-88-5-1' style='text-align:left; white-space:nowrap;'> P_top       </td><td class='td11' id='TBL-88-5-2' style='text-align:right; white-space:nowrap;'>        0  </td><td class='td11' id='TBL-88-5-3' style='text-align:right; white-space:nowrap;'>     0.86  </td><td class='td11' id='TBL-88-5-4' style='text-align:right; white-space:nowrap;'>     0.61  </td>
+</tr><tr id='TBL-88-6-'><td class='td11' id='TBL-88-6-1' style='text-align:left; white-space:nowrap;'> T_top       </td><td class='td11' id='TBL-88-6-2' style='text-align:right; white-space:nowrap;'>        0  </td><td class='td11' id='TBL-88-6-3' style='text-align:right; white-space:nowrap;'>     0.95  </td><td class='td11' id='TBL-88-6-4' style='text-align:right; white-space:nowrap;'>       0  </td>
+</tr><tr id='TBL-88-7-'><td class='td11' id='TBL-88-7-1' style='text-align:left; white-space:nowrap;'> Q_reb       </td><td class='td11' id='TBL-88-7-2' style='text-align:right; white-space:nowrap;'>        0  </td><td class='td11' id='TBL-88-7-3' style='text-align:right; white-space:nowrap;'>     0.97  </td><td class='td11' id='TBL-88-7-4' style='text-align:right; white-space:nowrap;'>       0  </td>
+</tr><tr id='TBL-88-8-'><td class='td11' id='TBL-88-8-1' style='text-align:left; white-space:nowrap;'> F_feed      </td><td class='td11' id='TBL-88-8-2' style='text-align:right; white-space:nowrap;'>        0  </td><td class='td11' id='TBL-88-8-3' style='text-align:right; white-space:nowrap;'>     1.15  </td><td class='td11' id='TBL-88-8-4' style='text-align:right; white-space:nowrap;'>       0  </td>
+
+</tr></table>                                                      </div>
+                                                                     
+
+                                                                     
+   </figure>
+   </div>
+   <!-- l. 37 --><pre class='lstinputlisting' id='listing-21'><span class='label'><a id='x18-190003r37'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>lab</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= dev.lab[~pss.prep.lab_outliers(dev.lab, n_sigmas=5)]</span> 
+</span><span class='label'><a id='x18-190004r38'></a></span><span style='color:#285780'><span class='ec-lmtk-10x-x-90'>print</span></span><span style='color:#000000'><span class='ec-lmtt-9'>(</span></span><span style='color:#285780'><span class='ec-lmtk-10x-x-90'>print</span></span><span style='color:#000000'><span class='ec-lmtt-9'>(</span></span><span style='color:#000000'><span class='ec-lmtt-9'>f</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>{</span></span><span style='color:#008662'><span class='ec-lmtt-9'>len</span></span><span style='color:#008662'><span class='ec-lmtt-9'>(</span></span><span style='color:#008662'><span class='ec-lmtt-9'>dev</span></span><span style='color:#008662'><span class='ec-lmtt-9'>.</span></span><span style='color:#008662'><span class='ec-lmtt-9'>lab</span></span><span style='color:#008662'><span class='ec-lmtt-9'>)</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>- len(lab)} laboratory gross errors removed; {len(lab)} results used"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span>
+   </pre>
+                                                              <p class='indent'><span class='ec-lmr-8'>Example
+                                                 </span><span class='ec-lmtt-8'>16_column/plot_16_column</span><span class='ec-lmr-8'>:</span>
+                                                               <a href='https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/16_column/plot_16_column.html'><span class='ec-lmr-8'>gallery</span></a> <!-- l. 37 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow>
+<mo class='MathClass-bin' stretchy='false'>⋅</mo></mrow></math>
+                                                                <a href='https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/16_column/plot_16_column.ipynb'><span class='ec-lmr-8'>Colab</span></a>
+   </p> 
+
+   <h3 class='sectionHead'><span class='titlemark'>16.3   </span> <a id='x18-19100016.3'></a>Choosing the sensor</h3>
+<p class='noindent'>Three candidates are compared by forward-chaining validation on the
+development period (section <a href='main_epubch9.xhtml#x11-1110009.2'>9.2</a>): PLS on the four inputs selected in chapter <a href='main_epubch4.xhtml#x6-540004'>4</a>,
+the same with a logarithmic target, and the logarithmic model with two
+additional inputs – the top temperature and the reboiler duty – that a plant
+engineer might argue for.
+   </p> 
+<div class='table'>
+                                                                     
+
+                                                                     
+<p class='indent'>   </p> 
+<figure class='float'>
+                                                                     
+
+                                                                     
+<a id='x18-191001r2'></a>
+<figcaption class='caption'><span class='id'><span class='ec-lmbx-10'>Table 16.2.  </span></span><span class='content'><span class='ec-lmr-10'>Candidate  soft  sensors  for  the  column:  pooled  forward-chaining
+predictions  of  the  development  period  (5  folds,  6-sample  gap),  against  the
+laboratory.</span>                                                            </span></figcaption><!-- tex4ht:label?: x18-191001r2  -->
+<div class='tabular'>
+ <table class='tabular' id='TBL-89'><colgroup id='TBL-89-1g'><col id='TBL-89-1' /><col id='TBL-89-2' /><col id='TBL-89-3' /><col id='TBL-89-4' /><col id='TBL-89-5' /><col id='TBL-89-6' /></colgroup><tr id='TBL-89-1-'><td class='td11' id='TBL-89-1-1' style='text-align:left; white-space:nowrap;'>                </td><td class='td11' id='TBL-89-1-2' style='text-align:right; white-space:nowrap;'>   n  </td><td class='td11' id='TBL-89-1-3' style='text-align:right; white-space:nowrap;'> RMSE  </td><td class='td11' id='TBL-89-1-4' style='text-align:right; white-space:nowrap;'>   bias  </td><td class='td11' id='TBL-89-1-5' style='text-align:right; white-space:nowrap;'>   R2  </td><td class='td11' id='TBL-89-1-6' style='text-align:right; white-space:nowrap;'> max_abs  </td>
+</tr><tr id='TBL-89-2-'><td class='td11' id='TBL-89-2-1' style='text-align:left; white-space:nowrap;'> PLS, 4 inputs      </td><td class='td11' id='TBL-89-2-2' style='text-align:right; white-space:nowrap;'> 277  </td><td class='td11' id='TBL-89-2-3' style='text-align:right; white-space:nowrap;'>  0.176  </td><td class='td11' id='TBL-89-2-4' style='text-align:right; white-space:nowrap;'> -0.001  </td><td class='td11' id='TBL-89-2-5' style='text-align:right; white-space:nowrap;'>  0.84  </td><td class='td11' id='TBL-89-2-6' style='text-align:right; white-space:nowrap;'>    0.498  </td>
+</tr><tr id='TBL-89-3-'><td class='td11' id='TBL-89-3-1' style='text-align:left; white-space:nowrap;'> log-PLS, 4 inputs  </td><td class='td11' id='TBL-89-3-2' style='text-align:right; white-space:nowrap;'> 277  </td><td class='td11' id='TBL-89-3-3' style='text-align:right; white-space:nowrap;'>  0.076  </td><td class='td11' id='TBL-89-3-4' style='text-align:right; white-space:nowrap;'>  0.007  </td><td class='td11' id='TBL-89-3-5' style='text-align:right; white-space:nowrap;'>  0.97  </td><td class='td11' id='TBL-89-3-6' style='text-align:right; white-space:nowrap;'>    0.215  </td>
+</tr><tr id='TBL-89-4-'><td class='td11' id='TBL-89-4-1' style='text-align:left; white-space:nowrap;'> log-PLS, 6 inputs  </td><td class='td11' id='TBL-89-4-2' style='text-align:right; white-space:nowrap;'> 277  </td><td class='td11' id='TBL-89-4-3' style='text-align:right; white-space:nowrap;'>  0.074  </td><td class='td11' id='TBL-89-4-4' style='text-align:right; white-space:nowrap;'>  0.015  </td><td class='td11' id='TBL-89-4-5' style='text-align:right; white-space:nowrap;'> 0.972  </td><td class='td11' id='TBL-89-4-6' style='text-align:right; white-space:nowrap;'>    0.264  </td>
+
+</tr></table>                                                  </div>
+                                                                     
+
+                                                                     
+   </figure>
+   </div>
+<p class='indent'>   The logarithmic target is clearly better; the two extra inputs add nothing.
+The simplest adequate candidate – log-PLS on four temperatures and the top
+pressure – is chosen.
+   </p> 
+<!-- l. 47 --><pre class='lstinputlisting' id='listing-22'><span class='label'><a id='x18-191003r58'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>sensor</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= pss.SoftSensor(logged(pss.models.PLSRegressor()), INPUTS, window=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>30</span></span><span style='color:#008662'><span class='ec-lmtt-9'>min</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>name=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>DC</span></span><span style='color:#008662'><span class='ec-lmtt-9'>-</span></span><span style='color:#008662'><span class='ec-lmtt-9'>C4</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span> 
+<span class='label'><a id='x18-191004r59'></a></span><span style='color:#000000'>                        <span class='ec-lmtt-9'>target=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>C4_bottom</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>unit=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>mol</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>%"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>output_limits=(0.01, 10)).fit(dev.process, lab)</span> 
+</span><span class='label'><a id='x18-191005r60'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>card</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= sensor.card(purpose=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>C4</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>in the debutaniser bottoms: analyser back-up and plausibility check"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span> 
+<span class='label'><a id='x18-191006r61'></a></span><span style='color:#000000'>                   <span class='ec-lmtt-9'>owner=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>process</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>control engineer, area 2"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>approved_by=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>unit</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>owner"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span> 
+<span class='label'><a id='x18-191007r62'></a></span><span style='color:#000000'>                   <span class='ec-lmtt-9'>monitoring={</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>domain</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>:</span></span><span style='color:#000000'> </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>T</span></span><span style='color:#008662'><!-- l. 62 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math></span><span style='color:#008662'><span class='ec-lmtt-9'>,</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>SPE 99 %"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>residuals</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>:</span></span><span style='color:#000000'> </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>EWMA</span></span><span style='color:#008662'> <!-- l. 62 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mi>λ</mi></math> <span class='ec-lmtt-9'>0.2"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span> 
+<span class='label'><a id='x18-191008r63'></a></span><span style='color:#000000'>                               </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>adaptation</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>:</span></span><span style='color:#000000'> </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>bias</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>update, gain 0.3"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>})</span></span> 
+<span class='label'><a id='x18-191009r64'></a></span><span style='color:#285780'><span class='ec-lmtk-10x-x-90'>print</span></span><span style='color:#000000'><span class='ec-lmtt-9'>(</span></span><span style='color:#285780'><span class='ec-lmtk-10x-x-90'>print</span></span><span style='color:#000000'><span class='ec-lmtt-9'>(</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>release</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>check – missing fields:"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>card.check()</span> </span><span style='color:#285780'><span class='ec-lmtk-10x-x-90'>or</span></span><span style='color:#000000'> </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>none</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span>
+   </pre>
+                                                              <p class='indent'><span class='ec-lmr-8'>Example
+                                                 </span><span class='ec-lmtt-8'>16_column/plot_16_column</span><span class='ec-lmr-8'>:</span>
+                                                               <a href='https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/16_column/plot_16_column.html'><span class='ec-lmr-8'>gallery</span></a> <!-- l. 47 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow>
+<mo class='MathClass-bin' stretchy='false'>⋅</mo></mrow></math>
+                                                                <a href='https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/16_column/plot_16_column.ipynb'><span class='ec-lmr-8'>Colab</span></a>
+   </p> 
+
+   <h3 class='sectionHead'><span class='titlemark'>16.4   </span> <a id='x18-19200016.4'></a>Operation against the acceptance criteria</h3>
+<p class='noindent'>The sensor goes into operation on 1 May with the bias update. table <a href='#x18-192001r3'>16.3</a> judges
+each month against the acceptance criteria, using the true composition that only
+a simulator knows; in a plant the laboratory would stand in for it, with its own
+error added.
+   </p> 
+<div class='table'>
+                                                                     
+
+                                                                     
+<p class='indent'>   </p> 
+<figure class='float'>
+                                                                     
+
+                                                                     
+<a id='x18-192001r3'></a>
+<figcaption class='caption'><span class='id'><span class='ec-lmbx-10'>Table 16.3. </span></span><span class='content'><span class='ec-lmr-10'>Monthly performance of the released column soft sensor (bias update)
+against the acceptance criteria: RMSE &lt; 0.10 mol % and |bias| &lt; 0.05 mol %
+against the true composition, at least 85 % of the laboratory results inside the 90
+% interval; and the share of estimates outside the applicability domain.</span>         </span></figcaption><!-- tex4ht:label?: x18-192001r3  -->
+<div class='tabular'>
+ <table class='tabular' id='TBL-90'><colgroup id='TBL-90-1g'><col id='TBL-90-1' /><col id='TBL-90-2' /><col id='TBL-90-3' /><col id='TBL-90-4' /><col id='TBL-90-5' /><col id='TBL-90-6' /></colgroup><tr id='TBL-90-1-'><td class='td11' id='TBL-90-1-1' style='text-align:left; white-space:nowrap;'>        </td><td class='td11' id='TBL-90-1-2' style='text-align:right; white-space:nowrap;'> RMSE  </td><td class='td11' id='TBL-90-1-3' style='text-align:right; white-space:nowrap;'>   bias  </td><td class='td11' id='TBL-90-1-4' style='text-align:right; white-space:nowrap;'> laboratory coverage  </td><td class='td11' id='TBL-90-1-5' style='text-align:right; white-space:nowrap;'> outside domain  </td><td class='td11' id='TBL-90-1-6' style='text-align:left; white-space:nowrap;'> meets criteria  </td>
+</tr><tr id='TBL-90-2-'><td class='td11' id='TBL-90-2-1' style='text-align:left; white-space:nowrap;'> 2026-05  </td><td class='td11' id='TBL-90-2-2' style='text-align:right; white-space:nowrap;'>  0.021  </td><td class='td11' id='TBL-90-2-3' style='text-align:right; white-space:nowrap;'> -0.008  </td><td class='td11' id='TBL-90-2-4' style='text-align:right; white-space:nowrap;'>             0.897  </td><td class='td11' id='TBL-90-2-5' style='text-align:right; white-space:nowrap;'>         0.192  </td><td class='td11' id='TBL-90-2-6' style='text-align:left; white-space:nowrap;'> yes               </td>
+</tr><tr id='TBL-90-3-'><td class='td11' id='TBL-90-3-1' style='text-align:left; white-space:nowrap;'> 2026-06  </td><td class='td11' id='TBL-90-3-2' style='text-align:right; white-space:nowrap;'>  0.021  </td><td class='td11' id='TBL-90-3-3' style='text-align:right; white-space:nowrap;'>  0.002  </td><td class='td11' id='TBL-90-3-4' style='text-align:right; white-space:nowrap;'>             0.951  </td><td class='td11' id='TBL-90-3-5' style='text-align:right; white-space:nowrap;'>         0.309  </td><td class='td11' id='TBL-90-3-6' style='text-align:left; white-space:nowrap;'> yes               </td>
+</tr><tr id='TBL-90-4-'><td class='td11' id='TBL-90-4-1' style='text-align:left; white-space:nowrap;'> 2026-07  </td><td class='td11' id='TBL-90-4-2' style='text-align:right; white-space:nowrap;'>  0.043  </td><td class='td11' id='TBL-90-4-3' style='text-align:right; white-space:nowrap;'> -0.017  </td><td class='td11' id='TBL-90-4-4' style='text-align:right; white-space:nowrap;'>             0.826  </td><td class='td11' id='TBL-90-4-5' style='text-align:right; white-space:nowrap;'>         0.206  </td><td class='td11' id='TBL-90-4-6' style='text-align:left; white-space:nowrap;'> no                </td>
+</tr><tr id='TBL-90-5-'><td class='td11' id='TBL-90-5-1' style='text-align:left; white-space:nowrap;'> 2026-08  </td><td class='td11' id='TBL-90-5-2' style='text-align:right; white-space:nowrap;'>  0.116  </td><td class='td11' id='TBL-90-5-3' style='text-align:right; white-space:nowrap;'> -0.009  </td><td class='td11' id='TBL-90-5-4' style='text-align:right; white-space:nowrap;'>             0.827  </td><td class='td11' id='TBL-90-5-5' style='text-align:right; white-space:nowrap;'>         0.305  </td><td class='td11' id='TBL-90-5-6' style='text-align:left; white-space:nowrap;'> no                </td>
+</tr></table>                                                                              </div>
+                                                                     
+
+                                                                     
+   </figure>
+   </div>
+<p class='indent'>   The sensor meets its RMSE and bias criteria until August, when the drifting
+bottom thermocouple – an input fault, not a model fault – breaks it
+(section <a href='main_epubch14.xhtml#x16-17000014.4'>14.4</a>). The coverage criterion is the harder one: in July, after the end of
+the summer specification moved the column to a new operating point, the errors
+grew faster than the rolling conformal interval adapted, and too many
+laboratory results fell outside it. Coverage is a property of the interval
+method and of the residuals it learns from, and it needs its own review; a
+month that fails on coverage alone calls for a wider interval, not a new
+model.
+   </p> 
+
+   <h3 class='sectionHead'><span class='titlemark'>16.5   </span> <a id='x18-19300016.5'></a>Did the monitoring see the events?</h3>
+<p class='noindent'>The simulator planted seven events in the operation period. table <a href='#x18-193001r4'>16.4</a> lists, for
+each, how the two monitoring signals of the soft sensor reacted: the share of
+estimates outside the applicability domain during the event – to be compared
+with the quarter of all estimates that are outside anyway, because the column
+moves to operating points not seen in development – and the first alarm of the
+EWMA chart of the laboratory residuals.
+   </p> 
+<div class='table'>
+                                                                     
+
+                                                                     
+<p class='indent'>   </p> 
+<figure class='float'>
+                                                                     
+
+                                                                     
+<a id='x18-193001r4'></a>
+<figcaption class='caption'><span class='id'><span class='ec-lmbx-10'>Table 16.4. </span></span><span class='content'><span class='ec-lmr-10'>Planted events of the operation period and the reaction of the soft
+sensor’s monitoring: share of the estimates outside the applicability domain during
+the event (all running time: about 25 %), and hours from the start of the event
+until the first EWMA alarm on the laboratory residuals (within the event or the
+week after; a dash: no alarm).</span>                                            </span></figcaption><!-- tex4ht:label?: x18-193001r4  -->
+<div class='tabular'>
+ <table class='tabular' id='TBL-91'><colgroup id='TBL-91-1g'><col id='TBL-91-1' /><col id='TBL-91-2' /><col id='TBL-91-3' /><col id='TBL-91-4' /><col id='TBL-91-5' /></colgroup><tr id='TBL-91-1-'><td class='td11' id='TBL-91-1-1' style='text-align:left; white-space:nowrap;'> event              </td><td class='td11' id='TBL-91-1-2' style='text-align:left; white-space:nowrap;'> start     </td><td class='td11' id='TBL-91-1-3' style='text-align:right; white-space:nowrap;'> days  </td><td class='td11' id='TBL-91-1-4' style='text-align:right; white-space:nowrap;'> outside domain  </td><td class='td11' id='TBL-91-1-5' style='text-align:left; white-space:nowrap;'> EWMA alarm [h]  </td>
+</tr><tr id='TBL-91-2-'><td class='td11' id='TBL-91-2-1' style='text-align:left; white-space:nowrap;'> data gap           </td><td class='td11' id='TBL-91-2-2' style='text-align:left; white-space:nowrap;'> 08 May  </td><td class='td11' id='TBL-91-2-3' style='text-align:right; white-space:nowrap;'>  0.2  </td><td class='td11' id='TBL-91-2-4' style='text-align:right; white-space:nowrap;'>          0.92  </td><td class='td11' id='TBL-91-2-5' style='text-align:left; white-space:nowrap;'> –                       </td>
+</tr><tr id='TBL-91-3-'><td class='td11' id='TBL-91-3-1' style='text-align:left; white-space:nowrap;'> feed change       </td><td class='td11' id='TBL-91-3-2' style='text-align:left; white-space:nowrap;'> 14 May  </td><td class='td11' id='TBL-91-3-3' style='text-align:right; white-space:nowrap;'>   12  </td><td class='td11' id='TBL-91-3-4' style='text-align:right; white-space:nowrap;'>          0.41  </td><td class='td11' id='TBL-91-3-5' style='text-align:left; white-space:nowrap;'> –                       </td>
+</tr><tr id='TBL-91-4-'><td class='td11' id='TBL-91-4-1' style='text-align:left; white-space:nowrap;'> frozen value      </td><td class='td11' id='TBL-91-4-2' style='text-align:left; white-space:nowrap;'> 01 Jun   </td><td class='td11' id='TBL-91-4-3' style='text-align:right; white-space:nowrap;'>  0.2  </td><td class='td11' id='TBL-91-4-4' style='text-align:right; white-space:nowrap;'>          0.65  </td><td class='td11' id='TBL-91-4-5' style='text-align:left; white-space:nowrap;'> –                       </td>
+</tr><tr id='TBL-91-5-'><td class='td11' id='TBL-91-5-1' style='text-align:left; white-space:nowrap;'> shutdown          </td><td class='td11' id='TBL-91-5-2' style='text-align:left; white-space:nowrap;'> 06 Jun   </td><td class='td11' id='TBL-91-5-3' style='text-align:right; white-space:nowrap;'>  1.5  </td><td class='td11' id='TBL-91-5-4' style='text-align:right; white-space:nowrap;'>             1  </td><td class='td11' id='TBL-91-5-5' style='text-align:left; white-space:nowrap;'> –                       </td>
+</tr><tr id='TBL-91-6-'><td class='td11' id='TBL-91-6-1' style='text-align:left; white-space:nowrap;'> analyser drift     </td><td class='td11' id='TBL-91-6-2' style='text-align:left; white-space:nowrap;'> 18 Jun   </td><td class='td11' id='TBL-91-6-3' style='text-align:right; white-space:nowrap;'>   25  </td><td class='td11' id='TBL-91-6-4' style='text-align:right; white-space:nowrap;'>          0.26  </td><td class='td11' id='TBL-91-6-5' style='text-align:left; white-space:nowrap;'> 688                    </td>
+</tr><tr id='TBL-91-7-'><td class='td11' id='TBL-91-7-1' style='text-align:left; white-space:nowrap;'> sensor fault       </td><td class='td11' id='TBL-91-7-2' style='text-align:left; white-space:nowrap;'> 31 Jul   </td><td class='td11' id='TBL-91-7-3' style='text-align:right; white-space:nowrap;'>   12  </td><td class='td11' id='TBL-91-7-4' style='text-align:right; white-space:nowrap;'>          0.58  </td><td class='td11' id='TBL-91-7-5' style='text-align:left; white-space:nowrap;'> 28.7                   </td>
+</tr><tr id='TBL-91-8-'><td class='td11' id='TBL-91-8-1' style='text-align:left; white-space:nowrap;'> analyser outage  </td><td class='td11' id='TBL-91-8-2' style='text-align:left; white-space:nowrap;'> 12 Aug  </td><td class='td11' id='TBL-91-8-3' style='text-align:right; white-space:nowrap;'>    2  </td><td class='td11' id='TBL-91-8-4' style='text-align:right; white-space:nowrap;'>          0.01  </td><td class='td11' id='TBL-91-8-5' style='text-align:left; white-space:nowrap;'> 10.8                   </td>
+
+</tr></table>                                                           </div>
+                                                                     
+
+                                                                     
+   </figure>
+   </div>
+<p class='indent'>   The table repays a careful reading. The data gap, the shutdown and the
+frozen pressure put most estimates outside the domain, and the new crude and
+the thermocouple drift clearly more than usual – the domain sees what happens
+to the inputs. The residual chart responds to the thermocouple drift
+within about a day, because the bias update cannot quite keep up with
+it; most slower changes are absorbed by the bias update before they
+become alarms. Events that do not touch the soft sensor’s inputs or its
+reference – the analyser’s calibration drift and outage – are invisible to its
+monitoring, as they should be. The alarms listed against them belong to
+other causes: the one a month after the start of the analyser drift to
+the change of operating point at the end of the summer specification in
+mid-July, the one shortly after the analyser outage to the end of the
+thermocouple fault. The analyser’s problems are visible from another
+angle.
+   </p> 
+
+   <h3 class='sectionHead'><span class='titlemark'>16.6   </span> <a id='x18-19400016.6'></a>Soft sensor, analyser and laboratory</h3>
+<p class='noindent'>The chromatograph, the soft sensor and the laboratory measure the same
+quantity in three independent ways. Comparing them pairwise is a powerful
+diagnostic: when two agree and the third does not, the third is the suspect.
+fig. <a href='#x18-194001r1'>16.1</a> shows the daily difference between the chromatograph and the soft
+sensor, and between the laboratory and the soft sensor.
+   </p> 
+<figure class='figure'> 
+
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+<p class='indent'><img alt='PIC' height='360' src='figures/16_column/plot_16_column_1.png' width='360' /> <a id='x18-194001r1'></a>
+</p> 
+<figcaption class='caption'><span class='id'><span class='ec-lmbx-10'>Figure 16.1. </span></span><span class='content'><span class='ec-lmr-10'>Daily mean differences between the gas chromatograph and the soft
+sensor (blue) and between the laboratory and the soft sensor (orange), with the
+planted analyser calibration drift and the thermocouple fault shaded. During the
+analyser drift only the chromatograph disagrees; during the thermocouple fault
+both disagree with the soft sensor.</span>                                        </span></figcaption><!-- tex4ht:label?: x18-194001r1  -->
+                                                                     
+
+                                                                     
+   </figure>
+<p class='indent'>   During the analyser’s calibration drift the chromatograph disagrees with the
+soft sensor while the laboratory agrees with it: the analyser is wrong. During the
+thermocouple fault, both the chromatograph and the laboratory disagree with
+the soft sensor (until its bias update catches up): the soft sensor is wrong. This
+triangle is one of the most valuable uses of a soft sensor in a plant with online
+analysers – it turns three imperfect measurements into a self-checking system –
+and it is the reason why the charter listed the plausibility check among the
+roles.
+   </p> 
+
+   <h3 class='sectionHead'><span class='titlemark'>16.7   </span> <a id='x18-19500016.7'></a>Lessons</h3>
+     <ul class='itemize1'>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>Fix the criteria first. </span>The monthly acceptance table is a test only
+     because the criteria were written before the model.
+     </li>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>Choose  the  simplest  adequate  candidate.  </span>The  logarithm
+     mattered, extra inputs did not.
+     </li>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>Judge monitoring by events. </span>A list of what happened in the plant,
+     compared with what the monitoring flagged, shows which signals are
+     worth their alarms.
+     </li>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>Use redundancy. </span>Analyser, soft sensor and laboratory check one
+     another; none of them is the truth.</li></ul>
+<p class='noindent'><span class='ec-lmbx-10x-x-109'>The method in brief</span>
+</p> 
+<p class='indent'>   <span class='ec-lmbx-10x-x-109'>A soft sensor project in brief.</span>
+</p> 
+<p class='indent'>
+     </p> 
+<dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Charter: roles, users, acceptance criteria, data inventory.
+     </dd><dt class='enumerate-enumitem'>
+                                                                     
+
+                                                                     
+   2. </dt><dd class='enumerate-enumitem'>Data: quality report, cleaning, target transformation, alignment, gross
+     errors.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Candidates:  a  few  sensors  of  increasing  complexity,  compared  by
+     forward chaining; choose the simplest adequate one.
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Release: card, check, registry, shadow mode.
+     </dd><dt class='enumerate-enumitem'>
+   5. </dt><dd class='enumerate-enumitem'>Operation: monthly acceptance review; event review of the monitoring;
+     pairwise comparison with analysers and the laboratory.</dd></dl>
+<p class='noindent'><span class='ec-lmbx-10x-x-109'>Sample prompts for an AI assistant</span>
+   </p> 
+
+     <ul class='itemize1'>
+     <li class='itemize'><span class='ec-lmri-10x-x-109'>“Here is a one-page description of our [unit] and the role of a planned
+     soft sensor. Draft acceptance criteria and explain how each follows
+     from the role.”</span>
+     </li>
+     <li class='itemize'><span class='ec-lmri-10x-x-109'>“Our plant has a soft sensor, an online analyser and laboratory results
+     for  the  same  quantity.  Write  Python  code  that  computes  the  three
+     pairwise differences daily and flags which of the three is the likely
+     outlier.”</span></li></ul>
+<p class='noindent'>
+   </p> 
+
+   <h3 class='sectionHead'><span class='titlemark'>16.8   </span> <a id='x18-19600016.8'></a>Summary</h3>
+     <ul class='itemize1'>
+     <li class='itemize'>The column project runs through charter, data, candidates, release
+     and operation in the order of CRISP-ML(Q).
+     </li>
+     <li class='itemize'>The released log-PLS sensor meets its accuracy criteria until an input
+     fault; interval coverage needs its own review.
+                                                                     
+
+                                                                     
+     </li>
+     <li class='itemize'>The  applicability  domain  reacts  within  hours  to  input-side  events;
+     residual charts confirm errors; events outside the sensor’s inputs are
+     invisible to its monitoring.
+     </li>
+     <li class='itemize'>Comparing  the  soft  sensor  with  the  analyser  and  the  laboratory
+     identifies which of the three is wrong.</li></ul>
+<p class='noindent'>
+   </p> 
+
+   <h3 class='likesectionHead'><a id='x18-197000'></a>Review questions</h3>
+<p><a id='Q1-18-345'></a>
+</p><p class='noindent'>
+     </p> 
+<dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Why are acceptance criteria stated per month rather than for the
+     whole operation period?
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Why did the analyser’s calibration drift not trigger the soft sensor’s
+     monitoring?
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>How can a soft sensor, an analyser and the laboratory be used to decide
+     which one is wrong?
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Why is interval coverage harder to guarantee than RMSE?</dd></dl>
+<p class='noindent'>
+   </p> 
+
+   <h3 class='likesectionHead'><a id='x18-198000'></a>Exercises</h3>
+<p><a id='Q1-18-347'></a>
+</p><p class='noindent'>
+     </p> 
+<dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>Without adaptation. </span>Repeat the acceptance table without the bias
+                                                                     
+
+                                                                     
+     update. Which months fail, and why?
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>Analyser plausibility alarm. </span>Design a chart on the daily chromatograph
+     <!-- l. 153 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow> <mo class='MathClass-bin' stretchy='false'>−</mo></mrow></math>
+     soft sensor difference and tune it so that it alarms during the analyser
+     drift but not otherwise.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>Back-up mode. </span>During the analyser outages, how accurate is the
+     soft sensor? Compare with the alternative of holding the last analyser
+     value.
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>Your own unit. </span>Write a one-page charter for a soft sensor in a process
+     you know, with roles, acceptance criteria and a data inventory.</dd></dl>
+<p class='noindent'>
+   </p> 
+
+   <h3 class='likesectionHead'><a id='x18-199000'></a>Further reading</h3>
+<p><a id='Q1-18-349'></a>
+</p><p class='noindent'>[<a id='x18-199001'></a><a href='main_epubli2.xhtml#cite.0@fortuna2007'>10</a>] describe the debutaniser soft sensor that inspired this case and its industrial
+context; [<a id='x18-199002'></a><a href='main_epubli2.xhtml#cite.0@kulcsar2013'>80</a>] evaluate online analysers with statistical process control; [<a id='x18-199003'></a><a href='main_epubli2.xhtml#cite.0@studer2021'>7</a>] give the
+lifecycle model followed here.
+                                                                     
+
+                                                                     
+   </p> 
+<!-- l. 1 --><div class='crosslinks'><p class='noindent'></p></div>
+    
+</body> 
+</html>

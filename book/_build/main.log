@@ -1,0 +1,3355 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.17)  17 DEC 2026 20:20
+entering extended mode
+**main.tex
+(./main.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+(/usr/share/texlive/texmf-dist/tex/latex/base/book.cls
+Document Class: book 2023/05/17 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/bk11.clo
+File: bk11.clo 2023/05/17 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count187
+\c@chapter=\count188
+\c@section=\count189
+\c@subsection=\count190
+\c@subsubsection=\count191
+\c@paragraph=\count192
+\c@subparagraph=\count193
+\c@figure=\count194
+\c@table=\count195
+\abovecaptionskip=\skip48
+\belowcaptionskip=\skip49
+\bibindent=\dimen140
+) (./preamble.tex
+(/usr/share/texlive/texmf-dist/tex/latex/base/inputenc.sty
+Package: inputenc 2021/02/14 v1.3d Input encoding file
+\inpenc@prehook=\toks17
+\inpenc@posthook=\toks18
+)
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
+)
+   defining Unicode char U+2192 (decimal 8594)
+   defining Unicode char U+21D2 (decimal 8658)
+   defining Unicode char U+27E8 (decimal 10216)
+   defining Unicode char U+27E9 (decimal 10217)
+   defining Unicode char U+2205 (decimal 8709)
+   defining Unicode char U+2248 (decimal 8776)
+   defining Unicode char U+00B0 (decimal 176)
+   defining Unicode char U+25B6 (decimal 9654)
+   defining Unicode char U+2264 (decimal 8804)
+   defining Unicode char U+2265 (decimal 8805)
+   defining Unicode char U+2208 (decimal 8712)
+   defining Unicode char U+03C3 (decimal 963)
+   defining Unicode char U+03C6 (decimal 966)
+   defining Unicode char U+2212 (decimal 8722)
+   defining Unicode char U+00B1 (decimal 177)
+   defining Unicode char U+00B2 (decimal 178)
+   defining Unicode char U+00B3 (decimal 179)
+   defining Unicode char U+00B9 (decimal 185)
+   defining Unicode char U+00B7 (decimal 183)
+   defining Unicode char U+00D7 (decimal 215)
+   defining Unicode char U+0394 (decimal 916)
+   defining Unicode char U+03A3 (decimal 931)
+   defining Unicode char U+03B7 (decimal 951)
+   defining Unicode char U+03B8 (decimal 952)
+   defining Unicode char U+03BB (decimal 955)
+   defining Unicode char U+1D40 (decimal 7488)
+   defining Unicode char U+207B (decimal 8315)
+   defining Unicode char U+2082 (decimal 8322)
+   defining Unicode char U+20AC (decimal 8364)
+
+(/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+Package: babel 2024/01/07 v24.1 The Babel package
+\babel@savecnt=\count196
+\U@D=\dimen141
+\l@unhyphenated=\language9
+
+(/usr/share/texlive/texmf-dist/tex/generic/babel/txtbabel.def)
+\bbl@readstream=\read2
+\bbl@dirlevel=\count197
+
+(/usr/share/texlive/texmf-dist/tex/generic/babel-english/english.ldf
+Language: english 2017/06/06 v3.3r English support from the babel system
+Package babel Info: Hyphen rules for 'british' set to \l@english
+(babel)             (\language0). Reported on input line 82.
+Package babel Info: Hyphen rules for 'UKenglish' set to \l@english
+(babel)             (\language0). Reported on input line 83.
+Package babel Info: Hyphen rules for 'canadian' set to \l@english
+(babel)             (\language0). Reported on input line 102.
+Package babel Info: Hyphen rules for 'australian' set to \l@english
+(babel)             (\language0). Reported on input line 105.
+Package babel Info: Hyphen rules for 'newzealand' set to \l@english
+(babel)             (\language0). Reported on input line 108.
+))
+(/usr/share/texlive/texmf-dist/tex/generic/babel/locale/en/babel-english.tex
+Package babel Info: Importing font and identification data for english
+(babel)             from babel-en.ini. Reported on input line 11.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2023/05/13 v2.17o AMS math features
+\@mathmargin=\skip50
+
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2021/08/26 v2.01 AMS text
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks19
+\ex@=\dimen142
+))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen143
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count198
+LaTeX Info: Redefining \frac on input line 234.
+\uproot@=\count199
+\leftroot@=\count266
+LaTeX Info: Redefining \overline on input line 399.
+LaTeX Info: Redefining \colon on input line 410.
+\classnum@=\count267
+\DOTSCASE@=\count268
+LaTeX Info: Redefining \ldots on input line 496.
+LaTeX Info: Redefining \dots on input line 499.
+LaTeX Info: Redefining \cdots on input line 620.
+\Mathstrutbox@=\box51
+\strutbox@=\box52
+LaTeX Info: Redefining \big on input line 722.
+LaTeX Info: Redefining \Big on input line 723.
+LaTeX Info: Redefining \bigg on input line 724.
+LaTeX Info: Redefining \Bigg on input line 725.
+\big@size=\dimen144
+LaTeX Font Info:    Redeclaring font encoding OML on input line 743.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 744.
+\macc@depth=\count269
+LaTeX Info: Redefining \bmod on input line 905.
+LaTeX Info: Redefining \pmod on input line 910.
+LaTeX Info: Redefining \smash on input line 940.
+LaTeX Info: Redefining \relbar on input line 970.
+LaTeX Info: Redefining \Relbar on input line 971.
+\c@MaxMatrixCols=\count270
+\dotsspace@=\muskip16
+\c@parentequation=\count271
+\dspbrk@lvl=\count272
+\tag@help=\toks20
+\row@=\count273
+\column@=\count274
+\maxfields@=\count275
+\andhelp@=\toks21
+\eqnshift@=\dimen145
+\alignsep@=\dimen146
+\tagshift@=\dimen147
+\tagwidth@=\dimen148
+\totwidth@=\dimen149
+\lineht@=\dimen150
+\@envbody=\toks22
+\multlinegap=\skip51
+\multlinetaggap=\skip52
+\mathdisplay@stack=\toks23
+LaTeX Info: Redefining \[ on input line 2953.
+LaTeX Info: Redefining \] on input line 2954.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amscls/amsthm.sty
+Package: amsthm 2020/05/29 v2.20.6
+\thm@style=\toks24
+\thm@bodyfont=\toks25
+\thm@headfont=\toks26
+\thm@notefont=\toks27
+\thm@headpunct=\toks28
+\thm@preskip=\skip53
+\thm@postskip=\skip54
+\thm@headsep=\skip55
+\dth@everypar=\toks29
+)
+(/usr/share/texlive/texmf-dist/tex/latex/libertinus/libertinus.sty
+Package: libertinus 2020/05/06 v. 0.02 (Herbert Voss) Supports libertinus fonts
+ for pdflatex/lualatex/xelatex
+
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2022/02/03 v1.0f TeX engine tests
+)
+(/usr/share/texlive/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
+
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkeyval.tex
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkvutils.tex
+\XKV@toks=\toks30
+\XKV@tempa@toks=\toks31
+
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/keyval.tex))
+\XKV@depth=\count276
+File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
+))
+(/usr/share/texlive/texmf-dist/tex/latex/libertinus-type1/libertinus-type1.sty
+Package: libertinus-type1 2023/06/23 (Bob Tennent) Supports libertinus fonts fo
+r latex/pdflatex.
+
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifxetex.sty
+Package: ifxetex 2019/10/25 v0.7 ifxetex legacy package. Use iftex instead.
+)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifluatex.sty
+Package: ifluatex 2019/10/25 v1.5 ifluatex legacy package. Use iftex instead.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/base/textcomp.sty
+Package: textcomp 2020/02/02 v2.0n Standard LaTeX package
+)
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
+)
+(/usr/share/texlive/texmf-dist/tex/latex/fontaxes/fontaxes.sty
+Package: fontaxes 2020/07/21 v1.0e Font selection axes
+LaTeX Info: Redefining \upshape on input line 29.
+LaTeX Info: Redefining \itshape on input line 31.
+LaTeX Info: Redefining \slshape on input line 33.
+LaTeX Info: Redefining \swshape on input line 35.
+LaTeX Info: Redefining \scshape on input line 37.
+LaTeX Info: Redefining \sscshape on input line 39.
+LaTeX Info: Redefining \ulcshape on input line 41.
+LaTeX Info: Redefining \textsw on input line 47.
+LaTeX Info: Redefining \textssc on input line 48.
+LaTeX Info: Redefining \textulc on input line 49.
+)))
+(/usr/share/texlive/texmf-dist/tex/latex/libertinust1math/libertinust1math.sty
+Package: libertinust1math 2024/01/14 v2.0.4---latex support for LibertinusT1Mat
+h (msharpe)
+
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2020/10/05 v2.5k e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count277
+)
+amsthm NOT loaded
+Now handling font encoding LS1 ...
+... no UTF-8 mapping file for font encoding LS1
+Now handling font encoding LS2 ...
+... no UTF-8 mapping file for font encoding LS2
+LaTeX Font Info:    Redeclaring symbol font `letters' on input line 102.
+LaTeX Font Info:    Encoding `OML' has changed to `LS1' for symbol font
+(Font)              `letters' in the math version `normal' on input line 102.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `normal'
+(Font)                  OML/cmm/m/it --> LS1/libertinust1math/m/it on input lin
+e 102.
+LaTeX Font Info:    Encoding `OML' has changed to `LS1' for symbol font
+(Font)              `letters' in the math version `bold' on input line 102.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `bold'
+(Font)                  OML/cmm/b/it --> LS1/libertinust1math/m/it on input lin
+e 102.
+LaTeX Font Info:    Redeclaring symbol font `operators' on input line 103.
+LaTeX Font Info:    Encoding `OT1' has changed to `LS1' for symbol font
+(Font)              `operators' in the math version `normal' on input line 103.
+
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmr/m/n --> LS1/libertinust1math/m/n on input line 
+103.
+LaTeX Font Info:    Encoding `OT1' has changed to `LS1' for symbol font
+(Font)              `operators' in the math version `bold' on input line 103.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmr/bx/n --> LS1/libertinust1math/m/n on input line
+ 103.
+\symsymbolsbb=\mathgroup4
+LaTeX Font Info:    Redeclaring symbol font `symbols' on input line 105.
+LaTeX Font Info:    Encoding `OMS' has changed to `LS2' for symbol font
+(Font)              `symbols' in the math version `normal' on input line 105.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
+(Font)                  OMS/cmsy/m/n --> LS2/libertinust1mathsym/m/n on input l
+ine 105.
+LaTeX Font Info:    Encoding `OMS' has changed to `LS2' for symbol font
+(Font)              `symbols' in the math version `bold' on input line 105.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
+(Font)                  OMS/cmsy/b/n --> LS2/libertinust1mathsym/m/n on input l
+ine 105.
+LaTeX Font Info:    Redeclaring symbol font `largesymbols' on input line 106.
+LaTeX Font Info:    Encoding `OMX' has changed to `LS2' for symbol font
+(Font)              `largesymbols' in the math version `normal' on input line 1
+06.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
+(Font)                  OMX/cmex/m/n --> LS2/libertinust1mathex/m/n on input li
+ne 106.
+LaTeX Font Info:    Encoding `OMX' has changed to `LS2' for symbol font
+(Font)              `largesymbols' in the math version `bold' on input line 106
+.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
+(Font)                  OMX/cmex/m/n --> LS2/libertinust1mathex/m/n on input li
+ne 106.
+LaTeX Font Info:    Redeclaring math alphabet \mathsf on input line 107.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/cmss/m/n --> LS1/libertinust1mathsf/m/n on input li
+ne 107.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/cmss/bx/n --> LS1/libertinust1mathsf/m/n on input l
+ine 107.
+LaTeX Font Info:    Redeclaring math alphabet \mathsfbf on input line 116.
+LaTeX Font Info:    Overwriting math alphabet `\mathsfbf' in version `normal'
+(Font)                  LS1/libertinust1mathsf/b/n --> LS1/libertinust1mathsf/b
+/n on input line 116.
+LaTeX Font Info:    Overwriting math alphabet `\mathsfbf' in version `bold'
+(Font)                  LS1/libertinust1mathsf/b/n --> LS1/libertinust1mathsf/b
+/n on input line 116.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `bold'
+(Font)                  LS1/libertinust1math/m/it --> LS1/libertinust1math/b/it
+ on input line 118.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  LS1/libertinust1math/m/n --> LS1/libertinust1math/b/n o
+n input line 119.
+\symbold-operators=\mathgroup5
+\symbold-letters=\mathgroup6
+LaTeX Font Info:    Redeclaring math alphabet \mathit on input line 122.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 124.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  LS1/libertinust1mathsf/m/n --> LS1/libertinust1mathsf/b
+/n on input line 152.
+LaTeX Font Info:    Redeclaring math alphabet \mathcal on input line 164.
+LaTeX Font Info:    Overwriting math alphabet `\mathcal' in version `bold'
+(Font)                  U/stixcal/m/n --> U/stixcal/b/n on input line 165.
+\tx@tA=\toks32
+\tx@tB=\toks33
+\tx@su=\read3
+\tx@sbptoks=\toks34
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 579.
+LaTeX Font Info:    Redeclaring math accent \grave on input line 876.
+LaTeX Font Info:    Redeclaring math accent \acute on input line 877.
+LaTeX Font Info:    Redeclaring math accent \hat on input line 878.
+LaTeX Font Info:    Redeclaring math accent \tilde on input line 879.
+LaTeX Font Info:    Redeclaring math accent \bar on input line 880.
+LaTeX Font Info:    Redeclaring math accent \breve on input line 881.
+LaTeX Font Info:    Redeclaring math accent \dot on input line 882.
+LaTeX Font Info:    Redeclaring math accent \ddot on input line 883.
+LaTeX Font Info:    Redeclaring math accent \mathring on input line 885.
+LaTeX Font Info:    Redeclaring math accent \check on input line 886.
+LaTeX Font Info:    Redeclaring math accent \vec on input line 894.
+LaTeX Info: Redefining \vdots on input line 1304.
+LaTeX Info: Redefining \cdots on input line 1309.
+LaTeX Info: Redefining \not on input line 1551.
+) (/usr/share/texlive/texmf-dist/tex/latex/tools/bm.sty
+Package: bm 2023/07/08 v1.2f Bold Symbol Support (DPC/FMi)
+\symboldoperators=\mathgroup7
+\symboldletters=\mathgroup8
+Package bm Info: No bold for \LS2/libertinust1mathsym/m/n, using \pmb.
+Package bm Info: No bold for \LS2/libertinust1mathex/m/n, using \pmb.
+Package bm Info: No bold for \LS1/libertinust1mathbb/m/n, using \pmb.
+Package bm Info: No bold for \LS1/libertinust1math/b/n, using \pmb.
+Package bm Info: No bold for \LS1/libertinust1math/b/it, using \pmb.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mathtools.sty
+Package: mathtools 2022/06/29 v1.29 mathematical typesetting tools
+
+(/usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty
+Package: calc 2023/07/08 v4.3 Infix arithmetic (KKT,FJ)
+\calc@Acount=\count278
+\calc@Bcount=\count279
+\calc@Adimen=\dimen151
+\calc@Bdimen=\dimen152
+\calc@Askip=\skip56
+\calc@Bskip=\skip57
+LaTeX Info: Redefining \setlength on input line 80.
+LaTeX Info: Redefining \addtolength on input line 81.
+\calc@Ccount=\count280
+\calc@Cskip=\skip58
+)
+(/usr/share/texlive/texmf-dist/tex/latex/mathtools/mhsetup.sty
+Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
+)
+\g_MT_multlinerow_int=\count281
+\l_MT_multwidth_dim=\dimen153
+\origjot=\skip59
+\l_MT_shortvdotswithinadjustabove_dim=\dimen154
+\l_MT_shortvdotswithinadjustbelow_dim=\dimen155
+\l_MT_above_intertext_sep=\dimen156
+\l_MT_below_intertext_sep=\dimen157
+\l_MT_above_shortintertext_sep=\dimen158
+\l_MT_below_shortintertext_sep=\dimen159
+\xmathstrut@box=\box53
+\xmathstrut@dim=\dimen160
+)
+(/usr/share/texlive/texmf-dist/tex/latex/raleway/raleway.sty
+Package: raleway 2016/12/03 v1.4 Matt McInerneyâ€™s Raleway family
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
+
+(/usr/share/texlive/texmf-dist/tex/latex/ly1/ly1enc.def
+File: ly1enc.def 2022/06/11 v0.8 TeX 'n ANSI encoding (DPC/KB)
+Now handling font encoding LY1 ...
+... processing UTF-8 mapping file for font encoding LY1
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/ly1enc.dfu
+File: ly1enc.dfu 2022/06/07 v1.3c UTF-8 support
+   defining Unicode char U+00A0 (decimal 160)
+   defining Unicode char U+00A1 (decimal 161)
+   defining Unicode char U+00A2 (decimal 162)
+   defining Unicode char U+00A3 (decimal 163)
+   defining Unicode char U+00A4 (decimal 164)
+   defining Unicode char U+00A5 (decimal 165)
+   defining Unicode char U+00A6 (decimal 166)
+   defining Unicode char U+00A7 (decimal 167)
+   defining Unicode char U+00AA (decimal 170)
+   defining Unicode char U+00AB (decimal 171)
+   defining Unicode char U+00AD (decimal 173)
+   defining Unicode char U+00AE (decimal 174)
+   defining Unicode char U+00B0 (decimal 176)
+   defining Unicode char U+00B5 (decimal 181)
+   defining Unicode char U+00B6 (decimal 182)
+   defining Unicode char U+00B7 (decimal 183)
+   defining Unicode char U+00BA (decimal 186)
+   defining Unicode char U+00BB (decimal 187)
+   defining Unicode char U+00BC (decimal 188)
+   defining Unicode char U+00BD (decimal 189)
+   defining Unicode char U+00BE (decimal 190)
+   defining Unicode char U+00BF (decimal 191)
+   defining Unicode char U+00C0 (decimal 192)
+   defining Unicode char U+00C1 (decimal 193)
+   defining Unicode char U+00C2 (decimal 194)
+   defining Unicode char U+00C3 (decimal 195)
+   defining Unicode char U+00C4 (decimal 196)
+   defining Unicode char U+00C5 (decimal 197)
+   defining Unicode char U+00C6 (decimal 198)
+   defining Unicode char U+00C7 (decimal 199)
+   defining Unicode char U+00C8 (decimal 200)
+   defining Unicode char U+00C9 (decimal 201)
+   defining Unicode char U+00CA (decimal 202)
+   defining Unicode char U+00CB (decimal 203)
+   defining Unicode char U+00CC (decimal 204)
+   defining Unicode char U+00CD (decimal 205)
+   defining Unicode char U+00CE (decimal 206)
+   defining Unicode char U+00CF (decimal 207)
+   defining Unicode char U+00D0 (decimal 208)
+   defining Unicode char U+00D1 (decimal 209)
+   defining Unicode char U+00D2 (decimal 210)
+   defining Unicode char U+00D3 (decimal 211)
+   defining Unicode char U+00D4 (decimal 212)
+   defining Unicode char U+00D5 (decimal 213)
+   defining Unicode char U+00D6 (decimal 214)
+   defining Unicode char U+00D8 (decimal 216)
+   defining Unicode char U+00D9 (decimal 217)
+   defining Unicode char U+00DA (decimal 218)
+   defining Unicode char U+00DB (decimal 219)
+   defining Unicode char U+00DC (decimal 220)
+   defining Unicode char U+00DD (decimal 221)
+   defining Unicode char U+00DE (decimal 222)
+   defining Unicode char U+00DF (decimal 223)
+   defining Unicode char U+00E0 (decimal 224)
+   defining Unicode char U+00E1 (decimal 225)
+   defining Unicode char U+00E2 (decimal 226)
+   defining Unicode char U+00E3 (decimal 227)
+   defining Unicode char U+00E4 (decimal 228)
+   defining Unicode char U+00E5 (decimal 229)
+   defining Unicode char U+00E6 (decimal 230)
+   defining Unicode char U+00E7 (decimal 231)
+   defining Unicode char U+00E8 (decimal 232)
+   defining Unicode char U+00E9 (decimal 233)
+   defining Unicode char U+00EA (decimal 234)
+   defining Unicode char U+00EB (decimal 235)
+   defining Unicode char U+00EC (decimal 236)
+   defining Unicode char U+00ED (decimal 237)
+   defining Unicode char U+00EE (decimal 238)
+   defining Unicode char U+00EF (decimal 239)
+   defining Unicode char U+00F0 (decimal 240)
+   defining Unicode char U+00F1 (decimal 241)
+   defining Unicode char U+00F2 (decimal 242)
+   defining Unicode char U+00F3 (decimal 243)
+   defining Unicode char U+00F4 (decimal 244)
+   defining Unicode char U+00F5 (decimal 245)
+   defining Unicode char U+00F6 (decimal 246)
+   defining Unicode char U+00F8 (decimal 248)
+   defining Unicode char U+00F9 (decimal 249)
+   defining Unicode char U+00FA (decimal 250)
+   defining Unicode char U+00FB (decimal 251)
+   defining Unicode char U+00FC (decimal 252)
+   defining Unicode char U+00FD (decimal 253)
+   defining Unicode char U+00FE (decimal 254)
+   defining Unicode char U+00FF (decimal 255)
+   defining Unicode char U+0131 (decimal 305)
+   defining Unicode char U+0141 (decimal 321)
+   defining Unicode char U+0142 (decimal 322)
+   defining Unicode char U+0152 (decimal 338)
+   defining Unicode char U+0153 (decimal 339)
+   defining Unicode char U+0160 (decimal 352)
+   defining Unicode char U+0161 (decimal 353)
+   defining Unicode char U+0174 (decimal 372)
+   defining Unicode char U+0175 (decimal 373)
+   defining Unicode char U+0176 (decimal 374)
+   defining Unicode char U+0177 (decimal 375)
+   defining Unicode char U+0178 (decimal 376)
+   defining Unicode char U+017D (decimal 381)
+   defining Unicode char U+017E (decimal 382)
+   defining Unicode char U+0192 (decimal 402)
+   defining Unicode char U+0218 (decimal 536)
+   defining Unicode char U+0219 (decimal 537)
+   defining Unicode char U+021A (decimal 538)
+   defining Unicode char U+021B (decimal 539)
+   defining Unicode char U+0237 (decimal 567)
+   defining Unicode char U+02C6 (decimal 710)
+   defining Unicode char U+02DC (decimal 732)
+   defining Unicode char U+2013 (decimal 8211)
+   defining Unicode char U+2014 (decimal 8212)
+   defining Unicode char U+201C (decimal 8220)
+   defining Unicode char U+201D (decimal 8221)
+   defining Unicode char U+2020 (decimal 8224)
+   defining Unicode char U+2021 (decimal 8225)
+   defining Unicode char U+2022 (decimal 8226)
+   defining Unicode char U+2026 (decimal 8230)
+   defining Unicode char U+2030 (decimal 8240)
+   defining Unicode char U+2039 (decimal 8249)
+   defining Unicode char U+203A (decimal 8250)
+   defining Unicode char U+2122 (decimal 8482)
+   defining Unicode char U+FB00 (decimal 64256)
+   defining Unicode char U+FB01 (decimal 64257)
+   defining Unicode char U+FB02 (decimal 64258)
+   defining Unicode char U+FB03 (decimal 64259)
+   defining Unicode char U+FB04 (decimal 64260)
+   defining Unicode char U+FB05 (decimal 64261)
+   defining Unicode char U+FB06 (decimal 64262)
+))
+LaTeX Font Info:    Trying to load font information for T1+LibertinusSerif-TLF 
+on input line 112.
+
+(/usr/share/texlive/texmf-dist/tex/latex/libertinus-type1/T1LibertinusSerif-TLF
+.fd
+File: T1LibertinusSerif-TLF.fd 2022/11/07 (autoinst) Font definitions for T1/Li
+bertinusSerif-TLF.
+)
+LaTeX Font Info:    Font shape `T1/LibertinusSerif-TLF/m/n' will be
+(Font)              scaled to size 10.95pt on input line 112.
+)) (/usr/share/texlive/texmf-dist/tex/latex/plex/plex-mono.sty
+Package: plex-mono 2023/09/30 (Bob Tennent) Style file for IBMPlexMono fonts
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
+))
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.sty
+Package: microtype 2023/03/13 v3.1a Micro-typographical refinements (RS)
+\MT@toks=\toks35
+\MT@tempbox=\box54
+\MT@count=\count282
+LaTeX Info: Redefining \noprotrusionifhmode on input line 1059.
+LaTeX Info: Redefining \leftprotrusion on input line 1060.
+\MT@prot@toks=\toks36
+LaTeX Info: Redefining \rightprotrusion on input line 1078.
+LaTeX Info: Redefining \textls on input line 1368.
+\MT@outer@kern=\dimen161
+LaTeX Info: Redefining \textmicrotypecontext on input line 1988.
+\MT@listname@count=\count283
+
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype-pdftex.def
+File: microtype-pdftex.def 2023/03/13 v3.1a Definitions specific to pdftex (RS)
+
+LaTeX Info: Redefining \lsstyle on input line 902.
+LaTeX Info: Redefining \lslig on input line 902.
+\MT@outer@space=\skip60
+)
+Package microtype Info: Loading configuration file microtype.cfg.
+
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/microtype.cfg
+File: microtype.cfg 2023/03/13 v3.1a microtype main configuration file (RS)
+))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
+)
+(/etc/texmf/tex/latex/sandbox/graphics.cfg
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+))
+Package graphics Info: Driver file: pdftex.def on input line 107.
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2022/09/22 v1.2b Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen162
+\Gin@req@width=\dimen163
+)
+(/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2023/11/15 v3.01 LaTeX color extensions (UK)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1350.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1354.
+Package xcolor Info: Model `RGB' extended on input line 1366.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1368.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1371.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1372.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1373.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen164
+\lightrulewidth=\dimen165
+\cmidrulewidth=\dimen166
+\belowrulesep=\dimen167
+\belowbottomsep=\dimen168
+\aboverulesep=\dimen169
+\abovetopsep=\dimen170
+\cmidrulesep=\dimen171
+\cmidrulekern=\dimen172
+\defaultaddspace=\dimen173
+\@cmidla=\count284
+\@cmidlb=\count285
+\@aboverulesep=\dimen174
+\@belowrulesep=\dimen175
+\@thisruleclass=\count286
+\@lastruleclass=\count287
+\@thisrulewidth=\dimen176
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty
+Package: tabularx 2023/07/08 v2.11c `tabularx' package (DPC)
+
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty
+Package: array 2023/10/16 v2.5g Tabular extension package (FMi)
+\col@sep=\dimen177
+\ar@mcellbox=\box55
+\extrarowheight=\dimen178
+\NC@list=\toks37
+\extratabsurround=\skip61
+\backup@length=\skip62
+\ar@cellbox=\box56
+)
+\TX@col@width=\dimen179
+\TX@old@table=\dimen180
+\TX@old@col=\dimen181
+\TX@target=\dimen182
+\TX@delta=\dimen183
+\TX@cols=\count288
+\TX@ftn=\toks38
+)
+(/usr/share/texlive/texmf-dist/tex/latex/multirow/multirow.sty
+Package: multirow 2021/03/15 v2.8 Span multiple rows of a table
+\multirow@colwidth=\skip63
+\multirow@cntb=\count289
+\multirow@dima=\skip64
+\bigstrutjot=\dimen184
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty
+Package: longtable 2023-11-01 v4.19 Multi-page Table package (DPC)
+\LTleft=\skip65
+\LTright=\skip66
+\LTpre=\skip67
+\LTpost=\skip68
+\LTchunksize=\count290
+\LTcapwidth=\dimen185
+\LT@head=\box57
+\LT@firsthead=\box58
+\LT@foot=\box59
+\LT@lastfoot=\box60
+\LT@gbox=\box61
+\LT@cols=\count291
+\LT@rows=\count292
+\c@LT@tables=\count293
+\c@LT@chunks=\count294
+\LT@p@ftn=\toks39
+)
+(/usr/share/texlive/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count295
+\float@exts=\toks40
+\float@box=\box62
+\@float@everytoks=\toks41
+\@floatcapt=\box63
+)
+(/usr/share/texlive/texmf-dist/tex/latex/enumitem/enumitem.sty
+Package: enumitem 2019/06/20 v3.9 Customized lists
+\enitkv@toks@=\toks42
+\labelindent=\skip69
+\enit@outerparindent=\dimen186
+\enit@toks=\toks43
+\enit@inbox=\box64
+\enit@count@id=\count296
+\enitdp@description=\count297
+)
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen187
+\captionmargin=\dimen188
+\caption@leftmargin=\dimen189
+\caption@rightmargin=\dimen190
+\caption@width=\dimen191
+\caption@indent=\dimen192
+\caption@parindent=\dimen193
+\caption@hangindent=\dimen194
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count298
+\c@continuedfloat=\count299
+Package caption Info: float package is loaded.
+Package caption Info: longtable package is loaded.
+
+(/usr/share/texlive/texmf-dist/tex/latex/caption/ltcaption.sty
+Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
+))
+(/usr/share/texlive/texmf-dist/tex/latex/caption/subcaption.sty
+Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
+Package caption Info: New subtype `subfigure' on input line 238.
+\c@subfigure=\count300
+Package caption Info: New subtype `subtable' on input line 238.
+\c@subtable=\count301
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex
+\pgfutil@everybye=\toks44
+\pgfutil@tempdima=\dimen195
+\pgfutil@tempdimb=\dimen196
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
+\pgfutil@abb=\box65
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/pgf.revision.tex)
+Package: pgfrcs 2023-01-15 v3.1.10 (3.1.10)
+))
+Package: pgf 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+Package: pgfsys 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks45
+\pgfkeys@temptoks=\toks46
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered
+.code.tex
+\pgfkeys@tmptoks=\toks47
+))
+\pgf@x=\dimen197
+\pgf@y=\dimen198
+\pgf@xa=\dimen199
+\pgf@ya=\dimen256
+\pgf@xb=\dimen257
+\pgf@yb=\dimen258
+\pgf@xc=\dimen259
+\pgf@yc=\dimen260
+\pgf@xd=\dimen261
+\pgf@yd=\dimen262
+\w@pgf@writea=\write3
+\r@pgf@reada=\read4
+\c@pgf@counta=\count302
+\c@pgf@countb=\count303
+\c@pgf@countc=\count304
+\c@pgf@countd=\count305
+\t@pgf@toka=\toks48
+\t@pgf@tokb=\toks49
+\t@pgf@tokc=\toks50
+\pgf@sys@id@count=\count306
+ (/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
+File: pgf.cfg 2023-01-15 v3.1.10 (3.1.10)
+)
+Driver file for pgf: pgfsys-pdftex.def
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-pdftex.def
+File: pgfsys-pdftex.def 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.de
+f
+File: pgfsys-common-pdf.def 2023-01-15 v3.1.10 (3.1.10)
+)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.
+tex
+File: pgfsyssoftpath.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfsyssoftpath@smallbuffer@items=\count307
+\pgfsyssoftpath@bigbuffer@items=\count308
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.
+tex
+File: pgfsysprotocol.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+Package: pgfcore 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
+\pgfmath@dimen=\dimen263
+\pgfmath@count=\count309
+\pgfmath@box=\box66
+\pgfmath@toks=\toks51
+\pgfmath@stack@operand=\toks52
+\pgfmath@stack@operation=\toks53
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonomet
+ric.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.cod
+e.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerari
+thmetics.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count310
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.te
+x
+File: pgfcorepoints.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@picminx=\dimen264
+\pgf@picmaxx=\dimen265
+\pgf@picminy=\dimen266
+\pgf@picmaxy=\dimen267
+\pgf@pathminx=\dimen268
+\pgf@pathmaxx=\dimen269
+\pgf@pathminy=\dimen270
+\pgf@pathmaxy=\dimen271
+\pgf@xx=\dimen272
+\pgf@xy=\dimen273
+\pgf@yx=\dimen274
+\pgf@yy=\dimen275
+\pgf@zx=\dimen276
+\pgf@zy=\dimen277
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.
+code.tex
+File: pgfcorepathconstruct.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@path@lastx=\dimen278
+\pgf@path@lasty=\dimen279
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code
+.tex
+File: pgfcorepathusage.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@shorten@end@additional=\dimen280
+\pgf@shorten@start@additional=\dimen281
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.te
+x
+File: pgfcorescopes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfpic=\box67
+\pgf@hbox=\box68
+\pgf@layerbox@main=\box69
+\pgf@picture@serial@count=\count311
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.c
+ode.tex
+File: pgfcoregraphicstate.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgflinewidth=\dimen282
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformation
+s.code.tex
+File: pgfcoretransformations.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@pt@x=\dimen283
+\pgf@pt@y=\dimen284
+\pgf@pt@temp=\dimen285
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+File: pgfcorequick.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.t
+ex
+File: pgfcoreobjects.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing
+.code.tex
+File: pgfcorepathprocessing.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.te
+x
+File: pgfcorearrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfarrowsep=\dimen286
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+File: pgfcoreshade.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@max=\dimen287
+\pgf@sys@shading@range@num=\count312
+\pgf@shadingcount=\count313
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+File: pgfcoreimage.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.
+tex
+File: pgfcoreexternal.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfexternal@startupbox=\box70
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.te
+x
+File: pgfcorelayers.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.c
+ode.tex
+File: pgfcoretransparency.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.
+tex
+File: pgfcorepatterns.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex
+File: pgfcorerdf.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+File: pgfmoduleshapes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfnodeparttextbox=\box71
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65
+.sty
+Package: pgfcomp-version-0-65 2023-01-15 v3.1.10 (3.1.10)
+\pgf@nodesepstart=\dimen288
+\pgf@nodesepend=\dimen289
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18
+.sty
+Package: pgfcomp-version-1-18 2023-01-15 v3.1.10 (3.1.10)
+)) (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex
+Package: pgffor 2023-01-15 v3.1.10 (3.1.10)
+\pgffor@iter=\dimen290
+\pgffor@skip=\dimen291
+\pgffor@stack=\toks54
+\pgffor@toks=\toks55
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+Package: tikz 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers
+.code.tex
+File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@plot@mark@count=\count314
+\pgfplotmarksize=\dimen292
+)
+\tikz@lastx=\dimen293
+\tikz@lasty=\dimen294
+\tikz@lastxsaved=\dimen295
+\tikz@lastysaved=\dimen296
+\tikz@lastmovetox=\dimen297
+\tikz@lastmovetoy=\dimen298
+\tikzleveldistance=\dimen299
+\tikzsiblingdistance=\dimen300
+\tikz@figbox=\box72
+\tikz@figbox@bg=\box73
+\tikz@tempbox=\box74
+\tikz@tempbox@bg=\box75
+\tikztreelevel=\count315
+\tikznumberofchildren=\count316
+\tikznumberofcurrentchild=\count317
+\tikz@fig@count=\count318
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfmatrixcurrentrow=\count319
+\pgfmatrixcurrentcolumn=\count320
+\pgf@matrix@numberofcolumns=\count321
+)
+\tikz@expandcount=\count322
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)))
+(/usr/share/texlive/texmf-dist/tex/latex/adjustbox/adjustbox.sty
+Package: adjustbox 2022/10/17 v1.3a Adjusting TeX boxes (trim, clip, ...)
+
+(/usr/share/texlive/texmf-dist/tex/latex/adjustbox/adjcalc.sty
+Package: adjcalc 2012/05/16 v1.1 Provides advanced setlength with multiple back
+-ends (calc, etex, pgfmath)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/adjustbox/trimclip.sty
+Package: trimclip 2020/08/19 v1.2 Trim and clip general TeX material
+
+(/usr/share/texlive/texmf-dist/tex/latex/collectbox/collectbox.sty
+Package: collectbox 2022/10/17 v0.4c Collect macro arguments as boxes
+\collectedbox=\box76
+)
+\tc@llx=\dimen301
+\tc@lly=\dimen302
+\tc@urx=\dimen303
+\tc@ury=\dimen304
+Package trimclip Info: Using driver 'tc-pdftex.def'.
+
+(/usr/share/texlive/texmf-dist/tex/latex/adjustbox/tc-pdftex.def
+File: tc-pdftex.def 2019/01/04 v2.2 Clipping driver for pdftex
+))
+\adjbox@Width=\dimen305
+\adjbox@Height=\dimen306
+\adjbox@Depth=\dimen307
+\adjbox@Totalheight=\dimen308
+\adjbox@pwidth=\dimen309
+\adjbox@pheight=\dimen310
+\adjbox@pdepth=\dimen311
+\adjbox@ptotalheight=\dimen312
+
+(/usr/share/texlive/texmf-dist/tex/latex/ifoddpage/ifoddpage.sty
+Package: ifoddpage 2022/10/18 v1.2 Conditionals for odd/even page detection
+\c@checkoddpage=\count323
+)
+(/usr/share/texlive/texmf-dist/tex/latex/varwidth/varwidth.sty
+Package: varwidth 2009/03/30 ver 0.92;  Variable-width minipages
+\@vwid@box=\box77
+\sift@deathcycles=\count324
+\@vwid@loff=\dimen313
+\@vwid@roff=\dimen314
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.
+code.tex
+File: pgflibraryarrows.meta.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfarrowinset=\dimen315
+\pgfarrowlength=\dimen316
+\pgfarrowwidth=\dimen317
+\pgfarrowlinewidth=\dimen318
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarypositioning.code.tex
+File: tikzlibrarypositioning.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryshapes.geometric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshape
+s.geometric.code.tex
+File: pgflibraryshapes.geometric.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarycalc.code.tex
+File: tikzlibrarycalc.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryfit.code.tex
+File: tikzlibraryfit.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarybackgrounds.code.tex
+File: tikzlibrarybackgrounds.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@layerbox@background=\box78
+\pgf@layerboxsaved@background=\box79
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarydecorations.pathreplacing.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarydecorations.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduledecorations.cod
+e.tex
+\pgfdecoratedcompleteddistance=\dimen319
+\pgfdecoratedremainingdistance=\dimen320
+\pgfdecoratedinputsegmentcompleteddistance=\dimen321
+\pgfdecoratedinputsegmentremainingdistance=\dimen322
+\pgf@decorate@distancetomove=\dimen323
+\pgf@decorate@repeatstate=\count325
+\pgfdecorationsegmentamplitude=\dimen324
+\pgfdecorationsegmentlength=\dimen325
+)
+\tikz@lib@dec@box=\box80
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrary
+decorations.pathreplacing.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarymatrix.code.tex
+File: tikzlibrarymatrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryfadings.code.tex
+File: tikzlibraryfadings.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryfadings.code
+.tex
+File: pgflibraryfadings.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarybending.code.tex
+File: tikzlibrarybending.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulebending.code.te
+x
+File: pgfmodulebending.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulenonlineartransf
+ormations.code.tex
+File: pgfmodulenonlineartransformations.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgftransformnonlinearflatness=\dimen326
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibrarycurvilinear.
+code.tex
+File: pgflibrarycurvilinear.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@curvilinear@time@a=\dimen327
+\pgf@curvilinear@length@a=\dimen328
+\pgf@curvilinear@length@b=\dimen329
+\pgf@curvilinear@length@c=\dimen330
+\pgf@curvilinear@length@d=\dimen331
+)
+\pgf@arrows@the@rigidity=\dimen332
+)) (/usr/share/texlive/texmf-dist/tex/latex/pgfplots/pgfplots.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.revision.tex)
+Package: pgfplots 2021/05/15 v1.18.1 Data Visualization (1.18.1)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotscore.code.tex
+\t@pgfplots@toka=\toks56
+\t@pgfplots@tokb=\toks57
+\t@pgfplots@tokc=\toks58
+\pgfplots@tmpa=\dimen333
+\c@pgfplots@coordindex=\count326
+\c@pgfplots@scanlineindex=\count327
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/sys/pgfplotssysgeneric.code
+.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/pgfplotslibrary.code.t
+ex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/oldpgfcompatib/pgfplotsoldp
+gfsupp_loader.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryfpu.code.tex
+)
+Package pgfplots: loading complementary utilities for your pgf version...
+\t@pgf@toka=\toks59
+\t@pgf@tokb=\toks60
+\t@pgf@tokc=\toks61
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/oldpgfcompatib/pgfplotsoldp
+gfsupp_pgfutil-common-lists.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsutil.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotslists
+tructure.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotslists
+tructureext.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsarray
+.code.tex
+\c@pgfplotsarray@tmp=\count328
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsmatri
+x.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/numtable/pgfplotstableshare
+d.code.tex
+\c@pgfplotstable@counta=\count329
+\t@pgfplotstable@a=\toks62
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsdeque
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.code.te
+x
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.data.co
+de.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsutil.verb.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/pgflibrarypgfplots.sur
+fshading.code.tex
+\c@pgfplotslibrarysurf@no=\count330
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/sys/pgflibrarypgfplots.surf
+shading.pgfsys-pdftex.def)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotscolormap.code.
+tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotscolor.code.tex
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsstackedplots.code.t
+ex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsplothandlers.code.t
+ex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsmeshplothandler.cod
+e.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsmeshplotimage.code.
+tex)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.scaling.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotscoordprocessing.cod
+e.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.errorbars.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.markers.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsticks.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.paths.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarydecorations.pathmorphing.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrary
+decorations.pathmorphing.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/tikzlibrarypgfplots.co
+ntourlua.code.tex)
+\pgfplots@numplots=\count331
+\pgfplots@xmin@reg=\dimen334
+\pgfplots@xmax@reg=\dimen335
+\pgfplots@ymin@reg=\dimen336
+\pgfplots@ymax@reg=\dimen337
+\pgfplots@zmin@reg=\dimen338
+\pgfplots@zmax@reg=\dimen339
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryplotmarks.code.tex
+File: tikzlibraryplotmarks.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplotmarks.co
+de.tex
+File: pgflibraryplotmarks.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))) (/usr/share/texlive/texmf-dist/tex/latex/algorithm2e/algorithm2e.sty
+Package: algorithm2e 2017/07/18 v5.2 algorithms environments
+\c@AlgoLine=\count332
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty
+Package: ifthen 2022/04/13 v1.1d Standard LaTeX ifthen package (DPC)
+)
+\algocf@hangindent=\skip70
+
+(/usr/share/texlive/texmf-dist/tex/latex/tools/xspace.sty
+Package: xspace 2014/10/28 v1.13 Space after command names (DPC,MH)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/relsize/relsize.sty
+Package: relsize 2013/03/29 ver 4.1
+)
+\skiptotal=\skip71
+\skiplinenumber=\skip72
+\skiprule=\skip73
+\skiphlne=\skip74
+\skiptext=\skip75
+\skiplength=\skip76
+\algomargin=\skip77
+\skipalgocfslide=\skip78
+\algowidth=\dimen340
+\inoutsize=\dimen341
+\inoutindent=\dimen342
+\interspacetitleruled=\dimen343
+\interspacealgoruled=\dimen344
+\interspacetitleboxruled=\dimen345
+\algocf@ruledwidth=\skip79
+\algocf@inoutbox=\box81
+\algocf@inputbox=\box82
+\AlCapSkip=\skip80
+\AlCapHSkip=\skip81
+\algoskipindent=\skip82
+\algocf@nlbox=\box83
+\algocf@hangingbox=\box84
+\algocf@untilbox=\box85
+\algocf@skipuntil=\skip83
+\algocf@capbox=\box86
+\algocf@lcaptionbox=\skip84
+\algoheightruledefault=\skip85
+\algoheightrule=\skip86
+\algotitleheightruledefault=\skip87
+\algotitleheightrule=\skip88
+\c@algocfline=\count333
+\c@algocfproc=\count334
+\c@algocf=\count335
+\algocf@algoframe=\box87
+\algocf@algobox=\box88
+)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.sty
+\lst@mode=\count336
+\lst@gtempboxa=\box89
+\lst@token=\toks63
+\lst@length=\count337
+\lst@currlwidth=\dimen346
+\lst@column=\count338
+\lst@pos=\count339
+\lst@lostspace=\dimen347
+\lst@width=\dimen348
+\lst@newlines=\count340
+\lst@lineno=\count341
+\lst@maxwidth=\dimen349
+
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty
+File: lstmisc.sty 2023/02/27 1.9 (Carsten Heinz)
+\c@lstnumber=\count342
+\lst@skipnumbers=\count343
+\lst@framebox=\box90
+)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.cfg
+File: listings.cfg 2023/02/27 1.9 listings configuration
+))
+Package: listings 2023/02/27 1.9 (Carsten Heinz)
+
+(/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcolorbox.sty
+Package: tcolorbox 2024/01/10 version 6.2.0 text color boxes
+
+(/usr/share/texlive/texmf-dist/tex/latex/tools/verbatim.sty
+Package: verbatim 2023-11-06 v1.5v LaTeX2e package for verbatim enhancements
+\every@verbatim=\toks64
+\verbatim@line=\toks65
+\verbatim@in@stream=\read5
+)
+(/usr/share/texlive/texmf-dist/tex/latex/environ/environ.sty
+Package: environ 2014/05/04 v0.3 A new way to define environments
+
+(/usr/share/texlive/texmf-dist/tex/latex/trimspaces/trimspaces.sty
+Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
+))
+\tcb@titlebox=\box91
+\tcb@upperbox=\box92
+\tcb@lowerbox=\box93
+\tcb@phantombox=\box94
+\c@tcbbreakpart=\count344
+\c@tcblayer=\count345
+\c@tcolorbox@number=\count346
+\l__tcobox_tmpa_box=\box95
+\l__tcobox_tmpa_dim=\dimen350
+\tcb@temp=\box96
+\tcb@temp=\box97
+\tcb@temp=\box98
+\tcb@temp=\box99
+
+(/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbraster.code.tex
+Library (tcolorbox): 'tcbraster.code.tex' version '6.2.0'
+\c@tcbrastercolumn=\count347
+\c@tcbrasterrow=\count348
+\c@tcbrasternum=\count349
+\c@tcbraster=\count350
+) (/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbskins.code.tex
+Library (tcolorbox): 'tcbskins.code.tex' version '6.2.0'
+(/usr/share/texlive/texmf-dist/tex/latex/tikzfill/tikzfill.image.sty
+Package: tikzfill.image 2023/08/08 v1.0.1 Image filling library for TikZ
+
+(/usr/share/texlive/texmf-dist/tex/latex/tikzfill/tikzfill-common.sty
+Package: tikzfill-common 2023/08/08 v1.0.1 Auxiliary code for tikzfill
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tikzfill/tikzlibraryfill.image.code.te
+x
+File: tikzlibraryfill.image.code.tex 2023/08/08 v1.0.1 Image filling library
+\l__tikzfill_img_box=\box100
+)) (/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbskinsjigsaw.code.tex
+Library (tcolorbox): 'tcbskinsjigsaw.code.tex' version '6.2.0'
+)) (/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbbreakable.code.tex
+Library (tcolorbox): 'tcbbreakable.code.tex' version '6.2.0'
+(/usr/share/texlive/texmf-dist/tex/latex/pdfcol/pdfcol.sty
+Package: pdfcol 2022-09-21 v1.7 Handle new color stacks for pdfTeX (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+))
+Package pdfcol Info: New color stack `tcb@breakable' = 1 on input line 23.
+\tcb@testbox=\box101
+\tcb@totalupperbox=\box102
+\tcb@totallowerbox=\box103
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbhooks.code.tex
+Library (tcolorbox): 'tcbhooks.code.tex' version '6.2.0'
+) (/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbtheorems.code.tex
+Library (tcolorbox): 'tcbtheorems.code.tex' version '6.2.0'
+) (/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbfitting.code.tex
+Library (tcolorbox): 'tcbfitting.code.tex' version '6.2.0'
+\tcbfitdim=\dimen351
+\tcb@lowerfitdim=\dimen352
+\tcb@upperfitdim=\dimen353
+\tcb@cur@hbadness=\count351
+) (/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcblistingsutf8.code.tex
+Library (tcolorbox): 'tcblistingsutf8.code.tex' version '6.2.0'
+(/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcblistings.code.tex
+Library (tcolorbox): 'tcblistings.code.tex' version '6.2.0'
+(/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcblistingscore.code.tex
+Library (tcolorbox): 'tcblistingscore.code.tex' version '6.2.0'
+(/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbprocessing.code.tex
+Library (tcolorbox): 'tcbprocessing.code.tex' version '6.2.0'
+)
+\c@tcblisting=\count352
+)) (/usr/share/texlive/texmf-dist/tex/latex/listingsutf8/listingsutf8.sty
+Package: listingsutf8 2019-12-10 v1.5 Allow UTF-8 in listings input (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+))))
+(/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbexternal.code.tex
+Library (tcolorbox): 'tcbexternal.code.tex' version '6.2.0'
+) (/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbmagazine.code.tex
+Library (tcolorbox): 'tcbmagazine.code.tex' version '6.2.0'
+) (/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbvignette.code.tex
+Library (tcolorbox): 'tcbvignette.code.tex' version '6.2.0'
+) (/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbposter.code.tex
+Library (tcolorbox): 'tcbposter.code.tex' version '6.2.0'
+)) (/usr/share/texlive/texmf-dist/tex/latex/pdfpages/pdfpages.sty
+Package: pdfpages 2024/01/21 v0.5y Insert pages of external PDF documents (AM)
+
+(/usr/share/texlive/texmf-dist/tex/latex/eso-pic/eso-pic.sty
+Package: eso-pic 2023/05/03 v3.0c eso-pic (RN)
+\ESO@tempdima=\dimen354
+\ESO@tempdimb=\dimen355
+)
+\AM@pagewidth=\dimen356
+\AM@pageheight=\dimen357
+\AM@fboxrule=\dimen358
+
+(/usr/share/texlive/texmf-dist/tex/latex/pdfpages/pppdftex.def
+File: pppdftex.def 2024/01/21 v0.5y Pdfpages driver for pdfTeX (AM)
+)
+\pdfpages@includegraphics@status=\count353
+\AM@pagebox=\box104
+\AM@global@opts=\toks66
+\AM@pagecnt=\count354
+\AM@toc@title=\toks67
+\AM@lof@heading=\toks68
+\c@AM@survey=\count355
+\AM@templatesizebox=\box105
+)
+(/usr/share/texlive/texmf-dist/tex/latex/titlesec/titlesec.sty
+Package: titlesec 2023/10/27 v2.16 Sectioning titles
+\ttl@box=\box106
+\beforetitleunit=\skip89
+\aftertitleunit=\skip90
+\ttl@plus=\dimen359
+\ttl@minus=\dimen360
+\ttl@toksa=\toks69
+\titlewidth=\dimen361
+\titlewidthlast=\dimen362
+\titlewidthfirst=\dimen363
+)
+(/usr/share/texlive/texmf-dist/tex/latex/titlesec/titletoc.sty
+Package: titletoc 2023/10/27 v2.16 TOC entries
+\ttl@leftsep=\dimen364
+)
+(/usr/share/texlive/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty
+Package: fancyhdr 2022/11/09 v4.1 Extensive control of page headers and footers
+
+\f@nch@headwidth=\skip91
+\f@nch@O@elh=\skip92
+\f@nch@O@erh=\skip93
+\f@nch@O@olh=\skip94
+\f@nch@O@orh=\skip95
+\f@nch@O@elf=\skip96
+\f@nch@O@erf=\skip97
+\f@nch@O@olf=\skip98
+\f@nch@O@orf=\skip99
+)
+(/usr/share/texlive/texmf-dist/tex/latex/emptypage/emptypage.sty
+Package: emptypage 2010/05/30 v1.2 Suppress page numbers and headings on empty 
+pages
+)
+(/usr/share/texlive/texmf-dist/tex/latex/needspace/needspace.sty
+Package: needspace 2010/09/12 v1.3d reserve vertical space
+)
+(/usr/share/texlive/texmf-dist/tex/generic/xstring/xstring.sty
+(/usr/share/texlive/texmf-dist/tex/generic/xstring/xstring.tex
+\xs_counta=\count356
+\xs_countb=\count357
+)
+Package: xstring 2023/08/22 v1.86 String manipulations (CT)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/base/makeidx.sty
+Package: makeidx 2021/10/04 v1.0m Standard LaTeX package
+) (./cover/brand.tex
+LaTeX Font Info:    Trying to load font information for T1+Raleway-TLF on input
+ line 26.
+
+(/usr/share/texlive/texmf-dist/tex/latex/raleway/T1Raleway-TLF.fd
+File: T1Raleway-TLF.fd 2014/07/28 (autoinst) Font definitions for T1/Raleway-TL
+F.
+)
+LaTeX Font Info:    Font shape `T1/Raleway-TLF/m/n' will be
+(Font)              scaled to size 10.95pt on input line 26.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2024-01-20 v7.01h Hypertext links for LaTeX
+
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty
+Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2023-11-26 v2.56 Cross-referencing by name of section
+
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count358
+)
+\@linkdim=\dimen365
+\Hy@linkcounter=\count359
+\Hy@pagecounter=\count360
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2024-01-20 v7.01h Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count361
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2024-01-20 v7.01h Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Option `colorlinks' set `true' on input line 4062.
+Package hyperref Info: Hyper figures OFF on input line 4179.
+Package hyperref Info: Link nesting OFF on input line 4184.
+Package hyperref Info: Hyper index ON on input line 4187.
+Package hyperref Info: Plain pages OFF on input line 4194.
+Package hyperref Info: Backreferencing OFF on input line 4199.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4446.
+\c@Hy@tempcnt=\count362
+
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4784.
+\XeTeXLinkMargin=\dimen366
+
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count363
+\Field@Width=\dimen367
+\Fld@charsize=\dimen368
+Package hyperref Info: Hyper figures OFF on input line 6063.
+Package hyperref Info: Link nesting OFF on input line 6068.
+Package hyperref Info: Hyper index ON on input line 6071.
+Package hyperref Info: backreferencing OFF on input line 6078.
+Package hyperref Info: Link coloring ON on input line 6081.
+Package hyperref Info: Link coloring with OCG OFF on input line 6088.
+Package hyperref Info: PDF/A mode OFF on input line 6093.
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty
+Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
+package with kernel methods
+)
+\Hy@abspage=\count364
+\c@Item=\count365
+\c@Hfootnote=\count366
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2024-01-20 v7.01h Hyperref driver for pdfTeX
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/atveryend-ltx.sty
+Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend pac
+kage
+with kernel methods
+)
+\Fld@listcount=\count367
+\c@bookmark@seq@number=\count368
+
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+Package: rerunfilecheck 2022-07-10 v1.10 Rerun checks for auxiliary files (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+85.
+)
+\Hy@SectionHShift=\skip100
+)
+(/usr/share/texlive/texmf-dist/tex/latex/cleveref/cleveref.sty
+Package: cleveref 2018/03/27 v0.21.4 Intelligent cross-referencing
+Package cleveref Info: `hyperref' support loaded on input line 2370.
+LaTeX Info: Redefining \cref on input line 2370.
+LaTeX Info: Redefining \Cref on input line 2370.
+LaTeX Info: Redefining \crefrange on input line 2370.
+LaTeX Info: Redefining \Crefrange on input line 2370.
+LaTeX Info: Redefining \cpageref on input line 2370.
+LaTeX Info: Redefining \Cpageref on input line 2370.
+LaTeX Info: Redefining \cpagerefrange on input line 2370.
+LaTeX Info: Redefining \Cpagerefrange on input line 2370.
+LaTeX Info: Redefining \labelcref on input line 2370.
+LaTeX Info: Redefining \labelcpageref on input line 2370.
+Package cleveref Info: `amsthm' support loaded on input line 3026.
+Package cleveref Info: `listings' support loaded on input line 3131.
+Package cleveref Info: `algorithm2e' support loaded on input line 3147.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/csquotes/csquotes.sty
+Package: csquotes 2022-09-14 v5.2n context-sensitive quotations (JAW)
+\csq@reset=\count369
+\csq@gtype=\count370
+\csq@glevel=\count371
+\csq@qlevel=\count372
+\csq@maxlvl=\count373
+\csq@tshold=\count374
+\csq@ltx@everypar=\toks70
+
+(/usr/share/texlive/texmf-dist/tex/latex/csquotes/csquotes.def
+File: csquotes.def 2022-09-14 v5.2n csquotes generic definitions (JAW)
+)
+Package csquotes Info: Trying to load configuration file 'csquotes.cfg'...
+Package csquotes Info: ... configuration file loaded successfully.
+
+(/usr/share/texlive/texmf-dist/tex/latex/csquotes/csquotes.cfg
+File: csquotes.cfg 
+))
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/biblatex.sty
+Package: biblatex 2023/03/05 v3.19 programmable bibliographies (PK/MW)
+
+(/usr/share/texlive/texmf-dist/tex/latex/logreq/logreq.sty
+Package: logreq 2010/08/04 v1.0 xml request logger
+\lrq@indent=\count375
+
+(/usr/share/texlive/texmf-dist/tex/latex/logreq/logreq.def
+File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
+))
+\c@tabx@nest=\count376
+\c@listtotal=\count377
+\c@listcount=\count378
+\c@liststart=\count379
+\c@liststop=\count380
+\c@citecount=\count381
+\c@citetotal=\count382
+\c@multicitecount=\count383
+\c@multicitetotal=\count384
+\c@instcount=\count385
+\c@maxnames=\count386
+\c@minnames=\count387
+\c@maxitems=\count388
+\c@minitems=\count389
+\c@citecounter=\count390
+\c@maxcitecounter=\count391
+\c@savedcitecounter=\count392
+\c@uniquelist=\count393
+\c@uniquename=\count394
+\c@refsection=\count395
+\c@refsegment=\count396
+\c@maxextratitle=\count397
+\c@maxextratitleyear=\count398
+\c@maxextraname=\count399
+\c@maxextradate=\count400
+\c@maxextraalpha=\count401
+\c@abbrvpenalty=\count402
+\c@highnamepenalty=\count403
+\c@lownamepenalty=\count404
+\c@maxparens=\count405
+\c@parenlevel=\count406
+\blx@tempcnta=\count407
+\blx@tempcntb=\count408
+\blx@tempcntc=\count409
+\c@blx@maxsection=\count410
+\blx@maxsegment@0=\count411
+\blx@notetype=\count412
+\blx@parenlevel@text=\count413
+\blx@parenlevel@foot=\count414
+\blx@sectionciteorder@0=\count415
+\blx@sectionciteorderinternal@0=\count416
+\blx@entrysetcounter=\count417
+\blx@biblioinstance=\count418
+\labelnumberwidth=\skip101
+\labelalphawidth=\skip102
+\biblabelsep=\skip103
+\bibitemsep=\skip104
+\bibnamesep=\skip105
+\bibinitsep=\skip106
+\bibparsep=\skip107
+\bibhang=\skip108
+\blx@bcfin=\read6
+\blx@bcfout=\write4
+\blx@langwohyphens=\language10
+\c@mincomprange=\count419
+\c@maxcomprange=\count420
+\c@mincompwidth=\count421
+Package biblatex Info: Trying to load biblatex default data model...
+Package biblatex Info: ... file 'blx-dm.def' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-dm.def
+File: blx-dm.def 2023/03/05 v3.19 biblatex localization (PK/MW)
+)
+Package biblatex Info: Trying to load biblatex style data model...
+Package biblatex Info: ... file 'numeric.dbx' not found.
+Package biblatex Info: Trying to load biblatex custom data model...
+Package biblatex Info: ... file 'biblatex-dm.cfg' not found.
+\c@afterword=\count422
+\c@savedafterword=\count423
+\c@annotator=\count424
+\c@savedannotator=\count425
+\c@author=\count426
+\c@savedauthor=\count427
+\c@bookauthor=\count428
+\c@savedbookauthor=\count429
+\c@commentator=\count430
+\c@savedcommentator=\count431
+\c@editor=\count432
+\c@savededitor=\count433
+\c@editora=\count434
+\c@savededitora=\count435
+\c@editorb=\count436
+\c@savededitorb=\count437
+\c@editorc=\count438
+\c@savededitorc=\count439
+\c@foreword=\count440
+\c@savedforeword=\count441
+\c@holder=\count442
+\c@savedholder=\count443
+\c@introduction=\count444
+\c@savedintroduction=\count445
+\c@namea=\count446
+\c@savednamea=\count447
+\c@nameb=\count448
+\c@savednameb=\count449
+\c@namec=\count450
+\c@savednamec=\count451
+\c@translator=\count452
+\c@savedtranslator=\count453
+\c@shortauthor=\count454
+\c@savedshortauthor=\count455
+\c@shorteditor=\count456
+\c@savedshorteditor=\count457
+\c@labelname=\count458
+\c@savedlabelname=\count459
+\c@institution=\count460
+\c@savedinstitution=\count461
+\c@lista=\count462
+\c@savedlista=\count463
+\c@listb=\count464
+\c@savedlistb=\count465
+\c@listc=\count466
+\c@savedlistc=\count467
+\c@listd=\count468
+\c@savedlistd=\count469
+\c@liste=\count470
+\c@savedliste=\count471
+\c@listf=\count472
+\c@savedlistf=\count473
+\c@location=\count474
+\c@savedlocation=\count475
+\c@organization=\count476
+\c@savedorganization=\count477
+\c@origlocation=\count478
+\c@savedoriglocation=\count479
+\c@origpublisher=\count480
+\c@savedorigpublisher=\count481
+\c@publisher=\count482
+\c@savedpublisher=\count483
+\c@language=\count484
+\c@savedlanguage=\count485
+\c@origlanguage=\count486
+\c@savedoriglanguage=\count487
+\c@pageref=\count488
+\c@savedpageref=\count489
+\shorthandwidth=\skip109
+\shortjournalwidth=\skip110
+\shortserieswidth=\skip111
+\shorttitlewidth=\skip112
+\shortauthorwidth=\skip113
+\shorteditorwidth=\skip114
+\locallabelnumberwidth=\skip115
+\locallabelalphawidth=\skip116
+\localshorthandwidth=\skip117
+\localshortjournalwidth=\skip118
+\localshortserieswidth=\skip119
+\localshorttitlewidth=\skip120
+\localshortauthorwidth=\skip121
+\localshorteditorwidth=\skip122
+Package biblatex Info: Trying to load compatibility code...
+Package biblatex Info: ... file 'blx-compat.def' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-compat.def
+File: blx-compat.def 2023/03/05 v3.19 biblatex compatibility (PK/MW)
+)
+Package biblatex Info: Trying to load generic definitions...
+Package biblatex Info: ... file 'biblatex.def' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/biblatex.def
+File: biblatex.def 2023/03/05 v3.19 biblatex compatibility (PK/MW)
+\c@textcitecount=\count490
+\c@textcitetotal=\count491
+\c@textcitemaxnames=\count492
+\c@biburlbigbreakpenalty=\count493
+\c@biburlbreakpenalty=\count494
+\c@biburlnumpenalty=\count495
+\c@biburlucpenalty=\count496
+\c@biburllcpenalty=\count497
+\biburlbigskip=\muskip18
+\biburlnumskip=\muskip19
+\biburlucskip=\muskip20
+\biburllcskip=\muskip21
+\c@smartand=\count498
+)
+Package biblatex Info: Trying to load bibliography style 'numeric'...
+Package biblatex Info: ... file 'numeric.bbx' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/bbx/numeric.bbx
+File: numeric.bbx 2023/03/05 v3.19 biblatex bibliography style (PK/MW)
+Package biblatex Info: Trying to load bibliography style 'standard'...
+Package biblatex Info: ... file 'standard.bbx' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/bbx/standard.bbx
+File: standard.bbx 2023/03/05 v3.19 biblatex bibliography style (PK/MW)
+\c@bbx:relatedcount=\count499
+\c@bbx:relatedtotal=\count500
+))
+Package biblatex Info: Trying to load citation style 'numeric'...
+Package biblatex Info: ... file 'numeric.cbx' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/cbx/numeric.cbx
+File: numeric.cbx 2023/03/05 v3.19 biblatex citation style (PK/MW)
+Package biblatex Info: Redefining '\cite'.
+Package biblatex Info: Redefining '\parencite'.
+Package biblatex Info: Redefining '\footcite'.
+Package biblatex Info: Redefining '\footcitetext'.
+Package biblatex Info: Redefining '\smartcite'.
+Package biblatex Info: Redefining '\supercite'.
+Package biblatex Info: Redefining '\textcite'.
+Package biblatex Info: Redefining '\textcites'.
+Package biblatex Info: Redefining '\cites'.
+Package biblatex Info: Redefining '\parencites'.
+Package biblatex Info: Redefining '\smartcites'.
+)
+Package biblatex Info: Trying to load configuration file...
+Package biblatex Info: ... file 'biblatex.cfg' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/biblatex.cfg
+File: biblatex.cfg 
+)
+Package biblatex Info: Input encoding 'utf8' detected.
+Package biblatex Info: Document encoding is UTF8 ....
+
+(/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+Package: expl3 2024-01-22 L3 programming layer (loader) 
+
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count501
+\l__pdf_internal_box=\box107
+))
+Package biblatex Info: ... and expl3
+(biblatex)             2024-01-22 L3 programming layer (loader) 
+(biblatex)             is new enough (at least 2020/04/06),
+(biblatex)             setting 'casechanger=expl3'.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-case-expl3.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+Package: xparse 2023-10-10 L3 Experimental document command parser
+)
+Package: blx-case-expl3 2023/03/05 v3.19 expl3 case changing code for biblatex
+))
+(/etc/texmf/tex/latex/sandbox-index-notice/imakeidx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/imakeidx/imakeidx.sty
+Package: imakeidx 2016/10/15 v1.3e Package for typesetting indices in a synchro
+nous mode
+
+(/usr/share/texlive/texmf-dist/tex/latex/tools/multicol.sty
+Package: multicol 2023/03/30 v1.9f multicolumn formatting (FMi)
+\c@tracingmulticols=\count502
+\mult@box=\box108
+\multicol@leftmargin=\dimen369
+\c@unbalance=\count503
+\c@collectmore=\count504
+\doublecol@number=\count505
+\multicoltolerance=\count506
+\multicolpretolerance=\count507
+\full@width=\dimen370
+\page@free=\dimen371
+\premulticols=\dimen372
+\postmulticols=\dimen373
+\multicolsep=\skip123
+\multicolbaselineskip=\skip124
+\partial@page=\box109
+\last@line=\box110
+\mc@boxedresult=\box111
+\maxbalancingoverflow=\dimen374
+\mult@rightbox=\box112
+\mult@grightbox=\box113
+\mult@firstbox=\box114
+\mult@gfirstbox=\box115
+\@tempa=\box116
+\@tempa=\box117
+\@tempa=\box118
+\@tempa=\box119
+\@tempa=\box120
+\@tempa=\box121
+\@tempa=\box122
+\@tempa=\box123
+\@tempa=\box124
+\@tempa=\box125
+\@tempa=\box126
+\@tempa=\box127
+\@tempa=\box128
+\@tempa=\box129
+\@tempa=\box130
+\@tempa=\box131
+\@tempa=\box132
+\@tempa=\box133
+\@tempa=\box134
+\@tempa=\box135
+\@tempa=\box136
+\@tempa=\box137
+\@tempa=\box138
+\@tempa=\box139
+\@tempa=\box140
+\@tempa=\box141
+\@tempa=\box142
+\@tempa=\box143
+\@tempa=\box144
+\@tempa=\box145
+\@tempa=\box146
+\@tempa=\box147
+\@tempa=\box148
+\@tempa=\box149
+\@tempa=\box150
+\@tempa=\box151
+\c@minrows=\count508
+\c@columnbadness=\count509
+\c@finalcolumnbadness=\count510
+\last@try=\dimen375
+\multicolovershoot=\dimen376
+\multicolundershoot=\dimen377
+\mult@nat@firstbox=\box152
+\colbreak@box=\box153
+\mc@col@check@num=\count511
+)))
+\main@idxfile=\write5
+\openout5 = `main.idx'.
+
+
+Writing index file main.idx
+\c@ttlp@side=\count512
+\ttlp@side=\count513
+\c@definition=\count514
+\c@example=\count515
+\c@proposition=\count516
+\c@remark=\count517
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+File: lstlang1.sty 2023/02/27 1.9 listings language file
+)
+\c@tcb@cnt@algobox=\count518
+)
+Package csquotes Info: Checking for multilingual support...
+Package csquotes Info: ... found 'babel' package.
+Package csquotes Info: Adjusting default style.
+Package csquotes Info: Redefining alias 'default' -> 'english'.
+
+(_build/main.aux
+
+LaTeX Warning: Label `tab:tbl-fusion' multiply defined.
+
+
+LaTeX Warning: Label `tab:tbl-fusion@cref' multiply defined.
+
+)
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 7.
+LaTeX Font Info:    ... okay on input line 7.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 7.
+LaTeX Font Info:    ... okay on input line 7.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 7.
+LaTeX Font Info:    ... okay on input line 7.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 7.
+LaTeX Font Info:    ... okay on input line 7.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 7.
+LaTeX Font Info:    ... okay on input line 7.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 7.
+LaTeX Font Info:    ... okay on input line 7.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 7.
+LaTeX Font Info:    ... okay on input line 7.
+LaTeX Font Info:    Checking defaults for LS1/libertinust1math/m/n on input lin
+e 7.
+LaTeX Font Info:    Trying to load font information for LS1+libertinust1math on
+ input line 7.
+
+(/usr/share/texlive/texmf-dist/tex/latex/libertinust1math/ls1libertinust1math.f
+d
+File: ls1libertinust1math.fd 2016/03/23 Fontinst v1.933 font definitions for LS
+1/libertinust1math.
+)
+LaTeX Font Info:    ... okay on input line 7.
+LaTeX Font Info:    Checking defaults for LS2/libertinust1mathsym/m/n on input 
+line 7.
+LaTeX Font Info:    Trying to load font information for LS2+libertinust1mathsym
+ on input line 7.
+
+(/usr/share/texlive/texmf-dist/tex/latex/libertinust1math/ls2libertinust1mathsy
+m.fd
+File: ls2libertinust1mathsym.fd 2015/04/17 v1.1.2-latex LibertinusT1Mathsym LS2
+ font definitions
+)
+LaTeX Font Info:    ... okay on input line 7.
+LaTeX Font Info:    Checking defaults for LY1/ptm/m/n on input line 7.
+LaTeX Font Info:    Trying to load font information for LY1+ptm on input line 7
+.
+ (/usr/share/texlive/texmf-dist/tex/latex/ly1/ly1ptm.fd
+File: ly1ptm.fd 2001/02/01 font definitions for LY1/ptm using Berry names.
+)
+LaTeX Font Info:    ... okay on input line 7.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 7.
+LaTeX Font Info:    ... okay on input line 7.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 7.
+LaTeX Font Info:    ... okay on input line 7.
+LaTeX Info: Command `\dddot' is already robust on input line 7.
+LaTeX Info: Command `\ddddot' is already robust on input line 7.
+\c@mv@tabular=\count519
+\c@mv@boldtabular=\count520
+LaTeX Info: Redefining \microtypecontext on input line 7.
+Package microtype Info: Applying patch `item' on input line 7.
+Package microtype Info: Applying patch `toc' on input line 7.
+Package microtype Info: Applying patch `eqnum' on input line 7.
+Package microtype Info: Applying patch `footnote' on input line 7.
+Package microtype Info: Applying patch `verbatim' on input line 7.
+Package microtype Info: Generating PDF output.
+Package microtype Info: Character protrusion enabled (level 2).
+Package microtype Info: Using default protrusion set `alltext'.
+Package microtype Info: Automatic font expansion enabled (level 2),
+(microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
+Package microtype Info: Using default expansion set `alltext-nott'.
+LaTeX Info: Redefining \showhyphens on input line 7.
+Package microtype Info: No adjustment of tracking.
+Package microtype Info: No adjustment of interword spacing.
+Package microtype Info: No adjustment of character kerning.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `LibertinusSerif-TLF' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count521
+\scratchdimen=\dimen378
+\scratchbox=\box154
+\nofMPsegments=\count522
+\nofMParguments=\count523
+\everyMPshowfont=\toks71
+\MPscratchCnt=\count524
+\MPscratchDim=\dimen379
+\MPnumerator=\count525
+\makeMPintoPDFobject=\count526
+\everyMPtoPDFconversion=\toks72
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: hyperref package is loaded.
+Package caption Info: listings package is loaded.
+Package caption Info: End \AtBeginDocument code.
+
+Package pgfplots notification 'compat/show suggested version=true': document ha
+s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
+
+\c@lstlisting=\count527
+(/usr/share/texlive/texmf-dist/tex/latex/pdflscape/pdflscape.sty
+Package: pdflscape 2022-10-27 v0.13 Display of landscape pages in PDF
+
+(/usr/share/texlive/texmf-dist/tex/latex/pdflscape/pdflscape-nometadata.sty
+Package: pdflscape-nometadata 2022-10-28 v0.13 Display of landscape pages in PD
+F (HO)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/lscape.sty
+Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
+)
+Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
+))
+Package hyperref Info: Link coloring ON on input line 7.
+
+(_build/main.out) (_build/main.out)
+\@outlinefile=\write6
+\openout6 = `main.out'.
+
+Package biblatex Info: Trying to load language 'english'...
+Package biblatex Info: ... file 'english.lbx' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/english.lbx
+File: english.lbx 2023/03/05 v3.19 biblatex localization (PK/MW)
+)
+Package biblatex Info: Input encoding 'utf8' detected.
+Package biblatex Info: Automatic encoding selection.
+(biblatex)             Assuming data encoding 'utf8'.
+\openout4 = `main.bcf'.
+
+Package biblatex Info: Trying to load bibliographic data...
+Package biblatex Info: ... file 'main.bbl' found.
+
+(_build/main.bbl
+LaTeX Font Info:    Font shape `T1/LibertinusSerif-TLF/m/n' will be
+(Font)              scaled to size 10.0pt on input line 60.
+)
+Package biblatex Info: Reference section=0 on input line 7.
+Package biblatex Info: Reference segment=0 on input line 7.
+<cover/cover.pdf, id=1234, 597.50829pt x 845.0471pt>
+File: cover/cover.pdf Graphic file (type pdf)
+<use cover/cover.pdf>
+Package pdftex.def Info: cover/cover.pdf  used on input line 9.
+(pdftex.def)             Requested size: 597.50682pt x 845.04504pt.
+File: cover/cover.pdf Graphic file (type pdf)
+<use cover/cover.pdf>
+Package pdftex.def Info: cover/cover.pdf  used on input line 9.
+(pdftex.def)             Requested size: 597.50682pt x 845.04504pt.
+<cover/cover.pdf, id=1237, page=1, 597.50829pt x 845.0471pt>
+File: cover/cover.pdf Graphic file (type pdf)
+<use cover/cover.pdf, page 1>
+Package pdftex.def Info: cover/cover.pdf , page1 used on input line 9.
+(pdftex.def)             Requested size: 597.50682pt x 845.04504pt.
+File: cover/cover.pdf Graphic file (type pdf)
+<use cover/cover.pdf, page 1>
+Package pdftex.def Info: cover/cover.pdf , page1 used on input line 9.
+(pdftex.def)             Requested size: 597.53416pt x 845.08372pt.
+File: cover/cover.pdf Graphic file (type pdf)
+<use cover/cover.pdf, page 1>
+Package pdftex.def Info: cover/cover.pdf , page1 used on input line 9.
+(pdftex.def)             Requested size: 597.53416pt x 845.08372pt.
+File: cover/cover.pdf Graphic file (type pdf)
+<use cover/cover.pdf, page 1>
+Package pdftex.def Info: cover/cover.pdf , page1 used on input line 9.
+(pdftex.def)             Requested size: 597.53416pt x 845.08372pt.
+File: cover/cover.pdf Graphic file (type pdf)
+<use cover/cover.pdf, page 1>
+Package pdftex.def Info: cover/cover.pdf , page1 used on input line 9.
+(pdftex.def)             Requested size: 597.53416pt x 845.08372pt.
+ [1
+
+
+ <./cover/cover.pdf{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}>] [2
+
+] (./titlepage.tex
+LaTeX Font Info:    Font shape `T1/Raleway-TLF/k/n' will be
+(Font)              scaled to size 10.95pt on input line 8.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `Raleway-TLF' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    Font shape `T1/Raleway-TLF/k/n' will be
+(Font)              scaled to size 30.0pt on input line 8.
+LaTeX Font Info:    Font shape `T1/Raleway-TLF/mb/n' will be
+(Font)              scaled to size 10.95pt on input line 10.
+LaTeX Font Info:    Font shape `T1/Raleway-TLF/mb/n' will be
+(Font)              scaled to size 16.0pt on input line 10.
+LaTeX Font Info:    Trying to load font information for T1+IBMPlexMono-TLF on i
+nput line 10.
+
+(/usr/share/texlive/texmf-dist/tex/latex/plex/T1IBMPlexMono-TLF.fd
+File: T1IBMPlexMono-TLF.fd 2023/09/30 (autoinst) Font definitions for T1/IBMPle
+xMono-TLF.
+)
+
+LaTeX Font Warning: Font shape `T1/IBMPlexMono-TLF/mb/n' undefined
+(Font)              using `T1/IBMPlexMono-TLF/m/n' instead on input line 10.
+
+LaTeX Font Info:    Font shape `T1/IBMPlexMono-TLF/m/n' will be
+(Font)              scaled to size 13.76001pt on input line 10.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `IBMPlexMono-TLF' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    Font shape `T1/Raleway-TLF/sb/n' will be
+(Font)              scaled to size 10.95pt on input line 12.
+LaTeX Font Info:    Font shape `T1/Raleway-TLF/sb/n' will be
+(Font)              scaled to size 15.0pt on input line 12.
+LaTeX Font Info:    Font shape `T1/Raleway-TLF/l/n' will be
+(Font)              scaled to size 10.95pt on input line 14.
+LaTeX Font Info:    Font shape `T1/Raleway-TLF/l/n' will be
+(Font)              scaled to size 11.0pt on input line 14.
+LaTeX Font Info:    Font shape `T1/Raleway-TLF/mb/n' will be
+(Font)              scaled to size 10.0pt on input line 16.
+LaTeX Font Info:    Trying to load font information for TS1+Raleway-TLF on inpu
+t line 16.
+(/usr/share/texlive/texmf-dist/tex/latex/raleway/TS1Raleway-TLF.fd
+File: TS1Raleway-TLF.fd 2014/07/28 (autoinst) Font definitions for TS1/Raleway-
+TLF.
+)
+LaTeX Font Info:    Font shape `TS1/Raleway-TLF/mb/n' will be
+(Font)              scaled to size 10.0pt on input line 16.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `Raleway-TLF' (encoding: TS1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+ [1
+
+
+{/usr/share/texlive/texmf-dist/fonts/enc/dvips/raleway/a_bzmckq.enc}{/usr/share
+/texlive/texmf-dist/fonts/enc/dvips/plex/plx_i3ioen.enc}{/usr/share/texlive/tex
+mf-dist/fonts/enc/dvips/raleway/a_gvxmk7.enc}]
+LaTeX Font Info:    Font shape `T1/LibertinusSerif-TLF/b/n' will be
+(Font)              scaled to size 10.0pt on input line 22.
+LaTeX Font Info:    Font shape `T1/IBMPlexMono-TLF/b/n' will be
+(Font)              scaled to size 8.6pt on input line 22.
+LaTeX Font Info:    Trying to load font information for TS1+LibertinusSerif-TLF
+ on input line 27.
+
+(/usr/share/texlive/texmf-dist/tex/latex/libertinus-type1/TS1LibertinusSerif-TL
+F.fd
+File: TS1LibertinusSerif-TLF.fd 2022/11/07 (autoinst) Font definitions for TS1/
+LibertinusSerif-TLF.
+)
+LaTeX Font Info:    Font shape `TS1/LibertinusSerif-TLF/m/n' will be
+(Font)              scaled to size 10.0pt on input line 27.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `LibertinusSerif-TLF' (encoding: TS1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    Font shape `T1/IBMPlexMono-TLF/m/n' will be
+(Font)              scaled to size 8.6pt on input line 27.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/m/n' will be
+(Font)              scaled to size 10.0pt on input line 27.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/m/n' will be
+(Font)              scaled to size 7.0pt on input line 27.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/m/n' will be
+(Font)              scaled to size 5.0pt on input line 27.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/m/it' will be
+(Font)              scaled to size 10.0pt on input line 27.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/m/it' will be
+(Font)              scaled to size 7.0pt on input line 27.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/m/it' will be
+(Font)              scaled to size 5.0pt on input line 27.
+LaTeX Font Info:    Font shape `LS2/libertinust1mathsym/m/n' will be
+(Font)              scaled to size 10.0pt on input line 27.
+LaTeX Font Info:    Font shape `LS2/libertinust1mathsym/m/n' will be
+(Font)              scaled to size 7.0pt on input line 27.
+LaTeX Font Info:    Font shape `LS2/libertinust1mathsym/m/n' will be
+(Font)              scaled to size 5.0pt on input line 27.
+LaTeX Font Info:    Trying to load font information for LS2+libertinust1mathex 
+on input line 27.
+
+(/usr/share/texlive/texmf-dist/tex/latex/libertinust1math/ls2libertinust1mathex
+.fd
+File: ls2libertinust1mathex.fd 2016/03/15 v1.0.0-latex LibertinusMath extension
+s LS2 font definitions
+)
+LaTeX Font Info:    Font shape `LS2/libertinust1mathex/m/n' will be
+(Font)              scaled to size 10.0pt on input line 27.
+LaTeX Font Info:    Font shape `LS2/libertinust1mathex/m/n' will be
+(Font)              scaled to size 7.0pt on input line 27.
+LaTeX Font Info:    Font shape `LS2/libertinust1mathex/m/n' will be
+(Font)              scaled to size 5.0pt on input line 27.
+LaTeX Font Info:    Trying to load font information for LS1+libertinust1mathbb 
+on input line 27.
+
+(/usr/share/texlive/texmf-dist/tex/latex/libertinust1math/ls1libertinust1mathbb
+.fd
+File: ls1libertinust1mathbb.fd 2016/08/22 latex LibertinusT1Mathbb LS1 font def
+initions
+)
+LaTeX Font Info:    Font shape `LS1/libertinust1mathbb/m/n' will be
+(Font)              scaled to size 10.0pt on input line 27.
+LaTeX Font Info:    Font shape `LS1/libertinust1mathbb/m/n' will be
+(Font)              scaled to size 7.0pt on input line 27.
+LaTeX Font Info:    Font shape `LS1/libertinust1mathbb/m/n' will be
+(Font)              scaled to size 5.0pt on input line 27.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/b/n' will be
+(Font)              scaled to size 10.0pt on input line 27.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/b/n' will be
+(Font)              scaled to size 7.0pt on input line 27.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/b/n' will be
+(Font)              scaled to size 5.0pt on input line 27.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/b/it' will be
+(Font)              scaled to size 10.0pt on input line 27.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/b/it' will be
+(Font)              scaled to size 7.0pt on input line 27.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/b/it' will be
+(Font)              scaled to size 5.0pt on input line 27.
+LaTeX Font Info:    Font shape `T1/LibertinusSerif-TLF/m/it' will be
+(Font)              scaled to size 10.0pt on input line 35.
+LaTeX Font Info:    Font shape `T1/LibertinusSerif-TLF/m/n' will be
+(Font)              scaled to size 7.0pt on input line 38.
+) [2{/usr/share/texlive/texmf-dist/fonts/enc/dvips/libertinus-type1/lbts_sfissr
+.enc}{/usr/share/texlive/texmf-dist/fonts/enc/dvips/libertinus-type1/lbts_75t36
+g.enc}{/usr/share/texlive/texmf-dist/fonts/enc/dvips/libertinus-type1/lbts_rlkt
+sf.enc}{/usr/share/texlive/texmf-dist/fonts/enc/dvips/libertinus-type1/lbts_nuf
+ysp.enc}] (./chapters/00_preface.tex
+LaTeX Font Info:    Font shape `T1/Raleway-TLF/b/n' will be
+(Font)              scaled to size 10.95pt on input line 1.
+LaTeX Font Info:    Font shape `T1/Raleway-TLF/b/n' will be
+(Font)              scaled to size 25.0pt on input line 1.
+LaTeX Font Info:    Font shape `T1/LibertinusSerif-TLF/b/n' will be
+(Font)              scaled to size 10.95pt on input line 5.
+LaTeX Font Info:    Font shape `T1/LibertinusSerif-TLF/m/it' will be
+(Font)              scaled to size 10.95pt on input line 5.
+LaTeX Font Info:    Font shape `T1/Raleway-TLF/sb/n' will be
+(Font)              scaled to size 9.0pt on input line 12.
+ [3
+
+
+]
+LaTeX Font Info:    Font shape `T1/Raleway-TLF/b/n' will be
+(Font)              scaled to size 14.4pt on input line 13.
+ [4]
+LaTeX Font Info:    Font shape `T1/IBMPlexMono-TLF/m/n' will be
+(Font)              scaled to size 9.41699pt on input line 27.
+LaTeX Font Info:    Font shape `T1/IBMPlexMono-TLF/m/n' will be
+(Font)              scaled to size 7.74pt on input line 29.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/m/n' will be
+(Font)              scaled to size 10.95pt on input line 33.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/m/n' will be
+(Font)              scaled to size 8.0pt on input line 33.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/m/n' will be
+(Font)              scaled to size 6.0pt on input line 33.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/m/it' will be
+(Font)              scaled to size 10.95pt on input line 33.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/m/it' will be
+(Font)              scaled to size 8.0pt on input line 33.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/m/it' will be
+(Font)              scaled to size 6.0pt on input line 33.
+LaTeX Font Info:    Font shape `LS2/libertinust1mathsym/m/n' will be
+(Font)              scaled to size 10.95pt on input line 33.
+LaTeX Font Info:    Font shape `LS2/libertinust1mathsym/m/n' will be
+(Font)              scaled to size 8.0pt on input line 33.
+LaTeX Font Info:    Font shape `LS2/libertinust1mathsym/m/n' will be
+(Font)              scaled to size 6.0pt on input line 33.
+LaTeX Font Info:    Font shape `LS2/libertinust1mathex/m/n' will be
+(Font)              scaled to size 10.95pt on input line 33.
+LaTeX Font Info:    Font shape `LS2/libertinust1mathex/m/n' will be
+(Font)              scaled to size 8.0pt on input line 33.
+LaTeX Font Info:    Font shape `LS2/libertinust1mathex/m/n' will be
+(Font)              scaled to size 6.0pt on input line 33.
+LaTeX Font Info:    Font shape `LS1/libertinust1mathbb/m/n' will be
+(Font)              scaled to size 10.95pt on input line 33.
+LaTeX Font Info:    Font shape `LS1/libertinust1mathbb/m/n' will be
+(Font)              scaled to size 8.0pt on input line 33.
+LaTeX Font Info:    Font shape `LS1/libertinust1mathbb/m/n' will be
+(Font)              scaled to size 6.0pt on input line 33.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/b/n' will be
+(Font)              scaled to size 10.95pt on input line 33.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/b/n' will be
+(Font)              scaled to size 8.0pt on input line 33.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/b/n' will be
+(Font)              scaled to size 6.0pt on input line 33.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/b/it' will be
+(Font)              scaled to size 10.95pt on input line 33.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/b/it' will be
+(Font)              scaled to size 8.0pt on input line 33.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/b/it' will be
+(Font)              scaled to size 6.0pt on input line 33.
+) [5] [6
+
+] (_build/main.toc
+LaTeX Font Info:    Font shape `T1/LibertinusSerif-TLF/m/n' will be
+(Font)              scaled to size 12.0pt on input line 3.
+LaTeX Font Info:    Font shape `T1/LibertinusSerif-TLF/b/n' will be
+(Font)              scaled to size 12.0pt on input line 3.
+
+[7
+
+] [8] [9] [10] [11] [12] [13] [14])
+\tf@toc=\write7
+\openout7 = `main.toc'.
+
+ [15] [16
+
+] (_build/main.lof [17
+
+] [18{/usr/share/texlive/texmf-dist/fonts/enc/dvips/libertinust1math/libusMI.en
+c}]
+[19{/usr/share/texlive/texmf-dist/fonts/enc/dvips/libertinust1math/libusMR.enc}
+] [20] [21])
+\tf@lof=\write8
+\openout8 = `main.lof'.
+
+ [22]
+LaTeX Font Info:    Font shape `T1/LibertinusSerif-TLF/m/n' will be
+(Font)              scaled to size 20.74pt on input line 20.
+LaTeX Font Info:    Font shape `T1/LibertinusSerif-TLF/b/n' will be
+(Font)              scaled to size 20.74pt on input line 20.
+LaTeX Font Info:    Font shape `T1/LibertinusSerif-TLF/b/n' will be
+(Font)              scaled to size 24.88pt on input line 20.
+ [1
+
+
+] [2] (./chapters/01_introduction.tex
+Chapter 1.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/m/n' will be
+(Font)              scaled to size 9.0pt on input line 1.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/m/it' will be
+(Font)              scaled to size 9.0pt on input line 1.
+LaTeX Font Info:    Font shape `LS2/libertinust1mathsym/m/n' will be
+(Font)              scaled to size 9.0pt on input line 1.
+LaTeX Font Info:    Font shape `LS2/libertinust1mathex/m/n' will be
+(Font)              scaled to size 9.0pt on input line 1.
+LaTeX Font Info:    Font shape `LS1/libertinust1mathbb/m/n' will be
+(Font)              scaled to size 9.0pt on input line 1.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/b/n' will be
+(Font)              scaled to size 9.0pt on input line 1.
+LaTeX Font Info:    Font shape `LS1/libertinust1math/b/it' will be
+(Font)              scaled to size 9.0pt on input line 1.
+LaTeX Font Info:    Font shape `T1/Raleway-TLF/k/n' will be
+(Font)              scaled to size 9.0pt on input line 1.
+LaTeX Font Info:    Font shape `T1/Raleway-TLF/k/n' will be
+(Font)              scaled to size 58.0pt on input line 1.
+[3
+
+]
+LaTeX Font Info:    Font shape `TS1/LibertinusSerif-TLF/m/n' will be
+(Font)              scaled to size 10.95pt on input line 22.
+<figures/concepts/01-measurement-gap.pdf, id=1853, 518.27826pt x 146.23433pt>
+File: figures/concepts/01-measurement-gap.pdf Graphic file (type pdf)
+<use figures/concepts/01-measurement-gap.pdf>
+Package pdftex.def Info: figures/concepts/01-measurement-gap.pdf  used on input
+ line 27.
+(pdftex.def)             Requested size: 360.0pt x 101.58011pt.
+ [4 <./figures/concepts/01-measurement-gap.pdf>] [5] [6]
+<figures/concepts/01-lifecycle.pdf, id=1932, 570.35889pt x 264.39078pt>
+File: figures/concepts/01-lifecycle.pdf Graphic file (type pdf)
+<use figures/concepts/01-lifecycle.pdf>
+Package pdftex.def Info: figures/concepts/01-lifecycle.pdf  used on input line 
+80.
+(pdftex.def)             Requested size: 360.0pt x 166.88173pt.
+ [7 <./figures/concepts/01-lifecycle.pdf>]
+<figures/concepts/01-column.pdf, id=1953, 254.31412pt x 290.951pt>
+File: figures/concepts/01-column.pdf Graphic file (type pdf)
+<use figures/concepts/01-column.pdf>
+Package pdftex.def Info: figures/concepts/01-column.pdf  used on input line 91.
+
+(pdftex.def)             Requested size: 360.0pt x 411.8614pt.
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
+nput line 95.
+ (../examples/01_introduction/plot_01_introduction.py
+LaTeX Font Info:    Font shape `T1/IBMPlexMono-TLF/b/n' will be
+(Font)              scaled to size 7.74pt on input line 24.
+)
+LaTeX Font Info:    Font shape `T1/LibertinusSerif-TLF/m/n' will be
+(Font)              scaled to size 8.0pt on input line 95.
+LaTeX Font Info:    Font shape `T1/IBMPlexMono-TLF/m/n' will be
+(Font)              scaled to size 6.88pt on input line 95.
+
+(../examples/01_introduction/plot_01_introduction.py)
+<figures/01_introduction/plot_01_introduction_1.pdf, id=1959, 455.27411pt x 231
+.14487pt>
+File: figures/01_introduction/plot_01_introduction_1.pdf Graphic file (type pdf
+)
+<use figures/01_introduction/plot_01_introduction_1.pdf>
+Package pdftex.def Info: figures/01_introduction/plot_01_introduction_1.pdf  us
+ed on input line 103.
+(pdftex.def)             Requested size: 360.0pt x 182.7823pt.
+ [8{/usr/share/texlive/texmf-dist/fonts/enc/dvips/libertinust1math/libusSYM.enc
+}] [9 <./figures/concepts/01-column.pdf>] [10 <./figures/01_introduction/plot_0
+1_introduction_1.pdf>]
+(../examples/01_introduction/plot_01_introduction.py)
+(./tables/01_introduction/tbl-first-sensor.tex) [11] [12] [13] [14])
+(./chapters/02_data.tex [15] [16
+
+]
+Chapter 2.
+[17]
+<figures/concepts/02-architecture.pdf, id=2092, 513.35187pt x 197.47075pt>
+File: figures/concepts/02-architecture.pdf Graphic file (type pdf)
+<use figures/concepts/02-architecture.pdf>
+Package pdftex.def Info: figures/concepts/02-architecture.pdf  used on input li
+ne 29.
+(pdftex.def)             Requested size: 360.0pt x 138.48167pt.
+ [18 <./figures/concepts/02-architecture.pdf>]
+LaTeX Font Info:    Font shape `T1/Raleway-TLF/b/n' will be
+(Font)              scaled to size 12.0pt on input line 35.
+
+(./tables/02_data/tbl-lab-times.tex) [19] (../examples/02_data/plot_02_data.py)
+<figures/02_data/plot_02_data_1.pdf, id=2122, 455.2784pt x 260.17201pt>
+File: figures/02_data/plot_02_data_1.pdf Graphic file (type pdf)
+<use figures/02_data/plot_02_data_1.pdf>
+Package pdftex.def Info: figures/02_data/plot_02_data_1.pdf  used on input line
+ 72.
+(pdftex.def)             Requested size: 360.0pt x 205.73608pt.
+[20]
+<figures/02_data/plot_02_data_2.pdf, id=2136, 422.24783pt x 354.14572pt>
+File: figures/02_data/plot_02_data_2.pdf Graphic file (type pdf)
+<use figures/02_data/plot_02_data_2.pdf>
+Package pdftex.def Info: figures/02_data/plot_02_data_2.pdf  used on input line
+ 80.
+(pdftex.def)             Requested size: 360.0pt x 301.95474pt.
+ [21 <./figures/02_data/plot_02_data_1.pdf>]
+<figures/02_data/plot_02_data_3.pdf, id=2153, 431.76143pt x 260.17201pt>
+File: figures/02_data/plot_02_data_3.pdf Graphic file (type pdf)
+<use figures/02_data/plot_02_data_3.pdf>
+Package pdftex.def Info: figures/02_data/plot_02_data_3.pdf  used on input line
+ 88.
+(pdftex.def)             Requested size: 360.0pt x 216.9312pt.
+ [22 <./figures/02_data/plot_02_data_2.pdf>] (./tables/02_data/tbl-quality.tex)
+ [23 <./figures/02_data/plot_02_data_3.pdf>] [24]
+Overfull \hbox (23.41092pt too wide) in paragraph at lines 155--156
+[]\T1/LibertinusSerif-TLF/m/n/10.95 (-20) The two For-tuna datasets can be load
+ed with \T1/IBMPlexMono-TLF/m/n/10.95 pss.datasets.load_debutanizer()
+ []
+
+[25] [26]) [27] [28
+
+] [29] [30] (./chapters/03_preparation.tex
+Chapter 3.
+[31
+
+]
+<figures/concepts/03-pipeline.pdf, id=2279, 429.85492pt x 158.55437pt>
+File: figures/concepts/03-pipeline.pdf Graphic file (type pdf)
+<use figures/concepts/03-pipeline.pdf>
+Package pdftex.def Info: figures/concepts/03-pipeline.pdf  used on input line 2
+0.
+(pdftex.def)             Requested size: 360.0pt x 132.79039pt.
+ [32 <./figures/concepts/03-pipeline.pdf>]
+<figures/03_preparation/plot_03_preparation_1.pdf, id=2298, 453.23744pt x 144.5
+4pt>
+File: figures/03_preparation/plot_03_preparation_1.pdf Graphic file (type pdf)
+<use figures/03_preparation/plot_03_preparation_1.pdf>
+Package pdftex.def Info: figures/03_preparation/plot_03_preparation_1.pdf  used
+ on input line 39.
+(pdftex.def)             Requested size: 360.0pt x 114.80948pt.
+
+(../examples/03_preparation/plot_03_preparation.py) [33{/usr/share/texlive/texm
+f-dist/fonts/enc/dvips/libertinust1math/libusEX.enc} <./figures/03_preparation/
+plot_03_preparation_1.pdf>]
+<figures/03_preparation/plot_03_preparation_2.pdf, id=2333, 455.28903pt x 144.5
+3224pt>
+File: figures/03_preparation/plot_03_preparation_2.pdf Graphic file (type pdf)
+<use figures/03_preparation/plot_03_preparation_2.pdf>
+Package pdftex.def Info: figures/03_preparation/plot_03_preparation_2.pdf  used
+ on input line 57.
+(pdftex.def)             Requested size: 360.0pt x 114.28285pt.
+ [34 <./figures/03_preparation/plot_03_preparation_2.pdf>]
+<figures/concepts/03-alignment.pdf, id=2357, 387.64122pt x 120.58049pt>
+File: figures/concepts/03-alignment.pdf Graphic file (type pdf)
+<use figures/concepts/03-alignment.pdf>
+Package pdftex.def Info: figures/concepts/03-alignment.pdf  used on input line 
+73.
+(pdftex.def)             Requested size: 360.0pt x 111.98596pt.
+<figures/03_preparation/plot_03_preparation_3.pdf, id=2359, 426.36183pt x 209.5
+835pt>
+File: figures/03_preparation/plot_03_preparation_3.pdf Graphic file (type pdf)
+<use figures/03_preparation/plot_03_preparation_3.pdf>
+Package pdftex.def Info: figures/03_preparation/plot_03_preparation_3.pdf  used
+ on input line 77.
+(pdftex.def)             Requested size: 360.0pt x 176.96675pt.
+
+Underfull \hbox (badness 1331) in paragraph at lines 79--79
+\T1/LibertinusSerif-TLF/m/it/10 (+20) time stamp \T1/LibertinusSerif-TLF/m/n/10
+ (+20) lets you change the set-tings of this sec-tion and see the ef-fect
+ []
+
+[35 <./figures/concepts/03-alignment.pdf>]
+(./tables/03_preparation/tbl-lab-outliers.tex) [36 <./figures/03_preparation/pl
+ot_03_preparation_3.pdf>] (../examples/03_preparation/plot_03_preparation.py)
+(./tables/03_preparation/tbl-regimes.tex) [37]
+(./tables/03_preparation/tbl-features.tex) [38] [39] [40])
+(./chapters/04_inputs.tex [41] [42
+
+]
+Chapter 4.
+[43] [44] (./tables/04_inputs/tbl-ranking.tex) [45]
+<figures/04_inputs/plot_04_inputs_1.pdf, id=2493, 449.50398pt x 181.18439pt>
+File: figures/04_inputs/plot_04_inputs_1.pdf Graphic file (type pdf)
+<use figures/04_inputs/plot_04_inputs_1.pdf>
+Package pdftex.def Info: figures/04_inputs/plot_04_inputs_1.pdf  used on input 
+line 64.
+(pdftex.def)             Requested size: 360.0pt x 145.10803pt.
+
+(./tables/04_inputs/tbl-stability.tex) [46 <./figures/04_inputs/plot_04_inputs_
+1.pdf>] (./tables/04_inputs/tbl-placement.tex) [47{/usr/share/texlive/texmf-dis
+t/fonts/enc/dvips/libertinust1math/libusBMR.enc}] [48])
+(./chapters/05_models.tex [49] [50
+
+]
+Chapter 5.
+[51]
+<figures/concepts/05-pls.pdf, id=2567, 376.20549pt x 149.52963pt>
+File: figures/concepts/05-pls.pdf Graphic file (type pdf)
+<use figures/concepts/05-pls.pdf>
+Package pdftex.def Info: figures/concepts/05-pls.pdf  used on input line 54.
+(pdftex.def)             Requested size: 360.0pt x 143.09276pt.
+<figures/05_models/plot_05_models_1.pdf, id=2571, 390.22684pt x 209.58179pt>
+File: figures/05_models/plot_05_models_1.pdf Graphic file (type pdf)
+<use figures/05_models/plot_05_models_1.pdf>
+Package pdftex.def Info: figures/05_models/plot_05_models_1.pdf  used on input 
+line 58.
+(pdftex.def)             Requested size: 360.0pt x 193.34843pt.
+ [52] [53 <./figures/concepts/05-pls.pdf> <./figures/05_models/plot_05_models_1
+.pdf>] (./tables/05_models/tbl-polymer-fir.tex) [54] [55]
+(./tables/05_models/tbl-model-comparison.tex)
+<figures/05_models/plot_05_models_2.pdf, id=2651, 455.26985pt x 216.80879pt>
+File: figures/05_models/plot_05_models_2.pdf Graphic file (type pdf)
+<use figures/05_models/plot_05_models_2.pdf>
+Package pdftex.def Info: figures/05_models/plot_05_models_2.pdf  used on input 
+line 113.
+(pdftex.def)             Requested size: 360.0pt x 171.44577pt.
+ [56]
+Overfull \hbox (3.9217pt too wide) in paragraph at lines 134--135
+[]\T1/LibertinusSerif-TLF/m/n/10.95 (-20) Interpretability  
+ []
+
+
+Overfull \hbox (3.9217pt too wide) in paragraph at lines 148--149
+[]\T1/LibertinusSerif-TLF/m/n/10.95 (-20) Interpretability  
+ []
+
+[57 <./figures/05_models/plot_05_models_2.pdf>]
+<figures/concepts/05-families.pdf, id=2673, 357.8479pt x 260.50725pt>
+File: figures/concepts/05-families.pdf Graphic file (type pdf)
+<use figures/concepts/05-families.pdf>
+Package pdftex.def Info: figures/concepts/05-families.pdf  used on input line 1
+66.
+(pdftex.def)             Requested size: 360.0pt x 262.07274pt.
+ [58 <./figures/concepts/05-families.pdf>]
+Underfull \hbox (badness 1789) in paragraph at lines 201--201
+[]\T1/LibertinusSerif-TLF/m/n/10 (+20) The in-ter-ac-tive app \T1/LibertinusSer
+if-TLF/m/it/10 (+20) PLS: la-tent vari-ables, collinear-ity and the bias^^Uvari
+ance
+ []
+
+
+Underfull \hbox (badness 3148) in paragraph at lines 201--201
+\T1/LibertinusSerif-TLF/m/it/10 (+20) trade-off \T1/LibertinusSerif-TLF/m/n/10 
+(+20) lets you change the set-tings of this sec-tion and see the ef-fect
+ []
+
+[59]) (./chapters/06_hybrid.tex [60]
+Chapter 6.
+[61
+
+]
+<figures/concepts/06-structures.pdf, id=2738, 341.278pt x 167.96251pt>
+File: figures/concepts/06-structures.pdf Graphic file (type pdf)
+<use figures/concepts/06-structures.pdf>
+Package pdftex.def Info: figures/concepts/06-structures.pdf  used on input line
+ 31.
+(pdftex.def)             Requested size: 360.0pt x 177.18852pt.
+ [62{/usr/share/texlive/texmf-dist/fonts/enc/dvips/libertinust1math/libusBMI.en
+c} <./figures/concepts/06-structures.pdf>] [63]
+(../examples/06_hybrid/plot_06_hybrid.py
+LaTeX Font Info:    Font shape `T1/IBMPlexMono-TLF/m/it' will be
+(Font)              scaled to size 7.74pt on input line 35.
+) (./tables/06_hybrid/tbl-kinetic.tex)
+(./tables/06_hybrid/tbl-hybrid-cv.tex) [64]
+<figures/06_hybrid/plot_06_hybrid_1.pdf, id=2810, 453.20831pt x 180.675pt>
+File: figures/06_hybrid/plot_06_hybrid_1.pdf Graphic file (type pdf)
+<use figures/06_hybrid/plot_06_hybrid_1.pdf>
+Package pdftex.def Info: figures/06_hybrid/plot_06_hybrid_1.pdf  used on input 
+line 84.
+(pdftex.def)             Requested size: 360.0pt x 143.52289pt.
+
+(./tables/06_hybrid/tbl-hybrid-operation.tex) [65 <./figures/06_hybrid/plot_06_
+hybrid_1.pdf>] [66]
+Underfull \hbox (badness 4328) in paragraph at lines 129--129
+[]\T1/LibertinusSerif-TLF/m/n/10 (+20) The in-ter-ac-tive app \T1/LibertinusSer
+if-TLF/m/it/10 (+20) Residence-time mix-ing: why the prod-uct lags be-hind
+ []
+
+
+Underfull \hbox (badness 2119) in paragraph at lines 129--129
+\T1/LibertinusSerif-TLF/m/it/10 (+20) the recipe \T1/LibertinusSerif-TLF/m/n/10
+ (+20) lets you change the set-tings of this sec-tion and see the ef-fect
+ []
+
+[67]) (./chapters/07_recursive.tex [68]
+Chapter 7.
+[69
+
+]
+LaTeX Font Info:    Trying to load font information for LS1+libertinust1mathsf 
+on input line 26.
+
+(/usr/share/texlive/texmf-dist/tex/latex/libertinust1math/ls1libertinust1mathsf
+.fd
+File: ls1libertinust1mathsf.fd 2017/08/11 Font definitions for LS1/ libertinust
+1mathsf
+)
+LaTeX Font Info:    Font shape `LS1/libertinust1mathsf/m/n' will be
+(Font)              scaled to size 10.95pt on input line 26.
+Package microtype Info: Fixing zero \fontdimen 6 for font `LS1/libertinust1math
+sf/m/n/10.95'
+(microtype)             (new value: 10.95pt) on input line 26.
+LaTeX Font Info:    Font shape `LS1/libertinust1mathsf/m/n' will be
+(Font)              scaled to size 8.0pt on input line 26.
+Package microtype Info: Fixing zero \fontdimen 6 for font `LS1/libertinust1math
+sf/m/n/8'
+(microtype)             (new value: 8.0pt) on input line 26.
+LaTeX Font Info:    Font shape `LS1/libertinust1mathsf/m/n' will be
+(Font)              scaled to size 6.0pt on input line 26.
+Package microtype Info: Fixing zero \fontdimen 6 for font `LS1/libertinust1math
+sf/m/n/6'
+(microtype)             (new value: 6.0pt) on input line 26.
+ [70]
+LaTeX Font Info:    Font shape `T1/LibertinusSerif-TLF/m/n' will be
+(Font)              scaled to size 6.0pt on input line 57.
+ [71] [72] (../examples/07_recursive/plot_07_recursive.py
+LaTeX Font Info:    Font shape `LS1/libertinust1mathsf/m/n' will be
+(Font)              scaled to size 9.0pt on input line 34.
+Package microtype Info: Fixing zero \fontdimen 6 for font `LS1/libertinust1math
+sf/m/n/9'
+(microtype)             (new value: 9.0pt) on input line 34.
+LaTeX Font Info:    Font shape `LS1/libertinust1mathsf/m/n' will be
+(Font)              scaled to size 5.0pt on input line 34.
+Package microtype Info: Fixing zero \fontdimen 6 for font `LS1/libertinust1math
+sf/m/n/5'
+(microtype)             (new value: 5.0pt) on input line 34.
+)
+(../examples/07_recursive/plot_07_recursive.py)
+(./tables/07_recursive/tbl-blending.tex
+LaTeX Font Info:    Font shape `LS1/libertinust1mathsf/m/n' will be
+(Font)              scaled to size 10.0pt on input line 1.
+Package microtype Info: Fixing zero \fontdimen 6 for font `LS1/libertinust1math
+sf/m/n/10'
+(microtype)             (new value: 10.0pt) on input line 1.
+LaTeX Font Info:    Font shape `LS1/libertinust1mathsf/m/n' will be
+(Font)              scaled to size 7.0pt on input line 1.
+Package microtype Info: Fixing zero \fontdimen 6 for font `LS1/libertinust1math
+sf/m/n/7'
+(microtype)             (new value: 7.0pt) on input line 1.
+) [73]
+<figures/07_recursive/plot_07_recursive_1.pdf, id=2942, 455.27963pt x 267.3978p
+t>
+File: figures/07_recursive/plot_07_recursive_1.pdf Graphic file (type pdf)
+<use figures/07_recursive/plot_07_recursive_1.pdf>
+Package pdftex.def Info: figures/07_recursive/plot_07_recursive_1.pdf  used on 
+input line 90.
+(pdftex.def)             Requested size: 360.0pt x 211.45003pt.
+<figures/07_recursive/plot_07_recursive_2.pdf, id=2944, 454.9348pt x 151.7658pt
+>
+File: figures/07_recursive/plot_07_recursive_2.pdf Graphic file (type pdf)
+<use figures/07_recursive/plot_07_recursive_2.pdf>
+Package pdftex.def Info: figures/07_recursive/plot_07_recursive_2.pdf  used on 
+input line 94.
+(pdftex.def)             Requested size: 360.0pt x 120.10207pt.
+ [74 <./figures/07_recursive/plot_07_recursive_1.pdf> <./figures/07_recursive/p
+lot_07_recursive_2.pdf>]
+(../examples/07_recursive/plot_07_recursive.py
+LaTeX Font Info:    Font shape `T1/LibertinusSerif-TLF/m/n' will be
+(Font)              scaled to size 9.0pt on input line 123.
+ [75])
+<figures/07_recursive/plot_07_recursive_3.pdf, id=3003, 454.95753pt x 180.75755
+pt>
+File: figures/07_recursive/plot_07_recursive_3.pdf Graphic file (type pdf)
+<use figures/07_recursive/plot_07_recursive_3.pdf>
+Package pdftex.def Info: figures/07_recursive/plot_07_recursive_3.pdf  used on 
+input line 111.
+(pdftex.def)             Requested size: 360.0pt x 143.03409pt.
+
+(./tables/07_recursive/tbl-line.tex) [76 <./figures/07_recursive/plot_07_recurs
+ive_3.pdf>] (../examples/07_recursive/plot_07_recursive.py)
+<figures/07_recursive/plot_07_recursive_4.pdf, id=3026, 455.80885pt x 267.3978p
+t>
+File: figures/07_recursive/plot_07_recursive_4.pdf Graphic file (type pdf)
+<use figures/07_recursive/plot_07_recursive_4.pdf>
+Package pdftex.def Info: figures/07_recursive/plot_07_recursive_4.pdf  used on 
+input line 131.
+(pdftex.def)             Requested size: 360.0pt x 211.20114pt.
+ [77] [78 <./figures/07_recursive/plot_07_recursive_4.pdf>]) (./chapters/08_rec
+onciliation.tex
+[79] [80
+
+]
+Chapter 8.
+[81]
+<figures/08_reconciliation/plot_08_reconciliation_1.pdf, id=3089, 455.70128pt x
+ 216.81pt>
+File: figures/08_reconciliation/plot_08_reconciliation_1.pdf Graphic file (type
+ pdf)
+<use figures/08_reconciliation/plot_08_reconciliation_1.pdf>
+Package pdftex.def Info: figures/08_reconciliation/plot_08_reconciliation_1.pdf
+  used on input line 40.
+(pdftex.def)             Requested size: 360.0pt x 171.28133pt.
+ [82] [83 <./figures/08_reconciliation/plot_08_reconciliation_1.pdf>]
+(./tables/08_reconciliation/tbl-fusion.tex) [84]
+(./tables/08_reconciliation/tbl-spectral-fusion.tex) [85]
+Underfull \hbox (badness 4024) in paragraph at lines 139--139
+[]\T1/LibertinusSerif-TLF/m/n/10 (+20) The in-ter-ac-tive app \T1/LibertinusSer
+if-TLF/m/it/10 (+20) Data rec-on-cil-i-a-tion of a mixer: ad-just-ments and the
+
+ []
+
+
+Underfull \hbox (badness 1748) in paragraph at lines 139--139
+\T1/LibertinusSerif-TLF/m/it/10 (+20) global test \T1/LibertinusSerif-TLF/m/n/1
+0 (+20) lets you change the set-tings of this sec-tion and see the ef-fect
+ []
+
+[86]) (./chapters/09_validation.tex [87] [88
+
+]
+Chapter 9.
+[89]
+<figures/concepts/08-splits.pdf, id=3202, 518.34155pt x 191.32178pt>
+File: figures/concepts/08-splits.pdf Graphic file (type pdf)
+<use figures/concepts/08-splits.pdf>
+Package pdftex.def Info: figures/concepts/08-splits.pdf  used on input line 36.
+
+(pdftex.def)             Requested size: 360.0pt x 132.88213pt.
+
+Underfull \hbox (badness 6332) in paragraph at lines 38--39
+[]\T1/IBMPlexMono-TLF/m/n/10.95 pss.validate.BlockedTimeSplit \T1/LibertinusSer
+if-TLF/m/n/10.95 (+20) im-ple-ments for-ward chain-ing and
+ []
+
+(./tables/09_validation/tbl-schemes.tex) [90]
+(../examples/09_validation/plot_09_validation.py) [91 <./figures/concepts/08-sp
+lits.pdf>] (./tables/09_validation/tbl-indicators.tex) [92]
+<figures/09_validation/plot_09_validation_1.pdf, id=3244, 453.99571pt x 180.675
+pt>
+File: figures/09_validation/plot_09_validation_1.pdf Graphic file (type pdf)
+<use figures/09_validation/plot_09_validation_1.pdf>
+Package pdftex.def Info: figures/09_validation/plot_09_validation_1.pdf  used o
+n input line 97.
+(pdftex.def)             Requested size: 360.0pt x 143.27478pt.
+
+Underfull \hbox (badness 6204) in paragraph at lines 101--101
+[]\T1/LibertinusSerif-TLF/m/n/10 (+20) The in-ter-ac-tive app \T1/LibertinusSer
+if-TLF/m/it/10 (+20) Con-for-mal pre-dic-tion in-ter-vals: cov-er-age un-der dr
+ift
+ []
+
+
+Underfull \hbox (badness 3407) in paragraph at lines 101--101
+\T1/LibertinusSerif-TLF/m/n/10 (+20) lets you change the set-tings of this sec-
+tion and see the ef-fect at once:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 101--101
+[][]$\T1/IBMPlexMono-TLF/m/n/10 https : / / complexsystemsintelligence . github
+ . io / pysoftsensor / apps /
+ []
+
+[93 <./figures/09_validation/plot_09_validation_1.pdf>]
+<figures/09_validation/plot_09_validation_2.pdf, id=3278, 454.16199pt x 158.993
+99pt>
+File: figures/09_validation/plot_09_validation_2.pdf Graphic file (type pdf)
+<use figures/09_validation/plot_09_validation_2.pdf>
+Package pdftex.def Info: figures/09_validation/plot_09_validation_2.pdf  used o
+n input line 119.
+(pdftex.def)             Requested size: 360.0pt x 126.02843pt.
+
+(./tables/09_validation/tbl-analyser.tex) [94 <./figures/09_validation/plot_09_
+validation_2.pdf>] [95] [96]) (./chapters/11_interpretability.tex [97] [98
+
+]
+Chapter 10.
+[99]
+<figures/11_interpretability/plot_11_interpretability_1.pdf, id=3363, 447.03125
+pt x 180.675pt>
+File: figures/11_interpretability/plot_11_interpretability_1.pdf Graphic file (
+type pdf)
+<use figures/11_interpretability/plot_11_interpretability_1.pdf>
+Package pdftex.def Info: figures/11_interpretability/plot_11_interpretability_1
+.pdf  used on input line 35.
+(pdftex.def)             Requested size: 360.0pt x 145.50784pt.
+ [100]
+<figures/11_interpretability/plot_11_interpretability_2.pdf, id=3376, 453.71663
+pt x 137.3118pt>
+File: figures/11_interpretability/plot_11_interpretability_2.pdf Graphic file (
+type pdf)
+<use figures/11_interpretability/plot_11_interpretability_2.pdf>
+Package pdftex.def Info: figures/11_interpretability/plot_11_interpretability_2
+.pdf  used on input line 45.
+(pdftex.def)             Requested size: 360.0pt x 108.95491pt.
+ [101 <./figures/11_interpretability/plot_11_interpretability_1.pdf> <./figures
+/11_interpretability/plot_11_interpretability_2.pdf>]
+(./tables/11_interpretability/tbl-importance.tex) [102]
+(./tables/11_interpretability/tbl-sign-check.tex) [103] [104]) [105] [106
+
+]
+[107] [108] (./chapters/12_deployment.tex
+Chapter 11.
+[109
+
+]
+<figures/concepts/10-deployment.pdf, id=3483, 461.09866pt x 162.67575pt>
+File: figures/concepts/10-deployment.pdf Graphic file (type pdf)
+<use figures/concepts/10-deployment.pdf>
+Package pdftex.def Info: figures/concepts/10-deployment.pdf  used on input line
+ 44.
+(pdftex.def)             Requested size: 360.0pt x 127.0082pt.
+ [110]
+<figures/concepts/12-edge.pdf, id=3492, 418.51958pt x 176.67104pt>
+File: figures/concepts/12-edge.pdf Graphic file (type pdf)
+<use figures/concepts/12-edge.pdf>
+Package pdftex.def Info: figures/concepts/12-edge.pdf  used on input line 50.
+(pdftex.def)             Requested size: 360.0pt x 151.97455pt.
+ [111 <./figures/concepts/10-deployment.pdf>] [112 <./figures/concepts/12-edge.
+pdf>] (../examples/12_deployment/plot_12_deployment.py)
+(./tables/12_deployment/tbl-online-batch.tex) [113] [114] [115]
+Overfull \hbox (2.95465pt too wide) in paragraph at lines 210--212
+[]\T1/LibertinusSerif-TLF/b/n/10.95 (-20) REST ser-vice. \T1/LibertinusSerif-TL
+F/m/n/10.95 (-20) If FastAPI is in-stalled, start \T1/IBMPlexMono-TLF/m/n/10.95
+ pss.deploy.make_api(sensor)
+ []
+
+) (./chapters/13_monitoring.tex [116]
+Chapter 12.
+[117
+
+]
+<figures/13_monitoring/plot_13_monitoring_1.pdf, id=3585, 455.1854pt x 209.5830
+1pt>
+File: figures/13_monitoring/plot_13_monitoring_1.pdf Graphic file (type pdf)
+<use figures/13_monitoring/plot_13_monitoring_1.pdf>
+Package pdftex.def Info: figures/13_monitoring/plot_13_monitoring_1.pdf  used o
+n input line 32.
+(pdftex.def)             Requested size: 360.0pt x 165.76382pt.
+ (./tables/13_monitoring/tbl-domain-month.tex) [118]
+(./tables/13_monitoring/tbl-psi.tex) [119 <./figures/13_monitoring/plot_13_moni
+toring_1.pdf>]
+<figures/13_monitoring/plot_13_monitoring_2.pdf, id=3621, 454.57497pt x 267.398
+99pt>
+File: figures/13_monitoring/plot_13_monitoring_2.pdf Graphic file (type pdf)
+<use figures/13_monitoring/plot_13_monitoring_2.pdf>
+Package pdftex.def Info: figures/13_monitoring/plot_13_monitoring_2.pdf  used o
+n input line 70.
+(pdftex.def)             Requested size: 360.0pt x 211.76923pt.
+ (./tables/13_monitoring/tbl-first-alarm.tex) [120]
+Underfull \hbox (badness 5696) in paragraph at lines 78--78
+[]\T1/LibertinusSerif-TLF/m/n/10 (+20) The in-ter-ac-tive app \T1/LibertinusSer
+if-TLF/m/it/10 (+20) Resid-ual con-trol charts: $\LS1/libertinust1math/m/it/10 
+^^U$\T1/LibertinusSerif-TLF/m/it/10 (+20) , L and the av-er-age run
+ []
+
+
+Underfull \hbox (badness 5908) in paragraph at lines 78--78
+\T1/LibertinusSerif-TLF/m/it/10 (+20) length \T1/LibertinusSerif-TLF/m/n/10 (+2
+0) lets you change the set-tings of this sec-tion and see the ef-fect
+ []
+
+[121 <./figures/13_monitoring/plot_13_monitoring_2.pdf>]
+<figures/concepts/11-signals.pdf, id=3659, 396.83257pt x 174.90042pt>
+File: figures/concepts/11-signals.pdf Graphic file (type pdf)
+<use figures/concepts/11-signals.pdf>
+Package pdftex.def Info: figures/concepts/11-signals.pdf  used on input line 88
+.
+(pdftex.def)             Requested size: 360.0pt x 158.6739pt.
+
+Underfull \hbox (badness 1789) in paragraph at lines 92--92
+[]\T1/LibertinusSerif-TLF/m/n/10 (+20) The in-ter-ac-tive app \T1/LibertinusSer
+if-TLF/m/it/10 (+20) Ap-pli-ca-bil-ity do-main: Hotelling T$[]$ and SPE in two 
+di-
+ []
+
+
+Underfull \hbox (badness 2961) in paragraph at lines 92--92
+\T1/LibertinusSerif-TLF/m/it/10 (+20) men-sions \T1/LibertinusSerif-TLF/m/n/10 
+(+20) lets you change the set-tings of this sec-tion and see the ef-fect
+ []
+
+[122 <./figures/concepts/11-signals.pdf>] [123]) (./chapters/10_continuous.tex
+[124]
+Chapter 13.
+[125
+
+]
+<figures/concepts/10-hierarchy.pdf, id=3722, 349.4425pt x 141.10516pt>
+File: figures/concepts/10-hierarchy.pdf Graphic file (type pdf)
+<use figures/concepts/10-hierarchy.pdf>
+Package pdftex.def Info: figures/concepts/10-hierarchy.pdf  used on input line 
+19.
+(pdftex.def)             Requested size: 360.0pt x 145.36792pt.
+ [126] (../examples/10_continuous/plot_10_continuous.py)
+<figures/10_continuous/plot_10_continuous_1.pdf, id=3735, 454.62735pt x 223.888
+78pt>
+File: figures/10_continuous/plot_10_continuous_1.pdf Graphic file (type pdf)
+<use figures/10_continuous/plot_10_continuous_1.pdf>
+Package pdftex.def Info: figures/10_continuous/plot_10_continuous_1.pdf  used o
+n input line 33.
+(pdftex.def)             Requested size: 360.0pt x 177.28697pt.
+ [127 <./figures/concepts/10-hierarchy.pdf>]
+<figures/10_continuous/plot_10_continuous_2.pdf, id=3766, 460.3897pt x 238.4927
+pt>
+File: figures/10_continuous/plot_10_continuous_2.pdf Graphic file (type pdf)
+<use figures/10_continuous/plot_10_continuous_2.pdf>
+Package pdftex.def Info: figures/10_continuous/plot_10_continuous_2.pdf  used o
+n input line 39.
+(pdftex.def)             Requested size: 360.0pt x 186.493pt.
+ [128 <./figures/10_continuous/plot_10_continuous_1.pdf>]
+<figures/concepts/10-triangle.pdf, id=3786, 324.0898pt x 202.75247pt>
+File: figures/concepts/10-triangle.pdf Graphic file (type pdf)
+<use figures/concepts/10-triangle.pdf>
+Package pdftex.def Info: figures/concepts/10-triangle.pdf  used on input line 4
+9.
+(pdftex.def)             Requested size: 360.0pt x 225.23424pt.
+ (../examples/10_continuous/plot_10_continuous.py)
+<figures/10_continuous/plot_10_continuous_3.pdf, id=3789, 454.74948pt x 180.676
+71pt>
+File: figures/10_continuous/plot_10_continuous_3.pdf Graphic file (type pdf)
+<use figures/10_continuous/plot_10_continuous_3.pdf>
+Package pdftex.def Info: figures/10_continuous/plot_10_continuous_3.pdf  used o
+n input line 55.
+(pdftex.def)             Requested size: 360.0pt x 143.03905pt.
+
+(./tables/10_continuous/tbl-suspects.tex) [129 <./figures/10_continuous/plot_10
+_continuous_2.pdf>] [130 <./figures/concepts/10-triangle.pdf> <./figures/10_con
+tinuous/plot_10_continuous_3.pdf>]
+(../examples/10_continuous/plot_10_continuous.py)
+<figures/10_continuous/plot_10_continuous_4.pdf, id=3857, 454.41344pt x 166.222
+7pt>
+File: figures/10_continuous/plot_10_continuous_4.pdf Graphic file (type pdf)
+<use figures/10_continuous/plot_10_continuous_4.pdf>
+Package pdftex.def Info: figures/10_continuous/plot_10_continuous_4.pdf  used o
+n input line 76.
+(pdftex.def)             Requested size: 360.0pt x 131.68733pt.
+
+(./tables/10_continuous/tbl-harris.tex) [131] [132 <./figures/10_continuous/plo
+t_10_continuous_4.pdf>]
+Underfull \hbox (badness 1097) in paragraph at lines 113--114
+[]\T1/LibertinusSerif-TLF/m/n/10.95 (+20) Run the val-i-da-tion tri-an-gle with
+ the soft sen-sor with-out adap-ta-tion
+ []
+
+[133]) (./chapters/14_adaptation.tex [134]
+Chapter 14.
+[135
+
+] [136] (./tables/14_adaptation/tbl-adapt.tex)
+(./tables/14_adaptation/tbl-adapt-month.tex)
+<figures/14_adaptation/plot_14_adaptation_1.pdf, id=3931, 454.43568pt x 231.265
+72pt>
+File: figures/14_adaptation/plot_14_adaptation_1.pdf Graphic file (type pdf)
+<use figures/14_adaptation/plot_14_adaptation_1.pdf>
+Package pdftex.def Info: figures/14_adaptation/plot_14_adaptation_1.pdf  used o
+n input line 51.
+(pdftex.def)             Requested size: 360.0pt x 183.21663pt.
+ [137 <./figures/14_adaptation/plot_14_adaptation_1.pdf>] (./tables/14_adaptati
+on/tbl-gain.tex)
+Underfull \hbox (badness 2961) in paragraph at lines 63--63
+[]\T1/LibertinusSerif-TLF/m/n/10 (+20) The in-ter-ac-tive app \T1/LibertinusSer
+if-TLF/m/it/10 (+20) Bias up-date: gain, lab-o-ra-tory noise and step changes
+ []
+
+
+Underfull \hbox (badness 3407) in paragraph at lines 63--63
+\T1/LibertinusSerif-TLF/m/n/10 (+20) lets you change the set-tings of this sec-
+tion and see the ef-fect at once:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 63--63
+[][]$\T1/IBMPlexMono-TLF/m/n/10 https : / / complexsystemsintelligence . github
+ . io / pysoftsensor / apps /
+ []
+
+[138] (./tables/14_adaptation/tbl-masking.tex) [139] [140])
+(./chapters/15_mlops.tex [141] [142
+
+]
+Chapter 15.
+[143]
+<figures/concepts/13-mlops.pdf, id=4009, 476.5002pt x 218.2303pt>
+File: figures/concepts/13-mlops.pdf Graphic file (type pdf)
+<use figures/concepts/13-mlops.pdf>
+Package pdftex.def Info: figures/concepts/13-mlops.pdf  used on input line 26.
+(pdftex.def)             Requested size: 360.0pt x 164.8844pt.
+ [144 <./figures/concepts/13-mlops.pdf>] [145]
+(../examples/15_mlops/plot_15_mlops.py) (../examples/15_mlops/plot_15_mlops.py)
+[146] (../examples/15_mlops/plot_15_mlops.py) [147]
+Underfull \hbox (badness 1259) in paragraph at lines 124--126
+[]\T1/LibertinusSerif-TLF/b/n/10.95 (+20) instrument tech-ni-cians\T1/Libertinu
+sSerif-TLF/m/n/10.95 (+20) , whose main-te-nance on in-put in-stru-ments
+ []
+
+[148] [149]) [150] [151
+
+] [152] (./chapters/16_column.tex
+Chapter 16.
+[153
+
+] (./tables/16_column/tbl-column-quality.tex) [154]
+(../examples/16_column/plot_16_column.py)
+(./tables/16_column/tbl-column-candidates.tex)
+(../examples/16_column/plot_16_column.py)
+(./tables/16_column/tbl-column-acceptance.tex) [155]
+(./tables/16_column/tbl-column-events.tex) [156]
+<figures/16_column/plot_16_column_1.pdf, id=4197, 454.97646pt x 166.22101pt>
+File: figures/16_column/plot_16_column_1.pdf Graphic file (type pdf)
+<use figures/16_column/plot_16_column_1.pdf>
+Package pdftex.def Info: figures/16_column/plot_16_column_1.pdf  used on input 
+line 69.
+(pdftex.def)             Requested size: 360.0pt x 131.52365pt.
+ [157 <./figures/16_column/plot_16_column_1.pdf>] [158]) (./chapters/17_polymer
+.tex [159] [160
+
+]
+Chapter 17.
+[161] (../examples/17_polymer/plot_17_polymer.py) [162]
+(./tables/17_polymer/tbl-polymer-grades.tex)
+(./tables/17_polymer/tbl-polymer-operation.tex) [163]
+(./tables/17_polymer/tbl-polymer-switching.tex) [164]
+<figures/17_polymer/plot_17_polymer_1.pdf, id=4289, 455.2784pt x 180.675pt>
+File: figures/17_polymer/plot_17_polymer_1.pdf Graphic file (type pdf)
+<use figures/17_polymer/plot_17_polymer_1.pdf>
+Package pdftex.def Info: figures/17_polymer/plot_17_polymer_1.pdf  used on inpu
+t line 65.
+(pdftex.def)             Requested size: 360.0pt x 142.87227pt.
+
+(../examples/17_polymer/plot_17_polymer.py) [165 <./figures/17_polymer/plot_17_
+polymer_1.pdf>] [166]) (./chapters/18_spectra.tex [167] [168
+
+]
+Chapter 18.
+[169]
+<figures/18_spectra/plot_18_spectra_1.pdf, id=4349, 441.0185pt x 166.2215pt>
+File: figures/18_spectra/plot_18_spectra_1.pdf Graphic file (type pdf)
+<use figures/18_spectra/plot_18_spectra_1.pdf>
+Package pdftex.def Info: figures/18_spectra/plot_18_spectra_1.pdf  used on inpu
+t line 35.
+(pdftex.def)             Requested size: 360.0pt x 135.68869pt.
+ [170] (./tables/18_spectra/tbl-preprocessing.tex) [171 <./figures/18_spectra/p
+lot_18_spectra_1.pdf>]
+<figures/18_spectra/plot_18_spectra_2.pdf, id=4384, 455.27925pt x 187.91092pt>
+File: figures/18_spectra/plot_18_spectra_2.pdf Graphic file (type pdf)
+<use figures/18_spectra/plot_18_spectra_2.pdf>
+Package pdftex.def Info: figures/18_spectra/plot_18_spectra_2.pdf  used on inpu
+t line 60.
+(pdftex.def)             Requested size: 360.0pt x 148.59421pt.
+ [172 <./figures/18_spectra/plot_18_spectra_2.pdf>]
+(./tables/18_spectra/tbl-fusion.tex) [173] [174] [175])
+(./chapters/19_energy.tex [176]
+Chapter 19.
+[177
+
+] [178] (../examples/19_energy/plot_19_energy.py)
+<figures/19_energy/plot_19_energy_1.pdf, id=4482, 455.27411pt x 238.4927pt>
+File: figures/19_energy/plot_19_energy_1.pdf Graphic file (type pdf)
+<use figures/19_energy/plot_19_energy_1.pdf>
+Package pdftex.def Info: figures/19_energy/plot_19_energy_1.pdf  used on input 
+line 39.
+(pdftex.def)             Requested size: 360.0pt x 188.59276pt.
+ [179]
+(../examples/19_energy/plot_19_energy.py) (./tables/19_energy/tbl-targets.tex)
+[180 <./figures/19_energy/plot_19_energy_1.pdf>]
+<figures/19_energy/plot_19_energy_2.pdf, id=4522, 455.27411pt x 266.97964pt>
+File: figures/19_energy/plot_19_energy_2.pdf Graphic file (type pdf)
+<use figures/19_energy/plot_19_energy_2.pdf>
+Package pdftex.def Info: figures/19_energy/plot_19_energy_2.pdf  used on input 
+line 53.
+(pdftex.def)             Requested size: 360.0pt x 211.11935pt.
+ [181 <./figures/19_energy/plot_19_energy_2.pdf>] (../examples/19_energy/plot_1
+9_energy.py)
+<figures/19_energy/plot_19_energy_3.pdf, id=4547, 455.30064pt x 257.45207pt>
+File: figures/19_energy/plot_19_energy_3.pdf Graphic file (type pdf)
+<use figures/19_energy/plot_19_energy_3.pdf>
+Package pdftex.def Info: figures/19_energy/plot_19_energy_3.pdf  used on input 
+line 63.
+(pdftex.def)             Requested size: 360.0pt x 203.56953pt.
+
+(./tables/19_energy/tbl-monthly.tex) [182 <./figures/19_energy/plot_19_energy_3
+.pdf>] (../examples/19_energy/plot_19_energy.py)
+(./tables/19_energy/tbl-rootcause.tex)
+<figures/19_energy/plot_19_energy_4.pdf, id=4580, 455.30064pt x 180.82101pt>
+File: figures/19_energy/plot_19_energy_4.pdf Graphic file (type pdf)
+<use figures/19_energy/plot_19_energy_4.pdf>
+Package pdftex.def Info: figures/19_energy/plot_19_energy_4.pdf  used on input 
+line 77.
+(pdftex.def)             Requested size: 360.0pt x 142.9767pt.
+ [183] [184 <./figures/19_energy/plot_19_energy_4.pdf>]) (./chapters/20_beyond.
+tex [185] [186
+
+]
+Chapter 20.
+[187]
+Overfull \hbox (2.49121pt too wide) in paragraph at lines 55--55
+[]|\T1/LibertinusSerif-TLF/m/n/10.95 (-20) manufacturing 
+ []
+
+
+Overfull \hbox (4.22523pt too wide) in paragraph at lines 56--56
+[]|\T1/LibertinusSerif-TLF/m/n/10.95 (-20) accelerometers, 
+ []
+
+[188] [189] [190] [191]) [192] [193
+
+] [194] (./chapters/21_practice.tex
+Chapter 21.
+[195
+
+] (./tables/21_practice/tbl-information.tex)
+(./tables/21_practice/tbl-economics.tex) [196]
+Underfull \hbox (badness 10000) in paragraph at lines 43--43
+[]\T1/LibertinusSerif-TLF/m/n/10 (+20) The in-ter-ac-tive app \T1/LibertinusSer
+if-TLF/m/it/10 (+20) Soft sen-sor eco-nomics: the same-limit rule \T1/Libertinu
+sSerif-TLF/m/n/10 (+20) lets
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 43--43
+\T1/LibertinusSerif-TLF/m/n/10 (+20) you change the set-tings of this sec-tion 
+and see the ef-fect at once:
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 43--43
+[][]$\T1/IBMPlexMono-TLF/m/n/10 https : / / complexsystemsintelligence . github
+ . io / pysoftsensor / apps /
+ []
+
+[197] [198]
+Underfull \hbox (badness 1377) in paragraph at lines 102--104
+[]\T1/LibertinusSerif-TLF/b/n/10.95 (+20) Training--serving skew\T1/LibertinusS
+erif-TLF/m/n/10.95 (+20) : fea-tures com-puted dif-fer-ently on-line (sec-
+ []
+
+[199] [200]) (./chapters/22_outlook.tex [201] [202
+
+]
+Chapter 22.
+[203] [204] [205] [206]) (./chapters/A_api.tex [207] [208
+
+]
+Appendix A.
+LaTeX Font Info:    Font shape `T1/IBMPlexMono-TLF/b/n' will be
+(Font)              scaled to size 12.384pt on input line 6.
+[209] [210]
+LaTeX Font Info:    Font shape `T1/IBMPlexMono-TLF/sb/n' will be
+(Font)              scaled to size 7.74pt on input line 73.
+ [211] [212] [213] [214]) (./chapters/B_examples.tex [215] [216
+
+]
+Appendix B.
+[217] [218] [219] [220] [221] [222]) (./chapters/C_cases.tex [223] [224
+
+]
+Appendix C.
+(./tables/C_cases/tbl-app-column-tags.tex)
+(./tables/C_cases/tbl-app-column-events.tex) [225]
+(./tables/C_cases/tbl-app-polymer-grades.tex)
+(./tables/C_cases/tbl-app-polymer-tags.tex) [226]
+(./tables/C_cases/tbl-app-spectra-tags.tex) [227]
+(./tables/C_cases/tbl-app-furnace-tags.tex)
+(./tables/C_cases/tbl-app-furnace-events.tex) [228]
+(./tables/C_cases/tbl-app-activities.tex)) (./chapters/D_mathematics.tex
+[229] [230
+
+]
+Appendix D.
+
+Overfull \hbox (36.66336pt too wide) in paragraph at lines 15--16
+[]\T1/LibertinusSerif-TLF/b/n/10.95 (-20) VIP scores \T1/LibertinusSerif-TLF/m/
+n/10.95 (-20) mea-sure the im-por-tance of in-put $\LS1/libertinust1math/m/it/1
+0.95 j$\T1/LibertinusSerif-TLF/m/n/10.95 (-20) : $[][] \LS1/libertinust1math/m/
+n/10.95 = []$\T1/LibertinusSerif-TLF/m/n/10.95 (-20) ,
+ []
+
+[231] [232]
+Overfull \hbox (2.42487pt too wide) in paragraph at lines 79--81
+[]\T1/LibertinusSerif-TLF/b/n/10.95 (-20) EWMA \T1/LibertinusSerif-TLF/m/n/10.9
+5 (-20) [[][]90[][]]: $\LS1/libertinust1math/m/it/10.95 z[] \LS1/libertinust1ma
+th/m/n/10.95 = \LS1/libertinust1math/m/it/10.95 ^^Ur[] \LS1/libertinust1math/m/
+n/10.95 + .1 * \LS1/libertinust1math/m/it/10.95 ^^U\LS1/libertinust1math/m/n/10
+.95 /\LS1/libertinust1math/m/it/10.95 z[]$\T1/LibertinusSerif-TLF/m/n/10.95 (-2
+0) , alarm if $\LS2/libertinust1mathex/m/n/10.95 ð\LS1/libertinust1math/m/it/10
+.95 z[] \LS1/libertinust1math/m/n/10.95 * \LS1/libertinust1math/m/it/10.95 ^^V\
+LS2/libertinust1mathex/m/n/10.95 ð \LS1/libertinust1math/m/it/10.95 > L^^[[]$\T
+1/LibertinusSerif-TLF/m/n/10.95 (-20) . 
+ []
+
+[233]) (./chapters/E_glossary.tex [234]
+Appendix E.
+[235
+
+]) [236]
+LaTeX Font Info:    Font shape `T1/LibertinusSerif-TLF/m/sc' will be
+(Font)              scaled to size 10.0pt on input line 54.
+ [237
+
+
+{/usr/share/texlive/texmf-dist/fonts/enc/dvips/libertinus-type1/lbts_cb34qf.enc
+}] [238] [239] [240] [241]
+LaTeX Font Info:    Font shape `TS1/LibertinusSerif-TLF/m/it' will be
+(Font)              scaled to size 10.0pt on input line 54.
+ [242{/usr/share/texlive/texmf-dist/fonts/enc/dvips/libertinus-type1/lbts_3kirm
+v.enc}] [243] [244] [245]
+File: cover/cover.pdf Graphic file (type pdf)
+<use cover/cover.pdf>
+Package pdftex.def Info: cover/cover.pdf  used on input line 57.
+(pdftex.def)             Requested size: 597.50682pt x 845.04504pt.
+File: cover/cover.pdf Graphic file (type pdf)
+<use cover/cover.pdf>
+Package pdftex.def Info: cover/cover.pdf  used on input line 57.
+(pdftex.def)             Requested size: 597.50682pt x 845.04504pt.
+<cover/cover.pdf, id=5231, page=2, 597.50829pt x 845.0471pt>
+File: cover/cover.pdf Graphic file (type pdf)
+<use cover/cover.pdf, page 2>
+Package pdftex.def Info: cover/cover.pdf , page2 used on input line 57.
+(pdftex.def)             Requested size: 597.50682pt x 845.04504pt.
+File: cover/cover.pdf Graphic file (type pdf)
+<use cover/cover.pdf, page 2>
+Package pdftex.def Info: cover/cover.pdf , page2 used on input line 57.
+(pdftex.def)             Requested size: 597.53416pt x 845.08372pt.
+File: cover/cover.pdf Graphic file (type pdf)
+<use cover/cover.pdf, page 2>
+Package pdftex.def Info: cover/cover.pdf , page2 used on input line 57.
+(pdftex.def)             Requested size: 597.53416pt x 845.08372pt.
+File: cover/cover.pdf Graphic file (type pdf)
+<use cover/cover.pdf, page 2>
+Package pdftex.def Info: cover/cover.pdf , page2 used on input line 57.
+(pdftex.def)             Requested size: 597.53416pt x 845.08372pt.
+File: cover/cover.pdf Graphic file (type pdf)
+<use cover/cover.pdf, page 2>
+Package pdftex.def Info: cover/cover.pdf , page2 used on input line 57.
+(pdftex.def)             Requested size: 597.53416pt x 845.08372pt.
+ [246
+
+
+ <./cover/cover.pdf>] (_build/main.aux)
+ ***********
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+ ***********
+
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
+
+LaTeX Warning: There were multiply-defined labels.
+
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: DFE669E4A5E645DA6189765F5C48A395;52382.
+Package logreq Info: Writing requests to 'main.run.xml'.
+\openout1 = `main.run.xml'.
+
+ ) 
+Here is how much of TeX's memory you used:
+ 65349 strings out of 476106
+ 1463079 string characters out of 5793932
+ 2533710 words of memory out of 5000000
+ 83797 multiletter control sequences out of 15000+600000
+ 1039430 words of font info for 734 fonts, out of 8000000 for 9000
+ 59 hyphenation exceptions out of 8191
+ 91i,17n,120p,1210b,2364s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texlive/texmf-dist/fonts/type1/public/libertinust1math/BDXsfmr-re
+g.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/libertinus-type1/Libert
+inusMono-Regular.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/libertin
+us-type1/LibertinusSerif-Bold.pfb></usr/share/texlive/texmf-dist/fonts/type1/pu
+blic/libertinus-type1/LibertinusSerif-Italic.pfb></usr/share/texlive/texmf-dist
+/fonts/type1/public/libertinus-type1/LibertinusSerif-Regular.pfb></usr/share/te
+xlive/texmf-dist/fonts/type1/public/libertinust1math/LibertinusT1Math.pfb></usr
+/share/texlive/texmf-dist/fonts/type1/impallari/raleway/Raleway-Black.pfb></usr
+/share/texlive/texmf-dist/fonts/type1/impallari/raleway/Raleway-Bold.pfb></usr/
+share/texlive/texmf-dist/fonts/type1/impallari/raleway/Raleway-Light.pfb></usr/
+share/texlive/texmf-dist/fonts/type1/impallari/raleway/Raleway-Medium.pfb></usr
+/share/texlive/texmf-dist/fonts/type1/impallari/raleway/Raleway-SemiBold.pfb></
+usr/share/texlive/texmf-dist/fonts/type1/ibm/plex/plxMono-Bold.pfb></usr/share/
+texlive/texmf-dist/fonts/type1/ibm/plex/plxMono-Italic.pfb></usr/share/texlive/
+texmf-dist/fonts/type1/ibm/plex/plxMono-SmBld.pfb></usr/share/texlive/texmf-dis
+t/fonts/type1/ibm/plex/plxMono.pfb>
+Output written on _build/main.pdf (270 pages, 4292410 bytes).
+PDF statistics:
+ 5624 PDF objects out of 6186 (max. 8388607)
+ 4914 compressed objects within 50 object streams
+ 1344 named destinations out of 1440 (max. 500000)
+ 145191 words of extra memory for PDF output out of 154059 (max. 10000000)
+

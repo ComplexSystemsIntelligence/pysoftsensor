@@ -1,0 +1,454 @@
+<!DOCTYPE html> 
+<html lang='en' xml:lang='en'> 
+<head><title>8 Data Reconciliation and Data Fusion</title> 
+<meta charset='utf-8' /> 
+<meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' /> 
+<meta content='width=device-width,initial-scale=1' name='viewport' /> 
+<link href='main_web.css' rel='stylesheet' type='text/css' /> 
+<meta content='main_web.tex' name='src' /> 
+</head><body>
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='main_webch9.html'>next</a>] [<a href='main_webch7.html'>prev</a>] [<a href='main_webch7.html#tailmain_webch7.html'>prev-tail</a>] [<a href='#tailmain_webch8.html'>tail</a>] [<a href='main_web.html#main_webch8.html'>up</a>] </p></div>
+   <h2 class='chapterHead'><span class='titlemark'>Chapter 8</span><br /><a id='x10-980008'></a>Data Reconciliation and Data Fusion</h2>
+   <div class='box roadmap'>
+<!-- l. 7 --><p class='indent'>   A soft sensor is one more estimate among the many a plant produces: flow
+meters, analysers, laboratory results and other soft sensors all say something
+about the same process, and they rarely agree. This chapter treats two ways
+of making them agree. <span class='ec-lmbx-10x-x-109'>Data reconciliation </span>adjusts measurements so
+that they satisfy the balance equations they must obey, and uses the
+size of the adjustments to detect gross errors. <span class='ec-lmbx-10x-x-109'>Data fusion </span>combines
+estimates of the same quantity from sources of different speed, accuracy and
+availability – a soft sensor and an analyser, spectra and process variables.
+Both turn redundancy into accuracy and into a way of finding faulty
+instruments.
+</p><!-- l. 9 --><p class='indent'>   <span class='ec-lmbx-10x-x-109'>By the end of the chapter, the reader </span>will be able to formulate linear
+data reconciliation as a constrained weighted least-squares problem and solve it;
+explain how gross errors are detected and how reconciliation supports soft
+sensors; fuse estimates by inverse-variance weighting and understand why biased
+sources must be corrected first; and compare low- and mid-level fusion of spectra
+and process variables.
+</p>
+   </div>
+                                                                     
+
+                                                                     
+<!-- l. 13 --><p class='nopar'></p>
+ <table class='tabular' id='TBL-44'><colgroup id='TBL-44-1g'><col id='TBL-44-1' /><col id='TBL-44-2' /></colgroup><tr id='TBL-44-1-'><td class='td01' id='TBL-44-1-1' style='text-align:left;'><!-- l. 13 --><p class='noindent'><span class='ec-lmbx-10'>Lifecycle
+stage</span>              </p></td><td class='td10' id='TBL-44-1-2' style='text-align:left;'> <!-- l. 13 --><p class='noindent'><span class='ec-lmr-10'>Development
+  and
+  operation:
+  consistent
+  estimates</span>                                                               </p></td>
+</tr><tr id='TBL-44-2-'><td class='td01' id='TBL-44-2-1' style='text-align:left;'><!-- l. 13 --><p class='noindent'><span class='ec-lmbx-10'>Good
+practice
+asks</span>                </p></td><td class='td10' id='TBL-44-2-2' style='text-align:left;'> <!-- l. 13 --><p class='noindent'><span class='ec-lmr-10'>Estimates
+  that
+  satisfy
+  balances;
+  redundancy
+  used
+  to
+  detect
+  faulty
+  instruments.</span>                                                           </p></td>
+</tr><tr id='TBL-44-3-'><td class='td01' id='TBL-44-3-1' style='text-align:left;'><!-- l. 13 --><p class='noindent'><span class='ec-lmbx-10'>Question</span>          </p></td><td class='td10' id='TBL-44-3-2' style='text-align:left;'> <!-- l. 13 --><p class='noindent'><span class='ec-lmr-10'>How
+  can
+  balances
+  and
+  several
+  estimates
+  of
+  the
+  same
+  quantity
+  be
+  combined?</span>                                                              </p></td>
+</tr><tr id='TBL-44-4-'><td class='td01' id='TBL-44-4-1' style='text-align:left;'><!-- l. 13 --><p class='noindent'><span class='ec-lmbx-10'>Input</span>              </p></td><td class='td10' id='TBL-44-4-2' style='text-align:left;'> <!-- l. 13 --><p class='noindent'><span class='ec-lmr-10'>Measured
+  flows
+  and
+  compositions,
+  analyser
+  readings,
+  soft
+  sensor
+  estimates.</span>                                                              </p></td>
+</tr><tr id='TBL-44-5-'><td class='td01' id='TBL-44-5-1' style='text-align:left;'><!-- l. 13 --><p class='noindent'><span class='ec-lmbx-10'>Result</span>             </p></td><td class='td10' id='TBL-44-5-2' style='text-align:left;'> <!-- l. 13 --><p class='noindent'><span class='ec-lmr-10'>Reconciled
+  measurements,
+  gross
+  error
+  flags
+  and
+  fused
+  estimates.</span>                                                              </p></td>
+
+</tr><tr id='TBL-44-6-'><td class='td01' id='TBL-44-6-1' style='text-align:left;'><!-- l. 13 --><p class='noindent'>               </p></td>
+   </tr></table>
+                                                                     
+
+                                                                     
+   <h3 class='sectionHead'><span class='titlemark'>8.1   </span> <a id='x10-990008.1'></a>Why measurements need reconciling</h3>
+<!-- l. 18 --><p class='nopar'>The flows entering a unit must equal the flows leaving it (at steady state, without
+accumulation); the components must balance, and so must the energy.
+Measured values never satisfy these equations exactly: every meter has
+random errors, and some have systematic ones – a fouled orifice plate, a
+miscalibrated transmitter, a stuck valve position. <span class='ec-lmbx-10x-x-109'>Data reconciliation </span>finds
+the values closest to the measurements, in the sense of their accuracies,
+that satisfy the balances exactly [<a id='x10-99001'></a><a href='main_webli2.html#cite.0@kuehn1961'>66</a>, <a id='x10-99002'></a><a href='main_webli2.html#cite.0@crowe1996'>67</a>, <a id='x10-99003'></a><a href='main_webli2.html#cite.0@narasimhan2000'>68</a>]. For linear constraints
+<!-- l. 18 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow><mstyle mathvariant='bold'><mi>A</mi></mstyle><mstyle mathvariant='bold'><mi>x</mi></mstyle> <mo class='MathClass-rel' stretchy='false'>=</mo> <mstyle mathvariant='bold'><mi>b</mi></mstyle></mrow></math>
+and independent measurement errors with variances
+<!-- l. 18 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></math>
+(<!-- l. 18 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow><mstyle mathvariant='bold-italic'><mstyle mathvariant='bold'><mi mathvariant='bold'>Σ</mi></mstyle></mstyle> <mo class='MathClass-rel' stretchy='false'>=</mo><mtext class='qopname'> diag</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mo class='MathClass-open' stretchy='false'>(</mo><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo class='MathClass-close' stretchy='false'>)</mo></mrow></math>) the
+problem is
+</p>
+   <table class='equation'><tr><td>
+<!-- l. 21 --><p class='indent'>
+</p><!-- l. 21 --><math class='equation' display='block' xmlns='http://www.w3.org/1998/Math/MathML'><mrow>
+         <mstyle class='label' id='x10-99004r1'></mstyle><!-- endlabel --><mover accent='true'><mrow><mstyle mathvariant='bold'><mi>x</mi></mstyle></mrow><mo accent='true'>^</mo></mover> <mo class='MathClass-rel' stretchy='false'>=</mo><mtext class='qopname'> arg</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><munder class='msub'><mrow><mtext class='qopname'>min</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo> </mrow><mrow><mstyle mathvariant='bold'><mi>x</mi></mstyle></mrow></munder><mspace class='nbsp' width='0.33em'></mspace><msup><mrow><mo class='MathClass-open' stretchy='false'>(</mo><mstyle mathvariant='bold'><mi>x</mi></mstyle> <mo class='MathClass-bin' stretchy='false'>−</mo><msub><mrow><mstyle mathvariant='bold'><mi>x</mi></mstyle></mrow><mrow><mi>m</mi></mrow></msub><mo class='MathClass-close' stretchy='false'>)</mo></mrow><mrow><mi class='MathClass-op'>⊤</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo></mrow></msup><msup><mrow><mstyle mathvariant='bold-italic'><mstyle mathvariant='bold'><mi mathvariant='bold'>Σ</mi></mstyle></mstyle></mrow><mrow><mo class='MathClass-bin' stretchy='false'>−</mo><mn>1</mn></mrow></msup><mo class='MathClass-open' stretchy='false'>(</mo><mstyle mathvariant='bold'><mi>x</mi></mstyle> <mo class='MathClass-bin' stretchy='false'>−</mo><msub><mrow><mstyle mathvariant='bold'><mi>x</mi></mstyle></mrow><mrow>
+<mi>m</mi></mrow></msub><mo class='MathClass-close' stretchy='false'>)</mo><mspace class='quad' width='1em'></mspace><mstyle class='text'><mtext>subject to</mtext></mstyle><mspace class='quad' width='1em'></mspace><mstyle mathvariant='bold'><mi>A</mi></mstyle><mstyle mathvariant='bold'><mi>x</mi></mstyle> <mo class='MathClass-rel' stretchy='false'>=</mo> <mstyle mathvariant='bold'><mi>b</mi></mstyle><mo class='MathClass-punc' stretchy='false'>,</mo>
+</mrow></math></td><td class='eq-no'>(8.1)</td></tr></table>
+<!-- l. 27 --><p class='indent'>   with the closed-form solution
+</p>
+   <table class='equation'><tr><td>
+<!-- l. 29 --><p class='indent'>
+                                                                     
+
+                                                                     
+</p><!-- l. 29 --><math class='equation' display='block' xmlns='http://www.w3.org/1998/Math/MathML'><mrow>
+                <mstyle class='label' id='x10-99005r2'></mstyle><!-- endlabel --><mover accent='true'><mrow><mstyle mathvariant='bold'><mi>x</mi></mstyle></mrow><mo accent='true'>^</mo></mover> <mo class='MathClass-rel' stretchy='false'>=</mo><msub><mrow> <mstyle mathvariant='bold'><mi>x</mi></mstyle></mrow><mrow><mi>m</mi></mrow></msub> <mo class='MathClass-bin' stretchy='false'>−</mo><mstyle mathvariant='bold-italic'><mstyle mathvariant='bold'><mi mathvariant='bold'>Σ</mi></mstyle></mstyle><msup><mrow><mstyle mathvariant='bold'><mi>A</mi></mstyle></mrow><mrow><mi class='MathClass-op'>⊤</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo></mrow></msup><msup><mrow><mo class='MathClass-open' stretchy='false'>(</mo><mstyle mathvariant='bold'><mi>A</mi></mstyle><mstyle mathvariant='bold-italic'><mstyle mathvariant='bold'><mi mathvariant='bold'>Σ</mi></mstyle></mstyle><msup><mrow><mstyle mathvariant='bold'><mi>A</mi></mstyle></mrow><mrow><mi class='MathClass-op'>⊤</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo></mrow></msup><mo class='MathClass-close' stretchy='false'>)</mo></mrow><mrow><mo class='MathClass-bin' stretchy='false'>−</mo><mn>1</mn></mrow></msup><mo class='MathClass-open' stretchy='false'>(</mo><mstyle mathvariant='bold'><mi>A</mi></mstyle><msub><mrow><mstyle mathvariant='bold'><mi>x</mi></mstyle></mrow><mrow>
+<mi>m</mi></mrow></msub> <mo class='MathClass-bin' stretchy='false'>−</mo><mstyle mathvariant='bold'><mi>b</mi></mstyle><mo class='MathClass-close' stretchy='false'>)</mo><mo class='MathClass-punc' stretchy='false'>.</mo>
+</mrow></math></td><td class='eq-no'>(8.2)</td></tr></table>
+<!-- l. 34 --><p class='indent'>   Inaccurate measurements are adjusted more than accurate ones. The
+reconciled values are more precise than the raw ones – the balances add
+information – and the adjustments themselves are a diagnostic signal.
+</p><!-- l. 36 --><p class='nopar'>
+</p>
+   <h3 class='sectionHead'><span class='titlemark'>8.2   </span> <a id='x10-1000008.2'></a>Gross errors in brief</h3>
+<!-- l. 38 --><p class='nopar'>If all errors are random, the constraint residual
+<!-- l. 38 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow><mstyle mathvariant='bold'><mi>r</mi></mstyle> <mo class='MathClass-rel' stretchy='false'>=</mo> <mstyle mathvariant='bold'><mi>A</mi></mstyle><msub><mrow><mstyle mathvariant='bold'><mi>x</mi></mstyle></mrow><mrow><mi>m</mi></mrow></msub> <mo class='MathClass-bin' stretchy='false'>−</mo><mstyle mathvariant='bold'><mi>b</mi></mstyle></mrow></math> has zero mean and
+covariance <!-- l. 38 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow><mstyle mathvariant='bold'><mi>V</mi></mstyle> <mo class='MathClass-rel' stretchy='false'>=</mo> <mstyle mathvariant='bold'><mi>A</mi></mstyle><mstyle mathvariant='bold-italic'><mstyle mathvariant='bold'><mi mathvariant='bold'>Σ</mi></mstyle></mstyle><msup><mrow><mstyle mathvariant='bold'><mi>A</mi></mstyle></mrow><mrow><mi class='MathClass-op'>⊤</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo></mrow></msup></mrow></math>. The
+<span class='ec-lmbx-10x-x-109'>global test </span>compares <!-- l. 38 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow><msup><mrow><mstyle mathvariant='bold'><mi>r</mi></mstyle></mrow><mrow><mi class='MathClass-op'>⊤</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo></mrow></msup><msup><mrow><mstyle mathvariant='bold'><mi>V</mi></mstyle></mrow><mrow><mo class='MathClass-bin' stretchy='false'>−</mo><mn>1</mn></mrow></msup><mstyle mathvariant='bold'><mi>r</mi></mstyle></mrow></math>
+with a <!-- l. 38 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow><msup><mrow><mi>χ</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>
+distribution, the <span class='ec-lmbx-10x-x-109'>measurement test </span>names the measurement with the largest
+standardised adjustment, and <span class='ec-lmbx-10x-x-109'>serial elimination </span>removes suspects until the
+global test passes [<a id='x10-100001'></a><a href='main_webli2.html#cite.0@narasimhan2000'>68</a>]. A five-meter mixer–splitter network with a 4 % bias
+appearing on one meter in the middle of the record shows the mechanics
+(fig. <a href='#x10-100002r1'>8.1</a>): the reconciled value is pulled towards the balances, and the global test
+rejects most of the time once the bias is present. Whether a gross error can be
+located, not only detected, depends on the redundancy of the network – an
+argument for redundant sensors that do not improve the estimate itself
+(section <a href='main_webch4.html#x6-600004.5'>4.5</a>).
+</p>
+   <figure class='figure'> 
+
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+<!-- l. 40 --><p class='noindent'><img alt='PIC' height='360' src='figures/08_reconciliation/plot_08_reconciliation_1.png' width='360' /> <a id='x10-100002r1'></a>
+</p>
+<figcaption class='caption'><span class='id'><span class='ec-lmbx-10'>Figure 8.1. </span></span><span class='content'><span class='ec-lmr-10'>Data reconciliation of a mixer–splitter network over 200 hours. Top:
+the measured and reconciled flow of the biased meter F3 and its true value. Bottom:
+the p-value of the global test; after the bias appears at hour 100 the test rejects
+most of the time.</span>                                                      </span></figcaption><!-- tex4ht:label?: x10-100002r1  -->
+                                                                     
+
+                                                                     
+   </figure>
+   <div class='box hintbox'>
+<!-- l. 42 --><p class='nopar'><span class='ec-lmbx-10x-x-109'>A companion book on data reconciliation</span>
+</p><!-- l. 43 --><p class='indent'>   This chapter treats reconciliation only as far as soft sensors need it. Linear,
+nonlinear and dynamic reconciliation, bilinear component balances, gross error
+detection and identification, observability and redundancy analysis, sensor network
+design and parameter estimation are developed with Python code in the companion
+open book <span class='ec-lmri-10x-x-109'>Data Reconciliation in Python: Where models meet measurements </span>[<a id='x10-100003'></a><a href='main_webli2.html#cite.0@datarecbook'>9</a>],
+<a class='url' href='https://complexsystemsintelligence.github.io/datareconciliation/book.html'><span class='ec-lmtt-10x-x-109'>https://complexsystemsintelligence.github.io/datareconciliation/book.html</span></a>.
+</p>
+   </div>
+   <h3 class='sectionHead'><span class='titlemark'>8.3   </span> <a id='x10-1010008.3'></a>Reconciliation and soft sensors</h3>
+<!-- l. 48 --><p class='nopar'>Data reconciliation and soft sensors support each other in several ways.
+</p>
+     <ul class='itemize1'>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>Better inputs. </span>Reconciled flows and compositions are more precise
+     than raw measurements and free of known gross errors; a soft sensor
+     that uses them inherits their quality.
+     </li>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>Unmeasured   quantities.  </span>Balances   can   estimate   unmeasured
+     streams  when  the  network  is  observable;  combined  with  flowsheet
+     models they estimate states such as catalyst activity. [<a id='x10-101001'></a><a href='main_webli2.html#cite.0@farsang2015'>69</a>] monitored
+     catalyst deactivation online in this way, by reconciling measurements
+     with a flowsheeting model.
+     </li>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>Soft sensors as measurements. </span>A soft sensor estimate with a known
+     uncertainty can enter the reconciliation as one more measurement; a
+     gross error then points either to an instrument or to the soft sensor
+     itself.
+     </li>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>Hierarchical  fusion.  </span>When  several  soft  sensors  estimate  related
+     quantities – compositions of streams that must balance – reconciling
+     their  estimates  makes  them  consistent  and  more  accurate.  [<a id='x10-101002'></a><a href='main_webli2.html#cite.0@hanzelik2025phd'>70</a>]
+     developed this idea as a hierarchical, data-reconciliation-based fusion
+     of machine learning models.
+     </li>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>Sensor placement. </span>The choice of measurements determines which
+     variables are observable and which gross errors detectable; placement
+     for reconciliation must consider operating regimes [<a id='x10-101003'></a><a href='main_webli2.html#cite.0@dorgo2019'>45</a>].</li></ul>
+<!-- l. 63 --><p class='nopar'>
+</p>
+   <h3 class='sectionHead'><span class='titlemark'>8.4   </span> <a id='x10-1020008.4'></a>Fusing estimates of the same quantity</h3>
+<!-- l. 65 --><p class='nopar'>Data fusion combines information from several sources about the same quantity.
+Three levels are usually distinguished:
+</p>
+     <ul class='itemize1'>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>Low-level fusion </span>concatenates the raw data of the sources and builds
+     one model.
+     </li>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>Mid-level  fusion  </span>extracts  features  from  each  source  (e.g. latent
+     variables) and builds a model on the combined features; multiblock
+     PLS formalises this [<a id='x10-102001'></a><a href='main_webli2.html#cite.0@westerhuis1998'>71</a>].
+     </li>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>High-level  fusion  </span>combines  the  outputs  of  separate  models,  for
+     example by weighted averaging.</li></ul>
+<!-- l. 76 --><p class='nopar'>
+</p>
+                                                                     
+
+                                                                     
+   <h4 class='subsectionHead'><span class='titlemark'>8.4.1   </span> <a id='x10-1030008.4.1'></a>Inverse-variance weighting</h4>
+<!-- l. 78 --><p class='nopar'>For two unbiased estimates <!-- l. 78 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow><msub><mrow><mi>ŷ</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow></math>
+and <!-- l. 78 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow><msub><mrow><mi>ŷ</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></math> with independent
+errors of variances <!-- l. 78 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></math>
+and <!-- l. 78 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></math>,
+the minimum-variance combination is
+</p>
+   <table class='equation'><tr><td>
+<!-- l. 80 --><p class='indent'>
+</p><!-- l. 80 --><math class='equation' display='block' xmlns='http://www.w3.org/1998/Math/MathML'><mrow>
+               <mstyle class='label' id='x10-103001r3'></mstyle><!-- endlabel --><mi>ŷ</mi> <mo class='MathClass-rel' stretchy='false'>=</mo> <mfrac><mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mspace class='thinspace' width='0.17em'></mspace><msub><mrow><mi>ŷ</mi></mrow><mrow><mn>1</mn></mrow></msub> <mo class='MathClass-bin' stretchy='false'>+</mo> <msubsup><mrow><mi>σ</mi></mrow><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mspace class='thinspace' width='0.17em'></mspace><msub><mrow><mi>ŷ</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow> 
+      <mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup> <mo class='MathClass-bin' stretchy='false'>+</mo> <msubsup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></mfrac>       <mo class='MathClass-punc' stretchy='false'>,</mo><mspace class='qquad' width='2em'></mspace><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>ŷ</mi></mrow><mrow><mn>2</mn></mrow></msubsup> <mo class='MathClass-rel' stretchy='false'>=</mo>   <mfrac><mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow> 
+<mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup> <mo class='MathClass-bin' stretchy='false'>+</mo> <msubsup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></mfrac><mo class='MathClass-punc' stretchy='false'>,</mo>
+</mrow></math></td><td class='eq-no'>(8.3)</td></tr></table>
+<!-- l. 86 --><p class='indent'>   which is never worse than the better of the two. The bias update of a soft
+sensor (chapter <a href='main_webch14.html#x16-16600014'>14</a>) is itself a fusion: it combines the fast, possibly biased soft
+sensor with the slow, unbiased laboratory. The conditions behind eq. (<a href='#x10-103001r3'>8.3</a>) –
+<span class='ec-lmbx-10x-x-109'>unbiased </span>sources with <span class='ec-lmbx-10x-x-109'>known </span>and <span class='ec-lmbx-10x-x-109'>independent </span>errors – are exactly the ones
+that fail in practice.
+</p>
+   <div class='box hintbox'>
+<!-- l. 88 --><p class='nopar'><span class='ec-lmbx-10x-x-109'>Running case: Pannon Column</span>
+</p><!-- l. 90 --><p class='indent'>   The Pannon Column has two continuous estimates of the bottom
+composition: the gas chromatograph, which drifts and has outages, and a soft
+sensor (PLS on the logarithm, with bias update). We fuse them with eq. (<a href='#x10-103001r3'>8.3</a>),
+estimating the error variances against the laboratory results, first with the raw
+analyser and then with an analyser whose bias is itself updated from the
+laboratory.
+</p>
+   </div> <div class='table'>
+                                                                     
+
+                                                                     
+<!-- l. 93 --><p class='indent'>   </p><figure class='float'>
+                                                                     
+
+                                                                     
+<a id='x10-103002r1'></a>
+<figcaption class='caption'><span class='id'><span class='ec-lmbx-10'>Table 8.1.  </span></span><span class='content'><span class='ec-lmr-10'>Fusing  the  gas  chromatograph  and  the  soft  sensor  of  the  Pannon
+Column over four months of operation (error against the true composition, mol
+%). The analyser reading is held for at most 30 minutes; during outages the fused
+estimate falls back on the soft sensor. ’Available’ is the share of time an estimate
+exists.</span>                                                               </span></figcaption><!-- tex4ht:label?: x10-103002r1  -->
+<div class='tabular'>
+ <table class='tabular' id='TBL-45'><colgroup id='TBL-45-1g'><col id='TBL-45-1' /><col id='TBL-45-2' /><col id='TBL-45-3' /><col id='TBL-45-4' /></colgroup><tr id='TBL-45-1-'><td class='td11' id='TBL-45-1-1' style='text-align:left; white-space:nowrap;'>                                  </td><td class='td11' id='TBL-45-1-2' style='text-align:right; white-space:nowrap;'> RMSE  </td><td class='td11' id='TBL-45-1-3' style='text-align:right; white-space:nowrap;'>   bias  </td><td class='td11' id='TBL-45-1-4' style='text-align:right; white-space:nowrap;'> available  </td>
+</tr><tr id='TBL-45-2-'><td class='td11' id='TBL-45-2-1' style='text-align:left; white-space:nowrap;'> analyser (raw)                                 </td><td class='td11' id='TBL-45-2-2' style='text-align:right; white-space:nowrap;'>  0.091  </td><td class='td11' id='TBL-45-2-3' style='text-align:right; white-space:nowrap;'>  0.031  </td><td class='td11' id='TBL-45-2-4' style='text-align:right; white-space:nowrap;'>    0.983  </td>
+</tr><tr id='TBL-45-3-'><td class='td11' id='TBL-45-3-1' style='text-align:left; white-space:nowrap;'> analyser (bias-corrected)                    </td><td class='td11' id='TBL-45-3-2' style='text-align:right; white-space:nowrap;'>  0.058  </td><td class='td11' id='TBL-45-3-3' style='text-align:right; white-space:nowrap;'> -0.004  </td><td class='td11' id='TBL-45-3-4' style='text-align:right; white-space:nowrap;'>    0.983  </td>
+</tr><tr id='TBL-45-4-'><td class='td11' id='TBL-45-4-1' style='text-align:left; white-space:nowrap;'> soft sensor                                      </td><td class='td11' id='TBL-45-4-2' style='text-align:right; white-space:nowrap;'>  0.062  </td><td class='td11' id='TBL-45-4-3' style='text-align:right; white-space:nowrap;'> -0.008  </td><td class='td11' id='TBL-45-4-4' style='text-align:right; white-space:nowrap;'>    0.998  </td>
+</tr><tr id='TBL-45-5-'><td class='td11' id='TBL-45-5-1' style='text-align:left; white-space:nowrap;'> fused: raw analyser + soft sensor         </td><td class='td11' id='TBL-45-5-2' style='text-align:right; white-space:nowrap;'>  0.065  </td><td class='td11' id='TBL-45-5-3' style='text-align:right; white-space:nowrap;'>  0.011  </td><td class='td11' id='TBL-45-5-4' style='text-align:right; white-space:nowrap;'>    0.998  </td>
+</tr><tr id='TBL-45-6-'><td class='td11' id='TBL-45-6-1' style='text-align:left; white-space:nowrap;'> fused: corrected analyser + soft sensor  </td><td class='td11' id='TBL-45-6-2' style='text-align:right; white-space:nowrap;'>   0.06  </td><td class='td11' id='TBL-45-6-3' style='text-align:right; white-space:nowrap;'> -0.003  </td><td class='td11' id='TBL-45-6-4' style='text-align:right; white-space:nowrap;'>    0.998  </td>
+
+</tr></table>                                 </div>
+                                                                     
+
+                                                                     
+   </figure>
+   </div>
+<!-- l. 95 --><p class='indent'>   The raw analyser is the least accurate source in this period because of its
+calibration drift; fusing it with the soft sensor as if it were unbiased makes the
+fused estimate <span class='ec-lmri-10x-x-109'>worse </span>than the soft sensor alone. Correcting the analyser’s
+bias with the laboratory makes it as accurate as the soft sensor, and the
+fused estimate is then close to the better source while being available
+whenever either source is. Two practical lessons follow. First, <span class='ec-lmbx-10x-x-109'>validate
+and bias-correct every source before fusing </span>– the analyser checks
+of section <a href='main_webch9.html#x11-1150009.6'>9.6</a> do exactly that. Second, the error variances estimated
+against laboratory results include the laboratory’s own noise; when the
+sources are better than the laboratory, the weights are uncertain, and
+the main benefit of fusion is <span class='ec-lmbx-10x-x-109'>availability and robustness </span>rather than
+accuracy.
+</p>
+   <h4 class='subsectionHead'><span class='titlemark'>8.4.2   </span> <a id='x10-1040008.4.2'></a>Spectra and process variables</h4>
+   <div class='box hintbox'>
+<!-- l. 99 --><p class='nopar'><span class='ec-lmbx-10x-x-109'>Running case: Pannon Spectra</span>
+</p><!-- l. 101 --><p class='indent'>   The Pannon Spectra case has two blocks of data for the same samples:
+300-point spectra and four process variables (temperature, two feed flows and a
+density). We compare a PLS model on the spectra (after standard normal variate
+correction, chapter <a href='main_webch18.html#x20-21100018'>18</a>), a model on the process variables, a low-level
+fusion of both blocks and a mid-level fusion of the spectral PLS scores
+with the process variables. The models are trained on the first half of
+the record and tested on the second, which was measured after a lamp
+change.
+</p>
+   </div> <div class='table'>
+                                                                     
+
+                                                                     
+<!-- l. 104 --><p class='indent'>   </p><figure class='float'>
+                                                                     
+
+                                                                     
+<a id='x10-104001r2'></a>
+<figcaption class='caption'><span class='id'><span class='ec-lmbx-10'>Table 8.2. </span></span><span class='content'><span class='ec-lmr-10'>Fusing spectra and process variables (Pannon Spectra). Models trained
+on the first half of the record, tested on the second half after the lamp change;
+RMSE against the true concentration (w/w %).</span>                             </span></figcaption><!-- tex4ht:label?: x10-104001r2  -->
+<div class='tabular'>
+ <table class='tabular' id='TBL-46'><colgroup id='TBL-46-1g'><col id='TBL-46-1' /><col id='TBL-46-2' /></colgroup><tr id='TBL-46-1-'><td class='td11' id='TBL-46-1-1' style='text-align:left; white-space:nowrap;'>                                      </td><td class='td11' id='TBL-46-1-2' style='text-align:right; white-space:nowrap;'> RMSE  </td>
+</tr><tr id='TBL-46-2-'><td class='td11' id='TBL-46-2-1' style='text-align:left; white-space:nowrap;'> spectra (SNV + PLS)                               </td><td class='td11' id='TBL-46-2-2' style='text-align:right; white-space:nowrap;'>    0.3  </td>
+</tr><tr id='TBL-46-3-'><td class='td11' id='TBL-46-3-1' style='text-align:left; white-space:nowrap;'> process variables (PLS)                             </td><td class='td11' id='TBL-46-3-2' style='text-align:right; white-space:nowrap;'>   1.25  </td>
+</tr><tr id='TBL-46-4-'><td class='td11' id='TBL-46-4-1' style='text-align:left; white-space:nowrap;'> low-level fusion (concatenated, block-scaled)  </td><td class='td11' id='TBL-46-4-2' style='text-align:right; white-space:nowrap;'>   0.29  </td>
+</tr><tr id='TBL-46-5-'><td class='td11' id='TBL-46-5-1' style='text-align:left; white-space:nowrap;'> mid-level fusion (spectral scores + process)   </td><td class='td11' id='TBL-46-5-2' style='text-align:right; white-space:nowrap;'>  0.294  </td>
+
+</tr></table>                        </div>
+                                                                     
+
+                                                                     
+   </figure>
+   </div>
+<!-- l. 106 --><p class='indent'>   The spectra carry most of the information; the process variables alone are far
+less accurate. Fusion adds a little, because the temperature explains part
+of the band shifts that SNV cannot remove. Block scaling matters in
+low-level fusion: without it, the 300 spectral variables swamp the four
+process variables. [<a id='x10-104002'></a><a href='main_webli2.html#cite.0@hanzelik2025'>72</a>] studied the fusion of spectroscopic data for machine
+learning models systematically; chapter <a href='main_webch18.html#x20-21100018'>18</a> returns to spectroscopic soft
+sensors.
+</p><!-- l. 108 --><p class='nopar'><span class='ec-lmbx-10x-x-109'>The method in brief</span>
+</p><!-- l. 110 --><p class='indent'>   <span class='ec-lmbx-10x-x-109'>Reconciling and fusing measurements.</span>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Write the balance equations of the network (incidence matrix) and the
+     accuracy of every meter.
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Reconcile with eq. (<a href='#x10-99005r2'>8.2</a>); run the global test on every data set and
+     the measurement test on rejected ones; locate gross errors by serial
+     elimination.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Use reconciled values as soft sensor inputs; enter soft sensor estimates
+     with their uncertainty as measurements where they help close balances.
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Before fusing estimates of the same quantity, validate and bias-correct
+     each source against the laboratory; then combine by inverse-variance
+     weighting, with fallback when a source is missing.
+     </dd><dt class='enumerate-enumitem'>
+   5. </dt><dd class='enumerate-enumitem'>For  multi-block  data  (spectra  +  process),  compare  low-,  mid-  and
+     high-level fusion with block scaling, under time-ordered validation.</dd></dl>
+<!-- l. 128 --><p class='nopar'><span class='ec-lmbx-10x-x-109'>Sample prompts for an AI assistant</span>
+</p>
+     <ul class='itemize1'>
+     <li class='itemize'><span class='ec-lmri-10x-x-109'>“Here is the flowsheet of our unit with the measured streams [describe].
+     Write the incidence matrix of the mass balances and tell me which flows
+     are redundant, which are just observable and which are unobservable.”</span>
+     </li>
+     <li class='itemize'><span class='ec-lmri-10x-x-109'>“Our analyser and our soft sensor disagree by 0.3 units on average.
+                                                                     
+
+                                                                     
+     Propose a procedure to decide which one is biased, using laboratory
+     results. Mention the assumptions.”</span></li></ul>
+   <div class='box hintbox'>
+<!-- l. 139 --><p class='nopar'><span class='ec-lmbx-10x-x-109'>Try it in the browser</span>
+</p><!-- l. 139 --><p class='indent'>   The interactive app <span class='ec-lmri-10x-x-109'>Data reconciliation of a mixer: adjustments and the global
+test</span>: <a class='url' href='\fcdocs /apps/reconciliation.html'><span class='ec-lmtt-10x-x-109'>\fcdocs/apps/reconciliation.html</span></a>
+</p>
+   </div>
+   <h3 class='sectionHead'><span class='titlemark'>8.5   </span> <a id='x10-1050008.5'></a>Summary</h3>
+     <ul class='itemize1'>
+     <li class='itemize'>Data  reconciliation  adjusts  measurements,  in  proportion  to  their
+     inaccuracy, so that they satisfy balance equations; the solution of the
+     linear problem is explicit.
+     </li>
+     <li class='itemize'>The global test detects gross errors, the measurement test points to
+     suspects,  serial  elimination  locates  them;  detectability  depends  on
+     redundancy.
+     </li>
+     <li class='itemize'>Reconciliation gives soft sensors better inputs, estimates unmeasured
+     quantities and can treat soft sensor estimates as measurements.
+     </li>
+     <li class='itemize'>Inverse-variance fusion of unbiased sources is never worse than the best
+     source; biased sources must be corrected first, and the main benefit is
+     often availability.
+     </li>
+     <li class='itemize'>Spectra and process variables can be fused at low, mid or high level;
+     block scaling and time-ordered validation are essential.</li></ul>
+                                                                     
+
+                                                                     
+<!-- l. 156 --><p class='nopar'>
+</p>
+   <h3 class='likesectionHead'><a id='x10-106000'></a>Review questions</h3>
+<p><a id='Q1-10-183'></a>
+</p><!-- l. 160 --><p class='nopar'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Why are inaccurate measurements adjusted more than accurate ones
+     in data reconciliation?
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>What does the global test test, and how many degrees of freedom does
+     it have?
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Why can a bias in F4 and one in F5 of the splitter not be distinguished
+     from the splitter balance alone?
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>In what sense is the bias update of a soft sensor a data fusion?
+     </dd><dt class='enumerate-enumitem'>
+   5. </dt><dd class='enumerate-enumitem'>Why can fusion with a biased source make the result worse than the
+     best single source?
+     </dd><dt class='enumerate-enumitem'>
+   6. </dt><dd class='enumerate-enumitem'>What is block scaling, and why is it needed in low-level fusion?</dd></dl>
+<!-- l. 175 --><p class='nopar'>
+</p>
+   <h3 class='likesectionHead'><a id='x10-107000'></a>Exercises</h3>
+<p><a id='Q1-10-185'></a>
+</p><!-- l. 179 --><p class='nopar'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>Serial  elimination. </span>Apply  <span class='ec-lmtt-10x-x-109'>DataReconciler.serial_elimination</span>
+     to the hours after the bias in fig. <a href='#x10-100002r1'>8.1</a>. How often is F5 removed first?
+     What happens if you make F4 and F5 equally accurate?
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>Detectability. </span>Vary the size of the F5 bias from 0.5 % to 5 % and
+     plot the share of rejected hours. What is the smallest detectable bias?
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>Analyser–soft  sensor  disagreement.  </span>Monitor  the  difference
+                                                                     
+
+                                                                     
+     between the gas chromatograph and the soft sensor of the column with
+     an EWMA chart (chapter <a href='main_webch12.html#x14-14700012'>12</a>). When does it signal during the analyser
+     drift?
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>High-level spectral fusion. </span>Average the predictions of the spectral
+     and the process model with inverse-variance weights estimated on the
+     training half. Compare with table <a href='#x10-104001r2'>8.2</a>.</dd></dl>
+<!-- l. 190 --><p class='nopar'>
+</p>
+   <h3 class='likesectionHead'><a id='x10-108000'></a>Further reading</h3>
+<p><a id='Q1-10-187'></a>
+</p><!-- l. 193 --><p class='nopar'>[<a id='x10-108001'></a><a href='main_webli2.html#cite.0@kuehn1961'>66</a>] is the origin of data reconciliation; [<a id='x10-108002'></a><a href='main_webli2.html#cite.0@crowe1996'>67</a>] reviews its progress and challenges,
+and [<a id='x10-108003'></a><a href='main_webli2.html#cite.0@narasimhan2000'>68</a>] is the standard textbook of data reconciliation and gross error detection.
+[<a id='x10-108004'></a><a href='main_webli2.html#cite.0@farsang2015'>69</a>] combine reconciliation with flowsheeting for catalyst monitoring, and [<a id='x10-108005'></a><a href='main_webli2.html#cite.0@dorgo2019'>45</a>]
+treat sensor placement for reconciliation. Multiblock PLS is analysed
+by [<a id='x10-108006'></a><a href='main_webli2.html#cite.0@westerhuis1998'>71</a>]; data fusion of spectroscopic data for machine learning models
+by [<a id='x10-108007'></a><a href='main_webli2.html#cite.0@hanzelik2025'>72</a>], and hierarchical reconciliation-based fusion of soft sensors in
+[<a id='x10-108008'></a><a href='main_webli2.html#cite.0@hanzelik2025phd'>70</a>].
+                                                                     
+
+                                                                     
+</p>
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='main_webch9.html'>next</a>] [<a href='main_webch7.html'>prev</a>] [<a href='main_webch7.html#tailmain_webch7.html'>prev-tail</a>] [<a href='main_webch8.html'>front</a>] [<a href='main_web.html#main_webch8.html'>up</a>] </p></div>
+<!-- l. 1 --><p class='indent'>   <a id='tailmain_webch8.html'></a>  </p> 
+</body> 
+</html>

@@ -1,0 +1,106 @@
+\chapter{Energy Monitoring with Soft Sensors}\label{sec-energy}
+
+\begin{roadmap}
+
+Energy management asks a question that no meter answers: how much energy \emph{should} the plant have used today, given what it produced and under which conditions? The answer -- the energy target or baseline -- is an estimate of an unmeasurable quantity from routine process data, and it is therefore a soft sensor. It has a target variable that cannot be measured directly, inputs that describe the operating conditions, a model that must be validated, and a deviation that must be monitored and explained. This chapter applies the methodology of the book to the energy monitoring of a refinery furnace, following our work on segmentation-based targeting models and statistical process control for energy monitoring \cite{abonyi2014energy,kulcsar2014escape,kulcsar2014cet}. Time-series segmentation finds the operating regimes and the periods of best practice, local regression models give the target, control charts watch the deviation, and feature ranking points to its causes.
+
+\textbf{By the end of the chapter, the reader} will be able to explain why an energy target is a soft sensor and what follows from this; segment multivariate process data into operating regimes; build a best-practice energy target from selected segments; monitor the deviation from the target with cumulative and EWMA charts; and rank candidate causes of excess energy use with orthogonal least squares and random forests.
+
+\end{roadmap}
+
+\taskcard{Development and operation of an energy performance indicator}{Energy baselines and energy performance indicators that account for relevant variables (ISO 50006); documented, verified savings.}{How much fuel would a well-run furnace need today, and why does it need more?}{One year of hourly data of a furnace: feed rate, density, coil outlet temperature, ambient and preheat temperatures, flue gas oxygen and stack temperature, fired duty.}{A best-practice energy target, its daily deviation with control limits, monthly excess energy and a ranking of causes.}
+
+\section{The energy target is a soft sensor}\label{sec-energy-soft-sensor}
+
+The fuel meter of a furnace measures how much energy it \emph{used}. What the energy manager wants to know is how much it \emph{should have used}: a heavier feed, a higher coil outlet temperature or a cold winter day legitimately raise the fuel demand, while a fouled preheat train, too much excess air or a faulty burner raise it without reason. Standards of energy management therefore ask for \textbf{energy baselines} and \textbf{energy performance indicators} that are normalised for the relevant variables -- production, product mix, weather -- so that the effect of operating conditions can be separated from the effect of energy performance \cite{iso50006}.
+
+A normalised baseline is a model that maps the operating conditions to the energy that a plant of reference performance would need. Its output cannot be measured; it is estimated from measured inputs; it has to be validated against data that the model did not see; it degrades when the plant changes; and its residual -- the deviation of the measured consumption from the target -- is the quantity of interest. Every element of the soft sensor lifecycle applies:
+
+\begin{itemize}
+\item \textbf{Purpose and target} (\cref{sec-soft-sensors}): the energy that a well-run plant needs under the current conditions -- not the average consumption, which includes the faults we want to find.
+\item \textbf{Data and preparation} (\cref{sec-process-data,sec-data-preparation}): operating regimes, transitions and shutdowns must be identified; the data of good operation must be selected.
+\item \textbf{Inputs} (\cref{sec-input-selection}): only variables that legitimately drive the demand may enter the target; variables that reflect performance (stack temperature, excess oxygen, preheat temperature) must stay out, or the model will explain the faults away.
+\item \textbf{Validation and monitoring} (\cref{sec-validation,sec-monitoring}): the deviation is monitored with control charts, and its causes are diagnosed.
+\item \textbf{Adaptation} (\cref{sec-adaptation}): after a revamp or a change of the fuel, the target has to be re-established -- and an automatic adaptation would hide exactly the losses it should reveal.
+\end{itemize}
+
+The third point is specific to energy monitoring and deserves emphasis. In a quality soft sensor, every input that improves the prediction is welcome. In an energy target, an input that improves the fit by explaining a loss is harmful: if the preheat temperature were an input, the target would rise with fouling and the deviation would stay at zero.
+
+\section{The Pannon Furnace}\label{sec-furnace}
+
+\code{make\_furnace} simulates one year of hourly data of a crude oil furnace. The feed is heated from the outlet of the preheat train to the coil outlet temperature, which, together with the feed rate and density, is set by three product campaigns that alternate every one to four weeks. The fired duty that a clean furnace at design excess air would need is known in the simulation (the hidden truth), and three kinds of losses are planted: fouling of the preheat train, which lowers the furnace inlet temperature by up to 14\,°C until a cleaning in August; periods of poor excess-air control; and a burner fault with a high stack temperature for nine days in October.
+
+\section{Operating regimes from time-series segmentation}\label{sec-segmentation}
+
+A furnace that runs three campaigns has three relationships between conditions and demand, separated by transitions. Time-series segmentation divides the record into homogeneous segments; clustering the segment profiles groups them into regimes. Bottom-up segmentation starts from many short segments and repeatedly merges the neighbouring pair whose merger increases the approximation cost least \cite{keogh2001}; fuzzy clustering-based segmentation is an alternative that also handles gradual transitions \cite{abonyi2005gg}. In our refinery study, segmentation was the tool that selected the data of each operating region for the targeting models \cite{abonyi2014energy}.
+
+\pysnippet{examples/19_energy/plot_19_energy.py}{segment}
+
+\exfig{19_energy/plot_19_energy_1}{Feed rate and coil outlet temperature of the Pannon Furnace over one year, coloured by the operating regime found by segmentation and clustering; thin lines mark the segment boundaries.}{fig-furnace-regimes}
+
+Sixty segments of at least one day, grouped into three clusters, assign 97\,\% of the hours to the correct campaign (\cref{fig:fig-furnace-regimes}); the errors fall on the transitions.
+
+\section{A best-practice energy target}\label{sec-targeting}
+
+A regression of the fired duty on feed rate, density, coil outlet temperature and ambient temperature, fitted to all data, describes \emph{average} operation -- with an average amount of fouling and poor excess-air control built in. Its deviation is zero on average by construction, and a loss that persists for months becomes part of the baseline. Segmentation offers a better reference: in each regime, the segments with the lowest duty for their conditions are the plant's \textbf{best demonstrated practice}. Fitting the target to these segments alone gives a model of how the furnace runs when it runs well.
+
+\pysnippet{examples/19_energy/plot_19_energy.py}{target}
+
+\extab{19_energy/tbl-targets}{Three energy targets of the Pannon Furnace compared with the true duty of a clean furnace at design excess air: mean bias, RMS error, and the correlation of the daily deviation with the true excess duty.}{tbl-targets}
+
+The best-practice targets use 27\,\% of the hours and lower the bias against the true clean-furnace duty from 4.9 to 1.7--2.1 GJ/h (\cref{tab:tbl-targets}). The remaining bias is honest: even the best segments carry some fouling, and best demonstrated practice is not design performance. The local models of the three regimes do not beat a single best-practice model here, because the simulated furnace obeys the same heat balance in every campaign; in our refinery units, whose regimes differed in their physics, local models were needed \cite{abonyi2014energy}. The decisive step is the selection of the data, not the number of models.
+
+\exfig{19_energy/plot_19_energy_2}{Daily fired duty of the furnace and its best-practice energy target (top), and the deviation from the target with the true excess duty of the simulation (bottom). The deviation grows with fouling, collapses after the cleaning in August and shows the excess-air episodes and the burner fault (shaded).}{fig-energy-target}
+
+The deviation follows the planted losses (\cref{fig:fig-energy-target}): it grows from about zero in January to 8 GJ/h in July as the preheat train fouls, collapses after the cleaning in August, and shows the excess-air periods and the burner fault as peaks. Its daily correlation with the true excess duty is 0.82.
+
+\section{Monitoring the deviation}\label{sec-energy-monitoring}
+
+Two charts serve energy monitoring well. The \textbf{cumulative sum of the deviation} -- the classic tool of monitoring and targeting -- converts the deviation into lost energy: its slope is the current excess consumption, and a change of slope marks a change of performance. The \textbf{EWMA chart} of the daily deviation, with limits estimated on the best-practice days, turns the same information into alarms \cite{kulcsar2014escape}.
+
+\pysnippet{examples/19_energy/plot_19_energy.py}{cusum}
+
+\exfig{19_energy/plot_19_energy_3}{Cumulative excess fuel above the best-practice target (top) and EWMA chart of the daily deviation with its upper control limit (bottom). The slope of the cumulative curve is the rate of loss; it flattens after the cleaning in August and steepens again with renewed fouling and the autumn events.}{fig-energy-cusum}
+
+\extab{19_energy/tbl-monthly}{Monthly mean deviation from the best-practice target, true excess duty, excess fuel and number of days with an EWMA alarm.}{tbl-monthly}
+
+Over the year, the furnace burns about 24 TJ more fuel than its best-practice target, more than half of it in May--July (\cref{fig:fig-energy-cusum}, \cref{tab:tbl-monthly}). The EWMA chart is a strict judge: limits set on the best days flag every day on which the furnace runs measurably worse than its best, which is most of the year. The alarms almost disappear only in September, after the cleaning. This is the right behaviour for an energy indicator, whose purpose is to show the size of the gap and its trend; the decision to clean the preheat train is economic and compares the cost of the cleaning with the slope of the cumulative curve.
+
+\section{Root cause analysis}\label{sec-energy-root-cause}
+
+A deviation says how much energy is lost, not why. The variables that were deliberately kept out of the target -- furnace inlet temperature, excess oxygen, stack temperature -- are the candidate causes, together with the inputs of the target, whose relation to the demand might be misrepresented. Ranking them by how much of the deviation they explain is a feature selection problem (\cref{sec-input-selection}). Our study on the units of a refinery compared orthogonal least squares, which adds the variables one at a time by their error reduction ratio, with the importance measures of random forests \cite{kulcsar2014cet}.
+
+\pysnippet{examples/19_energy/plot_19_energy.py}{rootcause}
+
+\extab{19_energy/tbl-rootcause}{Ranking of candidate causes of the daily deviation from the energy target over the year: error reduction ratio of orthogonal least squares and permutation importance of a random forest.}{tbl-rootcause}
+
+\exfig{19_energy/plot_19_energy_4}{Daily deviation from the energy target against the furnace inlet temperature (left) and the excess oxygen (right). The deviation falls linearly with the inlet temperature, the signature of preheat-train fouling; excess oxygen above 3.5 vol\,\% adds a separate cluster of losses.}{fig-energy-causes}
+
+Both methods put the furnace inlet temperature first, with three quarters of the variance of the deviation, and excess oxygen second (\cref{tab:tbl-rootcause}, \cref{fig:fig-energy-causes}). The burner fault, nine days in a year, barely registers in the yearly ranking; on a window of forty days around it, the stack temperature explains 35\,\% of the deviation, almost as much as the inlet temperature. Root cause analysis must therefore be run on the period of the deviation it should explain, not only on the whole record -- one more reason to segment the data.
+
+\section{Beyond the furnace}\label{sec-energy-beyond}
+
+The same structure fits most energy monitoring tasks of the process industry: steam consumption of a distillation column normalised by feed and separation, electricity of a compressor station normalised by throughput and suction conditions, specific energy of a production line normalised by product mix. In each case the target is a soft sensor of the energy that good practice would need, and the methodology of this book -- lifecycle, data selection, validation, monitoring and maintenance -- applies unchanged. Our application to a refinery used partial least squares targets with input selection by self-organising maps, local models and statistical process control of the deviation \cite{kulcsar2014escape}; the segmentation-based targeting of two refinery units showed that segment-wise data selection is what makes the targets meaningful \cite{abonyi2014energy}.
+
+\begin{methodbox}
+\textbf{Energy targeting as a soft sensor.} (1) Define the target as the energy a well-run plant needs under the current conditions. (2) Choose as inputs only variables that legitimately drive the demand; keep performance variables out. (3) Segment the data into operating regimes and select, in each, the segments of best demonstrated practice. (4) Fit the target to the selected data, with local models where the regimes differ in their physics, and validate it on data it has not seen. (5) Monitor the deviation with its cumulative sum and an EWMA chart. (6) Rank the candidate causes of the deviation on the period of interest with orthogonal least squares and random forests. (7) Re-establish the target after changes of the plant -- never adapt it automatically.
+\end{methodbox}
+
+\begin{summarybox}{}
+\begin{itemize}
+\item An energy target is a soft sensor: an estimate of an unmeasurable quantity from routine data, with the full lifecycle of validation, monitoring and maintenance.
+\item Inputs of an energy target must drive the demand, not reflect performance; otherwise the model explains losses away.
+\item Segmentation identifies operating regimes and best-practice periods; a target fitted to best practice reveals losses that an average model absorbs.
+\item The cumulative deviation shows the lost energy and its rate; EWMA charts turn it into alarms.
+\item Feature ranking on the period of a deviation points to its causes; short episodes need short windows.
+\end{itemize}
+\end{summarybox}
+
+\section*{Exercises}
+
+\begin{enumerate}
+\item Add the furnace inlet temperature to the inputs of the target. What happens to the deviation, and why is this wrong for energy monitoring?
+\item Change the share of segments used as best practice from 25\,\% to 10\,\% and 50\,\%. How do the bias of the target and the number of alarms change?
+\item Estimate the economic optimum of the preheat-train cleaning: assume a fuel price and a cleaning cost, and use the slope of the cumulative deviation.
+\item Run the root cause ranking month by month. In which months does excess oxygen rank first?
+\end{enumerate}

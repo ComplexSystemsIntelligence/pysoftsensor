@@ -1,0 +1,178 @@
+\chapter{Choosing Inputs and Placing Sensors}\label{sec-input-selection}
+
+
+
+\begin{roadmap}
+
+A historian offers hundreds of candidate inputs; a good soft sensor uses a handful. This chapter explains why fewer inputs usually mean a better and more maintainable soft sensor, how process knowledge narrows the candidates, how filter and wrapper methods rank and select inputs from data, why selections are often unstable and what to do about it, and -- when the instrumentation can still be changed -- how to decide where new sensors should go.
+
+\textbf{By the end of the chapter, the reader} will be able to screen candidate inputs with process knowledge; rank inputs by correlation, mutual information, VIP scores and Lasso coefficients; run a time-ordered forward selection and read its error path; assess the stability of a selection; and place sensors greedily to minimise the estimation variance of a target.
+
+\end{roadmap}
+
+\taskcard{Model development: inputs}{Inputs justified by process knowledge and by data, stable across operating regimes.}{Which measurements carry information about the target, and where would a new sensor help most?}{Candidate tags, process knowledge, aligned training data.}{A ranked, physically plausible input set and a sensor placement study.}
+
+
+\section{Why fewer inputs}\label{sec-why-fewer}
+
+Every input of a soft sensor is an instrument that can fail, drift or be replaced, a tag that can be renamed in the historian, a signal whose behaviour can change when a controller is retuned. Each additional input therefore adds a maintenance obligation as well as information. Statistically, inputs that carry little information about the target increase the variance of the model without reducing its bias; with a few hundred laboratory results, a model with dozens of inputs fits noise. Practically, a soft sensor with five well-understood inputs can be explained to operators and checked by an engineer; one with fifty cannot.
+
+The goal of input selection is therefore not the smallest validation error at any price but the smallest set of inputs that is \textbf{informative, robust and maintainable}: informative about the target, robust against the changes the process will undergo, and maintainable by the people who will own the sensor.
+
+\section{Candidates from process knowledge}\label{sec-candidates}
+
+Before any algorithm runs, process knowledge removes most candidates and adds a few new ones. Useful questions are:
+
+\begin{itemize}
+\item
+  \textbf{Is there a physical path from the input to the target?} Temperatures near the product draw, flows and compositions of feeds, energy inputs, reaction conditions. Inputs with no plausible path are likely to be spurious correlations that will not survive a change of operation.
+\item
+  \textbf{Is the input a set point or a controller output?} Set points describe what the operators wanted, not what happened; controller outputs reflect the controller's tuning as much as the process (\cref{sec-dynamics-control}). Both can be informative in historical data and misleading after a retuning or a change of control strategy. They should be used only deliberately.
+\item
+  \textbf{Is the input downstream of the target?} A variable that is \emph{caused by} the quality -- the temperature of a downstream unit fed by the product -- can be an excellent input, but it introduces delays and a dependency on that unit's operation.
+\item
+  \textbf{Can a combination carry the physics better than the raw tags?} Pressure-compensated temperatures, temperature differences, ratios of flows, energy balances, residence times (\cref{sec-features}).
+\item
+  \textbf{Is the input reliable?} An instrument with frequent faults or a history of replacement is a poor input however informative it is.
+\end{itemize}
+
+For the Pannon Column, the candidates are the eleven historian tags and the three pressure-compensated temperatures constructed in \cref{sec-features}. The target is the logarithm of the butane content, the transformation that \cref{sec-features} showed to match the physics.
+
+\section{Filter methods: ranking inputs}\label{sec-filter}
+
+Filter methods score each input separately, without fitting the final model. They are fast and useful for screening, but they cannot see redundancy (two inputs carrying the same information both score high) or interactions.
+
+\begin{itemize}
+\item
+  \textbf{Correlation} (Pearson, or Spearman for monotone nonlinear relations) measures linear (or rank) association with the target.
+\item
+  \textbf{Mutual information} measures any statistical dependence; the k-nearest-neighbour estimator of \cite{kraskov2004} is the usual choice for continuous variables.
+\item
+  \textbf{VIP scores} -- variable importance in projection -- summarise how much each input contributes to the latent variables of a PLS model, weighted by the output variance they explain \cite{wold2001,mehmood2012}; inputs with VIP above one are usually considered important.
+\item
+  \textbf{Lasso coefficients} -- the absolute standardised coefficients of an L1-penalised regression \cite{tibshirani1996} -- are zero for inputs the penalty removes; with collinear inputs the Lasso tends to keep one of a correlated group and drop the others.
+\end{itemize}
+
+\extab{04_inputs/tbl-ranking}{Ranking the candidate inputs of the Pannon Column (target: ln C4, development period). The four criteria agree on the top inputs – the pressure-compensated bottom and tray-12 temperatures – but differ in the middle; the Lasso keeps only a few inputs of each correlated group.}{tbl-ranking}
+
+The ranking (\cref{tab:tbl-ranking}) confirms the physics: the pressure-compensated bottom and tray-12 temperatures carry almost all the information. It also shows the trap of filter methods: the reboiler duty \code{Q\_reb} ranks high on correlation and VIP, because the controller moves it with the composition -- yet it is a controller output, and its relation to the composition would change with a retuning.
+
+\section{Wrapper methods: selecting subsets}\label{sec-wrapper}
+
+Wrapper methods judge subsets of inputs by the validated error of the actual model. \textbf{Forward selection} starts from an empty set and adds, in each round, the input that most reduces the cross-validated error; backward elimination starts from all inputs and removes them one by one; genetic algorithms and other stochastic searches explore larger spaces of subsets. All of them must use \textbf{time-ordered} validation (\cref{sec-validation}): random cross-validation rewards inputs that track the slow drifts of the training period.
+
+\exfig{04_inputs/plot_04_inputs_1}{Forward selection with forward-chaining cross-validation (PLS with up to three latent variables, target ln C4). After the first input the error hardly changes: further inputs fit noise and the differences are within the uncertainty of the validation.}{fig-forward}
+
+The path (\cref{fig:fig-forward}) is typical of soft sensor data: one input does almost all the work, and the following additions change the error by amounts that are smaller than the noise of the validation itself. A useful stopping rule borrowed from model selection is the \textbf{one-standard-error rule}: choose the smallest set whose error is within one standard error of the best. The \code{PLSRegressor} of \code{pysoftsensor} applies the same rule to the number of latent variables.
+
+\subsection{Stability}\label{stability}
+
+Is the selection a property of the process or of the data sample? Repeating the selection on different periods answers the question:
+
+\extab{04_inputs/tbl-stability}{Forward selection (up to four inputs) repeated on three overlapping halves of the development period. Only the first input is stable; the rest change from period to period.}{tbl-stability}
+
+Unstable selections are a warning: the later inputs owe their place to the peculiarities of the period, not to the process. Inputs that are selected in every period and have a physical explanation are the ones to keep. For the column, a single pressure-compensated temperature -- or the three compensated temperatures together, which add robustness against a fault of any one of them -- is the defensible choice. Selection stability across time, bootstrap samples or operating regimes is a cheap and underused diagnostic \cite{mehmood2012}.
+
+\section{Placing sensors}\label{sec-placement}
+
+Sometimes the question is not which existing measurements to use, but where to install new ones -- in the design of a new plant, in a revamp, or when a soft sensor project shows that the existing instrumentation is insufficient. The classical formulation of the \textbf{sensor placement} problem is to choose, among candidate locations, the set that gives the most accurate estimate of the variables of interest at an acceptable cost \cite{bagajewicz1997}.
+
+Under a joint Gaussian model of the candidate measurements and the target, the variance of the best linear estimate of the target from a set \(S\) of measurements has a closed form:
+
+\begin{equation}
+\sigma^2_{t\mid S} = \sigma^2_t - \boldsymbol{\Sigma}_{tS}\,(\boldsymbol{\Sigma}_{SS} + \mathbf{R}_S)^{-1}\boldsymbol{\Sigma}_{St},
+\label{eq-placement}
+\end{equation}
+
+where \(\boldsymbol\Sigma\) is the covariance of the process variables and \(\mathbf R_S\) the measurement noise covariance of the chosen sensors. Choosing the set that minimises \cref{eq-placement} is combinatorial; the \textbf{greedy} algorithm, which adds in each step the sensor that lowers the variance most, is simple and works well in practice.
+
+\extab{04_inputs/tbl-placement}{Greedy sensor placement for ln C4 on the Pannon Column (covariance of hourly means, development period; measurement noise standard deviation 0.1 $^\circ$C for temperatures and 0.3 units for other tags). The first sensor explains 98 \% of the variance; further sensors add little.}{tbl-placement}
+
+The covariance in \cref{tab:tbl-placement} was estimated from historical data, which is possible only for existing measurements; for new locations it must come from a process model -- a simulator run under representative disturbances. Two refinements matter in practice. First, the best placement depends on the operating regime: a sensor that is informative in one mode may be useless in another, so the placement should be optimised over the regimes jointly, as a multi-objective problem \cite{dorgo2019}. Second, when the measurements are later reconciled with balance equations (\cref{sec-reconciliation}), redundancy itself becomes valuable: a second sensor that adds little to the estimate may be what makes a gross error detectable.
+
+\begin{methodbox}
+
+\textbf{Selecting the inputs of a soft sensor.}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  List candidates with process knowledge; remove inputs without a physical path, flag set points and controller outputs, and add physically motivated combinations.
+\item
+  Rank the candidates with several filter criteria (correlation, mutual information, VIP, Lasso) and look for agreement.
+\item
+  Run a wrapper selection with \textbf{time-ordered} validation; stop with the one-standard-error rule.
+\item
+  Repeat the selection on different periods or regimes; keep inputs that are selected consistently and have a physical explanation.
+\item
+  Prefer a small redundant set (e.g.~several temperatures) to a single input when the sensor must survive instrument faults.
+\item
+  For new instrumentation, place sensors greedily on a covariance from a process model, over all operating regimes.
+\end{enumerate}
+
+\end{methodbox}
+
+\begin{promptbox}
+
+\begin{itemize}
+\item
+  \emph{``Here are the candidate inputs of our soft sensor with their descriptions {[}paste{]}. For each, say whether it is a measured process variable, a set point, a controller output or a calculated value, and whether you see a physical path to {[}target{]}. Mark uncertain cases.''}
+\item
+  \emph{``Our forward selection picks different inputs in different years. Suggest ways to make the selection more stable and explain the trade-offs.''}
+\end{itemize}
+
+\end{promptbox}
+
+\section{Summary}\label{sec-input-selection-summary}
+
+\begin{itemize}
+\item
+  Every input is a maintenance obligation; select a small set that is informative, robust and maintainable.
+\item
+  Process knowledge removes inputs without a physical path, flags set points and controller outputs, and adds physically motivated combinations.
+\item
+  Filter methods (correlation, mutual information, VIP, Lasso) screen inputs quickly but cannot see redundancy; wrapper methods judge subsets with the real model and must use time-ordered validation.
+\item
+  Selections beyond the first few inputs are often unstable; prefer inputs that are selected consistently and have a physical explanation.
+\item
+  Sensor placement chooses new measurement locations by minimising the estimation variance of the target, greedily and across operating regimes.
+\end{itemize}
+
+\section*{Review questions}
+\addcontentsline{toc}{section}{Review questions}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Why can adding an informative but unreliable input make a soft sensor worse in operation?
+\item
+  Why are controller outputs risky inputs even when they correlate strongly with the target?
+\item
+  What can mutual information detect that correlation cannot?
+\item
+  Why does the Lasso tend to keep only one input of a correlated group?
+\item
+  What does an unstable selection across periods tell you?
+\item
+  Why is redundancy useful in sensor placement even when it does not improve the estimate?
+\end{enumerate}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Controller output.} Fit two soft sensors on the first two months of the column: one on the compensated temperatures, one on the compensated bottom temperature and \code{Q\_reb}. Compare them on months three and four and after the cleaning shutdown. Explain the result.
+\item
+  \textbf{Backward elimination.} Implement backward elimination with forward-chaining validation and compare its result with forward selection.
+\item
+  \textbf{Bootstrap stability.} Draw 50 block-bootstrap samples (blocks of 10 consecutive laboratory results) and count how often each input is selected among the first three.
+\item
+  \textbf{Placement under regimes.} Run the greedy placement separately for the summer and winter regimes and with the covariance of the whole year. Do the orders differ?
+\end{enumerate}
+
+\section*{Further reading}
+\addcontentsline{toc}{section}{Further reading}
+
+\cite{mehmood2012} review variable selection in PLS regression; \cite{kraskov2004} describe the estimation of mutual information; \cite{tibshirani1996} introduced the Lasso. \cite{souza2016} review input selection for soft sensors. The design of sensor networks is treated by \cite{bagajewicz1997}; regime-dependent, multi-objective placement for data reconciliation by \cite{dorgo2019}.

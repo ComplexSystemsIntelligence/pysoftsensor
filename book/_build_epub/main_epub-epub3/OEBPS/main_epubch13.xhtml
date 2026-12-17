@@ -1,0 +1,572 @@
+<!DOCTYPE html> 
+<html lang='en' xmlns:epub='http://www.idpf.org/2007/ops' xmlns='http://www.w3.org/1999/xhtml'> 
+<head><title>13 Continuous Validation of Analysers and Soft Sensors</title> 
+<meta charset='UTF-8' /> 
+<meta content='TeX4ht (http://www.cse.ohio-state.edu/~gurari/TeX4ht/)' name='generator' /> 
+<link href='main_epub.css' rel='stylesheet' type='text/css' /> 
+<link href='epub.css' rel='stylesheet' type='text/css' /> 
+</head><body>
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'></p></div>
+   <h2 class='chapterHead'><span class='titlemark'>Chapter 13</span><br /><a id='x15-15800013'></a>Continuous Validation of Analysers and Soft Sensors</h2>
+   <div class='box roadmap'>
+<p class='indent'>   Validation does not end with the release of a soft sensor. In a plant, the soft
+sensor is one of three measurement systems that report the same quality: the
+laboratory with its primary test method, the online analyser and the soft sensor.
+Each of them can drift, each of them is used to check the others, and
+the advanced process control that relies on them loses its benefit when
+any of them degrades unnoticed. This chapter develops the framework
+that we proposed for this situation [<a id='x15-158001'></a><a href='main_epubli2.xhtml#cite.0@abonyi2014'>94</a>]: statistical quality control of the
+laboratory with quality-control samples, control charts of the paired
+differences of analyser and laboratory, the simultaneous and indirect validation
+of analyser and soft sensor – the validation triangle – and a modified
+Harris index that separates removable, systematic error from irreducible
+noise. It applies all four levels to four months of operation of the Pannon
+Column.
+</p> 
+<p class='indent'>   <span class='ec-lmbx-10x-x-109'>By the end of the chapter, the reader </span>will be able to set up I/MR and
+EWMA charts for quality-control samples following ASTM D6299; validate an
+online analyser and a soft sensor against the primary test method with
+paired-difference charts following ASTM D6122; use the triangle of laboratory,
+analyser and soft sensor to name the suspect when one of them drifts; compute
+and interpret the modified Harris index; and explain why analyser and soft
+sensor maintenance is part of sustaining the benefit of advanced process
+control.
+   </p> 
+</div>
+                                                                     
+
+                                                                     
+<p class='noindent'></p> 
+
+ <table class='tabular' id='TBL-71'><colgroup id='TBL-71-1g'><col id='TBL-71-1' /><col id='TBL-71-2' /></colgroup><tr id='TBL-71-1-'><td class='td01' id='TBL-71-1-1' style='text-align:left;'><p class='indent'><span class='ec-lmbx-10'>Lifecycle
+stage</span>              </p> 
+</td><td class='td10' id='TBL-71-1-2' style='text-align:left;'> <p class='indent'><span class='ec-lmr-10'>Operation:
+  validation
+  as
+  a
+  continuous
+  activity</span>                                                                  </p> 
+</td>
+</tr><tr id='TBL-71-2-'><td class='td01' id='TBL-71-2-1' style='text-align:left;'><p class='indent'><span class='ec-lmbx-10'>Good
+practice
+asks</span>                </p> 
+</td><td class='td10' id='TBL-71-2-2' style='text-align:left;'> <p class='indent'><span class='ec-lmr-10'>Measurement
+  systems
+  in
+  statistical
+  control;
+  documented,
+  periodic
+  validation
+  of
+  analysers
+  (ASTM
+  D6299,
+  D6122,
+  D3764).</span>                                                                 </p> 
+</td>
+</tr><tr id='TBL-71-3-'><td class='td01' id='TBL-71-3-1' style='text-align:left;'><p class='indent'><span class='ec-lmbx-10'>Question</span>          </p> 
+</td><td class='td10' id='TBL-71-3-2' style='text-align:left;'> <p class='indent'><span class='ec-lmr-10'>Is
+  each
+  of
+  the
+  three
+  measurement
+  systems
+  of
+  a
+  quality
+  still
+  as
+  good
+  as
+  when
+  it
+  was
+  validated,
+  and
+  if
+  not,
+  which
+  one
+  has
+  changed?</span>                                                                </p> 
+</td>
+</tr><tr id='TBL-71-4-'><td class='td01' id='TBL-71-4-1' style='text-align:left;'><p class='indent'><span class='ec-lmbx-10'>Input</span>              </p> 
+</td><td class='td10' id='TBL-71-4-2' style='text-align:left;'> <p class='indent'><span class='ec-lmr-10'>Quality-control
+  samples,
+  laboratory
+  results,
+  analyser
+  readings,
+  soft
+  sensor
+  estimates.</span>                                                              </p> 
+</td>
+</tr><tr id='TBL-71-5-'><td class='td01' id='TBL-71-5-1' style='text-align:left;'><p class='indent'><span class='ec-lmbx-10'>Result</span>             </p> 
+</td><td class='td10' id='TBL-71-5-2' style='text-align:left;'> <p class='indent'><span class='ec-lmr-10'>Control
+  charts
+  at
+  four
+  levels,
+  the
+  suspect
+  of
+  each
+  disagreement,
+  a
+  performance
+  index
+  for
+  maintenance
+  planning.</span>                                                               </p> 
+</td>
+
+</tr><tr id='TBL-71-6-'><td class='td01' id='TBL-71-6-1' style='text-align:left;'><p class='indent'>               </p> 
+</td>
+   </tr></table>                                                                 
+
+                                                                     
+   <h3 class='sectionHead'><span class='titlemark'>13.1   </span> <a id='x15-15900013.1'></a>Why validation must be continuous</h3>
+<p class='noindent'>Soft sensors are rarely the only measurement of a quality. In a refinery, the
+quality of a product stream is typically measured by the laboratory a few times a
+day, by an online analyser every few minutes, and estimated by one or more soft
+sensors every few seconds. The advanced process control uses the fastest reliable
+signal and falls back on the others when it fails. The value of the control lies in
+the reduction of the variance of the quality, which allows the plant to operate
+closer to the specification [<a id='x15-159001'></a><a href='main_epubli2.xhtml#cite.0@abonyi2014'>94</a>]; the variance of the measurement used for control
+sets a floor below which the variance of the quality cannot be pushed. A
+drifting analyser or soft sensor therefore costs money directly, through
+quality giveaway or off-specification product, long before anyone declares it
+broken.
+</p> 
+<p class='indent'>   Industrial experience with advanced control confirms this. Its models need
+maintenance whenever the process, the feed or the instrumentation changes;
+when maintenance is manual and reactive, the loss of benefit over a four- to
+five-year application life cycle can reach 50–60 % [<a id='x15-159002'></a><a href='main_epubli2.xhtml#cite.0@lodolo2012'>95</a>]. The remedies proposed
+for controllers apply equally to the soft sensors and analysers that feed
+them: baselines and key performance indicators for models as well as
+controllers, automated reports that detect changes quickly, diagnostic
+rules that isolate the root cause, and a proactive rather than reactive
+maintenance practice [<a href='main_epubli2.xhtml#cite.0@lodolo2012'>95</a>]. Surveys of process control practice name the
+maintenance of soft sensors as one of the main obstacles to their wider
+use [<a id='x15-159003'></a><a href='main_epubli2.xhtml#cite.0@kadlec2009'>3</a>, <a id='x15-159004'></a><a href='main_epubli2.xhtml#cite.0@kano2010'>6</a>]. The validation at release (chapter <a href='main_epubch9.xhtml#x11-1090009'>9</a>) answers whether a soft
+sensor is good enough; continuous validation answers whether it still
+is.
+   </p> 
+<figure class='figure'> 
+
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+<p class='indent'><img class='exfig' alt='Figure' src='figures/concepts/10-hierarchy.png' /> <a id='x15-159005r1'></a>
+</p> 
+<figcaption class='caption'><span class='id'><span class='ec-lmbx-10'>Figure 13.1. </span></span><span class='content'><span class='ec-lmr-10'>The hierarchy of variances in quality measurement. The repeatability
+of the laboratory limits the validation of the analyser and the soft sensor, and the
+error of the measurement used for control limits the variance of the product quality
+that the plant can achieve.</span>                                              </span></figcaption><!-- tex4ht:label?: x15-159005r1  -->
+                                                                     
+
+                                                                     
+   </figure>
+<p class='indent'>   The variances form a hierarchy (fig. <a href='#x15-159005r1'>13.1</a>). The laboratory error is part of
+every comparison with the laboratory: an analyser or soft sensor can never
+appear better than the repeatability of the primary test method allows
+(section <a href='main_epubch9.xhtml#x11-1120009.3'>9.3</a>). The error of the analyser or soft sensor enters the control loop and,
+through it, the variance of the product. Validation therefore proceeds
+from the top: first the laboratory, then the analyser and the soft sensor
+against the laboratory, then the analyser and the soft sensor against each
+other.
+   </p> 
+
+   <h3 class='sectionHead'><span class='titlemark'>13.2   </span> <a id='x15-16000013.2'></a>Level 1: the laboratory in statistical control</h3>
+<p class='noindent'>ASTM D6299 describes how to monitor the stability, precision and bias of an
+analytical measurement system with <span class='ec-lmbx-10x-x-109'>quality-control (QC) samples </span>[<a id='x15-160001'></a><a href='main_epubli2.xhtml#cite.0@astmd6299'>96</a>]. A
+QC sample is a stable, homogeneous material with properties similar to the
+samples routinely tested; it is analysed at regular intervals like any other sample,
+and the results are plotted on control charts. Because the true value of the
+QC material does not change, any signal on the chart is a change of the
+measurement system: a new reagent, a recalibration, a new operator, a worn
+column.
+</p> 
+<p class='indent'>   The standard’s basic tool is the <span class='ec-lmbx-10x-x-109'>individuals and moving-range (I/MR) chart</span>.
+The standard deviation is estimated from the average moving range of successive results, <!-- l. 27 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'>
+<mrow><mover accent='true'><mrow><mi>σ</mi></mrow><mo accent='true'>^</mo></mover> <mo class='MathClass-rel' stretchy='false'>=</mo> <mover accent='false' class='mml-overline'><mrow><mstyle mathvariant='normal'><mi>MR</mi></mstyle></mrow><mo accent='true'>¯</mo></mover><mo class='MathClass-bin' stretchy='false'>∕</mo><mn>1.128</mn></mrow></math>; the I chart has
+limits <!-- l. 27 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'> <mrow><mover accent='true'><mrow><mi>x</mi></mrow><mo accent='true'>¯</mo></mover> <mo class='MathClass-bin' stretchy='false'>±</mo><mn>3</mn><mover accent='true'><mrow><mi>σ</mi></mrow><mo accent='true'>^</mo></mover></mrow></math>, the MR
+chart an upper limit <!-- l. 27 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'> <mrow><mn>3.267</mn><mspace class='thinspace' width='0.17em'></mspace><mover accent='false' class='mml-overline'><mrow><mstyle mathvariant='normal'><mi>MR</mi></mstyle></mrow><mo accent='true'>¯</mo></mover></mrow></math>
+[<a id='x15-160002'></a><a href='main_epubli2.xhtml#cite.0@montgomery2019'>82</a>]. EWMA and CUSUM charts are added to detect small shifts sooner.
+   </p> 
+<!-- l. 29 --><pre class='lstinputlisting' id='listing-15'><span class='label'><a id='x15-160004r50'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>chart</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= pss.validate.imr_chart(pd.Series(qc, index=qc_days), ref=qc[:30])</span> 
+</span><span class='label'><a id='x15-160005r51'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>first</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= chart.index[chart.I_out | chart.MR_out]</span></span>
+   </pre>
+                                                              <p class='indent'><span class='ec-lmr-8'>Example
+                                          </span><span class='ec-lmtt-8'>10_continuous/plot_10_continuous</span><span class='ec-lmr-8'>:</span>
+                                                               <a href='https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/10_continuous/plot_10_continuous.html'><span class='ec-lmr-8'>gallery</span></a> <!-- l. 29 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow>
+<mo class='MathClass-bin' stretchy='false'>⋅</mo></mrow></math>
+                                                                <a href='https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/10_continuous/plot_10_continuous.ipynb'><span class='ec-lmr-8'>Colab</span></a>
+</p> 
+<p class='indent'>   The example analyses a QC material of 2.0 mol % butane once a
+                                                                     
+
+                                                                     
+day from May, with the repeatability of the laboratory of the column
+data set (0.049 mol %). From 1 July, a new calibration gas shifts every
+result by 0.04 mol %, less than one standard deviation. The I/MR
+chart does not signal the shift in two months; the EWMA chart (<!-- l. 31 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'>
+<mrow><mi>λ</mi> <mo class='MathClass-rel' stretchy='false'>=</mo> <mn>0.2</mn></mrow></math>)
+signals it on 13 July, twelve days after the change (fig. <a href='#x15-160008r2'>13.2</a>). Shifts of
+this size are exactly the ones that matter for validation, because every
+comparison of analyser and soft sensor with the laboratory inherits them:
+during those twelve days, both would have appeared to be biased by 0.04
+mol %.
+   </p> 
+<figure class='figure'> 
+
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+<p class='indent'><img class='exfig' alt='Figure' src='figures/10_continuous/plot_10_continuous_1.png' /> <a id='x15-160008r2'></a>
+</p> 
+<figcaption class='caption'><span class='id'><span class='ec-lmbx-10'>Figure 13.2. </span></span><span class='content'><span class='ec-lmr-10'>Quality-control samples of the laboratory on an I/MR chart with
+an EWMA chart overlaid (green). A shift of 0.8 standard deviations from 1 July
+(dotted line) stays inside the Shewhart limits; the EWMA crosses its limit after
+twelve days.</span>                                                           </span></figcaption><!-- tex4ht:label?: x15-160008r2  -->
+                                                                     
+
+                                                                     
+   </figure>
+   <h3 class='sectionHead'><span class='titlemark'>13.3   </span> <a id='x15-16100013.3'></a>Level 2: analyser and soft sensor against the laboratory</h3>
+<p class='noindent'>ASTM D6122 extends the same techniques to online analysers: analyser results
+are compared with the results of the primary test method (PTM) on the same
+samples, and the differences are plotted on control charts [<a id='x15-161001'></a><a href='main_epubli2.xhtml#cite.0@astmd6122'>79</a>]. When a difference
+leaves the control limits, the analyser result is invalid; persistent patterns call for
+recalibration. The analyser check of section <a href='main_epubch9.xhtml#x11-1150009.6'>9.6</a>, from our study of online
+analysers of a refinery [<a id='x15-161002'></a><a href='main_epubli2.xhtml#cite.0@kulcsar2013'>80</a>], is the same procedure with a bias test and an EWMA
+chart. The soft sensor is treated identically: its residual against the laboratory is
+a paired difference.
+   </p> 
+<figure class='figure'> 
+
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+<p class='indent'><img class='exfig' alt='Figure' src='figures/10_continuous/plot_10_continuous_2.png' /> <a id='x15-161003r3'></a>
+</p> 
+<figcaption class='caption'><span class='id'><span class='ec-lmbx-10'>Figure 13.3. </span></span><span class='content'><span class='ec-lmr-10'>Paired differences of the analyser (top) and the soft sensor (bottom)
+against the laboratory, with the limits of individuals charts set on the first 60 pairs
+and a running median. Shaded: the feed change, the calibration drift of the analyser
+and the thermocouple drift.</span>                                             </span></figcaption><!-- tex4ht:label?: x15-161003r3  -->
+                                                                     
+
+                                                                     
+   </figure>
+<p class='indent'>   fig. <a href='#x15-161003r3'>13.3</a> shows four months of the Pannon Column. The soft sensor is the
+PLS model of chapter <a href='main_epubch12.xhtml#x14-14700012'>12</a>, deployed with the filtered bias update of section <a href='main_epubch14.xhtml#x16-16900014.3'>14.3</a>.
+The analyser difference rises from mid-June, when the gas chromatograph starts
+to drift, crosses the upper limit at the beginning of July and returns to zero with
+the recalibration on 13 July. The soft sensor residuals stay inside their limits for
+most of the period; during the drift of the bottom thermocouple in August
+they scatter more widely, but the bias update keeps their mean near
+zero.
+</p> 
+<p class='indent'>   The paired-difference charts have two weaknesses. They need laboratory
+results, which come three times a day at best and carry their own error; and they
+cannot say which side of a difference is wrong. The next two levels address these
+weaknesses.
+   </p> 
+
+   <h3 class='sectionHead'><span class='titlemark'>13.4   </span> <a id='x15-16200013.4'></a>Level 3: the validation triangle</h3>
+<p class='noindent'>When three measurement systems report the same quality, every pair can be
+compared (fig. <a href='#x15-162002r4'>13.4</a>). The comparison of the analyser with the soft sensor needs
+no laboratory at all and is available continuously: this is the <span class='ec-lmbx-10x-x-109'>indirect validation</span>
+of the soft sensor by the analyser, and of the analyser by the soft sensor, that we
+proposed in [<a id='x15-162001'></a><a href='main_epubli2.xhtml#cite.0@abonyi2014'>94</a>]. The two comparisons with the laboratory anchor the triangle to
+the primary test method. Together, the three differences make the diagnosis
+possible: when two systems agree and the third disagrees with both, the third is
+the suspect.
+   </p> 
+<figure class='figure'> 
+
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+<p class='indent'><img class='exfig' alt='Figure' src='figures/concepts/10-triangle.png' /> <a id='x15-162002r4'></a>
+</p> 
+<figcaption class='caption'><span class='id'><span class='ec-lmbx-10'>Figure 13.4. </span></span><span class='content'><span class='ec-lmr-10'>Simultaneous and indirect validation of the laboratory, the online
+analyser  and  the  soft  sensor.  Each  edge  is  a  paired-difference  comparison;  the
+analyser–soft sensor edge needs no laboratory and is available continuously.</span>      </span></figcaption><!-- tex4ht:label?: x15-162002r4  -->
+                                                                     
+
+                                                                     
+   </figure>
+<p class='indent'>   <span class='ec-lmtt-10x-x-109'>validate.validation_triangle </span>computes the daily mean of each
+difference, compares it with its behaviour in a reference period – here
+May – using a robust estimate of the standard deviation, and names the
+suspect.
+   </p> 
+<!-- l. 53 --><pre class='lstinputlisting' id='listing-16'><span class='label'><a id='x15-162004r105'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>tri</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= pss.validate.validation_triangle(gc, yhat, ops.lab[~ops.lab.gross_error], freq=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>1</span></span><span style='color:#008662'><span class='ec-lmtt-9'>D</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span> 
+<span class='label'><a id='x15-162005r106'></a></span><span style='color:#000000'>                                      <span class='ec-lmtt-9'>k=3.0, ref=</span></span><span style='color:#285780'><span class='ec-lmtk-10x-x-90'>slice</span></span><span style='color:#000000'><span class='ec-lmtt-9'>(</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>2026-05-01</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>2026-05-31</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span> 
+<span class='label'><a id='x15-162006r107'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>suspects</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= tri[</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>suspect</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>].</span></span><span style='color:#000000'><span class='ec-lmtt-9'>replace</span></span><span style='color:#000000'><span class='ec-lmtt-9'>(</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>np.nan).dropna()</span></span>
+   </pre>
+                                                              <p class='indent'><span class='ec-lmr-8'>Example
+                                          </span><span class='ec-lmtt-8'>10_continuous/plot_10_continuous</span><span class='ec-lmr-8'>:</span>
+                                                               <a href='https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/10_continuous/plot_10_continuous.html'><span class='ec-lmr-8'>gallery</span></a> <!-- l. 53 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow>
+<mo class='MathClass-bin' stretchy='false'>⋅</mo></mrow></math>
+                                                                <a href='https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/10_continuous/plot_10_continuous.ipynb'><span class='ec-lmr-8'>Colab</span></a>
+   </p> 
+<figure class='figure'> 
+
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+<p class='indent'><img class='exfig' alt='Figure' src='figures/10_continuous/plot_10_continuous_3.png' /> <a id='x15-162009r5'></a>
+</p> 
+<figcaption class='caption'><span class='id'><span class='ec-lmbx-10'>Figure 13.5.  </span></span><span class='content'><span class='ec-lmr-10'>The  validation  triangle  of  the  Pannon  Column:  daily  mean
+differences  of  the  three  pairs.  Tick  marks  above  the  curves  mark  the  days  on
+which the triangle names a suspect (blue: analyser, vermilion: soft sensor, green:
+laboratory).</span>                                                           </span></figcaption><!-- tex4ht:label?: x15-162009r5  -->
+                                                                     
+
+                                                                     
+   </figure>
+   <div class='table'>
+                                                                     
+
+                                                                     
+<p class='indent'>   </p> 
+<figure class='float'><figcaption class='caption'><a id='x15-162010r1'></a><span class='id'><span class='ec-lmbx-10'>Table 13.1. </span></span><span class='content'><span class='ec-lmr-10'>Number of days per month on which the validation triangle names
+each measurement system as the suspect.</span>                                  </span></figcaption><!-- tex4ht:label?: x15-162010r1  -->
+<div class='tabular'>
+ <table class='tabular' id='TBL-72'><colgroup id='TBL-72-1g'><col id='TBL-72-1' /><col id='TBL-72-2' /><col id='TBL-72-3' /><col id='TBL-72-4' /></colgroup><tr id='TBL-72-1-'><td class='td11' id='TBL-72-1-1' style='text-align:left; white-space:nowrap;'>        </td><td class='td11' id='TBL-72-1-2' style='text-align:right; white-space:nowrap;'> analyser  </td><td class='td11' id='TBL-72-1-3' style='text-align:right; white-space:nowrap;'> soft sensor  </td><td class='td11' id='TBL-72-1-4' style='text-align:right; white-space:nowrap;'> laboratory  </td>
+</tr><tr id='TBL-72-2-'><td class='td11' id='TBL-72-2-1' style='text-align:left; white-space:nowrap;'> 2026-05  </td><td class='td11' id='TBL-72-2-2' style='text-align:right; white-space:nowrap;'>       0  </td><td class='td11' id='TBL-72-2-3' style='text-align:right; white-space:nowrap;'>         0  </td><td class='td11' id='TBL-72-2-4' style='text-align:right; white-space:nowrap;'>         0  </td>
+</tr><tr id='TBL-72-3-'><td class='td11' id='TBL-72-3-1' style='text-align:left; white-space:nowrap;'> 2026-06  </td><td class='td11' id='TBL-72-3-2' style='text-align:right; white-space:nowrap;'>       4  </td><td class='td11' id='TBL-72-3-3' style='text-align:right; white-space:nowrap;'>         0  </td><td class='td11' id='TBL-72-3-4' style='text-align:right; white-space:nowrap;'>         0  </td>
+</tr><tr id='TBL-72-4-'><td class='td11' id='TBL-72-4-1' style='text-align:left; white-space:nowrap;'> 2026-07  </td><td class='td11' id='TBL-72-4-2' style='text-align:right; white-space:nowrap;'>      12  </td><td class='td11' id='TBL-72-4-3' style='text-align:right; white-space:nowrap;'>         1  </td><td class='td11' id='TBL-72-4-4' style='text-align:right; white-space:nowrap;'>         0  </td>
+</tr><tr id='TBL-72-5-'><td class='td11' id='TBL-72-5-1' style='text-align:left; white-space:nowrap;'> 2026-08  </td><td class='td11' id='TBL-72-5-2' style='text-align:right; white-space:nowrap;'>       0  </td><td class='td11' id='TBL-72-5-3' style='text-align:right; white-space:nowrap;'>         2  </td><td class='td11' id='TBL-72-5-4' style='text-align:right; white-space:nowrap;'>         1  </td>
+</tr></table>                                                         </div>
+                                                                     
+
+                                                                     
+   </figure>
+   </div>
+<p class='indent'>   The triangle names the analyser on 16 days, all of them during its calibration
+drift (fig. <a href='#x15-162009r5'>13.5</a>, table <a href='#x15-162010r1'>13.1</a>); it starts to do so about a week after the drift begins,
+when the analyser has moved by more than three robust standard deviations
+from the other two. The thermocouple drift in August is largely hidden: the soft
+sensor is named on only two days. This is not a weakness of the triangle but of
+the configuration. The bias update of the soft sensor corrects it towards
+the laboratory after every result, so the soft sensor keeps agreeing with
+the laboratory while its inputs are wrong – the masking of faults by
+adaptation discussed in section <a href='main_epubch14.xhtml#x16-17000014.4'>14.4</a>. The triangle validates outputs; the
+fault has to be seen in the inputs (section <a href='main_epubch12.xhtml#x14-14900012.2'>12.2</a>) or in the bias correction
+itself.
+   </p> 
+
+   <h3 class='sectionHead'><span class='titlemark'>13.5   </span> <a id='x15-16300013.5'></a>Level 4: the modified Harris index</h3>
+<p class='noindent'>Control charts answer whether a measurement system has changed. Maintenance
+planning needs a different answer: how much of its error could be removed. A
+residual that is pure white noise cannot be improved by recalibration or
+adaptation; a residual with a bias, a drift or slow oscillations can. Control
+performance assessment faces the same question for control loops and answers it
+with the <span class='ec-lmbx-10x-x-109'>Harris index</span>, which compares the variance of the controlled variable
+with the variance a minimum-variance controller would achieve, estimated from
+routine operating data [<a id='x15-163001'></a><a href='main_epubli2.xhtml#cite.0@harris1999'>97</a>]. We proposed a modified version of the index for
+analysers and soft sensors [<a id='x15-163002'></a><a href='main_epubli2.xhtml#cite.0@abonyi2014'>94</a>].
+</p> 
+<p class='indent'>   Let <!-- l. 65 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'> <mrow><msub><mrow><mi>I</mi></mrow><mrow><mi>t</mi></mrow></msub></mrow></math>
+be the residual of the analyser or soft sensor against the reference, <!-- l. 65 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'>
+<mrow><msub><mrow><mi>I</mi></mrow><mrow><mi>t</mi></mrow></msub> <mo class='MathClass-rel' stretchy='false'>=</mo> <msubsup><mrow><mi>y</mi></mrow><mrow><mi>t</mi></mrow><mrow><mstyle mathvariant='normal'><mi>PTM</mi></mstyle></mrow></msubsup> <mo class='MathClass-bin' stretchy='false'>−</mo><msub><mrow><mi>ŷ</mi></mrow><mrow><mi>t</mi></mrow></msub></mrow></math>. An autoregressive
+model of order <!-- l. 65 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'> <mrow><mi>M</mi></mrow></math>
+predicts the next residual from the past ones, <!-- l. 65 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'>
+<mrow><msub><mrow><mi>F</mi></mrow><mrow><mi>t</mi><mo class='MathClass-bin' stretchy='false'>+</mo><mn>1</mn></mrow></msub> <mo class='MathClass-rel' stretchy='false'>=</mo> <mi>f</mi><mo class='MathClass-open' stretchy='false'>(</mo><msub><mrow><mi>I</mi></mrow><mrow><mi>t</mi></mrow></msub><mo class='MathClass-punc' stretchy='false'>,</mo><mi>…</mi><mo class='MathClass-punc' stretchy='false'>,</mo><msub><mrow><mi>I</mi></mrow><mrow><mi>t</mi><mo class='MathClass-bin' stretchy='false'>−</mo><mi>M</mi></mrow></msub><mo class='MathClass-close' stretchy='false'>)</mo></mrow></math>, with one-step
+prediction error <!-- l. 65 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'> <mrow><msub><mrow><mi>e</mi></mrow><mrow><mi>t</mi></mrow></msub> <mo class='MathClass-rel' stretchy='false'>=</mo> <msub><mrow><mi>I</mi></mrow><mrow><mi>t</mi></mrow></msub> <mo class='MathClass-bin' stretchy='false'>−</mo><msub><mrow><mi>F</mi></mrow><mrow><mi>t</mi></mrow></msub></mrow></math>.
+The modified Harris index is
+   </p> 
+<table class='equation'><tr><td>
+<p class='indent'>
+                                                                     
+
+                                                                     
+</p> 
+<!-- l. 67 --><math class='equation' display='block' xmlns='http://www.w3.org/1998/Math/MathML'><mrow> 
+                                         <mstyle class='label' id='x15-163003r1'></mstyle><!-- endlabel --><mi>η</mi> <mo class='MathClass-rel' stretchy='false'>=</mo> <mn>1</mn> <mo class='MathClass-bin' stretchy='false'>−</mo> <mfrac><mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>e</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow> 
+<mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>I</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></mfrac><mo class='MathClass-punc' stretchy='false'>,</mo>
+</mrow></math></td><td class='eq-no'>(13.1)</td></tr></table>
+<p class='indent'>   where <!-- l. 72 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'> <mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>I</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></math>
+is the mean square of the residuals, bias included, and <!-- l. 72 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'>
+<mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>e</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></math> the variance of the
+prediction error. <!-- l. 72 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'> <mrow><mi>η</mi> <mo class='MathClass-rel' stretchy='false'>≈</mo><mn>0</mn></mrow></math>
+means that the residuals are unpredictable: the measurement system is as good as its
+noise allows. <!-- l. 72 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'> <mrow><mi>η</mi> <mo class='MathClass-rel' stretchy='false'>→</mo><mn>1</mn></mrow></math>
+means that most of the residual is systematic and could be removed.
+   </p> 
+<!-- l. 74 --><pre class='lstinputlisting' id='listing-17'><span class='label'><a id='x15-163005r134'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>L</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= lab.set_index(t)[~lab.gross_error.to_numpy()]</span> 
+</span><span class='label'><a id='x15-163006r135'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>res_sensor</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= (L.value - L.sensor).dropna()</span>          </span><span style='color:#6B7785'><span class='ec-lmtti-10x-x-90'>#</span></span><span style='color:#6B7785'> <span class='ec-lmtti-10x-x-90'>I_t = PTM</span> <!-- l. 135 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mo class='MathClass-bin' stretchy='false'>−</mo></math> <span class='ec-lmtti-10x-x-90'>soft sensor</span> 
+</span><span class='label'><a id='x15-163007r136'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>res_gc</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= (L.value - L.gc).dropna()</span>                  </span><span style='color:#6B7785'><span class='ec-lmtti-10x-x-90'>#</span></span><span style='color:#6B7785'> <span class='ec-lmtti-10x-x-90'>I_t = PTM</span> <!-- l. 136 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mo class='MathClass-bin' stretchy='false'>−</mo></math> <span class='ec-lmtti-10x-x-90'>analyser</span> 
+</span><span class='label'><a id='x15-163008r137'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>eta_sensor</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= pss.validate.rolling_harris_index(res_sensor, window=45, order=2)</span> 
+</span><span class='label'><a id='x15-163009r138'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>eta_gc</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= pss.validate.rolling_harris_index(res_gc, window=45, order=2)</span></span>
+   </pre>
+                                                              <p class='indent'><span class='ec-lmr-8'>Example
+                                          </span><span class='ec-lmtt-8'>10_continuous/plot_10_continuous</span><span class='ec-lmr-8'>:</span>
+                                                               <a href='https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/10_continuous/plot_10_continuous.html'><span class='ec-lmr-8'>gallery</span></a> <!-- l. 74 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow>
+<mo class='MathClass-bin' stretchy='false'>⋅</mo></mrow></math>
+                                                                <a href='https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/10_continuous/plot_10_continuous.ipynb'><span class='ec-lmr-8'>Colab</span></a>
+   </p> 
+<figure class='figure'> 
+
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+<p class='indent'><img class='exfig' alt='Figure' src='figures/10_continuous/plot_10_continuous_4.png' /> <a id='x15-163012r6'></a>
+</p> 
+<figcaption class='caption'><span class='id'><span class='ec-lmbx-10'>Figure 13.6. </span></span><span class='content'><span class='ec-lmr-10'>Modified Harris index of the analyser and the soft sensor against
+the laboratory over a moving window of 45 results. The index of the analyser rises
+during its calibration drift and falls after the recalibration; that of the bias-updated
+soft sensor stays low.</span>                                                   </span></figcaption><!-- tex4ht:label?: x15-163012r6  -->
+                                                                     
+
+                                                                     
+   </figure>
+   <div class='table'>
+                                                                     
+
+                                                                     
+<p class='indent'>   </p> 
+<figure class='float'><figcaption class='caption'><a id='x15-163013r2'></a><span class='id'><span class='ec-lmbx-10'>Table 13.2. </span></span><span class='content'><span class='ec-lmr-10'>Root mean square residual against the laboratory and modified Harris
+index, by month, for the analyser and the soft sensor.</span>                        </span></figcaption><!-- tex4ht:label?: x15-163013r2  -->
+<div class='tabular'>
+ <table class='tabular' id='TBL-73'><colgroup id='TBL-73-1g'><col id='TBL-73-1' /><col id='TBL-73-2' /><col id='TBL-73-3' /><col id='TBL-73-4' /><col id='TBL-73-5' /></colgroup><tr id='TBL-73-1-'><td class='td11' id='TBL-73-1-1' style='text-align:left; white-space:nowrap;'>        </td><td class='td11' id='TBL-73-1-2' style='text-align:right; white-space:nowrap;'> RMS analyser  </td><td class='td11' id='TBL-73-1-3' style='text-align:right; white-space:nowrap;'> <!-- l. 3 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow> <mi>η</mi></mrow></math> analyser  </td><td class='td11' id='TBL-73-1-4' style='text-align:right; white-space:nowrap;'> RMS soft sensor  </td><td class='td11' id='TBL-73-1-5' style='text-align:right; white-space:nowrap;'> <!-- l. 3 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow> <mi>η</mi></mrow></math> soft sensor  </td>
+</tr><tr id='TBL-73-2-'><td class='td11' id='TBL-73-2-1' style='text-align:left; white-space:nowrap;'> 2026-05  </td><td class='td11' id='TBL-73-2-2' style='text-align:right; white-space:nowrap;'>         0.06  </td><td class='td11' id='TBL-73-2-3' style='text-align:right; white-space:nowrap;'>                                                                    0.04  </td><td class='td11' id='TBL-73-2-4' style='text-align:right; white-space:nowrap;'>           0.07  </td><td class='td11' id='TBL-73-2-5' style='text-align:right; white-space:nowrap;'>                                                                      0.11  </td>
+</tr><tr id='TBL-73-3-'><td class='td11' id='TBL-73-3-1' style='text-align:left; white-space:nowrap;'> 2026-06  </td><td class='td11' id='TBL-73-3-2' style='text-align:right; white-space:nowrap;'>         0.09  </td><td class='td11' id='TBL-73-3-3' style='text-align:right; white-space:nowrap;'>                                                                     0.4  </td><td class='td11' id='TBL-73-3-4' style='text-align:right; white-space:nowrap;'>           0.07  </td><td class='td11' id='TBL-73-3-5' style='text-align:right; white-space:nowrap;'>                                                                      0.01  </td>
+</tr><tr id='TBL-73-4-'><td class='td11' id='TBL-73-4-1' style='text-align:left; white-space:nowrap;'> 2026-07  </td><td class='td11' id='TBL-73-4-2' style='text-align:right; white-space:nowrap;'>         0.17  </td><td class='td11' id='TBL-73-4-3' style='text-align:right; white-space:nowrap;'>                                                                    0.73  </td><td class='td11' id='TBL-73-4-4' style='text-align:right; white-space:nowrap;'>           0.13  </td><td class='td11' id='TBL-73-4-5' style='text-align:right; white-space:nowrap;'>                                                                      0.07  </td>
+</tr><tr id='TBL-73-5-'><td class='td11' id='TBL-73-5-1' style='text-align:left; white-space:nowrap;'> 2026-08  </td><td class='td11' id='TBL-73-5-2' style='text-align:right; white-space:nowrap;'>         0.07  </td><td class='td11' id='TBL-73-5-3' style='text-align:right; white-space:nowrap;'>                                                                    0.07  </td><td class='td11' id='TBL-73-5-4' style='text-align:right; white-space:nowrap;'>           0.14  </td><td class='td11' id='TBL-73-5-5' style='text-align:right; white-space:nowrap;'>                                                                      0.05  </td>
+</tr></table>                                                                                                                                                                                                           </div>
+                                                                     
+
+                                                                     
+   </figure>
+   </div>
+<p class='indent'>   The index of the analyser is 0.04 in May, rises to 0.40 in June and 0.73 in
+July, and falls to 0.07 after the recalibration (table <a href='#x15-163013r2'>13.2</a>, fig. <a href='#x15-163012r6'>13.6</a>): during the
+drift, three quarters of its residual variance is removable. The soft sensor tells a
+different story. Its root mean square residual doubles from 0.07 to 0.14 mol % in
+July and August, yet its index stays below 0.1. The bias update has already
+removed the predictable part, and what remains is the noise added by the
+drifting thermocouple, which the update cannot follow. Read together, the two
+numbers form a diagnostic rule:
+   </p> 
+
+     <ul class='itemize1'>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>RMS normal, </span><!-- l. 83 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow> <mi>η</mi></mrow></math>
+     <span class='ec-lmbx-10x-x-109'>low</span>: the system is in good order.
+     </li>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>RMS high, </span><!-- l. 84 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow> <mi>η</mi></mrow></math>
+     <span class='ec-lmbx-10x-x-109'>high</span>: systematic error – recalibrate the analyser, adapt or retrain the
+     soft sensor.
+     </li>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>RMS high, </span><!-- l. 85 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow> <mi>η</mi></mrow></math>
+     <span class='ec-lmbx-10x-x-109'>low</span>: the error is noise-like. For a soft sensor with adaptation, check
+     the inputs and the size of the bias corrections: adaptation may be
+     compensating a fault it cannot remove.</li></ul>
+<p class='indent'>   Because the index needs only the residual sequence, it can be computed for
+every analyser and soft sensor of a plant in the same way and reported as
+one key performance indicator of the whole measurement and control
+system, in the spirit of the automated maintenance reports described
+above.
+   </p> 
+
+   <h3 class='sectionHead'><span class='titlemark'>13.6   </span> <a id='x15-16400013.6'></a>An automated validation report</h3>
+<p class='noindent'>The four levels combine into a routine that runs without manual data extraction.
+Every day, the QC results update the laboratory chart; every laboratory result
+                                                                     
+
+                                                                     
+updates the paired-difference charts of the analyser and the soft sensor; the
+analyser–soft sensor difference is charted continuously; the triangle names
+suspects; and once a week the Harris index and the root mean square residual of
+each system are reported with the rule above. Signals become work orders with a
+named owner: the laboratory for level 1, the analyser technician for the
+analyser, the soft sensor owner for the model (section <a href='main_epubch15.xhtml#x17-18200015.6'>15.6</a>). The report is a
+natural part of the monitoring layer of chapter <a href='main_epubch12.xhtml#x14-14700012'>12</a> and of the model card of
+section <a href='main_epubch15.xhtml#x17-17900015.3'>15.3</a>.
+</p> 
+<p class='noindent'><span class='ec-lmbx-10x-x-109'>The method in brief</span>
+</p> 
+<p class='indent'>   <span class='ec-lmbx-10x-x-109'>Continuous validation in four levels. </span>(1) Keep the laboratory in
+statistical control with QC samples on I/MR and EWMA charts (ASTM D6299).
+(2) Chart the paired differences of analyser and soft sensor against the
+primary test method (ASTM D6122), with limits set in a reference period.
+(3) Compare the analyser and the soft sensor continuously and use the
+triangle of the three systems to name the suspect of a disagreement. (4)
+Compute the modified Harris index of each residual sequence to separate
+removable from irreducible error, and read it together with the root mean
+square residual. (5) Turn signals into work orders for named owners, and
+report the indices as key performance indicators of the measurement
+system.
+   </p> 
+<div class='box summarybox'>
+<p class='noindent'><span class='ec-lmbx-10x-x-109'>In a nutshell:</span>
+   </p> 
+
+     <ul class='itemize1'>
+     <li class='itemize'>Analysers and soft sensors need continuous validation; unmaintained
+     advanced control can lose half of its benefit over its life cycle.
+     </li>
+     <li class='itemize'>The variances form a hierarchy: the laboratory limits every validation,
+     and the measurement used for control limits the achievable product
+     variance.
+     </li>
+     <li class='itemize'>QC  samples  on  I/MR  and  EWMA  charts  keep  the  laboratory  in
+     control; small shifts need EWMA or CUSUM.
+     </li>
+     <li class='itemize'>Paired-difference  charts  validate  analysers  and  soft  sensors  against
+     the  laboratory;  the  analyser–soft  sensor  comparison  validates  both
+     continuously.
+     </li>
+     <li class='itemize'>The validation triangle names the suspect when two systems agree and
+     one disagrees; adaptation can hide a soft sensor fault from it.
+     </li>
+     <li class='itemize'>The modified Harris index measures the removable share of the error;
+     with the RMS residual it tells recalibration from input faults.</li></ul>
+   </div>
+<p class='noindent'>
+   </p> 
+
+   <h3 class='likesectionHead'><a id='x15-165000'></a>Exercises</h3>
+<p class='noindent'>
+     </p> 
+<dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Repeat the QC-sample example with shifts of 0.5, 1 and 2 standard
+     deviations and compare the detection delays of the I/MR, EWMA and
+     CUSUM charts.
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Run the validation triangle with the soft sensor without adaptation
+     (<span class='ec-lmtt-10x-x-109'>adapt="none"</span>). Which suspects does it name in August, and why?
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Compute  the  modified  Harris  index  of  the  analyser–soft  sensor
+     difference on hourly means. Why is it high even in May? What does
+     this say about the choice of the reference signal?
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Write the weekly validation report of the column for July as a one-page
+     summary for the plant manager.</dd></dl>
+<!-- l. 1 --><div class='crosslinks'><p class='noindent'></p></div>
+    
+</body> 
+</html>

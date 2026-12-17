@@ -154,3 +154,47 @@ def test_adaptation_primitives():
     assert abs(rls.predict(X[-5:]) - (y[-5:] + 1)).mean() < 0.1
     pol = pss.adapt.RetrainPolicy(min_alarms=2, window=3, cooldown=0, min_new=0)
     assert not pol.update(True, 5) and pol.update(True, 5)
+
+
+def test_constrained_rls_blending():
+    from pysoftsensor import estimation as es
+    d = pss.datasets.make_blending(n=300)
+    Phi, y = es.blending_regression(d.x, d[[f"q{i}" for i in range(1, 6)]])
+    nom = pss.datasets.BLENDING_NOMINAL
+    est = es.ConstrainedRLS(nom, forgetting=0.97, P0=10, lb=0.8 * nom, ub=1.2 * nom).run(Phi, y)
+    assert np.all(est.to_numpy()[1:] >= 0.8 * nom - 1e-6)
+    assert np.all(est.to_numpy()[1:] <= 1.2 * nom + 1e-6)
+    U = d[[f"u{i}" for i in range(1, 6)]].to_numpy()
+    assert np.mean(np.abs(est.to_numpy()[100:] / U[100:] - 1)) < 0.2
+
+
+def test_projection_equality():
+    from pysoftsensor import estimation as es
+    x = es.project(np.array([2.0, 2.0]), np.eye(2), A_eq=np.ones((1, 2)), b_eq=[1.0])
+    assert abs(x.sum() - 1) < 1e-8 and abs(x[0] - x[1]) < 1e-6
+
+
+def test_harris_index():
+    rng = np.random.default_rng(0)
+    white = rng.normal(size=500)
+    ar = np.zeros(500)
+    for k in range(1, 500):
+        ar[k] = 0.9 * ar[k - 1] + rng.normal()
+    assert pss.validate.harris_index(white)["eta"] < 0.1
+    assert pss.validate.harris_index(ar)["eta"] > 0.6
+
+
+def test_segmentation_and_ols():
+    x = np.r_[np.zeros(100), np.ones(100) * 3, np.zeros(100)] + np.random.default_rng(1).normal(0, 0.1, 300)
+    lab = pss.prep.segment_timeseries(x, n_segments=3, min_length=10)
+    assert len(np.unique(lab)) == 3
+    X = pd.DataFrame(np.random.default_rng(2).normal(size=(200, 3)), columns=list("abc"))
+    y = 2 * X.b + 0.1 * X.a
+    assert pss.select.ols_ranking(X, y).index[0] == "b"
+
+
+def test_furnace_and_line():
+    f = pss.datasets.make_furnace(days=30)
+    assert {"Q_fuel", "T_in", "O2"} <= set(f.process.columns)
+    L = pss.datasets.make_assembly_line(n_products=50)
+    assert len(L["records"]) == 50 * len(L["stations"])

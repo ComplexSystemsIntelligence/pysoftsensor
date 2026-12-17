@@ -27,7 +27,9 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
-__all__ = ["ProcessData", "make_column", "make_polymer", "make_spectra",
+__all__ = ["ProcessData", "make_column", "make_polymer", "make_spectra", "make_blending",
+           "make_assembly_line", "make_furnace", "BLENDING_NOMINAL", "ACTIVITY_NOMINAL",
+           "STATION_ACTIVITIES",
            "load_debutanizer", "load_sru"]
 
 
@@ -553,6 +555,211 @@ def make_spectra(n: int = 480, n_wl: int = 300, seed: int = 2026) -> ProcessData
                      "F2": ("kg/h", "feed 2"), "density": ("g/cm³", "density meter")},
             "description": "NIR-like spectra and process variables of a blending step."}
     return ProcessData(proc, lab, None, truth, ev, meta)
+
+
+# --------------------------------------------------------------------------------------------
+# Blending tank – input estimation benchmark
+# --------------------------------------------------------------------------------------------
+BLENDING_NOMINAL = np.array([1.0, 0.8, 1.2, 0.6, 1.5])
+
+
+def make_blending(n: int = 600, seed: int = 2026, volume: float = 1.0, dt: float = 1.0,
+                  noise: float = 0.002) -> pd.DataFrame:
+    """Well-mixed blending tank with five inlet streams of unmeasured property.
+
+    The benchmark of Abonyi (2019): constant volume ``V = 1``,
+    five inlet streams with flows around 0.06 (measured), inlet properties ``u_i`` that change
+    stepwise and carry slow non-stationary disturbances (a drift ``k/150``-type ramp and a
+    periodic term ``sin(k/13.6)``), and the outlet property measured with noise.  The inlet
+    properties stay within ±20 % of their nominal values (``BLENDING_NOMINAL``) – the prior
+    knowledge used as bounds.
+
+    Returns a DataFrame with flows ``q1…q5``, the measured outlet ``x`` and the true inlet
+    properties ``u1…u5`` (the hidden truth) at every sampling instant.
+    """
+    rng = np.random.default_rng(seed)
+    m = len(BLENDING_NOMINAL)
+    k = np.arange(n)
+    q = 0.06 * np.exp(np.column_stack([_ar1(rng, n, 0.97, 0.08) for _ in range(m)]))
+    u = np.tile(BLENDING_NOMINAL, (n, 1)).astype(float)
+    for i in range(m):                                   # stepwise changes, 3–5 per stream
+        for t0 in np.sort(rng.choice(np.arange(40, n - 40), size=rng.integers(3, 6), replace=False)):
+            u[t0:, i] = BLENDING_NOMINAL[i] * rng.uniform(0.86, 1.14)
+    u[:, 0] += 0.10 * BLENDING_NOMINAL[0] * (k / n)                  # slow drift
+    u[:, 2] += 0.06 * BLENDING_NOMINAL[2] * np.sin(k / 13.6)         # periodic disturbance
+    u = np.clip(u, 0.8 * BLENDING_NOMINAL, 1.2 * BLENDING_NOMINAL)
+    x = np.empty(n)
+    x[0] = (q[0] @ u[0]) / q[0].sum()
+    for t in range(1, n):
+        qq = q[t - 1].sum()
+        a = np.exp(-qq * dt / volume)
+        x[t] = a * x[t - 1] + (1 - a) * (q[t - 1] @ u[t - 1]) / qq
+    df = pd.DataFrame(q, columns=[f"q{i + 1}" for i in range(m)])
+    df["x"] = x + rng.normal(0, noise, n)
+    for i in range(m):
+        df[f"u{i + 1}"] = u[:, i]
+    df.index.name = "k"
+    return df
+
+
+# --------------------------------------------------------------------------------------------
+# Assembly line – activity-time software sensor
+# --------------------------------------------------------------------------------------------
+ACTIVITY_NOMINAL = pd.Series([12.0, 20.0, 8.0, 30.0, 15.0, 25.0, 10.0, 18.0],
+                             index=[f"a{j + 1}" for j in range(8)], name="seconds")
+STATION_ACTIVITIES = {1: ["a1", "a2", "a3"], 2: ["a2", "a3", "a4", "a5"], 3: ["a1", "a5", "a6"],
+                      4: ["a4", "a6", "a7"], 5: ["a3", "a7", "a8"], 6: ["a1", "a2", "a8"]}
+
+
+def make_assembly_line(n_products: int = 1000, n_types: int = 24, seed: int = 2026) -> dict:
+    """Paced assembly line with fixture sensors: activity times of a wire-harness-type product.
+
+    A simplified version of the benchmark of Ruppert and Abonyi (2018).  Products of
+    ``n_types`` variants are built on six workstations; each station performs some of eight
+    activity types (``STATION_ACTIVITIES``), a product variant needs a known number of each
+    activity (its bill of activities), and the fixture sensors record the time a product spends
+    at each station.  Station time = operator efficiency × Σ counts × activity times + noise.
+
+    Planted changes: activity ``a2`` becomes 15 % slower from the 200th product (a new supplier
+    of a component), ``a5`` 20 % slower from the 300th, and the operator of station 2 works
+    10 % slower from the 250th product.
+
+    Returns a dict with ``records`` (one row per product and station: product, variant,
+    station, activity counts, station time), ``truth`` (activity times and efficiencies per
+    product) and ``bom`` (activity counts of the variants).
+    """
+    rng = np.random.default_rng(seed)
+    acts = list(ACTIVITY_NOMINAL.index)
+    bom = pd.DataFrame(rng.poisson(lam=rng.uniform(1.5, 5.0, size=(n_types, len(acts)))) + 1,
+                       columns=acts, index=[f"V{v + 1:02d}" for v in range(n_types)])
+    variants = rng.choice(bom.index, size=n_products)
+    rows, truth = [], []
+    for p in range(n_products):
+        theta = ACTIVITY_NOMINAL.copy()
+        if p >= 200:
+            theta["a2"] *= 1.15
+        if p >= 300:
+            theta["a5"] *= 1.20
+        eff = {s: 1.0 for s in STATION_ACTIVITIES}
+        if p >= 250:
+            eff[2] = 1.10
+        v = variants[p]
+        for s, A in STATION_ACTIVITIES.items():
+            c = bom.loc[v, A]
+            t = eff[s] * float(c @ theta[A]) * (1 + rng.normal(0, 0.03)) + rng.normal(0, 2.0)
+            row = {"product": p, "variant": v, "station": s, "time": t}
+            row.update({a: (int(c[a]) if a in A else 0) for a in acts})
+            rows.append(row)
+        tr = {"product": p, **theta.to_dict(), **{f"eff_{s}": e for s, e in eff.items()}}
+        truth.append(tr)
+    return {"records": pd.DataFrame(rows), "truth": pd.DataFrame(truth).set_index("product"),
+            "bom": bom, "activities": acts, "stations": STATION_ACTIVITIES}
+
+
+# --------------------------------------------------------------------------------------------
+# Pannon Furnace – energy monitoring and targeting
+# --------------------------------------------------------------------------------------------
+_FURNACE_TAGS = {
+    "F_feed": ("t/h", "feed rate to the furnace"),
+    "rho_feed": ("kg/m3", "feed density (heavier feed needs more heat)"),
+    "T_in": ("°C", "feed temperature after the preheat train"),
+    "COT": ("°C", "coil outlet temperature (set by the product campaign)"),
+    "T_amb": ("°C", "ambient temperature"),
+    "O2": ("vol %", "excess oxygen in the flue gas"),
+    "T_stack": ("°C", "stack temperature"),
+    "Q_fuel": ("GJ/h", "fired duty: fuel gas flow × heating value"),
+}
+
+
+def make_furnace(days: int = 365, seed: int = 2026, start: str = "2026-01-01") -> ProcessData:
+    """Pannon Furnace: fired duty of a crude/vacuum furnace for energy monitoring.
+
+    Hourly data of one year.  The fired duty that a *well-run* furnace needs – the energy target –
+    follows from the heat absorbed by the feed (rate, density, heating from the preheat-train
+    outlet to the coil outlet temperature) and from the efficiency of a clean furnace at its
+    design excess air.  Three product campaigns (different feed rates, densities and coil
+    outlet temperatures) alternate.  The measured duty exceeds the target because of
+
+    * fouling of the preheat train: the feed arrives colder by up to 14 °C before a cleaning
+      at 60 % of the year;
+    * operating practice: periods with too much excess oxygen;
+    * a burner fault (high stack temperature) for nine days in autumn.
+
+    ``truth`` contains the energy target ``Q_target``, the campaign label and the excess duty
+    of each cause, so that targeting models and root-cause analyses can be checked.
+    """
+    rng = np.random.default_rng(seed)
+    n = days * 24
+    idx = pd.date_range(start, periods=n, freq="h")
+    t_d = np.arange(n) / 24.0
+    campaigns = {"light": (310.0, 840.0, 355.0), "medium": (280.0, 870.0, 368.0),
+                 "heavy": (250.0, 905.0, 382.0)}                   # F, rho, COT
+    names = list(campaigns)
+    label = np.empty(n, dtype=object)
+    k = 0
+    j = 0
+    while k < n:
+        L = int(rng.uniform(8, 25) * 24)
+        label[k:k + L] = names[(j + rng.integers(0, 2)) % 3]
+        k += L
+        j += 1
+    F0 = np.array([campaigns[c][0] for c in label])
+    R0 = np.array([campaigns[c][1] for c in label])
+    C0 = np.array([campaigns[c][2] for c in label])
+    smooth = lambda v, s: pd.Series(v).ewm(span=s).mean().to_numpy()  # noqa: E731
+    F = smooth(F0, 18) * (1 + _ar1(rng, n, 0.98, 0.006))
+    rho = smooth(R0, 18) + _ar1(rng, n, 0.99, 0.8)
+    COT = smooth(C0, 10) + _ar1(rng, n, 0.9, 0.4)
+    T_amb = 11 - 11 * np.cos(2 * np.pi * (t_d - 15) / 365) + _ar1(rng, n, 0.97, 0.9) \
+        + 4 * np.sin(2 * np.pi * t_d)
+    t_clean = 0.60 * days
+    age = np.where(t_d < t_clean, t_d, t_d - t_clean)
+    fouling = 14.0 * (1 - np.exp(-age / 120.0)) * np.where(t_d < t_clean, 1.0, 0.55)
+    T_in0 = 238.0 + 0.04 * (T_amb - 11) + _ar1(rng, n, 0.95, 0.6)
+    T_in = T_in0 - fouling
+    o2_set = 2.5                                             # design excess oxygen
+    o2_bad = np.zeros(n)
+    for _ in range(6):                                       # periods of poor excess-air control
+        s0 = int(rng.uniform(0, n - 24 * 10))
+        o2_bad[s0:s0 + int(rng.uniform(3, 9) * 24)] = rng.uniform(1.2, 2.2)
+    O2 = o2_set + o2_bad + _ar1(rng, n, 0.9, 0.12)
+    t_burn = int(0.78 * n)
+    burner = np.zeros(n)
+    burner[t_burn:t_burn + 9 * 24] = 1.0
+    cp = 2.6e-3 * (1 + 0.0008 * (rho - 870))                # GJ/(t·K), heavier feed – higher cp
+    absorbed = F * cp * (COT - T_in) + F * 0.12 * (rho - 800) / 100      # sensible + vaporisation
+    absorbed_clean = F * cp * (COT - T_in0) + F * 0.12 * (rho - 800) / 100
+    T_stack = 165 + 0.45 * (COT - 360) + 6 * (O2 - 2.5) + 0.25 * (T_amb - 11) + 45 * burner \
+        + _ar1(rng, n, 0.9, 1.5)
+    # efficiency: stack loss grows with stack temperature and excess air
+    eta = 1 - (0.0215 + 0.0016 * (O2 - 2.5)) * (T_stack - T_amb) / 100 * 2.4
+    eta_ref = 1 - 0.0215 * (165 + 0.45 * (COT - 360) + 0.25 * (T_amb - 11) - T_amb) / 100 * 2.4
+    Q = absorbed / eta
+    Q_target = absorbed_clean / eta_ref
+    proc = pd.DataFrame({
+        "F_feed": F + rng.normal(0, 0.8, n), "rho_feed": rho + rng.normal(0, 0.5, n),
+        "T_in": T_in + rng.normal(0, 0.3, n), "COT": COT + rng.normal(0, 0.3, n),
+        "T_amb": T_amb + rng.normal(0, 0.2, n), "O2": O2 + rng.normal(0, 0.05, n),
+        "T_stack": T_stack + rng.normal(0, 0.8, n),
+        "Q_fuel": Q * (1 + rng.normal(0, 0.006, n))}, index=idx)
+    proc.index.name = "time"
+    excess_fouling = absorbed / eta - absorbed_clean / eta
+    truth = pd.DataFrame({"Q_target": Q_target, "campaign": label,
+                          "excess_fouling": excess_fouling,
+                          "excess_air_and_burner": absorbed_clean / eta - Q_target,
+                          "fouling_K": fouling, "burner_fault": burner.astype(bool)}, index=idx)
+    ev = [(idx[0] + pd.Timedelta(days=t_clean), idx[0] + pd.Timedelta(days=t_clean + 2),
+           "cleaning", "preheat train cleaned"),
+          (idx[t_burn], idx[min(t_burn + 9 * 24, n - 1)], "burner fault", "burner fault, high stack temperature")]
+    starts = np.flatnonzero(np.diff(o2_bad > 0, prepend=0) == 1)
+    ends = np.flatnonzero(np.diff(o2_bad > 0, append=0) == -1)
+    ev += [(idx[s], idx[e], "excess air", "poor excess-air control") for s, e in zip(starts, ends)]
+    events = pd.DataFrame(ev, columns=["start", "end", "kind", "description"]).sort_values("start")
+    meta = {"name": "Pannon Furnace", "target": "Q_target", "unit": "GJ/h", "seed": seed,
+            "freq": "1h", "tags": _FURNACE_TAGS,
+            "description": "Fired furnace: energy targeting and monitoring."}
+    return ProcessData(proc, pd.DataFrame(columns=["sample_time", "result_time", "value"]), None,
+                       truth, events.reset_index(drop=True), meta)
 
 
 # --------------------------------------------------------------------------------------------

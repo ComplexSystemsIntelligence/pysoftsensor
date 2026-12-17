@@ -1,0 +1,628 @@
+<!DOCTYPE html> 
+<html lang='en' xml:lang='en'> 
+<head><title>15 MLOps for Soft Sensors</title> 
+<meta charset='utf-8' /> 
+<meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' /> 
+<meta content='width=device-width,initial-scale=1' name='viewport' /> 
+<link href='main_web.css' rel='stylesheet' type='text/css' /> 
+<meta content='main_web.tex' name='src' /> 
+</head><body>
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='main_webch16.html'>next</a>] [<a href='main_webch14.html'>prev</a>] [<a href='main_webch14.html#tailmain_webch14.html'>prev-tail</a>] [<a href='#tailmain_webch15.html'>tail</a>] [<a href='main_web.html#main_webch15.html'>up</a>] </p></div>
+   <h2 class='chapterHead'><span class='titlemark'>Chapter 15</span><br /><a id='x17-17600015'></a>MLOps for Soft Sensors</h2>
+   <div class='box roadmap'>
+<!-- l. 7 --><p class='indent'>   The previous chapters built, validated, deployed, monitored and adapted one
+soft sensor. A plant runs dozens of them, for years, while people, instruments and
+software change. This chapter puts the pieces together into a lifecycle
+methodology: the CRISP-ML(Q) process model adapted to soft sensors, the soft
+sensor card that documents each version, the model registry that keeps the
+versions and their stages, the release process with automated checks, and the
+governance that a regulated or safety-relevant application requires. It is the
+methodological core of the book; the case studies of Part IV follow it step by
+step.
+</p><!-- l. 9 --><p class='indent'>   <span class='ec-lmbx-10x-x-109'>By the end of the chapter, the reader </span>will be able to describe the
+lifecycle of a soft sensor with the phases of CRISP-ML(Q) and their
+deliverables; write a soft sensor card; keep sensor versions in a registry and
+promote them through stages; set up an automated release check; define the
+roles in a soft sensor team; and judge which governance requirements
+apply.
+</p>
+   </div>
+                                                                     
+
+                                                                     
+<!-- l. 13 --><p class='nopar'></p>
+ <table class='tabular' id='TBL-83'><colgroup id='TBL-83-1g'><col id='TBL-83-1' /><col id='TBL-83-2' /></colgroup><tr id='TBL-83-1-'><td class='td01' id='TBL-83-1-1' style='text-align:left;'><!-- l. 13 --><p class='noindent'><span class='ec-lmbx-10'>Lifecycle
+stage</span>              </p></td><td class='td10' id='TBL-83-1-2' style='text-align:left;'> <!-- l. 13 --><p class='noindent'><span class='ec-lmr-10'>The
+  whole
+  lifecycle</span>                                                                 </p></td>
+</tr><tr id='TBL-83-2-'><td class='td01' id='TBL-83-2-1' style='text-align:left;'><!-- l. 13 --><p class='noindent'><span class='ec-lmbx-10'>Good
+practice
+asks</span>                </p></td><td class='td10' id='TBL-83-2-2' style='text-align:left;'> <!-- l. 13 --><p class='noindent'><span class='ec-lmr-10'>Traceable
+  models,
+  data
+  and
+  decisions;
+  roles
+  and
+  governance.</span>                                                            </p></td>
+</tr><tr id='TBL-83-3-'><td class='td01' id='TBL-83-3-1' style='text-align:left;'><!-- l. 13 --><p class='noindent'><span class='ec-lmbx-10'>Question</span>          </p></td><td class='td10' id='TBL-83-3-2' style='text-align:left;'> <!-- l. 13 --><p class='noindent'><span class='ec-lmr-10'>How
+  is
+  the
+  lifecycle
+  organised
+  so
+  that
+  it
+  still
+  works
+  in
+  five
+  years?</span>                                                                   </p></td>
+</tr><tr id='TBL-83-4-'><td class='td01' id='TBL-83-4-1' style='text-align:left;'><!-- l. 13 --><p class='noindent'><span class='ec-lmbx-10'>Input</span>              </p></td><td class='td10' id='TBL-83-4-2' style='text-align:left;'> <!-- l. 13 --><p class='noindent'><span class='ec-lmr-10'>Models,
+  data,
+  monitoring
+  results
+  and
+  the
+  organisation
+  of
+  the
+  plant.</span>                                                                    </p></td>
+</tr><tr id='TBL-83-5-'><td class='td01' id='TBL-83-5-1' style='text-align:left;'><!-- l. 13 --><p class='noindent'><span class='ec-lmbx-10'>Result</span>             </p></td><td class='td10' id='TBL-83-5-2' style='text-align:left;'> <!-- l. 13 --><p class='noindent'><span class='ec-lmr-10'>A
+  model
+  card,
+  a
+  registry,
+  release
+  rules
+  and
+  assigned
+  responsibilities.</span>                                                       </p></td>
+
+</tr><tr id='TBL-83-6-'><td class='td01' id='TBL-83-6-1' style='text-align:left;'><!-- l. 13 --><p class='noindent'>               </p></td>
+   </tr></table>
+                                                                     
+
+                                                                     
+   <h3 class='sectionHead'><span class='titlemark'>15.1   </span> <a id='x17-17700015.1'></a>Why soft sensors need MLOps</h3>
+<!-- l. 18 --><p class='nopar'>Machine learning in production fails less often because of the model than because
+of everything around it. [<a id='x17-177001'></a><a href='main_webli2.html#cite.0@sculley2015'>25</a>] called this the hidden technical debt of machine
+learning systems: data dependencies nobody documented, glue code,
+configuration scattered over systems, feedback loops, models nobody can rebuild.
+Soft sensors have all of these problems, and two more. They live for a long time –
+ten years is not unusual – much longer than the people who built them stay in
+their roles; and they sit inside control loops, where a silent failure costs product
+quality or safety.
+</p><!-- l. 20 --><p class='indent'>   <span class='ec-lmbx-10x-x-109'>MLOps </span>– machine learning operations – is the set of practices that
+make machine learning systems reproducible, deployable, monitored and
+maintainable: versioned data and models, automated pipelines, continuous
+integration and delivery, monitoring and feedback [<a id='x17-177002'></a><a href='main_webli2.html#cite.0@kreuzberger2023'>26</a>]. Its ideas were
+developed for web-scale applications, but they map naturally to soft
+sensors, and recent work applies them to process industry soft sensors with
+drift-triggered retraining [<a id='x17-177003'></a><a href='main_webli2.html#cite.0@mlopssoft2025'>89</a>] and edge deployment [<a id='x17-177004'></a><a href='main_webli2.html#cite.0@hanzelik2022'>86</a>]. What a soft
+sensor needs is a lightweight version: a few clear artefacts and rules, not a
+platform.
+</p><!-- l. 22 --><p class='nopar'>
+</p>
+   <h3 class='sectionHead'><span class='titlemark'>15.2   </span> <a id='x17-17800015.2'></a>The lifecycle: CRISP-ML(Q) for soft sensors</h3>
+<!-- l. 24 --><p class='nopar'>CRISP-ML(Q) extends the classic CRISP-DM data mining process with the
+deployment and maintenance phases and with quality assurance in every phase:
+for each phase it lists the requirements, the risks that threaten them and the
+measures that address the risks [<a id='x17-178001'></a><a href='main_webli2.html#cite.0@studer2021'>7</a>]. [<a href='main_webli2.html#cite.0@hanzelik2022'>86</a>] based their edge-computing framework
+for soft sensor development on it. Adapted to soft sensors, the six phases and
+their deliverables are shown in fig. <a href='#x17-178002r1'>15.1</a>.
+</p>
+   <figure class='figure'> 
+
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+<!-- l. 26 --><p class='noindent'><img alt='PIC' height='360' src='figures/concepts/13-mlops.png' width='360' /> <a id='x17-178002r1'></a>
+</p>
+<figcaption class='caption'><span class='id'><span class='ec-lmbx-10'>Figure 15.1. </span></span><span class='content'><span class='ec-lmr-10'>The lifecycle of a soft sensor after CRISP-ML(Q). Each phase ends
+with a deliverable; the model evaluation decides whether the sensor is deployed or
+the earlier phases are revisited; monitoring and maintenance return to data and
+model engineering when retraining is needed, and end with retirement.</span>         </span></figcaption><!-- tex4ht:label?: x17-178002r1  -->
+                                                                     
+
+                                                                     
+   </figure>
+<p><a id='x17-178003r1'></a>
+   </p><!-- l. 33 --><div class='longtable'> <table class='longtable' id='TBL-84'><colgroup id='TBL-84-1g'><col id='TBL-84-1' /><col id='TBL-84-2' /><col id='TBL-84-3' /><col id='TBL-84-4' /></colgroup>
+                                                                     
+
+                                                                     
+<tr id='TBL-84-1-'><td class='td01' id='TBL-84-1-1' style='text-align:left;'>
+<caption class='longtable'>
+<!-- l. 33 --><p class='noindent'><span class='id'>Table 15.1: </span><span class='content'>The
+lifecycle
+of
+a
+soft
+sensor:
+phases,
+questions,
+deliverables
+and
+the
+chapters
+that
+treat
+them.</span></p></caption>
+<!-- l. 34 --><p class='noindent'>                          </p></td>
+</tr><tr id='TBL-84-2-'><td class='td01' colspan='3' id='TBL-84-2-1' style='text-align:left;'></td><span class='cmidrule'><!--  enable post-processing of cmidrule --></span>
+</tr><tr id='TBL-84-4-'><td class='td01' id='TBL-84-4-1' style='text-align:left;'>
+<!-- l. 34 --><p class='noindent'>                 </p></td>
+</tr><tr id='TBL-84-5-'><td class='td01' id='TBL-84-5-1' style='text-align:left;'>
+<div class='minipage'><!-- l. 36 --><p class='noindent'>Phase                 </p></div>  </td><td class='td11' id='TBL-84-5-2' style='text-align:left;'>
+ <div class='minipage'><!-- l. 38 --><p class='noindent'>Key
+questions             </p></div>  </td><td class='td11' id='TBL-84-5-3' style='text-align:left;'>
+ <div class='minipage'><!-- l. 40 --><p class='noindent'>Deliverable          </p></div>  </td><td class='td10' id='TBL-84-5-4' style='text-align:left;'>
+ <div class='minipage'><!-- l. 42 --><p class='noindent'>Chapter              </p></div></td>
+</tr><tr id='TBL-84-6-'><td class='td01' colspan='3' id='TBL-84-6-1' style='text-align:left;'></td><span class='cmidrule'><!--  enable post-processing of cmidrule --></span>
+</tr><tr id='TBL-84-8-'><td class='td01' id='TBL-84-8-1' style='text-align:left;'>
+<!-- l. 44 --><p class='noindent'>                 </p></td>
+</tr><tr id='TBL-84-9-'><td class='td01' id='TBL-84-9-1' style='text-align:left;'>
+<!-- l. 45 --><p class='noindent'>                 </p></td>
+</tr><tr id='TBL-84-10-'><td class='td01' id='TBL-84-10-1' style='text-align:left;'>                  </td><td class='td11' id='TBL-84-10-2' style='text-align:left;'>                   </td><td class='td11' id='TBL-84-10-3' style='text-align:left;'>                   </td><td class='td10' id='TBL-84-10-4' style='text-align:left;'></td></tr>
+<tr id='TBL-84-25-'><td class='td01' id='TBL-84-25-1' style='text-align:left;'>
+<!-- l. 60 --><p class='noindent'>1
+Business
+and
+data
+understanding        </p></td><td class='td11' id='TBL-84-25-2' style='text-align:left;'>
+ <!-- l. 60 --><p class='noindent'>What
+  is
+  the
+  sensor
+  for?
+  Who
+  uses
+  it,
+  how
+  accurate
+  must
+  it
+  be,
+  what
+  are
+  the
+  data?                   </p></td><td class='td11' id='TBL-84-25-3' style='text-align:left;'>
+ <!-- l. 60 --><p class='noindent'>project
+  charter:
+  role,
+  acceptance
+  criteria,
+  data
+  inventory              </p></td><td class='td10' id='TBL-84-25-4' style='text-align:left;'>
+ <!-- l. 60 --><p class='noindent'>chapter <a href='main_webch1.html#x3-80001'>1</a>,
+  chapter <a href='main_webch2.html#x4-200002'>2</a>            </p></td>
+                                                                     
+
+                                                                     
+</tr><tr id='TBL-84-26-'><td class='td01' id='TBL-84-26-1' style='text-align:left;'>
+<!-- l. 61 --><p class='noindent'>2
+Data
+engineering           </p></td><td class='td11' id='TBL-84-26-2' style='text-align:left;'>
+ <!-- l. 61 --><p class='noindent'>How
+  are
+  process
+  and
+  laboratory
+  data
+  cleaned,
+  aligned
+  and
+  turned
+  into
+  features?               </p></td><td class='td11' id='TBL-84-26-3' style='text-align:left;'>
+ <!-- l. 61 --><p class='noindent'>versioned
+  training
+  table
+  and
+  its
+  code                    </p></td><td class='td10' id='TBL-84-26-4' style='text-align:left;'>
+ <!-- l. 61 --><p class='noindent'>chapter <a href='main_webch3.html#x5-370003'>3</a>,
+  chapter <a href='main_webch4.html#x6-540004'>4</a>            </p></td>
+</tr><tr id='TBL-84-27-'><td class='td01' id='TBL-84-27-1' style='text-align:left;'>
+<!-- l. 62 --><p class='noindent'>3
+Model
+engineering           </p></td><td class='td11' id='TBL-84-27-2' style='text-align:left;'>
+ <!-- l. 62 --><p class='noindent'>Which
+  inputs,
+  which
+  model,
+  which
+  structure?             </p></td><td class='td11' id='TBL-84-27-3' style='text-align:left;'>
+ <!-- l. 62 --><p class='noindent'>fitted
+  sensor
+  and
+  configuration         </p></td><td class='td10' id='TBL-84-27-4' style='text-align:left;'>
+ <!-- l. 62 --><p class='noindent'>chapter <a href='main_webch5.html#x7-650005'>5</a>,
+  chapter <a href='main_webch6.html#x8-780006'>6</a>,
+  chapter <a href='main_webch8.html#x10-980008'>8</a>            </p></td>
+</tr><tr id='TBL-84-28-'><td class='td01' id='TBL-84-28-1' style='text-align:left;'>
+<!-- l. 63 --><p class='noindent'>4
+Model
+evaluation             </p></td><td class='td11' id='TBL-84-28-2' style='text-align:left;'>
+ <!-- l. 63 --><p class='noindent'>Is
+  it
+  accurate
+  on
+  later
+  data,
+  with
+  an
+  honest
+  interval?
+  Is
+  it
+  plausible?             </p></td><td class='td11' id='TBL-84-28-3' style='text-align:left;'>
+ <!-- l. 63 --><p class='noindent'>validation
+  report                  </p></td><td class='td10' id='TBL-84-28-4' style='text-align:left;'>
+ <!-- l. 63 --><p class='noindent'>chapter <a href='main_webch9.html#x11-1090009'>9</a>,
+  chapter <a href='main_webch10.html#x12-12100010'>10</a>          </p></td>
+                                                                     
+
+                                                                     
+</tr><tr id='TBL-84-29-'><td class='td01' id='TBL-84-29-1' style='text-align:left;'>
+<!-- l. 64 --><p class='noindent'>5
+Deployment           </p></td><td class='td11' id='TBL-84-29-2' style='text-align:left;'>
+ <!-- l. 64 --><p class='noindent'>Does
+  it
+  run
+  online
+  exactly
+  as
+  validated?             </p></td><td class='td11' id='TBL-84-29-3' style='text-align:left;'>
+ <!-- l. 64 --><p class='noindent'>released
+  version:
+  card,
+  registry
+  entry                   </p></td><td class='td10' id='TBL-84-29-4' style='text-align:left;'>
+ <!-- l. 64 --><p class='noindent'>chapter <a href='main_webch11.html#x13-13500011'>11</a>          </p></td>
+</tr><tr id='TBL-84-30-'><td class='td01' id='TBL-84-30-1' style='text-align:left;'>
+<!-- l. 65 --><p class='noindent'>6
+Monitoring
+and
+maintenance          </p></td><td class='td11' id='TBL-84-30-2' style='text-align:left;'>
+ <!-- l. 65 --><p class='noindent'>Is
+  it
+  still
+  valid?
+  Does
+  it
+  need
+  adaptation
+  or
+  retraining?            </p></td><td class='td11' id='TBL-84-30-3' style='text-align:left;'>
+ <!-- l. 65 --><p class='noindent'>logs,
+  alarms,
+  new
+  versions                </p></td><td class='td10' id='TBL-84-30-4' style='text-align:left;'>
+ <!-- l. 65 --><p class='noindent'>chapter <a href='main_webch12.html#x14-14700012'>12</a>,
+  chapter <a href='main_webch14.html#x16-16600014'>14</a>          </p></td>
+</tr><tr id='TBL-84-33-'><td class='td01' id='TBL-84-33-1' style='text-align:left;'>
+<!-- l. 66 --><p class='noindent'>                 </p></td>
+</tr><tr id='TBL-84-34-'><td class='td01' id='TBL-84-34-1' style='text-align:left;'>
+<!-- l. 66 --><p class='noindent'>                 </p></td>
+</tr><tr id='TBL-84-35-'><td class='td01' id='TBL-84-35-1' style='text-align:left;'>
+<!-- l. 66 --><p class='noindent'>                 </p></td>
+   </tr>
+<tr id='TBL-84-20-'><td class='td01' colspan='3' id='TBL-84-20-1' style='text-align:left;'></td><span class='cmidrule'><!--  enable post-processing of cmidrule --></span>
+</tr><tr id='TBL-84-22-'><td class='td01' id='TBL-84-22-1' style='text-align:left;'>
+<!-- l. 58 --><p class='noindent'>                 </p></td>
+</tr><tr id='TBL-84-23-'><td class='td01' id='TBL-84-23-1' style='text-align:left;'>
+<!-- l. 59 --><p class='noindent'>                 </p></td>
+</tr><tr id='TBL-84-24-'><td class='td01' id='TBL-84-24-1' style='text-align:left;'>
+<!-- l. 59 --><p class='noindent'>                 </p></td>
+   </tr>
+   </table></div>
+<!-- l. 68 --><p class='indent'>   The <span class='ec-lmbx-10x-x-109'>acceptance criteria </span>written in the first phase are the most important
+single quality measure of the whole process. They state, before any model is built,
+what the sensor must achieve to be useful – for example “RMSE below 0.1 mol %
+                                                                     
+
+                                                                     
+and no bias above 0.05 mol % over a month of operation; 90 % intervals narrower
+than <!-- l. 68 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mo class='MathClass-bin' stretchy='false'>±</mo></math>0.2
+mol %” – so that the evaluation in phase 4 is a test, not a negotiation.
+</p>
+   <h3 class='sectionHead'><span class='titlemark'>15.3   </span> <a id='x17-17900015.3'></a>The soft sensor card</h3>
+<!-- l. 72 --><p class='nopar'>Every released version of a soft sensor needs a data sheet that tells its users and
+its future owners what it is, what it was validated for and where it must not be
+trusted. Model cards were proposed for machine learning models in general
+[<a id='x17-179001'></a><a href='main_webli2.html#cite.0@mitchell2019'>99</a>]; the soft sensor card is their counterpart for process applications.
+<span class='ec-lmtt-10x-x-109'>SoftSensor.card() </span>fills the technical entries from the fitted object – inputs,
+window, delays, model, training period, calibration metrics, interval width, valid
+input ranges and applicability domain limits – and the descriptive entries are
+added by the developer.
+</p>
+   <!-- l. 74 --><pre class='lstinputlisting' id='listing-18'><span class='label'><a id='x17-179003r28'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>model</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= TransformedTargetRegressor(pss.models.PLSRegressor(), func=np.log, inverse_func=np.exp)</span> 
+</span><span class='label'><a id='x17-179004r29'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>sensor</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= pss.SoftSensor(model, INPUTS, window=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>30</span></span><span style='color:#008662'><span class='ec-lmtt-9'>min</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>name=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>DC</span></span><span style='color:#008662'><span class='ec-lmtt-9'>-</span></span><span style='color:#008662'><span class='ec-lmtt-9'>C4</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>target=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>C4_bottom</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span> 
+<span class='label'><a id='x17-179005r30'></a></span><span style='color:#000000'>                        <span class='ec-lmtt-9'>unit=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>mol</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>%"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span><span style='color:#000000'><span class='ec-lmtt-9'>.</span></span><span style='color:#000000'><span class='ec-lmtt-9'>fit</span></span><span style='color:#000000'><span class='ec-lmtt-9'>(</span></span><span style='color:#000000'><span class='ec-lmtt-9'>dev</span></span><span style='color:#000000'><span class='ec-lmtt-9'>.</span></span><span style='color:#000000'><span class='ec-lmtt-9'>process</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>lab)</span> 
+</span><span class='label'><a id='x17-179006r31'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>card</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= sensor.card(purpose=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>C4</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>in the bottom product of the debutaniser, for operators and the APC"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span> 
+<span class='label'><a id='x17-179007r32'></a></span><span style='color:#000000'>                   <span class='ec-lmtt-9'>owner=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>process</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>control engineer, area 2"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span> 
+<span class='label'><a id='x17-179008r33'></a></span><span style='color:#285780'><span class='ec-lmtk-10x-x-90'>print</span></span><span style='color:#000000'><span class='ec-lmtt-9'>(</span></span><span style='color:#000000'><span class='ec-lmtt-9'>card</span></span><span style='color:#000000'><span class='ec-lmtt-9'>.</span></span><span style='color:#000000'><span class='ec-lmtt-9'>check</span></span><span style='color:#000000'><span class='ec-lmtt-9'>()</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span>
+   </pre>
+                                                              <!-- l. 74 --><p class='noindent'><span class='ec-lmr-8'>Example
+                                                  </span><span class='ec-lmtt-8'>15_mlops/plot_15_mlops</span><span class='ec-lmr-8'>:</span>
+<a href='https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/15_mlops/plot_15_mlops.html'><span class='ec-lmr-8'>gallery</span></a> <!-- l. 74 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mo class='MathClass-bin' stretchy='false'>⋅</mo></math>
+                                                                <a href='https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/15_mlops/plot_15_mlops.ipynb'><span class='ec-lmr-8'>Colab</span></a>
+</p><!-- l. 76 --><p class='indent'>   The release check lists the fields that are still empty: here the monitoring
+configuration and the approval. The validation entry so far holds only the
+calibration metrics on the newest training data; the evidence that counts – the
+forward-chaining test of chapter <a href='main_webch9.html#x11-1090009'>9</a> – is added with the rest:
+</p>
+   <!-- l. 78 --><pre class='lstinputlisting' id='listing-19'><span class='label'><a id='x17-179012r38'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>cv</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= pss.validate.cross_validate(sensor.model, sensor.table_[INPUTS], sensor.table_[</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>y</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>],</span></span> 
+<span class='label'><a id='x17-179013r39'></a></span><span style='color:#000000'>                                 <span class='ec-lmtt-9'>cv=pss.validate.BlockedTimeSplit(5, gap=6))</span> 
+</span><span class='label'><a id='x17-179014r40'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>card</span></span><span style='color:#000000'><span class='ec-lmtt-9'>.</span></span><span style='color:#000000'><span class='ec-lmtt-9'>validation</span></span><span style='color:#000000'><span class='ec-lmtt-9'>[</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>forward</span></span><span style='color:#008662'><span class='ec-lmtt-9'>-</span></span><span style='color:#008662'><span class='ec-lmtt-9'>chaining</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>CV (5 folds)"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>]</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= {k:</span> </span><span style='color:#285780'><span class='ec-lmtk-10x-x-90'>round</span></span><span style='color:#000000'><span class='ec-lmtt-9'>(</span></span><span style='color:#285780'><span class='ec-lmtk-10x-x-90'>float</span></span><span style='color:#000000'><span class='ec-lmtt-9'>(</span></span><span style='color:#000000'><span class='ec-lmtt-9'>v</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>4)</span> </span><span style='color:#285780'><span class='ec-lmtk-10x-x-90'>for</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>k, v</span> </span><span style='color:#285780'><span class='ec-lmtk-10x-x-90'>in</span></span> 
+<span class='label'><a id='x17-179015r41'></a></span><span style='color:#000000'>                                                   <span class='ec-lmtt-9'>cv[[</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>RMSE</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>bias</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>R2</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>]].</span></span><span style='color:#000000'><span class='ec-lmtt-9'>mean</span></span><span style='color:#000000'><span class='ec-lmtt-9'>()</span></span><span style='color:#000000'><span class='ec-lmtt-9'>.</span></span><span style='color:#000000'><span class='ec-lmtt-9'>items</span></span><span style='color:#000000'><span class='ec-lmtt-9'>()</span></span><span style='color:#000000'><span class='ec-lmtt-9'>}</span></span> 
+<span class='label'><a id='x17-179016r42'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>card</span></span><span style='color:#000000'><span class='ec-lmtt-9'>.</span></span><span style='color:#000000'><span class='ec-lmtt-9'>monitoring</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= {</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>applicability</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>domain"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>:</span></span><span style='color:#000000'> </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>T</span></span><span style='color:#008662'><!-- l. 42 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mn>2</mn></math></span><span style='color:#008662'> <span class='ec-lmtt-9'>and SPE at 99 %, every cycle"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span> 
+<span class='label'><a id='x17-179017r43'></a></span><span style='color:#000000'>                   </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>residual</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>chart"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>:</span></span><span style='color:#000000'> </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>EWMA</span></span><span style='color:#008662'> <!-- l. 43 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mi>λ</mi></math> <span class='ec-lmtt-9'>= 0.2, L = 2.7 on laboratory residuals"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span> 
+<span class='label'><a id='x17-179018r44'></a></span><span style='color:#000000'>                   </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>adaptation</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>:</span></span><span style='color:#000000'> </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>bias</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>update, gain 0.3, isolated residuals &gt; 5</span><!-- l. 44 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mi>σ</mi></math> <span class='ec-lmtt-9'>rejected"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span> 
+<span class='label'><a id='x17-179019r45'></a></span><span style='color:#000000'>                   </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>review</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>:</span></span><span style='color:#000000'> </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>monthly</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>by the owner"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>}</span></span> 
+<span class='label'><a id='x17-179020r46'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>card</span></span><span style='color:#000000'><span class='ec-lmtt-9'>.</span></span><span style='color:#000000'><span class='ec-lmtt-9'>limitations</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= [</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>not</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>validated for feeds heavier than in Jan–Apr 2026"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span> 
+<span class='label'><a id='x17-179021r47'></a></span><span style='color:#000000'>                    </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>estimate</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>invalid during start-up and shutdown"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>]</span></span> 
+<span class='label'><a id='x17-179022r48'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>card</span></span><span style='color:#000000'><span class='ec-lmtt-9'>.</span></span><span style='color:#000000'><span class='ec-lmtt-9'>approved_by</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>=</span> </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>process</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>engineer, unit owner"</span> 
+</span><span class='label'><a id='x17-179023r49'></a></span><span style='color:#285780'><span class='ec-lmtk-10x-x-90'>print</span></span><span style='color:#000000'><span class='ec-lmtt-9'>(</span></span><span style='color:#000000'><span class='ec-lmtt-9'>card</span></span><span style='color:#000000'><span class='ec-lmtt-9'>.</span></span><span style='color:#000000'><span class='ec-lmtt-9'>check</span></span><span style='color:#000000'><span class='ec-lmtt-9'>()</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span> 
+<span class='label'><a id='x17-179024r50'></a></span><span style='color:#285780'><span class='ec-lmtk-10x-x-90'>print</span></span><span style='color:#000000'><span class='ec-lmtt-9'>(</span></span><span style='color:#285780'><span class='ec-lmtk-10x-x-90'>print</span></span><span style='color:#000000'><span class='ec-lmtt-9'>(</span></span><span style='color:#000000'><span class='ec-lmtt-9'>card</span></span><span style='color:#000000'><span class='ec-lmtt-9'>.</span></span><span style='color:#000000'><span class='ec-lmtt-9'>to_markdown</span></span><span style='color:#000000'><span class='ec-lmtt-9'>()</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span>
+   </pre>
+                                                              <!-- l. 78 --><p class='noindent'><span class='ec-lmr-8'>Example
+                                                  </span><span class='ec-lmtt-8'>15_mlops/plot_15_mlops</span><span class='ec-lmr-8'>:</span>
+<a href='https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/15_mlops/plot_15_mlops.html'><span class='ec-lmr-8'>gallery</span></a> <!-- l. 78 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mo class='MathClass-bin' stretchy='false'>⋅</mo></math>
+                                                                     
+
+                                                                     
+                                                                <a href='https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/15_mlops/plot_15_mlops.ipynb'><span class='ec-lmr-8'>Colab</span></a>
+</p><!-- l. 80 --><p class='indent'>   The card is stored as JSON or YAML next to the model, so that machines
+can read it (the online runner, the registry, the monitoring dashboard) as well as
+people.
+</p><!-- l. 82 --><p class='nopar'>
+</p>
+   <h3 class='sectionHead'><span class='titlemark'>15.4   </span> <a id='x17-18000015.4'></a>The model registry</h3>
+<!-- l. 84 --><p class='nopar'>A registry keeps every version of every sensor with its card and its <span class='ec-lmbx-10x-x-109'>stage</span>: <span class='ec-lmri-10x-x-109'>staging</span>
+(validated, in shadow mode), <span class='ec-lmri-10x-x-109'>production </span>(in use) or <span class='ec-lmri-10x-x-109'>archived </span>(replaced or
+retired). The production version is always the one the online system loads; a
+rollback is a promotion of the previous version. <span class='ec-lmtt-10x-x-109'>pss.ModelRegistry</span>
+implements this with folders and a JSON index; the same concepts map
+one-to-one to the model registry of MLflow when a tracking server is
+available.
+</p>
+   <!-- l. 86 --><pre class='lstinputlisting' id='listing-20'><span class='label'><a id='x17-180002r55'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>registry</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= pss.ModelRegistry(Path(tempfile.mkdtemp()) /</span> </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>registry</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span> 
+<span class='label'><a id='x17-180003r56'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>v1</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= registry.register(sensor, card, stage=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>staging</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>note=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>first</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>release, shadow mode"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span> 
+<span class='label'><a id='x17-180004r57'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>registry</span></span><span style='color:#000000'><span class='ec-lmtt-9'>.</span></span><span style='color:#000000'><span class='ec-lmtt-9'>promote</span></span><span style='color:#000000'><span class='ec-lmtt-9'>(</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>DC</span></span><span style='color:#008662'><span class='ec-lmtt-9'>-</span></span><span style='color:#008662'><span class='ec-lmtt-9'>C4</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>v1,</span> </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>production</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span> 
+<span class='label'><a id='x17-180005r58'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>retrained</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= pss.SoftSensor(model, INPUTS, window=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>30</span></span><span style='color:#008662'><span class='ec-lmtt-9'>min</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>name=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>DC</span></span><span style='color:#008662'><span class='ec-lmtt-9'>-</span></span><span style='color:#008662'><span class='ec-lmtt-9'>C4</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>target=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>C4_bottom</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span> 
+<span class='label'><a id='x17-180006r59'></a></span><span style='color:#000000'>                           <span class='ec-lmtt-9'>unit=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>mol</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>%"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span><span style='color:#000000'><span class='ec-lmtt-9'>.</span></span><span style='color:#000000'><span class='ec-lmtt-9'>fit</span></span><span style='color:#000000'><span class='ec-lmtt-9'>(</span></span><span style='color:#000000'><span class='ec-lmtt-9'>pd</span></span><span style='color:#000000'><span class='ec-lmtt-9'>.</span></span><span style='color:#000000'><span class='ec-lmtt-9'>concat</span></span><span style='color:#000000'><span class='ec-lmtt-9'>([</span></span><span style='color:#000000'><span class='ec-lmtt-9'>dev</span></span><span style='color:#000000'><span class='ec-lmtt-9'>.</span></span><span style='color:#000000'><span class='ec-lmtt-9'>process</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>ops.process.loc[:</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>2026-06-30</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>]])</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span> 
+<span class='label'><a id='x17-180007r60'></a></span><span style='color:#000000'>                                             <span class='ec-lmtt-9'>pd.concat([lab, ops.lab[ops.lab.sample_time &lt;</span> </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>2026-06-30</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>]])</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span> 
+<span class='label'><a id='x17-180008r61'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>v2</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= registry.register(retrained, stage=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>staging</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>note=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>retrained</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>after new crude and cleaning"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span> 
+<span class='label'><a id='x17-180009r62'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>registry</span></span><span style='color:#000000'><span class='ec-lmtt-9'>.</span></span><span style='color:#000000'><span class='ec-lmtt-9'>promote</span></span><span style='color:#000000'><span class='ec-lmtt-9'>(</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>DC</span></span><span style='color:#008662'><span class='ec-lmtt-9'>-</span></span><span style='color:#008662'><span class='ec-lmtt-9'>C4</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>v2,</span> </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>production</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span> 
+<span class='label'><a id='x17-180010r63'></a></span><span style='color:#285780'><span class='ec-lmtk-10x-x-90'>print</span></span><span style='color:#000000'><span class='ec-lmtt-9'>(</span></span><span style='color:#000000'><span class='ec-lmtt-9'>registry</span></span><span style='color:#000000'><span class='ec-lmtt-9'>.</span></span><span style='color:#285780'><span class='ec-lmtk-10x-x-90'>list</span></span><span style='color:#000000'><span class='ec-lmtt-9'>()</span></span><span style='color:#000000'><span class='ec-lmtt-9'>[[</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>name</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>version</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>stage</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>note</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>]])</span></span>
+   </pre>
+                                                              <!-- l. 86 --><p class='noindent'><span class='ec-lmr-8'>Example
+                                                  </span><span class='ec-lmtt-8'>15_mlops/plot_15_mlops</span><span class='ec-lmr-8'>:</span>
+<a href='https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/15_mlops/plot_15_mlops.html'><span class='ec-lmr-8'>gallery</span></a> <!-- l. 86 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mo class='MathClass-bin' stretchy='false'>⋅</mo></math>
+                                                                <a href='https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/15_mlops/plot_15_mlops.ipynb'><span class='ec-lmr-8'>Colab</span></a>
+</p><!-- l. 88 --><p class='indent'>   The second version was retrained with two more months of data after the new
+crude and the reboiler cleaning; on promotion the first version was archived, and
+can be restored if the new one disappoints.
+</p><!-- l. 90 --><p class='nopar'>
+</p>
+   <h3 class='sectionHead'><span class='titlemark'>15.5   </span> <a id='x17-18100015.5'></a>Releasing a new version</h3>
+<!-- l. 92 --><p class='nopar'>A new version – retrained, restructured or with new inputs – goes through the
+same steps as the first one, but they can be largely automated. A release
+                                                                     
+
+                                                                     
+pipeline, run by a continuous integration service or by a scheduled job,
+performs:
+</p><!-- l. 95 --><p class='indent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>Reproduction.  </span>Rebuild  the  training  table  and  the  model  from
+     versioned code and data; the result must equal the candidate.
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>Unit  tests.  </span>Feature  computation,  physical  limits,  behaviour  on
+     missing  and  frozen  inputs,  the  online–batch  consistency  test  of
+     section <a href='main_webch11.html#x13-13900011.4'>11.4</a>.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>Validation against the acceptance criteria </span>on the most recent
+     period  the  candidate  has  not  seen,  and  <span class='ec-lmbx-10x-x-109'>comparison  with  the
+     production version </span>on the same period: a new version must not be
+     worse.
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>Card check</span>: all required fields filled, the limitations reviewed.
+     </dd><dt class='enumerate-enumitem'>
+   5. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>Human approval </span>and promotion to staging, shadow operation, then
+     production.</dd></dl>
+<!-- l. 108 --><p class='indent'>   The pipeline makes retraining cheap and safe; the approval keeps a person
+responsible. Fully automatic retraining and promotion, without a person in the
+loop, is possible for sensors with low consequences, but most plants keep the
+approval for sensors that feed controllers.
+</p><!-- l. 110 --><p class='nopar'>
+</p>
+   <h3 class='sectionHead'><span class='titlemark'>15.6   </span> <a id='x17-18200015.6'></a>People and roles</h3>
+<!-- l. 112 --><p class='nopar'>A soft sensor is a socio-technical system. Its lifecycle involves several roles,
+which in a small plant may be one person and in a large company several
+teams:
+</p>
+     <ul class='itemize1'>
+     <li class='itemize'>the  <span class='ec-lmbx-10x-x-109'>owner  </span>(usually  a  process  or  control  engineer  of  the  unit),
+                                                                     
+
+                                                                     
+     responsible  for  the  sensor’s  fitness  for  purpose,  its  reviews  and  its
+     retirement;
+     </li>
+     <li class='itemize'>the <span class='ec-lmbx-10x-x-109'>developer </span>(data scientist or control engineer), who builds and
+     validates versions;
+     </li>
+     <li class='itemize'>the  <span class='ec-lmbx-10x-x-109'>operators</span>,  who  use  the  estimate  and  report  implausible
+     behaviour;
+     </li>
+     <li class='itemize'>the <span class='ec-lmbx-10x-x-109'>laboratory</span>, whose reference values define the sensor’s accuracy;
+     </li>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>instrument technicians</span>, whose maintenance on input instruments
+     changes the sensor’s inputs;
+     </li>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>IT/OT</span>, who run the platform, the interfaces and the security.</li></ul>
+<!-- l. 129 --><p class='indent'>   The card names the owner; the release process names the approver; the
+monitoring scheme names who reacts to which alarm (section <a href='main_webch12.html#x14-15300012.6'>12.6</a>). A sensor
+without an owner should not be in production.
+</p><!-- l. 131 --><p class='nopar'>
+</p>
+   <h3 class='sectionHead'><span class='titlemark'>15.7   </span> <a id='x17-18300015.7'></a>Governance and regulation</h3>
+<!-- l. 133 --><p class='nopar'>Most soft sensors in process plants are tools of operation and are governed by the
+plant’s management of change and its quality system. Three frameworks are
+worth knowing:
+</p>
+     <ul class='itemize1'>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>Process analytical technology. </span>In pharmaceutical manufacturing,
+     soft sensors used for process control or release decisions fall under
+                                                                     
+
+                                                                     
+     the regulator’s expectations for validated process analytical technology
+     [<a id='x17-183001'></a><a href='main_webli2.html#cite.0@fda2004'>100</a>]; the validation, documentation and change control of this chapter
+     are the minimum.
+     </li>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>The  EU  Artificial  Intelligence  Act </span>[<a id='x17-183002'></a><a href='main_webli2.html#cite.0@euaiact2024'>101</a>]  regulates  AI  systems
+     according to risk. Most soft sensors are not high-risk systems, but one
+     used as a safety component – of a product covered by the EU product
+     legislation listed in Annex I, or in the management and operation
+     of critical infrastructure listed in Annex III – can be. The Digital
+     Omnibus on AI postponed the obligations for high-risk systems to 2
+     December 2027 for Annex III systems and 2 August 2028 for systems
+     embedded in Annex I products [<a id='x17-183003'></a><a href='main_webli2.html#cite.0@aiomnibus2026'>102</a>]. Whether a given sensor is in
+     scope is a legal question for the operator; the technical documentation,
+     logging,  human  oversight  and  accuracy  requirements  of  high-risk
+     systems are in any case close to what this chapter recommends.
+     </li>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>AI  management  systems.  </span>ISO/IEC  42001  [<a id='x17-183004'></a><a href='main_webli2.html#cite.0@iso42001'>103</a>]  specifies  a
+     management  system  for  organisations  that  develop  or  use  AI;  a
+     company with many soft sensors can use it to organise responsibilities,
+     risk assessment and lifecycle control across sensors.</li></ul>
+<!-- l. 144 --><p class='nopar'><span class='ec-lmbx-10x-x-109'>The method in brief</span>
+</p><!-- l. 146 --><p class='indent'>   <span class='ec-lmbx-10x-x-109'>The soft sensor lifecycle in brief.</span>
+</p><!-- l. 149 --><p class='indent'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Write  the  project  charter:  role,  users,  acceptance  criteria,  data
+     inventory.
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Build the training table with versioned code; fit and validate the sensor
+     by forward chaining against the acceptance criteria.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Fill the soft sensor card: purpose, owner, inputs, model, validation,
+     interval, valid ranges, applicability domain, monitoring, limitations,
+     approval.
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Register the version; commission it through shadow mode; promote it
+     to production.
+     </dd><dt class='enumerate-enumitem'>
+                                                                     
+
+                                                                     
+   5. </dt><dd class='enumerate-enumitem'>Monitor, adapt and review; release new versions through the same
+     automated checks and a human approval; archive the old ones; retire
+     the sensor when it is no longer needed.</dd></dl>
+<!-- l. 164 --><p class='nopar'><span class='ec-lmbx-10x-x-109'>Sample prompts for an AI assistant</span>
+</p>
+     <ul class='itemize1'>
+     <li class='itemize'><span class='ec-lmri-10x-x-109'>“Draft  a  soft  sensor  card  in  YAML  for  a  melt  index  sensor  of  a
+     polyethylene reactor used by operators and a grade-change controller.
+     Leave the numbers as placeholders and list the questions I must answer
+     to fill it.”</span>
+     </li>
+     <li class='itemize'><span class='ec-lmri-10x-x-109'>“Write a GitHub Actions workflow that, on a schedule, rebuilds our
+     soft sensor from the newest data, runs the unit tests, compares it with
+     the production version on the last month and opens a pull request with
+     the validation report if it is better.”</span></li></ul>
+<!-- l. 175 --><p class='nopar'>
+</p>
+   <h3 class='sectionHead'><span class='titlemark'>15.8   </span> <a id='x17-18400015.8'></a>Summary</h3>
+     <ul class='itemize1'>
+     <li class='itemize'>Soft  sensors  fail  more  often  through  their  surroundings  than  their
+     models;  MLOps  practices  make  them  reproducible,  deployable,
+     monitored and maintainable.
+     </li>
+     <li class='itemize'>CRISP-ML(Q) structures the lifecycle into six phases with deliverables
+     and  quality  assurance;  the  acceptance  criteria  are  fixed  before
+     modelling.
+     </li>
+     <li class='itemize'>The soft sensor card documents each version for people and machines;
+                                                                     
+
+                                                                     
+     the registry keeps versions and stages and makes rollback trivial.
+     </li>
+     <li class='itemize'>New versions go through an automated release pipeline and a human
+     approval.
+     </li>
+     <li class='itemize'>Every sensor needs an owner; roles and responsibilities belong in the
+     card and the monitoring scheme.
+     </li>
+     <li class='itemize'>Regulation – PAT guidance, the EU AI Act, ISO/IEC 42001 – applies
+     to some sensors and is a useful reference for all.</li></ul>
+<!-- l. 192 --><p class='nopar'>
+</p>
+   <h3 class='likesectionHead'><a id='x17-185000'></a>Review questions</h3>
+<p><a id='Q1-17-323'></a>
+</p><!-- l. 196 --><p class='nopar'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>What is hidden technical debt in a machine learning system, and how
+     does it show in a soft sensor?
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>Why should the acceptance criteria be fixed before the model is built?
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>What belongs in a soft sensor card, and who reads it?
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>What is the difference between the staging and production stages of a
+     registry?
+     </dd><dt class='enumerate-enumitem'>
+   5. </dt><dd class='enumerate-enumitem'>Which steps of a release can be automated, and which should not be?
+     </dd><dt class='enumerate-enumitem'>
+   6. </dt><dd class='enumerate-enumitem'>When could a soft sensor be a high-risk AI system under the EU AI
+     Act?</dd></dl>
+                                                                     
+
+                                                                     
+<!-- l. 211 --><p class='nopar'>
+</p>
+   <h3 class='likesectionHead'><a id='x17-186000'></a>Exercises</h3>
+<p><a id='Q1-17-325'></a>
+</p><!-- l. 215 --><p class='nopar'>
+     </p><dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>Acceptance criteria. </span>Write acceptance criteria for the column sensor
+     from its role in the column’s control (chapter <a href='main_webch16.html#x18-18800016'>16</a>). Does the released
+     version meet them over the operation period?
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>Release                                                          pipeline.</span>
+     Write  a  function  <span class='ec-lmtt-10x-x-109'>release(candidate, production, period) </span>that
+     compares two sensor versions on a period, checks the candidate’s card
+     and returns a release decision with reasons.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>Rollback. </span>Promote version 1 back to production in the registry of this
+     chapter, and inspect the index. What would the online system need to
+     do on a rollback?
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>MLflow. </span>If MLflow is installed, log the two versions of this chapter to
+     a local tracking server with their cards as artefacts, and register them
+     in its model registry.</dd></dl>
+<!-- l. 226 --><p class='nopar'>
+</p>
+   <h3 class='likesectionHead'><a id='x17-187000'></a>Further reading</h3>
+<p><a id='Q1-17-327'></a>
+</p><!-- l. 229 --><p class='nopar'>[<a id='x17-187001'></a><a href='main_webli2.html#cite.0@studer2021'>7</a>] present CRISP-ML(Q); [<a id='x17-187002'></a><a href='main_webli2.html#cite.0@kreuzberger2023'>26</a>] give an overview of MLOps; [<a id='x17-187003'></a><a href='main_webli2.html#cite.0@sculley2015'>25</a>] analyse hidden
+technical debt; [<a id='x17-187004'></a><a href='main_webli2.html#cite.0@mitchell2019'>99</a>] propose model cards. [<a id='x17-187005'></a><a href='main_webli2.html#cite.0@hanzelik2022'>86</a>] and [<a id='x17-187006'></a><a href='main_webli2.html#cite.0@mlopssoft2025'>89</a>] apply these ideas to soft
+sensors. The FDA’s PAT guidance [<a id='x17-187007'></a><a href='main_webli2.html#cite.0@fda2004'>100</a>], the EU AI Act [<a id='x17-187008'></a><a href='main_webli2.html#cite.0@euaiact2024'>101</a>, <a id='x17-187009'></a><a href='main_webli2.html#cite.0@aiomnibus2026'>102</a>] and ISO/IEC
+42001 [<a id='x17-187010'></a><a href='main_webli2.html#cite.0@iso42001'>103</a>] are the main regulatory references.
+                                                                     
+
+                                                                     
+</p>
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'>[<a href='main_webch16.html'>next</a>] [<a href='main_webch14.html'>prev</a>] [<a href='main_webch14.html#tailmain_webch14.html'>prev-tail</a>] [<a href='main_webch15.html'>front</a>] [<a href='main_web.html#main_webch15.html'>up</a>] </p></div>
+<!-- l. 1 --><p class='indent'>   <a id='tailmain_webch15.html'></a>  </p> 
+</body> 
+</html>

@@ -1,4 +1,8 @@
-"""Quick start: a butane soft sensor for the Pannon Column debutanizer, from data to operation.
+"""
+Quick start
+===========
+
+A butane soft sensor for the Pannon Column debutanizer, from data to operation.
 
 Run:  python examples/quickstart.py
 """

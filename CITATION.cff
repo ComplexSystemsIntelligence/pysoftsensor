@@ -28,7 +28,7 @@ keywords:
   - MLOps
 references:
   - type: book
-    title: "Soft Sensors in Practice: A Lifecycle Methodology with Python"
+    title: "Soft Sensors in Python: A Lifecycle Methodology with pysoftsensor"
     authors:
       - family-names: Abonyi
         given-names: János
@@ -39,4 +39,4 @@ references:
     publisher:
       name: "University of Pannonia"
     year: 2026
-    url: "https://complexsystemsintelligence.github.io/soft-sensors/"
+    url: "https://complexsystemsintelligence.github.io/pysoftsensor/book/"

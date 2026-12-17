@@ -1,0 +1,477 @@
+<!DOCTYPE html> 
+<html lang='en' xmlns:epub='http://www.idpf.org/2007/ops' xmlns='http://www.w3.org/1999/xhtml'> 
+<head><title>17 Case Study: Melt Index in Grade Transitions</title> 
+<meta charset='UTF-8' /> 
+<meta content='TeX4ht (http://www.cse.ohio-state.edu/~gurari/TeX4ht/)' name='generator' /> 
+<link href='main_epub.css' rel='stylesheet' type='text/css' /> 
+<link href='epub.css' rel='stylesheet' type='text/css' /> 
+</head><body>
+   <!-- l. 1 --><div class='crosslinks'><p class='noindent'></p></div>
+   <h2 class='chapterHead'><span class='titlemark'>Chapter 17</span><br /><a id='x19-20000017'></a>Case Study: Melt Index in Grade Transitions</h2>
+   <div class='box roadmap'>
+<p class='indent'>   In a polyethylene plant the melt index decides whether the product is
+prime or off-grade, and grade transitions decide how much off-grade is
+made. This chapter follows the lifecycle of chapter <a href='main_epubch15.xhtml#x17-17600015'>15</a> on the Pannon
+Polymer reactor, with a question that turns accuracy into money: when
+does the product of a transition reach its new specification, and how
+much sooner does a soft sensor say so than the laboratory? It reuses the
+semi-mechanistic sensor of chapter <a href='main_epubch6.xhtml#x8-780006'>6</a> and adds what a production sensor needs:
+validation across grades, a new catalyst batch in operation, intervals in the
+logarithmic scale and a decision rule for switching the product to the prime
+silo.
+</p> 
+<p class='indent'>   <span class='ec-lmbx-10x-x-109'>By the end of the chapter, the reader </span>will be able to define the business
+case and acceptance criteria of a melt index soft sensor; validate a sensor across
+product grades; evaluate a soft sensor by the decisions it supports rather than by
+its RMSE alone; and discuss the risks of declaring a product on specification
+from an estimate.
+   </p> 
+</div>
+                                                                     
+
+                                                                     
+<p class='noindent'></p> 
+
+ <table class='tabular' id='TBL-94'><colgroup id='TBL-94-1g'><col id='TBL-94-1' /><col id='TBL-94-2' /></colgroup><tr id='TBL-94-1-'><td class='td01' id='TBL-94-1-1' style='text-align:left;'><p class='indent'><span class='ec-lmbx-10'>Lifecycle
+stage</span>              </p> 
+</td><td class='td10' id='TBL-94-1-2' style='text-align:left;'> <p class='indent'><span class='ec-lmr-10'>The
+  whole
+  lifecycle
+  in
+  grade
+  transitions</span>                                                              </p> 
+</td>
+</tr><tr id='TBL-94-2-'><td class='td01' id='TBL-94-2-1' style='text-align:left;'><p class='indent'><span class='ec-lmbx-10'>Good
+practice
+asks</span>                </p> 
+</td><td class='td10' id='TBL-94-2-2' style='text-align:left;'> <p class='indent'><span class='ec-lmr-10'>Physical
+  consistency
+  and
+  safe
+  decisions
+  in
+  dynamic
+  operation.</span>                                                              </p> 
+</td>
+</tr><tr id='TBL-94-3-'><td class='td01' id='TBL-94-3-1' style='text-align:left;'><p class='indent'><span class='ec-lmbx-10'>Question</span>          </p> 
+</td><td class='td10' id='TBL-94-3-2' style='text-align:left;'> <p class='indent'><span class='ec-lmr-10'>Can
+  a
+  soft
+  sensor
+  decide
+  when
+  the
+  product
+  is
+  on
+  specification?</span>                                                          </p> 
+</td>
+</tr><tr id='TBL-94-4-'><td class='td01' id='TBL-94-4-1' style='text-align:left;'><p class='indent'><span class='ec-lmbx-10'>Input</span>              </p> 
+</td><td class='td10' id='TBL-94-4-2' style='text-align:left;'> <p class='indent'><span class='ec-lmr-10'>Five
+  months
+  of
+  reactor
+  data
+  with
+  grade
+  transitions.</span>                                                             </p> 
+</td>
+</tr><tr id='TBL-94-5-'><td class='td01' id='TBL-94-5-1' style='text-align:left;'><p class='indent'><span class='ec-lmbx-10'>Result</span>             </p> 
+</td><td class='td10' id='TBL-94-5-2' style='text-align:left;'> <p class='indent'><span class='ec-lmr-10'>A
+  hybrid
+  melt
+  index
+  sensor
+  and
+  a
+  switching
+  rule
+  for
+  the
+  product
+  silos.</span>                                                                     </p> 
+</td>
+
+</tr><tr id='TBL-94-6-'><td class='td01' id='TBL-94-6-1' style='text-align:left;'><p class='indent'>               </p> 
+</td>
+   </tr></table>
+                                                                     
+
+                                                                     
+   <h3 class='sectionHead'><span class='titlemark'>17.1   </span> <a id='x19-20100017.1'></a>The business case</h3>
+<p class='noindent'>The Pannon Polymer reactor (chapter <a href='main_epubap3.xhtml#x27-303000C'>C</a>) produces four grades, A to
+D, whose melt indices span almost a decade, in a campaign that cycles
+A–B–C–D–C–B. The melt index is measured in the laboratory about
+every four hours, with a result one to one and a half hours later; its
+repeatability is about 4 %. During a grade transition the recipe – hydrogen
+and comonomer ratios, temperature – changes within an hour, but the
+product in the fluidised bed follows with the residence time of several
+hours (section <a href='main_epubch6.xhtml#x8-800006.2'>6.2</a>). Product made between the end of the old grade’s and
+the start of the new grade’s specification is off-grade and is sold at a
+discount.
+</p> 
+<p class='indent'>   The conventional practice is to wait for laboratory confirmation –
+often two consecutive results within specification – before switching the
+product to the prime silo. Every hour of waiting after the product has
+actually reached specification is prime material sold as off-grade. The soft
+sensor’s role is therefore to <span class='ec-lmbx-10x-x-109'>support the switching decision during
+transitions</span>, and to give operators a continuous melt index between laboratory
+results. Acceptance criteria follow from this role: the sensor must track the
+transition dynamics (the timing matters more than the level, which the
+bias update corrects), it must not declare a product on specification
+much earlier than it is, and it must stay valid across grades and catalyst
+batches.
+</p> 
+<p class='noindent'>
+   </p> 
+
+   <h3 class='sectionHead'><span class='titlemark'>17.2   </span> <a id='x19-20200017.2'></a>Data and model</h3>
+<p class='noindent'>The sensor is the semi-mechanistic model of section <a href='main_epubch6.xhtml#x8-810006.3'>6.3</a>: the logarithm of the
+melt index is a linear function of the recipe variables passed through the
+residence-time mixing filter of the reactor. Wrapped in a <span class='ec-lmtt-10x-x-109'>SoftSensor </span>with the
+mixing as its feature function, the same computation runs in training and in
+operation.
+   </p> 
+<!-- l. 26 --><pre class='lstinputlisting' id='listing-23'><span class='label'><a id='x19-202002r31'></a></span><span style='color:#285780'><span class='ec-lmtk-10x-x-90'>def</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>mixed_inputs(df):</span> 
+</span><span class='label'><a id='x19-202003r32'></a></span><span style='color:#000000'>    <span class='ec-lmtt-9'>df = df.copy()</span> 
+</span><span class='label'><a id='x19-202004r33'></a></span><span style='color:#000000'>    <span class='ec-lmtt-9'>df[</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>lnH2</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>]</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= np.log(df.H2_C2)</span> 
+</span><span class='label'><a id='x19-202005r34'></a></span><span style='color:#000000'>    <span class='ec-lmtt-9'>tau = (df.bed_mass / df.prod_rate.clip(lower=1)).rolling(</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>1</span></span><span style='color:#008662'><span class='ec-lmtt-9'>h</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span><span style='color:#000000'><span class='ec-lmtt-9'>.</span></span><span style='color:#000000'><span class='ec-lmtt-9'>mean</span></span><span style='color:#000000'><span class='ec-lmtt-9'>()</span></span><span style='color:#000000'>   </span><span style='color:#6B7785'><span class='ec-lmtti-10x-x-90'>#</span></span><span style='color:#6B7785'> <span class='ec-lmtti-10x-x-90'>residence time [h]</span> 
+</span><span class='label'><a id='x19-202006r35'></a></span><span style='color:#000000'>    </span><span style='color:#285780'><span class='ec-lmtk-10x-x-90'>for</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>c</span> </span><span style='color:#285780'><span class='ec-lmtk-10x-x-90'>in</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>[</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>lnH2</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>C4_C2</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>T_reactor</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>]:</span></span> 
+<span class='label'><a id='x19-202007r36'></a></span><span style='color:#000000'>        <span class='ec-lmtt-9'>df[c +</span> </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>_mix</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>]</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= pss.prep.mixing_filter(df[c], tau)</span> 
+</span><span class='label'><a id='x19-202008r37'></a></span><span style='color:#000000'>    </span><span style='color:#285780'><span class='ec-lmtk-10x-x-90'>return</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>df</span> 
+</span><span class='label'><a id='x19-202009r38'></a></span> 
+<span class='label'><a id='x19-202010r39'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>MIXED</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= [</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>lnH2_mix</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>C4_C2_mix</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>T_reactor_mix</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>]</span></span> 
+<span class='label'><a id='x19-202011r40'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>sensor</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= pss.SoftSensor(logged(LinearRegression()), MIXED, window=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>10</span></span><span style='color:#008662'><span class='ec-lmtt-9'>min</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>features=mixed_inputs,</span> 
+</span><span class='label'><a id='x19-202012r41'></a></span><span style='color:#000000'>                        <span class='ec-lmtt-9'>name=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>PE</span></span><span style='color:#008662'><span class='ec-lmtt-9'>-</span></span><span style='color:#008662'><span class='ec-lmtt-9'>MI</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>target=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>MI</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>unit=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>g</span></span><span style='color:#008662'><span class='ec-lmtt-9'>/10</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>min"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span><span style='color:#000000'><span class='ec-lmtt-9'>.</span></span><span style='color:#000000'><span class='ec-lmtt-9'>fit</span></span><span style='color:#000000'><span class='ec-lmtt-9'>(</span></span><span style='color:#000000'><span class='ec-lmtt-9'>pdev</span></span><span style='color:#000000'><span class='ec-lmtt-9'>.</span></span><span style='color:#000000'><span class='ec-lmtt-9'>process</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>pdev.lab)</span> 
+</span><span class='label'><a id='x19-202013r42'></a></span><span style='color:#285780'><span class='ec-lmtk-10x-x-90'>print</span></span><span style='color:#000000'><span class='ec-lmtt-9'>(</span></span><span style='color:#000000'><span class='ec-lmtt-9'>sensor</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span>
+   </pre>
+                                                              <p class='indent'><span class='ec-lmr-8'>Example
+                                               </span><span class='ec-lmtt-8'>17_polymer/plot_17_polymer</span><span class='ec-lmr-8'>:</span>
+                                                               <a href='https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/17_polymer/plot_17_polymer.html'><span class='ec-lmr-8'>gallery</span></a> <!-- l. 26 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow>
+<mo class='MathClass-bin' stretchy='false'>⋅</mo></mrow></math>
+                                                                <a href='https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/17_polymer/plot_17_polymer.ipynb'><span class='ec-lmr-8'>Colab</span></a>
+</p> 
+<p class='noindent'>
+   </p> 
+
+   <h3 class='sectionHead'><span class='titlemark'>17.3   </span> <a id='x19-20300017.3'></a>Validation across grades</h3>
+<p class='noindent'>A melt index sensor that is accurate on average but biased for one grade is
+useless for that grade. Two tests matter beyond forward chaining: the error <span class='ec-lmbx-10x-x-109'>by
+grade</span>, and <span class='ec-lmbx-10x-x-109'>leave-one-grade-out </span>validation, which trains without a grade and
+tests on it – the situation of a new grade introduced after the sensor was
+built.
+   </p> 
+<div class='table'>
+                                                                     
+
+                                                                     
+<p class='indent'>   </p> 
+<figure class='float'>
+                                                                     
+
+                                                                     
+<a id='x19-203001r1'></a>
+<figcaption class='caption'><span class='id'><span class='ec-lmbx-10'>Table 17.1. </span></span><span class='content'><span class='ec-lmr-10'>Validation of the melt index soft sensor by grade: relative RMSE (in
+the                               log                               scale,                               </span><!-- l. 32 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow>
+ <mo class='MathClass-rel' stretchy='false'>≈</mo></mrow></math>
+<span class='ec-lmr-10'>relative error) of the forward-chaining predictions of the development period, and
+of leave-one-grade-out predictions (trained on the other three grades).</span>          </span></figcaption><!-- tex4ht:label?: x19-203001r1  -->
+<div class='tabular'>
+ <table class='tabular' id='TBL-95'><colgroup id='TBL-95-1g'><col id='TBL-95-1' /><col id='TBL-95-2' /><col id='TBL-95-3' /><col id='TBL-95-4' /></colgroup><tr id='TBL-95-1-'><td class='td11' id='TBL-95-1-1' style='text-align:left; white-space:nowrap;'>   </td><td class='td11' id='TBL-95-1-2' style='text-align:right; white-space:nowrap;'> samples  </td><td class='td11' id='TBL-95-1-3' style='text-align:right; white-space:nowrap;'> forward chaining  </td><td class='td11' id='TBL-95-1-4' style='text-align:right; white-space:nowrap;'> grade left out  </td>
+</tr><tr id='TBL-95-2-'><td class='td11' id='TBL-95-2-1' style='text-align:left; white-space:nowrap;'> A  </td><td class='td11' id='TBL-95-2-2' style='text-align:right; white-space:nowrap;'>     120  </td><td class='td11' id='TBL-95-2-3' style='text-align:right; white-space:nowrap;'>           0.054  </td><td class='td11' id='TBL-95-2-4' style='text-align:right; white-space:nowrap;'>        0.051  </td>
+</tr><tr id='TBL-95-3-'><td class='td11' id='TBL-95-3-1' style='text-align:left; white-space:nowrap;'> B  </td><td class='td11' id='TBL-95-3-2' style='text-align:right; white-space:nowrap;'>     188  </td><td class='td11' id='TBL-95-3-3' style='text-align:right; white-space:nowrap;'>           0.054  </td><td class='td11' id='TBL-95-3-4' style='text-align:right; white-space:nowrap;'>        0.053  </td>
+</tr><tr id='TBL-95-4-'><td class='td11' id='TBL-95-4-1' style='text-align:left; white-space:nowrap;'> C  </td><td class='td11' id='TBL-95-4-2' style='text-align:right; white-space:nowrap;'>     168  </td><td class='td11' id='TBL-95-4-3' style='text-align:right; white-space:nowrap;'>           0.094  </td><td class='td11' id='TBL-95-4-4' style='text-align:right; white-space:nowrap;'>        0.075  </td>
+</tr><tr id='TBL-95-5-'><td class='td11' id='TBL-95-5-1' style='text-align:left; white-space:nowrap;'> D  </td><td class='td11' id='TBL-95-5-2' style='text-align:right; white-space:nowrap;'>      68  </td><td class='td11' id='TBL-95-5-3' style='text-align:right; white-space:nowrap;'>            0.11  </td><td class='td11' id='TBL-95-5-4' style='text-align:right; white-space:nowrap;'>        0.085  </td>
+</tr></table>                                                               </div>
+                                                                     
+
+                                                                     
+   </figure>
+   </div>
+<p class='indent'>   The relative error is between about 5 and 11 % – the laboratory’s
+repeatability of 4 % plus the errors of the transitions, which are larger for the
+grades reached by long transitions. Leaving a grade out does not increase it; for
+grades C and D it is even smaller, because the leave-out models are trained on
+more data than the early folds of forward chaining. The hydrogen exponent and
+the temperature coefficient learnt on the other grades carry over, because
+they are properties of the catalyst, not of the grade (table <a href='main_epubch6.xhtml#x8-81019r1'>6.1</a>). For the
+extreme grades A and D, leaving them out means extrapolating, and a
+data-driven model without the logarithmic structure would do much worse
+(section <a href='main_epubch6.xhtml#x8-820006.4'>6.4</a>).
+   </p> 
+
+   <h3 class='sectionHead'><span class='titlemark'>17.4   </span> <a id='x19-20400017.4'></a>Operation: a new catalyst batch</h3>
+<p class='noindent'>Shortly after the development period a new catalyst batch is loaded, with a
+higher activity and a higher kinetic constant – a step in the level of the melt
+index at the same recipe. With the bias update the sensor follows within a few
+laboratory results (table <a href='#x19-204001r2'>17.2</a>).
+   </p> 
+<div class='table'>
+                                                                     
+
+                                                                     
+<p class='indent'>   </p> 
+<figure class='float'>
+                                                                     
+
+                                                                     
+<a id='x19-204001r2'></a>
+<figcaption class='caption'><span class='id'><span class='ec-lmbx-10'>Table 17.2.  </span></span><span class='content'><span class='ec-lmr-10'>Ten  weeks  of  operation  of  the  melt  index  soft  sensor  after  the
+development period, including a new catalyst batch, without and with the bias
+update; error against the true MI and empirical coverage of the 90 % interval.</span>   </span></figcaption><!-- tex4ht:label?: x19-204001r2  -->
+<div class='tabular'>
+ <table class='tabular' id='TBL-96'><colgroup id='TBL-96-1g'><col id='TBL-96-1' /><col id='TBL-96-2' /><col id='TBL-96-3' /><col id='TBL-96-4' /><col id='TBL-96-5' /><col id='TBL-96-6' /></colgroup><tr id='TBL-96-1-'><td class='td11' id='TBL-96-1-1' style='text-align:left; white-space:nowrap;'>     </td><td class='td11' id='TBL-96-1-2' style='text-align:right; white-space:nowrap;'> RMSE  </td><td class='td11' id='TBL-96-1-3' style='text-align:right; white-space:nowrap;'>   bias  </td><td class='td11' id='TBL-96-1-4' style='text-align:right; white-space:nowrap;'>   R2  </td><td class='td11' id='TBL-96-1-5' style='text-align:right; white-space:nowrap;'> alarms  </td><td class='td11' id='TBL-96-1-6' style='text-align:right; white-space:nowrap;'> interval coverage  </td>
+</tr><tr id='TBL-96-2-'><td class='td11' id='TBL-96-2-1' style='text-align:left; white-space:nowrap;'> none  </td><td class='td11' id='TBL-96-2-2' style='text-align:right; white-space:nowrap;'>  0.292  </td><td class='td11' id='TBL-96-2-3' style='text-align:right; white-space:nowrap;'> -0.152  </td><td class='td11' id='TBL-96-2-4' style='text-align:right; white-space:nowrap;'> 0.979  </td><td class='td11' id='TBL-96-2-5' style='text-align:right; white-space:nowrap;'>    313  </td><td class='td11' id='TBL-96-2-6' style='text-align:right; white-space:nowrap;'>           0.912  </td>
+</tr><tr id='TBL-96-3-'><td class='td11' id='TBL-96-3-1' style='text-align:left; white-space:nowrap;'> bias   </td><td class='td11' id='TBL-96-3-2' style='text-align:right; white-space:nowrap;'>  0.102  </td><td class='td11' id='TBL-96-3-3' style='text-align:right; white-space:nowrap;'>  0.007  </td><td class='td11' id='TBL-96-3-4' style='text-align:right; white-space:nowrap;'> 0.997  </td><td class='td11' id='TBL-96-3-5' style='text-align:right; white-space:nowrap;'>     76  </td><td class='td11' id='TBL-96-3-6' style='text-align:right; white-space:nowrap;'>           0.993  </td>
+</tr></table>                                                            </div>
+                                                                     
+
+                                                                     
+   </figure>
+   </div>
+<p class='indent'>   The interval covers the true melt index more often than its nominal 90 %. It
+is calibrated on residuals against the laboratory, which contain the laboratory’s
+error; against the true value – which the laboratory itself estimates – it is
+conservative. For a decision about the product this is the right side to err
+on.
+   </p> 
+
+   <h3 class='sectionHead'><span class='titlemark'>17.5   </span> <a id='x19-20500017.5'></a>When is the product on specification?</h3>
+<p class='noindent'>For each transition of the operation period we compare three times
+at which the product would be declared on specification – within <!-- l. 46 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow>
+<mo class='MathClass-bin' stretchy='false'>±</mo></mrow></math>8 % of
+the new grade’s target melt index:
+   </p> 
+
+     <ul class='itemize1'>
+     <li class='itemize'>the <span class='ec-lmbx-10x-x-109'>true </span>time, when the true melt index enters the band and stays in
+     it for an hour;
+     </li>
+     <li class='itemize'>the <span class='ec-lmbx-10x-x-109'>soft sensor </span>time, when the estimate does the same;
+     </li>
+     <li class='itemize'>the <span class='ec-lmbx-10x-x-109'>laboratory </span>time, when the second consecutive laboratory result
+     within the band is <span class='ec-lmri-10x-x-109'>reported</span>.</li></ul>
+   <div class='table'>
+                                                                     
+
+                                                                     
+<p class='indent'>   </p> 
+<figure class='float'>
+                                                                     
+
+                                                                     
+<a id='x19-205001r3'></a>
+<figcaption class='caption'><span class='id'><span class='ec-lmbx-10'>Table 17.3.   </span></span><span class='content'><span class='ec-lmr-10'>Grade   transitions   of   the   operation   period:   hours   from   the
+start   of   the   transition   until   the   product   is   declared   on   specification   (</span><!-- l. 57 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow>
+<mo class='MathClass-bin' stretchy='false'>±</mo></mrow></math><span class='ec-lmr-10'>8
+% of the target MI, held for one hour), by the true MI, by the soft sensor and
+by two consecutive laboratory results, and the lead of the soft sensor over the
+laboratory.</span>                                                            </span></figcaption><!-- tex4ht:label?: x19-205001r3  -->
+<div class='tabular'>
+ <table class='tabular' id='TBL-97'><colgroup id='TBL-97-1g'><col id='TBL-97-1' /><col id='TBL-97-2' /><col id='TBL-97-3' /><col id='TBL-97-4' /><col id='TBL-97-5' /><col id='TBL-97-6' /></colgroup><tr id='TBL-97-1-'><td class='td11' id='TBL-97-1-1' style='text-align:left; white-space:nowrap;'> start            </td><td class='td11' id='TBL-97-1-2' style='text-align:left; white-space:nowrap;'> to grade  </td><td class='td11' id='TBL-97-1-3' style='text-align:right; white-space:nowrap;'> true  </td><td class='td11' id='TBL-97-1-4' style='text-align:right; white-space:nowrap;'> soft sensor  </td><td class='td11' id='TBL-97-1-5' style='text-align:right; white-space:nowrap;'> laboratory  </td><td class='td11' id='TBL-97-1-6' style='text-align:right; white-space:nowrap;'> lead over laboratory  </td>
+</tr><tr id='TBL-97-2-'><td class='td11' id='TBL-97-2-1' style='text-align:left; white-space:nowrap;'> 24 Mar 12:00  </td><td class='td11' id='TBL-97-2-2' style='text-align:left; white-space:nowrap;'> C          </td><td class='td11' id='TBL-97-2-3' style='text-align:right; white-space:nowrap;'>  5.2  </td><td class='td11' id='TBL-97-2-4' style='text-align:right; white-space:nowrap;'>       6.3  </td><td class='td11' id='TBL-97-2-5' style='text-align:right; white-space:nowrap;'>       8.2  </td><td class='td11' id='TBL-97-2-6' style='text-align:right; white-space:nowrap;'>               1.9  </td></tr><tr id='TBL-97-3-'><td class='td11' id='TBL-97-3-1' style='text-align:left; white-space:nowrap;'> 30 Mar 01:40 </td><td class='td11' id='TBL-97-3-2' style='text-align:left; white-space:nowrap;'> D </td><td class='td11' id='TBL-97-3-3' style='text-align:right; white-space:nowrap;'> 7.2 </td><td class='td11' id='TBL-97-3-4' style='text-align:right; white-space:nowrap;'> 8.2 </td><td class='td11' id='TBL-97-3-5' style='text-align:right; white-space:nowrap;'> 12.5 </td><td class='td11' id='TBL-97-3-6' style='text-align:right; white-space:nowrap;'> 4.4</td>
+</tr><tr id='TBL-97-4-'><td class='td11' id='TBL-97-4-1' style='text-align:left; white-space:nowrap;'> 06 Apr 04:40  </td><td class='td11' id='TBL-97-4-2' style='text-align:left; white-space:nowrap;'> C          </td><td class='td11' id='TBL-97-4-3' style='text-align:right; white-space:nowrap;'>  9.5  </td><td class='td11' id='TBL-97-4-4' style='text-align:right; white-space:nowrap;'>      10.2  </td><td class='td11' id='TBL-97-4-5' style='text-align:right; white-space:nowrap;'>      33.4  </td><td class='td11' id='TBL-97-4-6' style='text-align:right; white-space:nowrap;'>              23.2  </td>
+</tr><tr id='TBL-97-5-'><td class='td11' id='TBL-97-5-1' style='text-align:left; white-space:nowrap;'> 11 Apr 10:20  </td><td class='td11' id='TBL-97-5-2' style='text-align:left; white-space:nowrap;'> B          </td><td class='td11' id='TBL-97-5-3' style='text-align:right; white-space:nowrap;'> 15.3  </td><td class='td11' id='TBL-97-5-4' style='text-align:right; white-space:nowrap;'>      18.2  </td><td class='td11' id='TBL-97-5-5' style='text-align:right; white-space:nowrap;'>      18.2  </td><td class='td11' id='TBL-97-5-6' style='text-align:right; white-space:nowrap;'>               0.1  </td>
+</tr><tr id='TBL-97-6-'><td class='td11' id='TBL-97-6-1' style='text-align:left; white-space:nowrap;'> 16 Apr 02:50  </td><td class='td11' id='TBL-97-6-2' style='text-align:left; white-space:nowrap;'> A          </td><td class='td11' id='TBL-97-6-3' style='text-align:right; white-space:nowrap;'> 12.2  </td><td class='td11' id='TBL-97-6-4' style='text-align:right; white-space:nowrap;'>      32.7  </td><td class='td11' id='TBL-97-6-5' style='text-align:right; white-space:nowrap;'>      17.4  </td><td class='td11' id='TBL-97-6-6' style='text-align:right; white-space:nowrap;'>              -15.3  </td>
+</tr><tr id='TBL-97-7-'><td class='td11' id='TBL-97-7-1' style='text-align:left; white-space:nowrap;'> 20 Apr 12:10  </td><td class='td11' id='TBL-97-7-2' style='text-align:left; white-space:nowrap;'> B          </td><td class='td11' id='TBL-97-7-3' style='text-align:right; white-space:nowrap;'>  7.8  </td><td class='td11' id='TBL-97-7-4' style='text-align:right; white-space:nowrap;'>         8  </td><td class='td11' id='TBL-97-7-5' style='text-align:right; white-space:nowrap;'>      10.4  </td><td class='td11' id='TBL-97-7-6' style='text-align:right; white-space:nowrap;'>               2.4  </td>
+</tr><tr id='TBL-97-8-'><td class='td11' id='TBL-97-8-1' style='text-align:left; white-space:nowrap;'> 24 Apr 15:10  </td><td class='td11' id='TBL-97-8-2' style='text-align:left; white-space:nowrap;'> C          </td><td class='td11' id='TBL-97-8-3' style='text-align:right; white-space:nowrap;'>  5.8  </td><td class='td11' id='TBL-97-8-4' style='text-align:right; white-space:nowrap;'>       6.7  </td><td class='td11' id='TBL-97-8-5' style='text-align:right; white-space:nowrap;'>       9.4  </td><td class='td11' id='TBL-97-8-6' style='text-align:right; white-space:nowrap;'>               2.7  </td>
+</tr><tr id='TBL-97-9-'><td class='td11' id='TBL-97-9-1' style='text-align:left; white-space:nowrap;'> 30 Apr 06:10  </td><td class='td11' id='TBL-97-9-2' style='text-align:left; white-space:nowrap;'> D          </td><td class='td11' id='TBL-97-9-3' style='text-align:right; white-space:nowrap;'>  9.2  </td><td class='td11' id='TBL-97-9-4' style='text-align:right; white-space:nowrap;'>      11.3  </td><td class='td11' id='TBL-97-9-5' style='text-align:right; white-space:nowrap;'>      13.8  </td><td class='td11' id='TBL-97-9-6' style='text-align:right; white-space:nowrap;'>               2.5  </td>
+</tr><tr id='TBL-97-10-'><td class='td11' id='TBL-97-10-1' style='text-align:left; white-space:nowrap;'> 05 May 09:50  </td><td class='td11' id='TBL-97-10-2' style='text-align:left; white-space:nowrap;'> C          </td><td class='td11' id='TBL-97-10-3' style='text-align:right; white-space:nowrap;'> 11.8  </td><td class='td11' id='TBL-97-10-4' style='text-align:right; white-space:nowrap;'>      13.2  </td><td class='td11' id='TBL-97-10-5' style='text-align:right; white-space:nowrap;'>      18.5  </td><td class='td11' id='TBL-97-10-6' style='text-align:right; white-space:nowrap;'>               5.3  </td>
+</tr><tr id='TBL-97-11-'><td class='td11' id='TBL-97-11-1' style='text-align:left; white-space:nowrap;'> 11 May 17:20  </td><td class='td11' id='TBL-97-11-2' style='text-align:left; white-space:nowrap;'> B          </td><td class='td11' id='TBL-97-11-3' style='text-align:right; white-space:nowrap;'>  9.3  </td><td class='td11' id='TBL-97-11-4' style='text-align:right; white-space:nowrap;'>      10.5  </td><td class='td11' id='TBL-97-11-5' style='text-align:right; white-space:nowrap;'>        13  </td><td class='td11' id='TBL-97-11-6' style='text-align:right; white-space:nowrap;'>               2.5  </td>
+</tr><tr id='TBL-97-12-'><td class='td11' id='TBL-97-12-1' style='text-align:left; white-space:nowrap;'> 14 May 18:50  </td><td class='td11' id='TBL-97-12-2' style='text-align:left; white-space:nowrap;'> A          </td><td class='td11' id='TBL-97-12-3' style='text-align:right; white-space:nowrap;'>   12  </td><td class='td11' id='TBL-97-12-4' style='text-align:right; white-space:nowrap;'>      11.3  </td><td class='td11' id='TBL-97-12-5' style='text-align:right; white-space:nowrap;'>      25.8  </td><td class='td11' id='TBL-97-12-6' style='text-align:right; white-space:nowrap;'>              14.5  </td>
+</tr><tr id='TBL-97-13-'><td class='td11' id='TBL-97-13-1' style='text-align:left; white-space:nowrap;'> 20 May 00:30  </td><td class='td11' id='TBL-97-13-2' style='text-align:left; white-space:nowrap;'> B          </td><td class='td11' id='TBL-97-13-3' style='text-align:right; white-space:nowrap;'> 16.8  </td><td class='td11' id='TBL-97-13-4' style='text-align:right; white-space:nowrap;'>      16.8  </td><td class='td11' id='TBL-97-13-5' style='text-align:right; white-space:nowrap;'>      25.6  </td><td class='td11' id='TBL-97-13-6' style='text-align:right; white-space:nowrap;'>               8.7  </td>
+</tr><tr id='TBL-97-14-'><td class='td11' id='TBL-97-14-1' style='text-align:left; white-space:nowrap;'> 24 May 20:10  </td><td class='td11' id='TBL-97-14-2' style='text-align:left; white-space:nowrap;'> C          </td><td class='td11' id='TBL-97-14-3' style='text-align:right; white-space:nowrap;'> 11.2  </td><td class='td11' id='TBL-97-14-4' style='text-align:right; white-space:nowrap;'>      10.5  </td><td class='td11' id='TBL-97-14-5' style='text-align:right; white-space:nowrap;'>      38.2  </td><td class='td11' id='TBL-97-14-6' style='text-align:right; white-space:nowrap;'>              27.7  </td>
+</tr><tr id='TBL-97-15-'><td class='td11' id='TBL-97-15-1' style='text-align:left; white-space:nowrap;'> 28 May 19:30  </td><td class='td11' id='TBL-97-15-2' style='text-align:left; white-space:nowrap;'> D          </td><td class='td11' id='TBL-97-15-3' style='text-align:right; white-space:nowrap;'>   12  </td><td class='td11' id='TBL-97-15-4' style='text-align:right; white-space:nowrap;'>         9  </td><td class='td11' id='TBL-97-15-5' style='text-align:right; white-space:nowrap;'>      30.7  </td><td class='td11' id='TBL-97-15-6' style='text-align:right; white-space:nowrap;'>              21.7  </td>
+
+</tr></table>                                                                       </div>
+                                                                     
+
+                                                                     
+   </figure>
+   </div>
+<p class='indent'>   The soft sensor declares the product on specification a median of 0.9 hours
+after it actually is, the laboratory rule 5.3 hours after; over the 14 transitions
+of ten weeks, the soft sensor is ahead of the laboratory by 102 hours
+in total – hours of prime product that the conventional rule sends to
+the off-grade silo. The lead is not uniform: in the transition to grade
+A in mid-April the estimate stays just outside the narrow band of the
+low-melt-index grade for almost a day after the true value has entered it, and the
+laboratory is faster. A small bias in a tight band is enough to delay the
+decision.
+</p> 
+<p class='indent'>   But in 3 of the transitions the soft sensor declares the product on
+specification <span class='ec-lmri-10x-x-109'>before </span>the true melt index has arrived – the error that matters
+most, because it sends off-grade product to the prime silo. A responsible
+switching rule therefore does not replace the laboratory but combines the
+two: the soft sensor triggers an extra laboratory sample when it predicts
+that the product has reached specification, and the switch is confirmed
+by that one result instead of waiting for two routine samples. The hold
+time and the band can be tightened for the soft sensor (for example <!-- l. 63 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow>
+<mo class='MathClass-bin' stretchy='false'>±</mo></mrow></math>6 %
+for two hours) to trade a little of the lead for safety (Exercise 2).
+   </p> 
+<figure class='figure'> 
+
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+<p class='indent'><img alt='PIC' height='360' src='figures/17_polymer/plot_17_polymer_1.png' width='360' /> <a id='x19-205002r1'></a>
+</p> 
+<figcaption class='caption'><span class='id'><span class='ec-lmbx-10'>Figure 17.1.     </span></span><span class='content'><span class='ec-lmr-10'>One     grade     transition     of     the     operation     period:
+true      melt      index,      soft      sensor      estimate      with      its      90      %
+interval,    laboratory    results    at    their    sampling    times,    and    the    </span><!-- l. 65 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow>
+<mo class='MathClass-bin' stretchy='false'>±</mo></mrow></math><span class='ec-lmr-10'>8
+% band of the new grade. The vertical lines mark the on-specification times of the
+true MI, the soft sensor and the laboratory rule.</span>                            </span></figcaption><!-- tex4ht:label?: x19-205002r1  -->
+                                                                     
+
+                                                                     
+   </figure>
+   <h3 class='sectionHead'><span class='titlemark'>17.6   </span> <a id='x19-20600017.6'></a>The card and the lessons</h3>
+   <!-- l. 69 --><pre class='lstinputlisting' id='listing-24'><span class='label'><a id='x19-206002r131'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>card</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= sensor.card(purpose=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>melt</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>index between laboratory results; switching support in grade transitions"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span> 
+<span class='label'><a id='x19-206003r132'></a></span><span style='color:#000000'>                   <span class='ec-lmtt-9'>owner=</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>production</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>engineer, PE line"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span> 
+<span class='label'><a id='x19-206004r133'></a></span><span style='color:#000000'><span class='ec-lmtt-9'>card</span></span><span style='color:#000000'><span class='ec-lmtt-9'>.</span></span><span style='color:#000000'><span class='ec-lmtt-9'>limitations</span></span><span style='color:#000000'> <span class='ec-lmtt-9'>= [</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>validated</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>for grades A–D; a new grade outside MI 0.8–7 g/10 min needs revalidation"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span> 
+<span class='label'><a id='x19-206005r134'></a></span><span style='color:#000000'>                    </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>a</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>new catalyst batch shifts the level: bias update required, review after each batch"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>,</span></span> 
+<span class='label'><a id='x19-206006r135'></a></span><span style='color:#000000'>                    </span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>on</span></span><span style='color:#008662'><span class='ec-lmtt-9'>-</span></span><span style='color:#008662'><span class='ec-lmtt-9'>specification</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>decisions are confirmed by a laboratory result"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>]</span></span> 
+<span class='label'><a id='x19-206007r136'></a></span><span style='color:#285780'><span class='ec-lmtk-10x-x-90'>print</span></span><span style='color:#000000'><span class='ec-lmtt-9'>(</span></span><span style='color:#285780'><span class='ec-lmtk-10x-x-90'>print</span></span><span style='color:#000000'><span class='ec-lmtt-9'>(</span></span><span style='color:#000000'><span class='ec-lmtt-9'>card</span></span><span style='color:#000000'><span class='ec-lmtt-9'>.</span></span><span style='color:#000000'><span class='ec-lmtt-9'>to_markdown</span></span><span style='color:#000000'><span class='ec-lmtt-9'>()</span></span><span style='color:#000000'><span class='ec-lmtt-9'>.</span></span><span style='color:#000000'><span class='ec-lmtt-9'>split</span></span><span style='color:#000000'><span class='ec-lmtt-9'>(</span></span><span style='color:#008662'><span class='ec-lmtt-9'>"</span></span><span style='color:#008662'><span class='ec-lmtt-9'>##</span></span><span style='color:#008662'> <span class='ec-lmtt-9'>Valid"</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span><span style='color:#000000'><span class='ec-lmtt-9'>[0])</span></span><span style='color:#000000'><span class='ec-lmtt-9'>)</span></span>
+   </pre>
+                                                              <p class='indent'><span class='ec-lmr-8'>Example
+                                               </span><span class='ec-lmtt-8'>17_polymer/plot_17_polymer</span><span class='ec-lmr-8'>:</span>
+                                                               <a href='https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/17_polymer/plot_17_polymer.html'><span class='ec-lmr-8'>gallery</span></a> <!-- l. 69 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow>
+<mo class='MathClass-bin' stretchy='false'>⋅</mo></mrow></math>
+                                                                <a href='https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/17_polymer/plot_17_polymer.ipynb'><span class='ec-lmr-8'>Colab</span></a>
+</p> 
+<p class='indent'>   Three lessons carry over to other product-quality sensors:
+   </p> 
+
+     <ul class='itemize1'>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>Evaluate the decision, not only the error. </span>The RMSE of the
+     sensor says little about the hours gained in transitions or the risk of
+     an early switch; both follow from the decision rule built on it.
+     </li>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>Validate by product. </span>Errors by grade and leave-one-grade-out tests
+     reveal whether the sensor will survive the next new grade.
+     </li>
+     <li class='itemize'><span class='ec-lmbx-10x-x-109'>Physics carries the transitions. </span>The mixing structure gives the
+     sensor  the  right  dynamics,  the  logarithm  the  right  scaling  across
+     grades; the bias update handles the catalyst.</li></ul>
+<p class='noindent'><span class='ec-lmbx-10x-x-109'>The method in brief</span>
+</p> 
+<p class='indent'>   <span class='ec-lmbx-10x-x-109'>A product-quality soft sensor in transitions.</span>
+</p> 
+<p class='indent'>
+     </p> 
+<dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Define  the  role  through  the  decision  the  sensor  supports  –  here
+     switching to the prime silo – and the cost of errors in both directions.
+     </dd><dt class='enumerate-enumitem'>
+                                                                     
+
+                                                                     
+   2. </dt><dd class='enumerate-enumitem'>Build the sensor with the process dynamics in its structure; validate
+     it by product and by leaving products out.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>In operation, use the bias update for catalyst and feed changes; check
+     the interval coverage.
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>Evaluate the decision rule on replayed transitions: time gained and
+     premature decisions; combine the estimate with a targeted laboratory
+     confirmation.</dd></dl>
+<p class='noindent'><span class='ec-lmbx-10x-x-109'>Sample prompts for an AI assistant</span>
+   </p> 
+
+     <ul class='itemize1'>
+     <li class='itemize'><span class='ec-lmri-10x-x-109'>“For our polymer plant, estimate the value of declaring the product on
+     specification N hours earlier per transition, given a production rate of
+     P t/h, T transitions a year and a price difference D between prime and
+     off-grade. Make the assumptions explicit.”</span>
+     </li>
+     <li class='itemize'><span class='ec-lmri-10x-x-109'>“Design a switching rule that combines a soft sensor estimate with its
+     prediction interval and an extra laboratory sample, and simulate its
+     time gained and premature-switch rate on replayed transitions.”</span></li></ul>
+<p class='noindent'>
+   </p> 
+
+   <h3 class='sectionHead'><span class='titlemark'>17.7   </span> <a id='x19-20700017.7'></a>Summary</h3>
+     <ul class='itemize1'>
+     <li class='itemize'>The melt index soft sensor’s value lies in grade transitions, where it
+     shortens the time to switch to prime product.
+     </li>
+     <li class='itemize'>The semi-mechanistic sensor is validated by grade and with grades left
+     out; its structure carries across grades.
+     </li>
+                                                                     
+
+                                                                     
+     <li class='itemize'>A new catalyst batch is handled by the bias update; intervals calibrated
+     against the laboratory are conservative against the true value.
+     </li>
+     <li class='itemize'>Judged by the switching decision, the soft sensor is hours ahead of the
+     laboratory rule per transition, but occasionally too early; a targeted
+     laboratory confirmation combines speed and safety.</li></ul>
+<p class='noindent'>
+   </p> 
+
+   <h3 class='likesectionHead'><a id='x19-208000'></a>Review questions</h3>
+<p><a id='Q1-19-365'></a>
+</p><p class='noindent'>
+     </p> 
+<dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'>Why is the timing of a melt index estimate during a transition more
+     important than its level?
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'>What does leave-one-grade-out validation test that forward chaining
+     does not?
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'>Why  is  the  prediction  interval  conservative  against  the  true  melt
+     index?
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'>What are the costs of declaring a product on specification too late,
+     and too early?</dd></dl>
+<p class='noindent'>
+   </p> 
+
+   <h3 class='likesectionHead'><a id='x19-209000'></a>Exercises</h3>
+<p><a id='Q1-19-367'></a>
+</p><p class='noindent'>
+     </p> 
+<dl class='enumerate-enumitem'><dt class='enumerate-enumitem'>
+   1. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>Static model. </span>Repeat the switching analysis with the static PLS
+                                                                     
+
+                                                                     
+     sensor  of  section <a href='main_epubch6.xhtml#x8-820006.4'>6.4</a>.  How  do  the  time  gained  and  the  premature
+     decisions change?
+     </dd><dt class='enumerate-enumitem'>
+   2. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>Safer rule. </span>Require the estimate to be within <!-- l. 147 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow> <mo class='MathClass-bin' stretchy='false'>±</mo></mrow></math>6
+     % for two hours. Compare the total lead over the laboratory and the
+     number of premature declarations with the <!-- l. 147 --><math display='inline' xmlns='http://www.w3.org/1998/Math/MathML'><mrow> <mo class='MathClass-bin' stretchy='false'>±</mo></mrow></math>8
+     %, one-hour rule.
+     </dd><dt class='enumerate-enumitem'>
+   3. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>Targeted sampling. </span>Simulate the combined rule: an extra laboratory
+     sample when the soft sensor enters the band, and the switch on its
+     result. Use the simulator’s laboratory delay and noise.
+     </dd><dt class='enumerate-enumitem'>
+   4. </dt><dd class='enumerate-enumitem'><span class='ec-lmbx-10x-x-109'>Economics. </span>Assume 20 t/h and <span class='ts1-lmr10-x-x-109'>€</span>150/t between prime and off-grade
+     prices. What is the annual value of the lead over the laboratory, with
+     60 transitions a year?</dd></dl>
+<p class='noindent'>
+   </p> 
+
+   <h3 class='likesectionHead'><a id='x19-210000'></a>Further reading</h3>
+<p><a id='Q1-19-369'></a>
+</p><p class='noindent'>[<a id='x19-210001'></a><a href='main_epubli2.xhtml#cite.0@mcauley1991'>27</a>] develop the on-line melt index inference for polyethylene reactors that this
+case follows; [<a id='x19-210002'></a><a href='main_epubli2.xhtml#cite.0@kim2013'>15</a>] report the long-term industrial use of just-in-time soft sensors in
+inferential control and its economic impact; [<a id='x19-210003'></a><a href='main_epubli2.xhtml#cite.0@kadlec2009'>3</a>] review data-driven soft sensors in
+the process industry.
+                                                                     
+
+                                                                     
+   </p> 
+<!-- l. 1 --><div class='crosslinks'><p class='noindent'></p></div>
+    
+</body> 
+</html>

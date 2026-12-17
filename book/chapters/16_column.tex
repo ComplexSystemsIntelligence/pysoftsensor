@@ -1,0 +1,163 @@
+\chapter{Case Study: The Pannon Column from Start to Finish}\label{sec-case-column}
+
+
+
+\begin{roadmap}
+
+The Pannon Column has accompanied every chapter, each time from the angle of one method. This chapter runs through its whole lifecycle in one pass, as a project would: the charter and its acceptance criteria, the data preparation, the choice among candidate sensors, the release, and four months of operation in which the sensor is judged against its acceptance criteria and its monitoring against the events planted in the simulator. It is meant as a template: the same sequence, with other data, is the skeleton of an industrial soft sensor project.
+
+\textbf{By the end of the chapter, the reader} will be able to carry a soft sensor project through all lifecycle phases; select a sensor from candidates against acceptance criteria; evaluate a monitoring scheme by the events it detects; and use a soft sensor, an online analyser and the laboratory to check one another.
+
+\end{roadmap}
+
+\taskcard{The whole lifecycle on one unit}{All stages applied consistently and documented.}{How does the methodology work end to end on a distillation column?}{Eight months of column data.}{A released, monitored and maintained soft sensor with its record.}
+
+
+\section{Charter}\label{sec-column-charter}
+
+The debutaniser separates butanes from the gasoline fraction; the butane content of the bottom product (C4, mol \%) must stay below the specification of the gasoline pool, while every unnecessary tenth of a percent below it costs reboiler steam and gasoline volume. A gas chromatograph analyses the bottom product four times an hour; the laboratory measures it three times a day (\cref{sec-running-cases}). The soft sensor's \textbf{role} is threefold:
+
+\begin{itemize}
+\item
+  to give a continuous estimate while the chromatograph is out of service -- several days a year;
+\item
+  to check the chromatograph's plausibility, because a drifting analyser misleads the controller and the operators without anyone noticing;
+\item
+  to give operators a trend between analyser cycles that reacts to the temperatures immediately.
+\end{itemize}
+
+The \textbf{acceptance criteria}, fixed before modelling, follow from these roles: over each month of operation, RMSE against the reference below 0.10 mol \% and absolute bias below 0.05 mol \%; at least 85 \% of the laboratory results inside the nominal 90 \% interval (a wider interval is acceptable for a back-up, a narrower one is not); and every estimate outside the validated input region flagged.
+
+\section{Data and preparation}\label{sec-column-data}
+
+Four months of historian data (5-minute averages of twelve tags), 332 laboratory results and the chromatograph readings form the development period, January to April. The preparation follows \cref{sec-data-preparation}: quality report and cleaning, the logarithm of the target, alignment of each laboratory result with the 30-minute process average before its sampling time, and removal of laboratory gross errors.
+
+\extab{16_column/tbl-column-quality}{Data quality of the development period: share of missing, spike and frozen values for the tags considered as inputs.}{tbl-column-quality}
+
+\pysnippet{examples/16_column/plot_16_column.py}{s2}
+
+\section{Choosing the sensor}\label{sec-column-choice}
+
+Three candidates are compared by forward-chaining validation on the development period (\cref{sec-splits}): PLS on the four inputs selected in \cref{sec-input-selection}, the same with a logarithmic target, and the logarithmic model with two additional inputs -- the top temperature and the reboiler duty -- that a plant engineer might argue for.
+
+\extab{16_column/tbl-column-candidates}{Candidate soft sensors for the column: pooled forward-chaining predictions of the development period (5 folds, 6-sample gap), against the laboratory.}{tbl-column-candidates}
+
+The logarithmic target is clearly better; the two extra inputs add nothing. The simplest adequate candidate -- log-PLS on four temperatures and the top pressure -- is chosen.
+
+\pysnippet{examples/16_column/plot_16_column.py}{s4}
+
+\section{Operation against the acceptance criteria}\label{sec-column-acceptance}
+
+The sensor goes into operation on 1 May with the bias update. \cref{tab:tbl-column-acceptance} judges each month against the acceptance criteria, using the true composition that only a simulator knows; in a plant the laboratory would stand in for it, with its own error added.
+
+\extab{16_column/tbl-column-acceptance}{Monthly performance of the released column soft sensor (bias update) against the acceptance criteria: RMSE < 0.10 mol \% and |bias| < 0.05 mol \% against the true composition, at least 85 \% of the laboratory results inside the 90 \% interval; and the share of estimates outside the applicability domain.}{tbl-column-acceptance}
+
+The sensor meets its RMSE and bias criteria until August, when the drifting bottom thermocouple -- an input fault, not a model fault -- breaks it (\cref{sec-masking}). The coverage criterion is the harder one: in July, after the end of the summer specification moved the column to a new operating point, the errors grew faster than the rolling conformal interval adapted, and too many laboratory results fell outside it. Coverage is a property of the interval method and of the residuals it learns from, and it needs its own review; a month that fails on coverage alone calls for a wider interval, not a new model.
+
+\section{Did the monitoring see the events?}\label{sec-column-events}
+
+The simulator planted seven events in the operation period. \cref{tab:tbl-column-events} lists, for each, how the two monitoring signals of the soft sensor reacted: the share of estimates outside the applicability domain during the event -- to be compared with the quarter of all estimates that are outside anyway, because the column moves to operating points not seen in development -- and the first alarm of the EWMA chart of the laboratory residuals.
+
+\extab{16_column/tbl-column-events}{Planted events of the operation period and the reaction of the soft sensor's monitoring: share of the estimates outside the applicability domain during the event (all running time: about 25 \%), and hours from the start of the event until the first EWMA alarm on the laboratory residuals (within the event or the week after; a dash: no alarm).}{tbl-column-events}
+
+The table repays a careful reading. The data gap, the shutdown and the frozen pressure put most estimates outside the domain, and the new crude and the thermocouple drift clearly more than usual -- the domain sees what happens to the inputs. The residual chart responds to the thermocouple drift within about a day, because the bias update cannot quite keep up with it; most slower changes are absorbed by the bias update before they become alarms. Events that do not touch the soft sensor's inputs or its reference -- the analyser's calibration drift and outage -- are invisible to its monitoring, as they should be. The alarms listed against them belong to other causes: the one a month after the start of the analyser drift to the change of operating point at the end of the summer specification in mid-July, the one shortly after the analyser outage to the end of the thermocouple fault. The analyser's problems are visible from another angle.
+
+\section{Soft sensor, analyser and laboratory}\label{sec-column-triangle}
+
+The chromatograph, the soft sensor and the laboratory measure the same quantity in three independent ways. Comparing them pairwise is a powerful diagnostic: when two agree and the third does not, the third is the suspect. \cref{fig:fig-column-triangle} shows the daily difference between the chromatograph and the soft sensor, and between the laboratory and the soft sensor.
+
+\exfig{16_column/plot_16_column_1}{Daily mean differences between the gas chromatograph and the soft sensor (blue) and between the laboratory and the soft sensor (orange), with the planted analyser calibration drift and the thermocouple fault shaded. During the analyser drift only the chromatograph disagrees; during the thermocouple fault both disagree with the soft sensor.}{fig-column-triangle}
+
+During the analyser's calibration drift the chromatograph disagrees with the soft sensor while the laboratory agrees with it: the analyser is wrong. During the thermocouple fault, both the chromatograph and the laboratory disagree with the soft sensor (until its bias update catches up): the soft sensor is wrong. This triangle is one of the most valuable uses of a soft sensor in a plant with online analysers -- it turns three imperfect measurements into a self-checking system -- and it is the reason why the charter listed the plausibility check among the roles.
+
+\section{Lessons}\label{sec-column-lessons}
+
+\begin{itemize}
+\item
+  \textbf{Fix the criteria first.} The monthly acceptance table is a test only because the criteria were written before the model.
+\item
+  \textbf{Choose the simplest adequate candidate.} The logarithm mattered, extra inputs did not.
+\item
+  \textbf{Judge monitoring by events.} A list of what happened in the plant, compared with what the monitoring flagged, shows which signals are worth their alarms.
+\item
+  \textbf{Use redundancy.} Analyser, soft sensor and laboratory check one another; none of them is the truth.
+\end{itemize}
+
+\begin{methodbox}
+
+\textbf{A soft sensor project in brief.}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Charter: roles, users, acceptance criteria, data inventory.
+\item
+  Data: quality report, cleaning, target transformation, alignment, gross errors.
+\item
+  Candidates: a few sensors of increasing complexity, compared by forward chaining; choose the simplest adequate one.
+\item
+  Release: card, check, registry, shadow mode.
+\item
+  Operation: monthly acceptance review; event review of the monitoring; pairwise comparison with analysers and the laboratory.
+\end{enumerate}
+
+\end{methodbox}
+
+\begin{promptbox}
+
+\begin{itemize}
+\item
+  \emph{``Here is a one-page description of our {[}unit{]} and the role of a planned soft sensor. Draft acceptance criteria and explain how each follows from the role.''}
+\item
+  \emph{``Our plant has a soft sensor, an online analyser and laboratory results for the same quantity. Write Python code that computes the three pairwise differences daily and flags which of the three is the likely outlier.''}
+\end{itemize}
+
+\end{promptbox}
+
+\section{Summary}\label{sec-case-column-summary}
+
+\begin{itemize}
+\item
+  The column project runs through charter, data, candidates, release and operation in the order of CRISP-ML(Q).
+\item
+  The released log-PLS sensor meets its accuracy criteria until an input fault; interval coverage needs its own review.
+\item
+  The applicability domain reacts within hours to input-side events; residual charts confirm errors; events outside the sensor's inputs are invisible to its monitoring.
+\item
+  Comparing the soft sensor with the analyser and the laboratory identifies which of the three is wrong.
+\end{itemize}
+
+\section*{Review questions}
+\addcontentsline{toc}{section}{Review questions}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Why are acceptance criteria stated per month rather than for the whole operation period?
+\item
+  Why did the analyser's calibration drift not trigger the soft sensor's monitoring?
+\item
+  How can a soft sensor, an analyser and the laboratory be used to decide which one is wrong?
+\item
+  Why is interval coverage harder to guarantee than RMSE?
+\end{enumerate}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Without adaptation.} Repeat the acceptance table without the bias update. Which months fail, and why?
+\item
+  \textbf{Analyser plausibility alarm.} Design a chart on the daily chromatograph − soft sensor difference and tune it so that it alarms during the analyser drift but not otherwise.
+\item
+  \textbf{Back-up mode.} During the analyser outages, how accurate is the soft sensor? Compare with the alternative of holding the last analyser value.
+\item
+  \textbf{Your own unit.} Write a one-page charter for a soft sensor in a process you know, with roles, acceptance criteria and a data inventory.
+\end{enumerate}
+
+\section*{Further reading}
+\addcontentsline{toc}{section}{Further reading}
+
+\cite{fortuna2007} describe the debutaniser soft sensor that inspired this case and its industrial context; \cite{kulcsar2013} evaluate online analysers with statistical process control; \cite{studer2021} give the lifecycle model followed here.

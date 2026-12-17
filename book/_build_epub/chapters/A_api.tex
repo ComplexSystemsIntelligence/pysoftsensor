@@ -1,0 +1,165 @@
+\chapter{API Reference}\label{sec-api}
+\begin{roadmap}
+The public objects of the package, module by module, with their call signatures and the first sentence of their documentation. The complete reference with all parameters, attributes and examples is part of the online documentation.
+\end{roadmap}
+
+\section{Soft sensor object and simulated operation: \code{pysoftsensor.core}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{SoftSensor} {\footnotesize\color{fcgray}class} & A soft sensor: input definition + model + uncertainty + applicability domain. \\[2pt]
+\code{simulate\_operation} {\footnotesize\color{fcgray}function} & Replay a period of operation through a fitted soft sensor. \\[2pt]
+\code{OperationResult} {\footnotesize\color{fcgray}class} & Outcome of simulate\_operation. \\[2pt]
+\end{longtable}}
+
+\section{Running cases: \code{pysoftsensor.datasets}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{ProcessData} {\footnotesize\color{fcgray}class} & Container of a simulated (or real) soft sensor case. \\[2pt]
+\code{make\_column} {\footnotesize\color{fcgray}function} & Pannon Column: a debutanizer with a butane soft sensor. \\[2pt]
+\code{make\_polymer} {\footnotesize\color{fcgray}function} & Pannon Polymer: melt index (MI) of a gas-phase polyethylene reactor. \\[2pt]
+\code{make\_spectra} {\footnotesize\color{fcgray}function} & Pannon Spectra: near-infrared-like absorbance spectra of a three-component blend. \\[2pt]
+\code{make\_blending} {\footnotesize\color{fcgray}function} & Well-mixed blending tank with five inlet streams of unmeasured property. \\[2pt]
+\code{make\_assembly\_line} {\footnotesize\color{fcgray}function} & Paced assembly line with fixture sensors: activity times of a wire-harness-type product. \\[2pt]
+\code{make\_furnace} {\footnotesize\color{fcgray}function} & Pannon Furnace: fired duty of a crude/vacuum furnace for energy monitoring. \\[2pt]
+\code{BLENDING\_NOMINAL} {\footnotesize\color{fcgray}constant} &  \\[2pt]
+\code{ACTIVITY\_NOMINAL} {\footnotesize\color{fcgray}constant} &  \\[2pt]
+\code{STATION\_ACTIVITIES} {\footnotesize\color{fcgray}constant} &  \\[2pt]
+\code{load\_debutanizer} {\footnotesize\color{fcgray}function} & Debutanizer benchmark of Fortuna et al. \\[2pt]
+\code{load\_sru} {\footnotesize\color{fcgray}function} & Sulphur recovery unit benchmark of Fortuna et al. \\[2pt]
+\end{longtable}}
+
+\section{Data preparation: \code{pysoftsensor.prep}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{segment\_timeseries} {\footnotesize\color{fcgray}function} & Bottom-up segmentation of a multivariate time series into homogeneous periods. \\[2pt]
+\code{hampel} {\footnotesize\color{fcgray}function} & Hampel identifier: flag points far from the rolling median. \\[2pt]
+\code{clean\_spikes} {\footnotesize\color{fcgray}function} & Apply hampel column by column; returns the cleaned frame and the outlier mask. \\[2pt]
+\code{flatline} {\footnotesize\color{fcgray}function} & Flag frozen (flat-lined) values: runs where the signal changes by at most tol. \\[2pt]
+\code{range\_check} {\footnotesize\color{fcgray}function} & Flag values outside physically plausible limits, \{tag: (low, high)\}. \\[2pt]
+\code{quality\_report} {\footnotesize\color{fcgray}function} & Share of missing, spiky and frozen samples per tag -- a first look at a historian export. \\[2pt]
+\code{steady\_state} {\footnotesize\color{fcgray}function} & Steady-state indicator from a rolling linear slope and rolling standard deviation. \\[2pt]
+\code{estimate\_delay} {\footnotesize\color{fcgray}function} & Estimate the dead time from x to y by cross-correlation of the differenced signals. \\[2pt]
+\code{align\_lab} {\footnotesize\color{fcgray}function} & Build the soft sensor training table: one row per laboratory sample. \\[2pt]
+\code{lab\_outliers} {\footnotesize\color{fcgray}function} & Flag suspicious laboratory results with a Hampel identifier on the lab sequence. \\[2pt]
+\code{pressure\_compensate} {\footnotesize\color{fcgray}function} & Pressure-compensated temperature T $-$ slope·(P $-$ P0). \\[2pt]
+\code{mixing\_filter} {\footnotesize\color{fcgray}function} & First-order (perfectly mixed tank) filter with a possibly time-varying time constant. \\[2pt]
+\code{LagFeatures} {\footnotesize\color{fcgray}class} & Add lagged copies of the inputs (rows must be equidistant and in time order). \\[2pt]
+\code{OperatingRegimes} {\footnotesize\color{fcgray}class} & Identify operating regimes with a Gaussian mixture model on scaled inputs. \\[2pt]
+\code{SNV} {\footnotesize\color{fcgray}class} & Standard normal variate: centre and scale every spectrum by its own mean and std. \\[2pt]
+\code{MSC} {\footnotesize\color{fcgray}class} & Multiplicative scatter correction against the mean spectrum of the training set. \\[2pt]
+\code{SavGol} {\footnotesize\color{fcgray}class} & Savitzky--Golay smoothing or derivative along the wavelength axis (Savitzky \& Golay, 1964). \\[2pt]
+\end{longtable}}
+
+\section{Input selection: \code{pysoftsensor.select}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{vip} {\footnotesize\color{fcgray}function} & Variable importance in projection (VIP) of a fitted PLS model. \\[2pt]
+\code{rank\_inputs} {\footnotesize\color{fcgray}function} & Rank candidate inputs by a filter criterion. \\[2pt]
+\code{ols\_ranking} {\footnotesize\color{fcgray}function} & Orthogonal least squares (OLS) ranking of candidate explanatory variables. \\[2pt]
+\code{forward\_selection} {\footnotesize\color{fcgray}function} & Greedy forward (wrapper) selection with time-ordered cross-validation. \\[2pt]
+\code{greedy\_sensor\_placement} {\footnotesize\color{fcgray}function} & Choose k sensors that most reduce the conditional variance of target. \\[2pt]
+\end{longtable}}
+
+\section{Models: \code{pysoftsensor.models}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{PLSRegressor} {\footnotesize\color{fcgray}class} & PLS regression with autoscaling and an optional cross-validated number of components. \\[2pt]
+\code{LWPLS} {\footnotesize\color{fcgray}class} & Locally weighted PLS (LW-PLS). \\[2pt]
+\code{JITRegressor} {\footnotesize\color{fcgray}class} & Just-in-time learning: fit a local model on the k nearest training samples. \\[2pt]
+\code{HybridRegressor} {\footnotesize\color{fcgray}class} & First-principles model + data-driven correction. \\[2pt]
+\code{SplineGAM} {\footnotesize\color{fcgray}class} & Generalised additive model: y = b + Σ\_j s\_j(x\_j) with cubic B-spline shape functions. \\[2pt]
+\end{longtable}}
+
+\section{Recursive and constrained estimation: \code{pysoftsensor.estimation}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{ConstrainedRLS} {\footnotesize\color{fcgray}class} & Recursive least squares with forgetting and constraint projection (RLS-QP). \\[2pt]
+\code{RandomWalkKalman} {\footnotesize\color{fcgray}class} & Kalman filter for parameters that follow a random walk: θ\_k = θ\_\{k$-$1\} + w, y = φᵀθ + v. \\[2pt]
+\code{MovingWindowLS} {\footnotesize\color{fcgray}class} & Least squares on the most recent window samples, optionally within bounds. \\[2pt]
+\code{ExtendedKalmanFilter} {\footnotesize\color{fcgray}class} & Extended Kalman filter with numerical Jacobians. \\[2pt]
+\code{blending\_regression} {\footnotesize\color{fcgray}function} & Regression form of a well-mixed tank for inlet-property estimation. \\[2pt]
+\code{project} {\footnotesize\color{fcgray}function} & Project an estimate onto linear constraints in the metric of P⁻¹. \\[2pt]
+\end{longtable}}
+
+\section{Reconciliation and data fusion: \code{pysoftsensor.reconcile}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{ReconciliationResult} {\footnotesize\color{fcgray}class} & Result of one reconciliation. \\[2pt]
+\code{reconcile} {\footnotesize\color{fcgray}function} & Linear data reconciliation with the global and measurement tests. \\[2pt]
+\code{DataReconciler} {\footnotesize\color{fcgray}class} & Reconcile a time series of measurements row by row and run gross error detection. \\[2pt]
+\code{unit\_balance\_matrix} {\footnotesize\color{fcgray}function} & Incidence matrix from \{unit: (inlet streams, outlet streams)\}: +1 in, $-$1 out. \\[2pt]
+\end{longtable}}
+
+\section{Validation and continuous validation: \code{pysoftsensor.validate}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{BlockedTimeSplit} {\footnotesize\color{fcgray}class} & Time-ordered splitter with a gap. \\[2pt]
+\code{metrics} {\footnotesize\color{fcgray}function} & Industrial accuracy indicators of a soft sensor. \\[2pt]
+\code{cross\_validate} {\footnotesize\color{fcgray}function} & Fit and score estimator on every split; returns one row of metrics per fold. \\[2pt]
+\code{cross\_val\_predictions} {\footnotesize\color{fcgray}function} & Out-of-sample predictions of every split pooled into one vector (NaN where a sample was never in a test set, e.g. \\[2pt]
+\code{SplitConformal} {\footnotesize\color{fcgray}class} & Split conformal prediction intervals for any regressor. \\[2pt]
+\code{RollingConformal} {\footnotesize\color{fcgray}class} & Prediction intervals from the most recent window laboratory residuals. \\[2pt]
+\code{AnalyserReport} {\footnotesize\color{fcgray}class} & Comparison of an online analyser with laboratory results. \\[2pt]
+\code{analyser\_check} {\footnotesize\color{fcgray}function} & Statistical process control of an online analyser against laboratory results. \\[2pt]
+\code{harris\_index} {\footnotesize\color{fcgray}function} & Modified Harris index of a residual sequence (Abonyi, Farsang, Kulcsár 2014). \\[2pt]
+\code{rolling\_harris\_index} {\footnotesize\color{fcgray}function} & Modified Harris index on a moving window of the residual sequence. \\[2pt]
+\code{imr\_chart} {\footnotesize\color{fcgray}function} & Individuals and moving-range chart as in ASTM D6299 (quality-control samples). \\[2pt]
+\code{validation\_triangle} {\footnotesize\color{fcgray}function} & Pairwise comparison of an online analyser, a soft sensor and the laboratory. \\[2pt]
+\end{longtable}}
+
+\section{Interpretability: \code{pysoftsensor.explain}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{linear\_contributions} {\footnotesize\color{fcgray}function} & Contribution of each input to each estimate of a linear model. \\[2pt]
+\code{importance} {\footnotesize\color{fcgray}function} & Permutation importance: increase of the error when an input is shuffled. \\[2pt]
+\code{dependence} {\footnotesize\color{fcgray}function} & Partial dependence of the estimate on one input (averaged over the other inputs). \\[2pt]
+\end{longtable}}
+
+\section{Deployment: \code{pysoftsensor.deploy}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{save} {\footnotesize\color{fcgray}function} & Pickle a fitted sensor with joblib (and write its card next to it as JSON). \\[2pt]
+\code{load} {\footnotesize\color{fcgray}function} & Load a sensor saved with save. \\[2pt]
+\code{OnlineRunner} {\footnotesize\color{fcgray}class} & Run a fitted sensor sample by sample, as on an edge device. \\[2pt]
+\code{make\_api} {\footnotesize\color{fcgray}function} & A FastAPI application serving the sensor (pip install pysoftsensor[deploy]). \\[2pt]
+\code{to\_onnx} {\footnotesize\color{fcgray}function} & Export the model part of the sensor to ONNX (needs skl2onnx; scikit-learn models only). \\[2pt]
+\end{longtable}}
+
+\section{Monitoring: \code{pysoftsensor.monitor}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{ApplicabilityDomain} {\footnotesize\color{fcgray}class} & PCA-based applicability domain: Hotelling T$^2$ and squared prediction error (SPE). \\[2pt]
+\code{Shewhart} {\footnotesize\color{fcgray}class} & Individuals (Shewhart) chart with ±L·σ limits; σ from the average moving range. \\[2pt]
+\code{EWMA} {\footnotesize\color{fcgray}class} & Exponentially weighted moving average chart (Roberts, 1959). \\[2pt]
+\code{CUSUM} {\footnotesize\color{fcgray}class} & Tabular CUSUM (Page, 1954) with reference value k·σ and decision interval h·σ. \\[2pt]
+\code{psi} {\footnotesize\color{fcgray}function} & Population stability index between a reference and a current sample. \\[2pt]
+\code{drift\_table} {\footnotesize\color{fcgray}function} & PSI and Kolmogorov--Smirnov p-value for every common column. \\[2pt]
+\end{longtable}}
+
+\section{Adaptation: \code{pysoftsensor.adapt}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{BiasCorrector} {\footnotesize\color{fcgray}class} & Exponentially filtered bias update. \\[2pt]
+\code{RLSRegressor} {\footnotesize\color{fcgray}class} & Recursive least squares with exponential forgetting. \\[2pt]
+\code{MovingWindowRegressor} {\footnotesize\color{fcgray}class} & Refit estimator on the newest window samples whenever partial\_fit is called. \\[2pt]
+\code{RetrainPolicy} {\footnotesize\color{fcgray}class} & Decide when to retrain from a stream of alarms. \\[2pt]
+\end{longtable}}
+
+\section{Lifecycle records: \code{pysoftsensor.lifecycle}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{SoftSensorCard} {\footnotesize\color{fcgray}class} & Data sheet of a soft sensor version. \\[2pt]
+\code{ModelRegistry} {\footnotesize\color{fcgray}class} & Versioned storage of soft sensors with stages (staging, production, archived). \\[2pt]
+\end{longtable}}
+
+\section{Figures: \code{pysoftsensor.plotting}}
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{set\_style} {\footnotesize\color{fcgray}function} & Apply the matplotlib style of the book. \\[2pt]
+\code{PALETTE} {\footnotesize\color{fcgray}constant} &  \\[2pt]
+\code{PE\_BLUE} {\footnotesize\color{fcgray}constant} &  \\[2pt]
+\code{plot\_estimate} {\footnotesize\color{fcgray}function} & Soft sensor estimate with interval, laboratory results and (optionally) the true signal. \\[2pt]
+\code{plot\_parity} {\footnotesize\color{fcgray}function} & Estimated against measured values with the identity line. \\[2pt]
+\code{plot\_chart} {\footnotesize\color{fcgray}function} & Control chart from the output of EWMA.run or Shewhart.run. \\[2pt]
+\code{shade\_events} {\footnotesize\color{fcgray}function} & Shade planted events (start--end) on a time axis. \\[2pt]
+\end{longtable}}

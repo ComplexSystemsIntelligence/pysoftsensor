@@ -1,0 +1,2468 @@
+
+   <?xml version="1.0" encoding="utf-8"?> 
+<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1">                        <head> 
+<meta name="dtb:uid" content="http://example.com/main_epub"/> 
+<meta name="dtb:depth" content="3"/> 
+<meta name="dtb:totalPageCount" content="0"/> 
+<meta name="dtb:maxPageNumber" content="0"/> 
+</head> 
+<docTitle> 
+<text>Soft Sensors in Python: A Lifecycle Methodology with the
+pysoftsensor Toolbox</text> 
+</docTitle> 
+<navMap> 
+<navPoint id="navPoint-1" playOrder="1"> 
+<navLabel> 
+<text><navmark type="likechapter"></navmark>  Preface</text> 
+</navLabel> 
+<content src="main_epubli1.xhtml#x2-1000" /></navPoint> 
+ 
+<navPoint id="navPoint-2" playOrder="2"> 
+<navLabel> 
+<text><navmark type="chapter"></navmark> Preface</text> 
+</navLabel> 
+<content src="main_epubli1.xhtml#Q1-2-2" /> 
+<navPoint id="navPoint-3" playOrder="3"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Who is this book for?</text> 
+</navLabel> 
+<content src="main_epubli1.xhtml#x2-2000" /></navPoint> 
+ 
+<navPoint id="navPoint-4" playOrder="4"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> How the book
+is organised</text> 
+</navLabel> 
+<content src="main_epubli1.xhtml#x2-3000" /></navPoint> 
+ 
+<navPoint id="navPoint-5" playOrder="5"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> The running cases</text> 
+</navLabel> 
+<content src="main_epubli1.xhtml#x2-4000" /></navPoint> 
+ 
+<navPoint id="navPoint-6" playOrder="6"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> The pysoftsensor toolbox</text> 
+</navLabel> 
+<content src="main_epubli1.xhtml#x2-5000" /></navPoint> 
+ 
+<navPoint id="navPoint-7" playOrder="7"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Conventions</text> 
+</navLabel> 
+<content src="main_epubli1.xhtml#x2-6000" /></navPoint> 
+ 
+<navPoint id="navPoint-8" playOrder="8"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark>
+Acknowledgements</text> 
+</navLabel> 
+<content src="main_epubli1.xhtml#x2-7000" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-9" playOrder="9"> 
+<navLabel> 
+<text><navmark type="chapter">1</navmark>   What a Soft Sensor Does</text> 
+</navLabel> 
+<content src="main_epubch1.xhtml#x3-80001" /> 
+<navPoint id="navPoint-10" playOrder="10"> 
+<navLabel> 
+<text><navmark type="section">1.1</navmark> The measurement
+gap</text> 
+</navLabel> 
+<content src="main_epubch1.xhtml#x3-90001.1" /></navPoint> 
+ 
+<navPoint id="navPoint-11" playOrder="11"> 
+<navLabel> 
+<text><navmark type="section">1.2</navmark> What soft sensors are used for</text> 
+</navLabel> 
+<content src="main_epubch1.xhtml#x3-100001.2" /></navPoint> 
+ 
+<navPoint id="navPoint-12" playOrder="12"> 
+<navLabel> 
+<text><navmark type="section">1.3</navmark> Types of soft sensors</text> 
+</navLabel> 
+<content src="main_epubch1.xhtml#x3-110001.3" /></navPoint> 
+ 
+<navPoint id="navPoint-13" playOrder="13"> 
+<navLabel> 
+<text><navmark type="section">1.4</navmark>
+The lifecycle of a soft sensor</text> 
+</navLabel> 
+<content src="main_epubch1.xhtml#x3-120001.4" /></navPoint> 
+ 
+<navPoint id="navPoint-14" playOrder="14"> 
+<navLabel> 
+<text><navmark type="section">1.5</navmark> Three running cases</text> 
+</navLabel> 
+<content src="main_epubch1.xhtml#x3-130001.5" /></navPoint> 
+ 
+<navPoint id="navPoint-15" playOrder="15"> 
+<navLabel> 
+<text><navmark type="section">1.6</navmark> A first soft
+sensor – and why it is not enough</text> 
+</navLabel> 
+<content src="main_epubch1.xhtml#x3-140001.6" /></navPoint> 
+ 
+<navPoint id="navPoint-16" playOrder="16"> 
+<navLabel> 
+<text><navmark type="section">1.7</navmark> The pysoftsensor package</text> 
+</navLabel> 
+<content src="main_epubch1.xhtml#x3-150001.7" /></navPoint> 
+ 
+<navPoint id="navPoint-17" playOrder="17"> 
+<navLabel> 
+<text><navmark type="section">1.8</navmark>
+Summary</text> 
+</navLabel> 
+<content src="main_epubch1.xhtml#x3-160001.8" /></navPoint> 
+ 
+<navPoint id="navPoint-18" playOrder="18"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Review questions</text> 
+</navLabel> 
+<content src="main_epubch1.xhtml#x3-17000" /></navPoint> 
+ 
+<navPoint id="navPoint-19" playOrder="19"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Review questions</text> 
+</navLabel> 
+<content src="main_epubch1.xhtml#Q1-3-28" /></navPoint> 
+ 
+<navPoint id="navPoint-20" playOrder="20"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch1.xhtml#x3-18000" /></navPoint> 
+ 
+<navPoint id="navPoint-21" playOrder="21"> 
+<navLabel> 
+<text><navmark type="section"></navmark>
+Exercises</text> 
+</navLabel> 
+<content src="main_epubch1.xhtml#Q1-3-30" /></navPoint> 
+ 
+<navPoint id="navPoint-22" playOrder="22"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Further reading</text> 
+</navLabel> 
+<content src="main_epubch1.xhtml#x3-19000" /></navPoint> 
+ 
+<navPoint id="navPoint-23" playOrder="23"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Further reading</text> 
+</navLabel> 
+<content src="main_epubch1.xhtml#Q1-3-32" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-24" playOrder="24"> 
+<navLabel> 
+<text><navmark type="chapter">2</navmark>   The Nature of
+Industrial Process Data</text> 
+</navLabel> 
+<content src="main_epubch2.xhtml#x4-200002" /> 
+<navPoint id="navPoint-25" playOrder="25"> 
+<navLabel> 
+<text><navmark type="section">2.1</navmark> Where the data come from</text> 
+</navLabel> 
+<content src="main_epubch2.xhtml#x4-210002.1" /></navPoint> 
+ 
+<navPoint id="navPoint-26" playOrder="26"> 
+<navLabel> 
+<text><navmark type="section">2.2</navmark> Sampling,
+compression and time stamps</text> 
+</navLabel> 
+<content src="main_epubch2.xhtml#x4-220002.2" /> 
+<navPoint id="navPoint-27" playOrder="27"> 
+<navLabel> 
+<text><navmark type="subsection">2.2.1</navmark> The historian</text> 
+</navLabel> 
+<content src="main_epubch2.xhtml#x4-230002.2.1" /></navPoint> 
+ 
+<navPoint id="navPoint-28" playOrder="28"> 
+<navLabel> 
+<text><navmark type="subsection">2.2.2</navmark> The laboratory
+result has three time stamps</text> 
+</navLabel> 
+<content src="main_epubch2.xhtml#x4-240002.2.2" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-29" playOrder="29"> 
+<navLabel> 
+<text><navmark type="section">2.3</navmark> Small data from big data</text> 
+</navLabel> 
+<content src="main_epubch2.xhtml#x4-250002.3" /></navPoint> 
+ 
+<navPoint id="navPoint-30" playOrder="30"> 
+<navLabel> 
+<text><navmark type="section">2.4</navmark> Dynamics,
+delays and feedback control</text> 
+</navLabel> 
+<content src="main_epubch2.xhtml#x4-260002.4" /> 
+<navPoint id="navPoint-31" playOrder="31"> 
+<navLabel> 
+<text><navmark type="subsection">2.4.1</navmark> Dynamics and delays</text> 
+</navLabel> 
+<content src="main_epubch2.xhtml#x4-270002.4.1" /></navPoint> 
+ 
+<navPoint id="navPoint-32" playOrder="32"> 
+<navLabel> 
+<text><navmark type="subsection">2.4.2</navmark> Feedback
+control hides disturbances</text> 
+</navLabel> 
+<content src="main_epubch2.xhtml#x4-280002.4.2" /></navPoint> 
+ 
+<navPoint id="navPoint-33" playOrder="33"> 
+<navLabel> 
+<text><navmark type="subsection">2.4.3</navmark> Collinearity</text> 
+</navLabel> 
+<content src="main_epubch2.xhtml#x4-290002.4.3" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-34" playOrder="34"> 
+<navLabel> 
+<text><navmark type="section">2.5</navmark> Operating modes
+and non-stationarity</text> 
+</navLabel> 
+<content src="main_epubch2.xhtml#x4-300002.5" /></navPoint> 
+ 
+<navPoint id="navPoint-35" playOrder="35"> 
+<navLabel> 
+<text><navmark type="section">2.6</navmark> Data quality</text> 
+</navLabel> 
+<content src="main_epubch2.xhtml#x4-310002.6" /></navPoint> 
+ 
+<navPoint id="navPoint-36" playOrder="36"> 
+<navLabel> 
+<text><navmark type="section">2.7</navmark> Benchmark datasets</text> 
+</navLabel> 
+<content src="main_epubch2.xhtml#x4-320002.7" /></navPoint> 
+ 
+<navPoint id="navPoint-37" playOrder="37"> 
+<navLabel> 
+<text><navmark type="section">2.8</navmark>
+Summary</text> 
+</navLabel> 
+<content src="main_epubch2.xhtml#x4-330002.8" /></navPoint> 
+ 
+<navPoint id="navPoint-38" playOrder="38"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Review questions</text> 
+</navLabel> 
+<content src="main_epubch2.xhtml#x4-34000" /></navPoint> 
+ 
+<navPoint id="navPoint-39" playOrder="39"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Review questions</text> 
+</navLabel> 
+<content src="main_epubch2.xhtml#Q1-4-56" /></navPoint> 
+ 
+<navPoint id="navPoint-40" playOrder="40"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch2.xhtml#x4-35000" /></navPoint> 
+ 
+<navPoint id="navPoint-41" playOrder="41"> 
+<navLabel> 
+<text><navmark type="section"></navmark>
+Exercises</text> 
+</navLabel> 
+<content src="main_epubch2.xhtml#Q1-4-58" /></navPoint> 
+ 
+<navPoint id="navPoint-42" playOrder="42"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Further reading</text> 
+</navLabel> 
+<content src="main_epubch2.xhtml#x4-36000" /></navPoint> 
+ 
+<navPoint id="navPoint-43" playOrder="43"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Further reading</text> 
+</navLabel> 
+<content src="main_epubch2.xhtml#Q1-4-60" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-44" playOrder="44"> 
+<navLabel> 
+<text><navmark type="chapter">3</navmark>   Preparing Data:
+Cleaning, Alignment and Delays</text> 
+</navLabel> 
+<content src="main_epubch3.xhtml#x5-370003" /> 
+<navPoint id="navPoint-45" playOrder="45"> 
+<navLabel> 
+<text><navmark type="section">3.1</navmark> A preparation pipeline</text> 
+</navLabel> 
+<content src="main_epubch3.xhtml#x5-380003.1" /></navPoint> 
+ 
+<navPoint id="navPoint-46" playOrder="46"> 
+<navLabel> 
+<text><navmark type="section">3.2</navmark>
+Cleaning the historian</text> 
+</navLabel> 
+<content src="main_epubch3.xhtml#x5-390003.2" /> 
+<navPoint id="navPoint-47" playOrder="47"> 
+<navLabel> 
+<text><navmark type="subsection">3.2.1</navmark> Physical limits</text> 
+</navLabel> 
+<content src="main_epubch3.xhtml#x5-400003.2.1" /></navPoint> 
+ 
+<navPoint id="navPoint-48" playOrder="48"> 
+<navLabel> 
+<text><navmark type="subsection">3.2.2</navmark> Spikes: the Hampel
+identifier</text> 
+</navLabel> 
+<content src="main_epubch3.xhtml#x5-410003.2.2" /></navPoint> 
+ 
+<navPoint id="navPoint-49" playOrder="49"> 
+<navLabel> 
+<text><navmark type="subsection">3.2.3</navmark> Frozen values and gaps</text> 
+</navLabel> 
+<content src="main_epubch3.xhtml#x5-420003.2.3" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-50" playOrder="50"> 
+<navLabel> 
+<text><navmark type="section">3.3</navmark> Estimating delays</text> 
+</navLabel> 
+<content src="main_epubch3.xhtml#x5-430003.3" /></navPoint> 
+ 
+<navPoint id="navPoint-51" playOrder="51"> 
+<navLabel> 
+<text><navmark type="section">3.4</navmark>
+Aligning laboratory results</text> 
+</navLabel> 
+<content src="main_epubch3.xhtml#x5-440003.4" /></navPoint> 
+ 
+<navPoint id="navPoint-52" playOrder="52"> 
+<navLabel> 
+<text><navmark type="section">3.5</navmark> Laboratory gross errors</text> 
+</navLabel> 
+<content src="main_epubch3.xhtml#x5-450003.5" /></navPoint> 
+ 
+<navPoint id="navPoint-53" playOrder="53"> 
+<navLabel> 
+<text><navmark type="section">3.6</navmark> Steady states
+and operating regimes</text> 
+</navLabel> 
+<content src="main_epubch3.xhtml#x5-460003.6" /> 
+<navPoint id="navPoint-54" playOrder="54"> 
+<navLabel> 
+<text><navmark type="subsection">3.6.1</navmark> Steady states</text> 
+</navLabel> 
+<content src="main_epubch3.xhtml#x5-470003.6.1" /></navPoint> 
+ 
+<navPoint id="navPoint-55" playOrder="55"> 
+<navLabel> 
+<text><navmark type="subsection">3.6.2</navmark> Operating regimes</text> 
+</navLabel> 
+<content src="main_epubch3.xhtml#x5-480003.6.2" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-56" playOrder="56"> 
+<navLabel> 
+<text><navmark type="section">3.7</navmark>
+Features from process knowledge</text> 
+</navLabel> 
+<content src="main_epubch3.xhtml#x5-490003.7" /></navPoint> 
+ 
+<navPoint id="navPoint-57" playOrder="57"> 
+<navLabel> 
+<text><navmark type="section">3.8</navmark> Summary</text> 
+</navLabel> 
+<content src="main_epubch3.xhtml#x5-500003.8" /></navPoint> 
+ 
+<navPoint id="navPoint-58" playOrder="58"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Review questions</text> 
+</navLabel> 
+<content src="main_epubch3.xhtml#x5-51000" /></navPoint> 
+ 
+<navPoint id="navPoint-59" playOrder="59"> 
+<navLabel> 
+<text><navmark type="section"></navmark>
+Review questions</text> 
+</navLabel> 
+<content src="main_epubch3.xhtml#Q1-5-86" /></navPoint> 
+ 
+<navPoint id="navPoint-60" playOrder="60"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch3.xhtml#x5-52000" /></navPoint> 
+ 
+<navPoint id="navPoint-61" playOrder="61"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch3.xhtml#Q1-5-88" /></navPoint> 
+ 
+<navPoint id="navPoint-62" playOrder="62"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Further reading</text> 
+</navLabel> 
+<content src="main_epubch3.xhtml#x5-53000" /></navPoint> 
+ 
+<navPoint id="navPoint-63" playOrder="63"> 
+<navLabel> 
+<text><navmark type="section"></navmark>
+Further reading</text> 
+</navLabel> 
+<content src="main_epubch3.xhtml#Q1-5-90" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-64" playOrder="64"> 
+<navLabel> 
+<text><navmark type="chapter">4</navmark>  Choosing Inputs and Placing Sensors</text> 
+</navLabel> 
+<content src="main_epubch4.xhtml#x6-540004" /> 
+<navPoint id="navPoint-65" playOrder="65"> 
+<navLabel> 
+<text><navmark type="section">4.1</navmark> Why fewer
+inputs</text> 
+</navLabel> 
+<content src="main_epubch4.xhtml#x6-550004.1" /></navPoint> 
+ 
+<navPoint id="navPoint-66" playOrder="66"> 
+<navLabel> 
+<text><navmark type="section">4.2</navmark> Candidates from process knowledge</text> 
+</navLabel> 
+<content src="main_epubch4.xhtml#x6-560004.2" /></navPoint> 
+ 
+<navPoint id="navPoint-67" playOrder="67"> 
+<navLabel> 
+<text><navmark type="section">4.3</navmark> Filter methods: ranking
+inputs</text> 
+</navLabel> 
+<content src="main_epubch4.xhtml#x6-570004.3" /></navPoint> 
+ 
+<navPoint id="navPoint-68" playOrder="68"> 
+<navLabel> 
+<text><navmark type="section">4.4</navmark> Wrapper methods: selecting subsets</text> 
+</navLabel> 
+<content src="main_epubch4.xhtml#x6-580004.4" /> 
+<navPoint id="navPoint-69" playOrder="69"> 
+<navLabel> 
+<text><navmark type="subsection">4.4.1</navmark> Stability</text> 
+</navLabel> 
+<content src="main_epubch4.xhtml#x6-590004.4.1" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-70" playOrder="70"> 
+<navLabel> 
+<text><navmark type="section">4.5</navmark>
+Placing sensors</text> 
+</navLabel> 
+<content src="main_epubch4.xhtml#x6-600004.5" /></navPoint> 
+ 
+<navPoint id="navPoint-71" playOrder="71"> 
+<navLabel> 
+<text><navmark type="section">4.6</navmark> Summary</text> 
+</navLabel> 
+<content src="main_epubch4.xhtml#x6-610004.6" /></navPoint> 
+ 
+<navPoint id="navPoint-72" playOrder="72"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Review questions</text> 
+</navLabel> 
+<content src="main_epubch4.xhtml#x6-62000" /></navPoint> 
+ 
+<navPoint id="navPoint-73" playOrder="73"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Review questions</text> 
+</navLabel> 
+<content src="main_epubch4.xhtml#Q1-6-104" /></navPoint> 
+ 
+<navPoint id="navPoint-74" playOrder="74"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark>
+Exercises</text> 
+</navLabel> 
+<content src="main_epubch4.xhtml#x6-63000" /></navPoint> 
+ 
+<navPoint id="navPoint-75" playOrder="75"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch4.xhtml#Q1-6-106" /></navPoint> 
+ 
+<navPoint id="navPoint-76" playOrder="76"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Further reading</text> 
+</navLabel> 
+<content src="main_epubch4.xhtml#x6-64000" /></navPoint> 
+ 
+<navPoint id="navPoint-77" playOrder="77"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Further reading</text> 
+</navLabel> 
+<content src="main_epubch4.xhtml#Q1-6-108" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-78" playOrder="78"> 
+<navLabel> 
+<text><navmark type="chapter">5</navmark>
+                                                                     
+
+                                                                     
+Data-Driven Model Families</text> 
+</navLabel> 
+<content src="main_epubch5.xhtml#x7-650005" /> 
+<navPoint id="navPoint-79" playOrder="79"> 
+<navLabel> 
+<text><navmark type="section">5.1</navmark> What the model has to do</text> 
+</navLabel> 
+<content src="main_epubch5.xhtml#x7-660005.1" /></navPoint> 
+ 
+<navPoint id="navPoint-80" playOrder="80"> 
+<navLabel> 
+<text><navmark type="section">5.2</navmark> Linear
+latent-variable models</text> 
+</navLabel> 
+<content src="main_epubch5.xhtml#x7-670005.2" /></navPoint> 
+ 
+<navPoint id="navPoint-81" playOrder="81"> 
+<navLabel> 
+<text><navmark type="section">5.3</navmark> Dynamic models</text> 
+</navLabel> 
+<content src="main_epubch5.xhtml#x7-680005.3" /></navPoint> 
+ 
+<navPoint id="navPoint-82" playOrder="82"> 
+<navLabel> 
+<text><navmark type="section">5.4</navmark> Nonlinear global
+models</text> 
+</navLabel> 
+<content src="main_epubch5.xhtml#x7-690005.4" /></navPoint> 
+ 
+<navPoint id="navPoint-83" playOrder="83"> 
+<navLabel> 
+<text><navmark type="section">5.5</navmark> Local and just-in-time models</text> 
+</navLabel> 
+<content src="main_epubch5.xhtml#x7-700005.5" /></navPoint> 
+ 
+<navPoint id="navPoint-84" playOrder="84"> 
+<navLabel> 
+<text><navmark type="section">5.6</navmark> Additive models</text> 
+</navLabel> 
+<content src="main_epubch5.xhtml#x7-710005.6" /></navPoint> 
+ 
+<navPoint id="navPoint-85" playOrder="85"> 
+<navLabel> 
+<text><navmark type="section">5.7</navmark>
+Comparing the families</text> 
+</navLabel> 
+<content src="main_epubch5.xhtml#x7-720005.7" /></navPoint> 
+ 
+<navPoint id="navPoint-86" playOrder="86"> 
+<navLabel> 
+<text><navmark type="section">5.8</navmark> Choosing a model family</text> 
+</navLabel> 
+<content src="main_epubch5.xhtml#x7-730005.8" /></navPoint> 
+ 
+<navPoint id="navPoint-87" playOrder="87"> 
+<navLabel> 
+<text><navmark type="section">5.9</navmark> Summary</text> 
+</navLabel> 
+<content src="main_epubch5.xhtml#x7-740005.9" /></navPoint> 
+ 
+<navPoint id="navPoint-88" playOrder="88"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark>
+Review questions</text> 
+</navLabel> 
+<content src="main_epubch5.xhtml#x7-75000" /></navPoint> 
+ 
+<navPoint id="navPoint-89" playOrder="89"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Review questions</text> 
+</navLabel> 
+<content src="main_epubch5.xhtml#Q1-7-127" /></navPoint> 
+ 
+<navPoint id="navPoint-90" playOrder="90"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch5.xhtml#x7-76000" /></navPoint> 
+ 
+<navPoint id="navPoint-91" playOrder="91"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch5.xhtml#Q1-7-129" /></navPoint> 
+ 
+<navPoint id="navPoint-92" playOrder="92"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Further
+reading</text> 
+</navLabel> 
+<content src="main_epubch5.xhtml#x7-77000" /></navPoint> 
+ 
+<navPoint id="navPoint-93" playOrder="93"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Further reading</text> 
+</navLabel> 
+<content src="main_epubch5.xhtml#Q1-7-131" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-94" playOrder="94"> 
+<navLabel> 
+<text><navmark type="chapter">6</navmark>  Hybrid and Semi-Mechanistic Models</text> 
+</navLabel> 
+<content src="main_epubch6.xhtml#x8-780006" /> 
+<navPoint id="navPoint-95" playOrder="95"> 
+<navLabel> 
+<text><navmark type="section">6.1</navmark>
+Why hybrid models</text> 
+</navLabel> 
+<content src="main_epubch6.xhtml#x8-790006.1" /></navPoint> 
+ 
+<navPoint id="navPoint-96" playOrder="96"> 
+<navLabel> 
+<text><navmark type="section">6.2</navmark> The melt index of a polyethylene reactor</text> 
+</navLabel> 
+<content src="main_epubch6.xhtml#x8-800006.2" /></navPoint> 
+ 
+<navPoint id="navPoint-97" playOrder="97"> 
+<navLabel> 
+<text><navmark type="section">6.3</navmark>
+A semi-mechanistic soft sensor</text> 
+</navLabel> 
+<content src="main_epubch6.xhtml#x8-810006.3" /></navPoint> 
+ 
+<navPoint id="navPoint-98" playOrder="98"> 
+<navLabel> 
+<text><navmark type="section">6.4</navmark> Comparison with data-driven soft
+sensors</text> 
+</navLabel> 
+<content src="main_epubch6.xhtml#x8-820006.4" /></navPoint> 
+ 
+<navPoint id="navPoint-99" playOrder="99"> 
+<navLabel> 
+<text><navmark type="section">6.5</navmark> State estimation and observers</text> 
+</navLabel> 
+<content src="main_epubch6.xhtml#x8-830006.5" /></navPoint> 
+ 
+<navPoint id="navPoint-100" playOrder="100"> 
+<navLabel> 
+<text><navmark type="section">6.6</navmark> Physics-informed
+machine learning</text> 
+</navLabel> 
+<content src="main_epubch6.xhtml#x8-840006.6" /></navPoint> 
+ 
+<navPoint id="navPoint-101" playOrder="101"> 
+<navLabel> 
+<text><navmark type="section">6.7</navmark> Summary</text> 
+</navLabel> 
+<content src="main_epubch6.xhtml#x8-850006.7" /></navPoint> 
+ 
+<navPoint id="navPoint-102" playOrder="102"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Review questions</text> 
+</navLabel> 
+<content src="main_epubch6.xhtml#x8-86000" /></navPoint> 
+ 
+<navPoint id="navPoint-103" playOrder="103"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Review
+questions</text> 
+</navLabel> 
+<content src="main_epubch6.xhtml#Q1-8-147" /></navPoint> 
+ 
+<navPoint id="navPoint-104" playOrder="104"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch6.xhtml#x8-87000" /></navPoint> 
+ 
+<navPoint id="navPoint-105" playOrder="105"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch6.xhtml#Q1-8-149" /></navPoint> 
+ 
+<navPoint id="navPoint-106" playOrder="106"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Further reading</text> 
+</navLabel> 
+<content src="main_epubch6.xhtml#x8-88000" /></navPoint> 
+ 
+<navPoint id="navPoint-107" playOrder="107"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Further
+reading</text> 
+</navLabel> 
+<content src="main_epubch6.xhtml#Q1-8-151" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-108" playOrder="108"> 
+<navLabel> 
+<text><navmark type="chapter">7</navmark>  Recursive and Constrained Estimation</text> 
+</navLabel> 
+<content src="main_epubch7.xhtml#x9-890007" /> 
+<navPoint id="navPoint-109" playOrder="109"> 
+<navLabel> 
+<text><navmark type="section">7.1</navmark> Soft sensors
+as estimators</text> 
+</navLabel> 
+<content src="main_epubch7.xhtml#x9-900007.1" /></navPoint> 
+ 
+<navPoint id="navPoint-110" playOrder="110"> 
+<navLabel> 
+<text><navmark type="section">7.2</navmark> Recursive least squares with forgetting</text> 
+</navLabel> 
+<content src="main_epubch7.xhtml#x9-910007.2" /></navPoint> 
+ 
+<navPoint id="navPoint-111" playOrder="111"> 
+<navLabel> 
+<text><navmark type="section">7.3</navmark> Prior
+knowledge as constraints</text> 
+</navLabel> 
+<content src="main_epubch7.xhtml#x9-920007.3" /></navPoint> 
+ 
+<navPoint id="navPoint-112" playOrder="112"> 
+<navLabel> 
+<text><navmark type="section">7.4</navmark> Estimating unmeasured inlet properties
+of a blending tank</text> 
+</navLabel> 
+<content src="main_epubch7.xhtml#x9-930007.4" /></navPoint> 
+ 
+<navPoint id="navPoint-113" playOrder="113"> 
+<navLabel> 
+<text><navmark type="section">7.5</navmark> Activity times on an assembly line</text> 
+</navLabel> 
+<content src="main_epubch7.xhtml#x9-940007.5" /></navPoint> 
+ 
+<navPoint id="navPoint-114" playOrder="114"> 
+<navLabel> 
+<text><navmark type="section">7.6</navmark>
+A semi-mechanistic soft sensor with an extended Kalman filter</text> 
+</navLabel> 
+<content src="main_epubch7.xhtml#x9-950007.6" /></navPoint> 
+ 
+<navPoint id="navPoint-115" playOrder="115"> 
+<navLabel> 
+<text><navmark type="section">7.7</navmark>
+Choosing the estimator</text> 
+</navLabel> 
+<content src="main_epubch7.xhtml#x9-960007.7" /></navPoint> 
+ 
+<navPoint id="navPoint-116" playOrder="116"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch7.xhtml#x9-97000" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-117" playOrder="117"> 
+<navLabel> 
+<text><navmark type="chapter">8</navmark>  Data Reconciliation and Data
+Fusion</text> 
+</navLabel> 
+<content src="main_epubch8.xhtml#x10-980008" /> 
+<navPoint id="navPoint-118" playOrder="118"> 
+<navLabel> 
+<text><navmark type="section">8.1</navmark> Why measurements need reconciling</text> 
+</navLabel> 
+<content src="main_epubch8.xhtml#x10-990008.1" /></navPoint> 
+ 
+<navPoint id="navPoint-119" playOrder="119"> 
+<navLabel> 
+<text><navmark type="section">8.2</navmark> Gross errors in
+brief</text> 
+</navLabel> 
+<content src="main_epubch8.xhtml#x10-1000008.2" /></navPoint> 
+ 
+<navPoint id="navPoint-120" playOrder="120"> 
+<navLabel> 
+<text><navmark type="section">8.3</navmark> Reconciliation and soft sensors</text> 
+</navLabel> 
+<content src="main_epubch8.xhtml#x10-1010008.3" /></navPoint> 
+ 
+<navPoint id="navPoint-121" playOrder="121"> 
+<navLabel> 
+<text><navmark type="section">8.4</navmark> Fusing estimates of the
+same quantity</text> 
+</navLabel> 
+<content src="main_epubch8.xhtml#x10-1020008.4" /> 
+<navPoint id="navPoint-122" playOrder="122"> 
+<navLabel> 
+<text><navmark type="subsection">8.4.1</navmark> Inverse-variance weighting</text> 
+</navLabel> 
+<content src="main_epubch8.xhtml#x10-1030008.4.1" /></navPoint> 
+ 
+<navPoint id="navPoint-123" playOrder="123"> 
+<navLabel> 
+<text><navmark type="subsection">8.4.2</navmark> Spectra and
+process variables</text> 
+</navLabel> 
+<content src="main_epubch8.xhtml#x10-1040008.4.2" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-124" playOrder="124"> 
+<navLabel> 
+<text><navmark type="section">8.5</navmark> Summary</text> 
+</navLabel> 
+<content src="main_epubch8.xhtml#x10-1050008.5" /></navPoint> 
+ 
+<navPoint id="navPoint-125" playOrder="125"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Review questions</text> 
+</navLabel> 
+<content src="main_epubch8.xhtml#x10-106000" /></navPoint> 
+ 
+<navPoint id="navPoint-126" playOrder="126"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Review
+questions</text> 
+</navLabel> 
+<content src="main_epubch8.xhtml#Q1-10-183" /></navPoint> 
+ 
+<navPoint id="navPoint-127" playOrder="127"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch8.xhtml#x10-107000" /></navPoint> 
+ 
+<navPoint id="navPoint-128" playOrder="128"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch8.xhtml#Q1-10-185" /></navPoint> 
+ 
+<navPoint id="navPoint-129" playOrder="129"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Further reading</text> 
+</navLabel> 
+<content src="main_epubch8.xhtml#x10-108000" /></navPoint> 
+ 
+<navPoint id="navPoint-130" playOrder="130"> 
+<navLabel> 
+<text><navmark type="section"></navmark>
+Further reading</text> 
+</navLabel> 
+<content src="main_epubch8.xhtml#Q1-10-187" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-131" playOrder="131"> 
+<navLabel> 
+<text><navmark type="chapter">9</navmark>   Validation and Uncertainty</text> 
+</navLabel> 
+<content src="main_epubch9.xhtml#x11-1090009" /> 
+<navPoint id="navPoint-132" playOrder="132"> 
+<navLabel> 
+<text><navmark type="section">9.1</navmark> What
+validation must show</text> 
+</navLabel> 
+<content src="main_epubch9.xhtml#x11-1100009.1" /></navPoint> 
+ 
+<navPoint id="navPoint-133" playOrder="133"> 
+<navLabel> 
+<text><navmark type="section">9.2</navmark> Splitting time-ordered data</text> 
+</navLabel> 
+<content src="main_epubch9.xhtml#x11-1110009.2" /></navPoint> 
+ 
+<navPoint id="navPoint-134" playOrder="134"> 
+<navLabel> 
+<text><navmark type="section">9.3</navmark> The
+laboratory is not the truth</text> 
+</navLabel> 
+<content src="main_epubch9.xhtml#x11-1120009.3" /></navPoint> 
+ 
+<navPoint id="navPoint-135" playOrder="135"> 
+<navLabel> 
+<text><navmark type="section">9.4</navmark> Industrial accuracy indicators</text> 
+</navLabel> 
+<content src="main_epubch9.xhtml#x11-1130009.4" /></navPoint> 
+ 
+<navPoint id="navPoint-136" playOrder="136"> 
+<navLabel> 
+<text><navmark type="section">9.5</navmark>
+Prediction intervals</text> 
+</navLabel> 
+<content src="main_epubch9.xhtml#x11-1140009.5" /></navPoint> 
+ 
+<navPoint id="navPoint-137" playOrder="137"> 
+<navLabel> 
+<text><navmark type="section">9.6</navmark> Validating online analysers</text> 
+</navLabel> 
+<content src="main_epubch9.xhtml#x11-1150009.6" /></navPoint> 
+ 
+<navPoint id="navPoint-138" playOrder="138"> 
+<navLabel> 
+<text><navmark type="section">9.7</navmark> The
+validation report</text> 
+</navLabel> 
+<content src="main_epubch9.xhtml#x11-1160009.7" /></navPoint> 
+ 
+<navPoint id="navPoint-139" playOrder="139"> 
+<navLabel> 
+<text><navmark type="section">9.8</navmark> Summary</text> 
+</navLabel> 
+<content src="main_epubch9.xhtml#x11-1170009.8" /></navPoint> 
+ 
+<navPoint id="navPoint-140" playOrder="140"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Review questions</text> 
+</navLabel> 
+<content src="main_epubch9.xhtml#x11-118000" /></navPoint> 
+ 
+<navPoint id="navPoint-141" playOrder="141"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Review
+questions</text> 
+</navLabel> 
+<content src="main_epubch9.xhtml#Q1-11-205" /></navPoint> 
+ 
+<navPoint id="navPoint-142" playOrder="142"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch9.xhtml#x11-119000" /></navPoint> 
+ 
+<navPoint id="navPoint-143" playOrder="143"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch9.xhtml#Q1-11-207" /></navPoint> 
+ 
+<navPoint id="navPoint-144" playOrder="144"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Further reading</text> 
+</navLabel> 
+<content src="main_epubch9.xhtml#x11-120000" /></navPoint> 
+ 
+<navPoint id="navPoint-145" playOrder="145"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Further
+reading</text> 
+</navLabel> 
+<content src="main_epubch9.xhtml#Q1-11-209" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-146" playOrder="146"> 
+<navLabel> 
+<text><navmark type="chapter">10</navmark>  Interpretable Soft Sensors</text> 
+</navLabel> 
+<content src="main_epubch10.xhtml#x12-12100010" /> 
+<navPoint id="navPoint-147" playOrder="147"> 
+<navLabel> 
+<text><navmark type="section">10.1</navmark> Why interpretability
+matters for soft sensors</text> 
+</navLabel> 
+<content src="main_epubch10.xhtml#x12-12200010.1" /></navPoint> 
+ 
+<navPoint id="navPoint-148" playOrder="148"> 
+<navLabel> 
+<text><navmark type="section">10.2</navmark> Interpretable by construction</text> 
+</navLabel> 
+<content src="main_epubch10.xhtml#x12-12300010.2" /> 
+<navPoint id="navPoint-149" playOrder="149"> 
+<navLabel> 
+<text><navmark type="subsection">10.2.1</navmark>
+Linear models and contributions</text> 
+</navLabel> 
+<content src="main_epubch10.xhtml#x12-12400010.2.1" /></navPoint> 
+ 
+<navPoint id="navPoint-150" playOrder="150"> 
+<navLabel> 
+<text><navmark type="subsection">10.2.2</navmark> Latent variables</text> 
+</navLabel> 
+<content src="main_epubch10.xhtml#x12-12500010.2.2" /></navPoint> 
+ 
+<navPoint id="navPoint-151" playOrder="151"> 
+<navLabel> 
+<text><navmark type="subsection">10.2.3</navmark>
+Additive models</text> 
+</navLabel> 
+<content src="main_epubch10.xhtml#x12-12600010.2.3" /></navPoint> 
+ 
+<navPoint id="navPoint-152" playOrder="152"> 
+<navLabel> 
+<text><navmark type="subsection">10.2.4</navmark> Semi-mechanistic models</text> 
+</navLabel> 
+<content src="main_epubch10.xhtml#x12-12700010.2.4" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-153" playOrder="153"> 
+<navLabel> 
+<text><navmark type="section">10.3</navmark> Post-hoc
+explanations</text> 
+</navLabel> 
+<content src="main_epubch10.xhtml#x12-12800010.3" /></navPoint> 
+ 
+<navPoint id="navPoint-154" playOrder="154"> 
+<navLabel> 
+<text><navmark type="section">10.4</navmark> Checking a model against physics</text> 
+</navLabel> 
+<content src="main_epubch10.xhtml#x12-12900010.4" /></navPoint> 
+ 
+<navPoint id="navPoint-155" playOrder="155"> 
+<navLabel> 
+<text><navmark type="section">10.5</navmark> Explaining
+the soft sensor to operators</text> 
+</navLabel> 
+<content src="main_epubch10.xhtml#x12-13000010.5" /></navPoint> 
+ 
+<navPoint id="navPoint-156" playOrder="156"> 
+<navLabel> 
+<text><navmark type="section">10.6</navmark> Summary</text> 
+</navLabel> 
+<content src="main_epubch10.xhtml#x12-13100010.6" /></navPoint> 
+ 
+<navPoint id="navPoint-157" playOrder="157"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Review questions</text> 
+</navLabel> 
+<content src="main_epubch10.xhtml#x12-132000" /></navPoint> 
+ 
+<navPoint id="navPoint-158" playOrder="158"> 
+<navLabel> 
+<text><navmark type="section"></navmark>
+Review questions</text> 
+</navLabel> 
+<content src="main_epubch10.xhtml#Q1-12-226" /></navPoint> 
+ 
+<navPoint id="navPoint-159" playOrder="159"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch10.xhtml#x12-133000" /></navPoint> 
+ 
+<navPoint id="navPoint-160" playOrder="160"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch10.xhtml#Q1-12-228" /></navPoint> 
+ 
+<navPoint id="navPoint-161" playOrder="161"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Further reading</text> 
+</navLabel> 
+<content src="main_epubch10.xhtml#x12-134000" /></navPoint> 
+ 
+<navPoint id="navPoint-162" playOrder="162"> 
+<navLabel> 
+<text><navmark type="section"></navmark>
+Further reading</text> 
+</navLabel> 
+<content src="main_epubch10.xhtml#Q1-12-230" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-163" playOrder="163"> 
+<navLabel> 
+<text><navmark type="chapter">11</navmark>   Deployment: From Notebook to Plant</text> 
+</navLabel> 
+<content src="main_epubch11.xhtml#x13-13500011" /> 
+<navPoint id="navPoint-164" playOrder="164"> 
+<navLabel> 
+<text><navmark type="section">11.1</navmark>
+What changes in operation</text> 
+</navLabel> 
+<content src="main_epubch11.xhtml#x13-13600011.1" /></navPoint> 
+ 
+<navPoint id="navPoint-165" playOrder="165"> 
+<navLabel> 
+<text><navmark type="section">11.2</navmark> Deployment architectures</text> 
+</navLabel> 
+<content src="main_epubch11.xhtml#x13-13700011.2" /></navPoint> 
+ 
+<navPoint id="navPoint-166" playOrder="166"> 
+<navLabel> 
+<text><navmark type="section">11.3</navmark>
+An edge framework for development and operation</text> 
+</navLabel> 
+<content src="main_epubch11.xhtml#x13-13800011.3" /></navPoint> 
+ 
+<navPoint id="navPoint-167" playOrder="167"> 
+<navLabel> 
+<text><navmark type="section">11.4</navmark> One object
+for development and operation</text> 
+</navLabel> 
+<content src="main_epubch11.xhtml#x13-13900011.4" /></navPoint> 
+ 
+<navPoint id="navPoint-168" playOrder="168"> 
+<navLabel> 
+<text><navmark type="section">11.5</navmark> Interfaces</text> 
+</navLabel> 
+<content src="main_epubch11.xhtml#x13-14000011.5" /></navPoint> 
+ 
+<navPoint id="navPoint-169" playOrder="169"> 
+<navLabel> 
+<text><navmark type="section">11.6</navmark> Fail-safe
+behaviour</text> 
+</navLabel> 
+<content src="main_epubch11.xhtml#x13-14100011.6" /></navPoint> 
+ 
+<navPoint id="navPoint-170" playOrder="170"> 
+<navLabel> 
+<text><navmark type="section">11.7</navmark> Commissioning</text> 
+</navLabel> 
+<content src="main_epubch11.xhtml#x13-14200011.7" /></navPoint> 
+ 
+<navPoint id="navPoint-171" playOrder="171"> 
+<navLabel> 
+<text><navmark type="section">11.8</navmark> Summary</text> 
+</navLabel> 
+<content src="main_epubch11.xhtml#x13-14300011.8" /></navPoint> 
+ 
+<navPoint id="navPoint-172" playOrder="172"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Review
+                                                                     
+
+                                                                     
+questions</text> 
+</navLabel> 
+<content src="main_epubch11.xhtml#x13-144000" /></navPoint> 
+ 
+<navPoint id="navPoint-173" playOrder="173"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Review questions</text> 
+</navLabel> 
+<content src="main_epubch11.xhtml#Q1-13-246" /></navPoint> 
+ 
+<navPoint id="navPoint-174" playOrder="174"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch11.xhtml#x13-145000" /></navPoint> 
+ 
+<navPoint id="navPoint-175" playOrder="175"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch11.xhtml#Q1-13-248" /></navPoint> 
+ 
+<navPoint id="navPoint-176" playOrder="176"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark>
+Further reading</text> 
+</navLabel> 
+<content src="main_epubch11.xhtml#x13-146000" /></navPoint> 
+ 
+<navPoint id="navPoint-177" playOrder="177"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Further reading</text> 
+</navLabel> 
+<content src="main_epubch11.xhtml#Q1-13-250" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-178" playOrder="178"> 
+<navLabel> 
+<text><navmark type="chapter">12</navmark>   Monitoring a Soft Sensor
+in Operation</text> 
+</navLabel> 
+<content src="main_epubch12.xhtml#x14-14700012" /> 
+<navPoint id="navPoint-179" playOrder="179"> 
+<navLabel> 
+<text><navmark type="section">12.1</navmark> Two kinds of signals</text> 
+</navLabel> 
+<content src="main_epubch12.xhtml#x14-14800012.1" /></navPoint> 
+ 
+<navPoint id="navPoint-180" playOrder="180"> 
+<navLabel> 
+<text><navmark type="section">12.2</navmark> The applicability
+domain</text> 
+</navLabel> 
+<content src="main_epubch12.xhtml#x14-14900012.2" /></navPoint> 
+ 
+<navPoint id="navPoint-181" playOrder="181"> 
+<navLabel> 
+<text><navmark type="section">12.3</navmark> Input drift tests</text> 
+</navLabel> 
+<content src="main_epubch12.xhtml#x14-15000012.3" /></navPoint> 
+ 
+<navPoint id="navPoint-182" playOrder="182"> 
+<navLabel> 
+<text><navmark type="section">12.4</navmark> Residual control charts</text> 
+</navLabel> 
+<content src="main_epubch12.xhtml#x14-15100012.4" /></navPoint> 
+ 
+<navPoint id="navPoint-183" playOrder="183"> 
+<navLabel> 
+<text><navmark type="section">12.5</navmark>
+Gross errors in operation</text> 
+</navLabel> 
+<content src="main_epubch12.xhtml#x14-15200012.5" /></navPoint> 
+ 
+<navPoint id="navPoint-184" playOrder="184"> 
+<navLabel> 
+<text><navmark type="section">12.6</navmark> From signals to actions</text> 
+</navLabel> 
+<content src="main_epubch12.xhtml#x14-15300012.6" /></navPoint> 
+ 
+<navPoint id="navPoint-185" playOrder="185"> 
+<navLabel> 
+<text><navmark type="section">12.7</navmark>
+Summary</text> 
+</navLabel> 
+<content src="main_epubch12.xhtml#x14-15400012.7" /></navPoint> 
+ 
+<navPoint id="navPoint-186" playOrder="186"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Review questions</text> 
+</navLabel> 
+<content src="main_epubch12.xhtml#x14-155000" /></navPoint> 
+ 
+<navPoint id="navPoint-187" playOrder="187"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Review questions</text> 
+</navLabel> 
+<content src="main_epubch12.xhtml#Q1-14-266" /></navPoint> 
+ 
+<navPoint id="navPoint-188" playOrder="188"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch12.xhtml#x14-156000" /></navPoint> 
+ 
+<navPoint id="navPoint-189" playOrder="189"> 
+<navLabel> 
+<text><navmark type="section"></navmark>
+Exercises</text> 
+</navLabel> 
+<content src="main_epubch12.xhtml#Q1-14-268" /></navPoint> 
+ 
+<navPoint id="navPoint-190" playOrder="190"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Further reading</text> 
+</navLabel> 
+<content src="main_epubch12.xhtml#x14-157000" /></navPoint> 
+ 
+<navPoint id="navPoint-191" playOrder="191"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Further reading</text> 
+</navLabel> 
+<content src="main_epubch12.xhtml#Q1-14-270" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-192" playOrder="192"> 
+<navLabel> 
+<text><navmark type="chapter">13</navmark>  Continuous
+Validation of Analysers and Soft Sensors</text> 
+</navLabel> 
+<content src="main_epubch13.xhtml#x15-15800013" /> 
+<navPoint id="navPoint-193" playOrder="193"> 
+<navLabel> 
+<text><navmark type="section">13.1</navmark> Why validation must be
+continuous</text> 
+</navLabel> 
+<content src="main_epubch13.xhtml#x15-15900013.1" /></navPoint> 
+ 
+<navPoint id="navPoint-194" playOrder="194"> 
+<navLabel> 
+<text><navmark type="section">13.2</navmark> Level 1: the laboratory in statistical control</text> 
+</navLabel> 
+<content src="main_epubch13.xhtml#x15-16000013.2" /></navPoint> 
+ 
+<navPoint id="navPoint-195" playOrder="195"> 
+<navLabel> 
+<text><navmark type="section">13.3</navmark>
+Level 2: analyser and soft sensor against the laboratory</text> 
+</navLabel> 
+<content src="main_epubch13.xhtml#x15-16100013.3" /></navPoint> 
+ 
+<navPoint id="navPoint-196" playOrder="196"> 
+<navLabel> 
+<text><navmark type="section">13.4</navmark> Level 3: the
+validation triangle</text> 
+</navLabel> 
+<content src="main_epubch13.xhtml#x15-16200013.4" /></navPoint> 
+ 
+<navPoint id="navPoint-197" playOrder="197"> 
+<navLabel> 
+<text><navmark type="section">13.5</navmark> Level 4: the modified Harris index</text> 
+</navLabel> 
+<content src="main_epubch13.xhtml#x15-16300013.5" /></navPoint> 
+ 
+<navPoint id="navPoint-198" playOrder="198"> 
+<navLabel> 
+<text><navmark type="section">13.6</navmark>
+An automated validation report</text> 
+</navLabel> 
+<content src="main_epubch13.xhtml#x15-16400013.6" /></navPoint> 
+ 
+<navPoint id="navPoint-199" playOrder="199"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch13.xhtml#x15-165000" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-200" playOrder="200"> 
+<navLabel> 
+<text><navmark type="chapter">14</navmark>   Adaptation and
+Maintenance</text> 
+</navLabel> 
+<content src="main_epubch14.xhtml#x16-16600014" /> 
+<navPoint id="navPoint-201" playOrder="201"> 
+<navLabel> 
+<text><navmark type="section">14.1</navmark> Why soft sensors drift</text> 
+</navLabel> 
+<content src="main_epubch14.xhtml#x16-16700014.1" /></navPoint> 
+ 
+<navPoint id="navPoint-202" playOrder="202"> 
+<navLabel> 
+<text><navmark type="section">14.2</navmark> Three levels of
+adaptation</text> 
+</navLabel> 
+<content src="main_epubch14.xhtml#x16-16800014.2" /></navPoint> 
+ 
+<navPoint id="navPoint-203" playOrder="203"> 
+<navLabel> 
+<text><navmark type="section">14.3</navmark> Tuning the bias update</text> 
+</navLabel> 
+<content src="main_epubch14.xhtml#x16-16900014.3" /></navPoint> 
+ 
+<navPoint id="navPoint-204" playOrder="204"> 
+<navLabel> 
+<text><navmark type="section">14.4</navmark> When adaptation
+hides a fault</text> 
+</navLabel> 
+<content src="main_epubch14.xhtml#x16-17000014.4" /></navPoint> 
+ 
+<navPoint id="navPoint-205" playOrder="205"> 
+<navLabel> 
+<text><navmark type="section">14.5</navmark> Maintenance</text> 
+</navLabel> 
+<content src="main_epubch14.xhtml#x16-17100014.5" /></navPoint> 
+ 
+<navPoint id="navPoint-206" playOrder="206"> 
+<navLabel> 
+<text><navmark type="section">14.6</navmark> Summary</text> 
+</navLabel> 
+<content src="main_epubch14.xhtml#x16-17200014.6" /></navPoint> 
+ 
+<navPoint id="navPoint-207" playOrder="207"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Review
+questions</text> 
+</navLabel> 
+<content src="main_epubch14.xhtml#x16-173000" /></navPoint> 
+ 
+<navPoint id="navPoint-208" playOrder="208"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Review questions</text> 
+</navLabel> 
+<content src="main_epubch14.xhtml#Q1-16-303" /></navPoint> 
+ 
+<navPoint id="navPoint-209" playOrder="209"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch14.xhtml#x16-174000" /></navPoint> 
+ 
+<navPoint id="navPoint-210" playOrder="210"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch14.xhtml#Q1-16-305" /></navPoint> 
+ 
+<navPoint id="navPoint-211" playOrder="211"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Further
+reading</text> 
+</navLabel> 
+<content src="main_epubch14.xhtml#x16-175000" /></navPoint> 
+ 
+<navPoint id="navPoint-212" playOrder="212"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Further reading</text> 
+</navLabel> 
+<content src="main_epubch14.xhtml#Q1-16-307" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-213" playOrder="213"> 
+<navLabel> 
+<text><navmark type="chapter">15</navmark>  MLOps for Soft Sensors</text> 
+</navLabel> 
+<content src="main_epubch15.xhtml#x17-17600015" /> 
+<navPoint id="navPoint-214" playOrder="214"> 
+<navLabel> 
+<text><navmark type="section">15.1</navmark>
+Why soft sensors need MLOps</text> 
+</navLabel> 
+<content src="main_epubch15.xhtml#x17-17700015.1" /></navPoint> 
+ 
+<navPoint id="navPoint-215" playOrder="215"> 
+<navLabel> 
+<text><navmark type="section">15.2</navmark> The lifecycle: CRISP-ML(Q) for soft
+sensors</text> 
+</navLabel> 
+<content src="main_epubch15.xhtml#x17-17800015.2" /></navPoint> 
+ 
+<navPoint id="navPoint-216" playOrder="216"> 
+<navLabel> 
+<text><navmark type="section">15.3</navmark> The soft sensor card</text> 
+</navLabel> 
+<content src="main_epubch15.xhtml#x17-17900015.3" /></navPoint> 
+ 
+<navPoint id="navPoint-217" playOrder="217"> 
+<navLabel> 
+<text><navmark type="section">15.4</navmark> The model registry</text> 
+</navLabel> 
+<content src="main_epubch15.xhtml#x17-18000015.4" /></navPoint> 
+ 
+<navPoint id="navPoint-218" playOrder="218"> 
+<navLabel> 
+<text><navmark type="section">15.5</navmark>
+Releasing a new version</text> 
+</navLabel> 
+<content src="main_epubch15.xhtml#x17-18100015.5" /></navPoint> 
+ 
+<navPoint id="navPoint-219" playOrder="219"> 
+<navLabel> 
+<text><navmark type="section">15.6</navmark> People and roles</text> 
+</navLabel> 
+<content src="main_epubch15.xhtml#x17-18200015.6" /></navPoint> 
+ 
+<navPoint id="navPoint-220" playOrder="220"> 
+<navLabel> 
+<text><navmark type="section">15.7</navmark> Governance
+and regulation</text> 
+</navLabel> 
+<content src="main_epubch15.xhtml#x17-18300015.7" /></navPoint> 
+ 
+<navPoint id="navPoint-221" playOrder="221"> 
+<navLabel> 
+<text><navmark type="section">15.8</navmark> Summary</text> 
+</navLabel> 
+<content src="main_epubch15.xhtml#x17-18400015.8" /></navPoint> 
+ 
+<navPoint id="navPoint-222" playOrder="222"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Review questions</text> 
+</navLabel> 
+<content src="main_epubch15.xhtml#x17-185000" /></navPoint> 
+ 
+<navPoint id="navPoint-223" playOrder="223"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Review
+questions</text> 
+</navLabel> 
+<content src="main_epubch15.xhtml#Q1-17-323" /></navPoint> 
+ 
+<navPoint id="navPoint-224" playOrder="224"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch15.xhtml#x17-186000" /></navPoint> 
+ 
+<navPoint id="navPoint-225" playOrder="225"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch15.xhtml#Q1-17-325" /></navPoint> 
+ 
+<navPoint id="navPoint-226" playOrder="226"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Further reading</text> 
+</navLabel> 
+<content src="main_epubch15.xhtml#x17-187000" /></navPoint> 
+ 
+<navPoint id="navPoint-227" playOrder="227"> 
+<navLabel> 
+<text><navmark type="section"></navmark>
+Further reading</text> 
+</navLabel> 
+<content src="main_epubch15.xhtml#Q1-17-327" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-228" playOrder="228"> 
+<navLabel> 
+<text><navmark type="chapter">16</navmark>   Case Study: The Pannon Column from Start to
+Finish</text> 
+</navLabel> 
+<content src="main_epubch16.xhtml#x18-18800016" /> 
+<navPoint id="navPoint-229" playOrder="229"> 
+<navLabel> 
+<text><navmark type="section">16.1</navmark> Charter</text> 
+</navLabel> 
+<content src="main_epubch16.xhtml#x18-18900016.1" /></navPoint> 
+ 
+<navPoint id="navPoint-230" playOrder="230"> 
+<navLabel> 
+<text><navmark type="section">16.2</navmark> Data and preparation</text> 
+</navLabel> 
+<content src="main_epubch16.xhtml#x18-19000016.2" /></navPoint> 
+ 
+<navPoint id="navPoint-231" playOrder="231"> 
+<navLabel> 
+<text><navmark type="section">16.3</navmark> Choosing
+the sensor</text> 
+</navLabel> 
+<content src="main_epubch16.xhtml#x18-19100016.3" /></navPoint> 
+ 
+<navPoint id="navPoint-232" playOrder="232"> 
+<navLabel> 
+<text><navmark type="section">16.4</navmark> Operation against the acceptance criteria</text> 
+</navLabel> 
+<content src="main_epubch16.xhtml#x18-19200016.4" /></navPoint> 
+ 
+<navPoint id="navPoint-233" playOrder="233"> 
+<navLabel> 
+<text><navmark type="section">16.5</navmark>
+Did the monitoring see the events?</text> 
+</navLabel> 
+<content src="main_epubch16.xhtml#x18-19300016.5" /></navPoint> 
+ 
+<navPoint id="navPoint-234" playOrder="234"> 
+<navLabel> 
+<text><navmark type="section">16.6</navmark> Soft sensor, analyser
+and laboratory</text> 
+</navLabel> 
+<content src="main_epubch16.xhtml#x18-19400016.6" /></navPoint> 
+ 
+<navPoint id="navPoint-235" playOrder="235"> 
+<navLabel> 
+<text><navmark type="section">16.7</navmark> Lessons</text> 
+</navLabel> 
+<content src="main_epubch16.xhtml#x18-19500016.7" /></navPoint> 
+ 
+<navPoint id="navPoint-236" playOrder="236"> 
+<navLabel> 
+<text><navmark type="section">16.8</navmark> Summary</text> 
+</navLabel> 
+<content src="main_epubch16.xhtml#x18-19600016.8" /></navPoint> 
+ 
+<navPoint id="navPoint-237" playOrder="237"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Review
+questions</text> 
+</navLabel> 
+<content src="main_epubch16.xhtml#x18-197000" /></navPoint> 
+ 
+<navPoint id="navPoint-238" playOrder="238"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Review questions</text> 
+</navLabel> 
+<content src="main_epubch16.xhtml#Q1-18-345" /></navPoint> 
+ 
+<navPoint id="navPoint-239" playOrder="239"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch16.xhtml#x18-198000" /></navPoint> 
+ 
+<navPoint id="navPoint-240" playOrder="240"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch16.xhtml#Q1-18-347" /></navPoint> 
+ 
+<navPoint id="navPoint-241" playOrder="241"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark>
+Further reading</text> 
+</navLabel> 
+<content src="main_epubch16.xhtml#x18-199000" /></navPoint> 
+ 
+<navPoint id="navPoint-242" playOrder="242"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Further reading</text> 
+</navLabel> 
+<content src="main_epubch16.xhtml#Q1-18-349" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-243" playOrder="243"> 
+<navLabel> 
+<text><navmark type="chapter">17</navmark>   Case Study: Melt Index
+in Grade Transitions</text> 
+</navLabel> 
+<content src="main_epubch17.xhtml#x19-20000017" /> 
+<navPoint id="navPoint-244" playOrder="244"> 
+<navLabel> 
+<text><navmark type="section">17.1</navmark> The business case</text> 
+</navLabel> 
+<content src="main_epubch17.xhtml#x19-20100017.1" /></navPoint> 
+ 
+<navPoint id="navPoint-245" playOrder="245"> 
+<navLabel> 
+<text><navmark type="section">17.2</navmark> Data and
+model</text> 
+</navLabel> 
+<content src="main_epubch17.xhtml#x19-20200017.2" /></navPoint> 
+ 
+<navPoint id="navPoint-246" playOrder="246"> 
+<navLabel> 
+<text><navmark type="section">17.3</navmark> Validation across grades</text> 
+</navLabel> 
+<content src="main_epubch17.xhtml#x19-20300017.3" /></navPoint> 
+ 
+<navPoint id="navPoint-247" playOrder="247"> 
+<navLabel> 
+<text><navmark type="section">17.4</navmark> Operation: a new catalyst
+batch</text> 
+</navLabel> 
+<content src="main_epubch17.xhtml#x19-20400017.4" /></navPoint> 
+ 
+<navPoint id="navPoint-248" playOrder="248"> 
+<navLabel> 
+<text><navmark type="section">17.5</navmark> When is the product on specification?</text> 
+</navLabel> 
+<content src="main_epubch17.xhtml#x19-20500017.5" /></navPoint> 
+ 
+<navPoint id="navPoint-249" playOrder="249"> 
+<navLabel> 
+<text><navmark type="section">17.6</navmark> The card
+and the lessons</text> 
+</navLabel> 
+<content src="main_epubch17.xhtml#x19-20600017.6" /></navPoint> 
+ 
+<navPoint id="navPoint-250" playOrder="250"> 
+<navLabel> 
+<text><navmark type="section">17.7</navmark> Summary</text> 
+</navLabel> 
+<content src="main_epubch17.xhtml#x19-20700017.7" /></navPoint> 
+ 
+<navPoint id="navPoint-251" playOrder="251"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Review questions</text> 
+</navLabel> 
+<content src="main_epubch17.xhtml#x19-208000" /></navPoint> 
+ 
+<navPoint id="navPoint-252" playOrder="252"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Review
+questions</text> 
+</navLabel> 
+<content src="main_epubch17.xhtml#Q1-19-365" /></navPoint> 
+ 
+<navPoint id="navPoint-253" playOrder="253"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch17.xhtml#x19-209000" /></navPoint> 
+ 
+<navPoint id="navPoint-254" playOrder="254"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch17.xhtml#Q1-19-367" /></navPoint> 
+ 
+<navPoint id="navPoint-255" playOrder="255"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Further reading</text> 
+</navLabel> 
+<content src="main_epubch17.xhtml#x19-210000" /></navPoint> 
+ 
+<navPoint id="navPoint-256" playOrder="256"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Further
+reading</text> 
+</navLabel> 
+<content src="main_epubch17.xhtml#Q1-19-369" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-257" playOrder="257"> 
+<navLabel> 
+<text><navmark type="chapter">18</navmark>  Case Study: Spectroscopic Soft Sensors</text> 
+</navLabel> 
+<content src="main_epubch18.xhtml#x20-21100018" /> 
+<navPoint id="navPoint-258" playOrder="258"> 
+<navLabel> 
+<text><navmark type="section">18.1</navmark> From spectra
+to concentrations</text> 
+</navLabel> 
+<content src="main_epubch18.xhtml#x20-21200018.1" /></navPoint> 
+ 
+<navPoint id="navPoint-259" playOrder="259"> 
+<navLabel> 
+<text><navmark type="section">18.2</navmark> Pre-processing as part of the model</text> 
+</navLabel> 
+<content src="main_epubch18.xhtml#x20-21300018.2" /></navPoint> 
+ 
+<navPoint id="navPoint-260" playOrder="260"> 
+<navLabel> 
+<text><navmark type="section">18.3</navmark>
+Reading the regression vector</text> 
+</navLabel> 
+<content src="main_epubch18.xhtml#x20-21400018.3" /></navPoint> 
+ 
+<navPoint id="navPoint-261" playOrder="261"> 
+<navLabel> 
+<text><navmark type="section">18.4</navmark> Fusing spectra and process data</text> 
+</navLabel> 
+<content src="main_epubch18.xhtml#x20-21500018.4" /></navPoint> 
+ 
+<navPoint id="navPoint-262" playOrder="262"> 
+<navLabel> 
+<text><navmark type="section">18.5</navmark>
+Maintaining a spectroscopic sensor</text> 
+</navLabel> 
+<content src="main_epubch18.xhtml#x20-21600018.5" /></navPoint> 
+ 
+<navPoint id="navPoint-263" playOrder="263"> 
+<navLabel> 
+<text><navmark type="section">18.6</navmark> Summary</text> 
+</navLabel> 
+<content src="main_epubch18.xhtml#x20-21700018.6" /></navPoint> 
+ 
+<navPoint id="navPoint-264" playOrder="264"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Review
+questions</text> 
+</navLabel> 
+<content src="main_epubch18.xhtml#x20-218000" /></navPoint> 
+ 
+<navPoint id="navPoint-265" playOrder="265"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Review questions</text> 
+</navLabel> 
+<content src="main_epubch18.xhtml#Q1-20-382" /></navPoint> 
+ 
+<navPoint id="navPoint-266" playOrder="266"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch18.xhtml#x20-219000" /></navPoint> 
+ 
+<navPoint id="navPoint-267" playOrder="267"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch18.xhtml#Q1-20-384" /></navPoint> 
+ 
+<navPoint id="navPoint-268" playOrder="268"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark>
+Further reading</text> 
+</navLabel> 
+<content src="main_epubch18.xhtml#x20-220000" /></navPoint> 
+ 
+<navPoint id="navPoint-269" playOrder="269"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Further reading</text> 
+</navLabel> 
+<content src="main_epubch18.xhtml#Q1-20-386" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-270" playOrder="270"> 
+<navLabel> 
+<text><navmark type="chapter">19</navmark>  Energy Monitoring with Soft
+                                                                     
+
+                                                                     
+Sensors</text> 
+</navLabel> 
+<content src="main_epubch19.xhtml#x21-22100019" /> 
+<navPoint id="navPoint-271" playOrder="271"> 
+<navLabel> 
+<text><navmark type="section">19.1</navmark> The energy target is a soft sensor</text> 
+</navLabel> 
+<content src="main_epubch19.xhtml#x21-22200019.1" /></navPoint> 
+ 
+<navPoint id="navPoint-272" playOrder="272"> 
+<navLabel> 
+<text><navmark type="section">19.2</navmark> The Pannon
+Furnace</text> 
+</navLabel> 
+<content src="main_epubch19.xhtml#x21-22300019.2" /></navPoint> 
+ 
+<navPoint id="navPoint-273" playOrder="273"> 
+<navLabel> 
+<text><navmark type="section">19.3</navmark> Operating regimes from time-series segmentation</text> 
+</navLabel> 
+<content src="main_epubch19.xhtml#x21-22400019.3" /></navPoint> 
+ 
+<navPoint id="navPoint-274" playOrder="274"> 
+<navLabel> 
+<text><navmark type="section">19.4</navmark>
+A best-practice energy target</text> 
+</navLabel> 
+<content src="main_epubch19.xhtml#x21-22500019.4" /></navPoint> 
+ 
+<navPoint id="navPoint-275" playOrder="275"> 
+<navLabel> 
+<text><navmark type="section">19.5</navmark> Monitoring the deviation</text> 
+</navLabel> 
+<content src="main_epubch19.xhtml#x21-22600019.5" /></navPoint> 
+ 
+<navPoint id="navPoint-276" playOrder="276"> 
+<navLabel> 
+<text><navmark type="section">19.6</navmark>
+Root cause analysis</text> 
+</navLabel> 
+<content src="main_epubch19.xhtml#x21-22700019.6" /></navPoint> 
+ 
+<navPoint id="navPoint-277" playOrder="277"> 
+<navLabel> 
+<text><navmark type="section">19.7</navmark> Beyond the furnace</text> 
+</navLabel> 
+<content src="main_epubch19.xhtml#x21-22800019.7" /></navPoint> 
+ 
+<navPoint id="navPoint-278" playOrder="278"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch19.xhtml#x21-229000" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-279" playOrder="279"> 
+<navLabel> 
+<text><navmark type="chapter">20</navmark>
+Soft Sensors beyond Process Plants</text> 
+</navLabel> 
+<content src="main_epubch20.xhtml#x22-23000020" /> 
+<navPoint id="navPoint-280" playOrder="280"> 
+<navLabel> 
+<text><navmark type="section">20.1</navmark> What carries over</text> 
+</navLabel> 
+<content src="main_epubch20.xhtml#x22-23100020.1" /></navPoint> 
+ 
+<navPoint id="navPoint-281" playOrder="281"> 
+<navLabel> 
+<text><navmark type="section">20.2</navmark>
+Manufacturing lines and human work</text> 
+</navLabel> 
+<content src="main_epubch20.xhtml#x22-23200020.2" /></navPoint> 
+ 
+<navPoint id="navPoint-282" playOrder="282"> 
+<navLabel> 
+<text><navmark type="section">20.3</navmark> Vehicles and mobile
+machines</text> 
+</navLabel> 
+<content src="main_epubch20.xhtml#x22-23300020.3" /></navPoint> 
+ 
+<navPoint id="navPoint-283" playOrder="283"> 
+<navLabel> 
+<text><navmark type="section">20.4</navmark> Buildings and utilities</text> 
+</navLabel> 
+<content src="main_epubch20.xhtml#x22-23400020.4" /></navPoint> 
+ 
+<navPoint id="navPoint-284" playOrder="284"> 
+<navLabel> 
+<text><navmark type="section">20.5</navmark> Bioprocesses</text> 
+</navLabel> 
+<content src="main_epubch20.xhtml#x22-23500020.5" /></navPoint> 
+ 
+<navPoint id="navPoint-285" playOrder="285"> 
+<navLabel> 
+<text><navmark type="section">20.6</navmark>
+At the edge</text> 
+</navLabel> 
+<content src="main_epubch20.xhtml#x22-23600020.6" /></navPoint> 
+ 
+<navPoint id="navPoint-286" playOrder="286"> 
+<navLabel> 
+<text><navmark type="section">20.7</navmark> Summary</text> 
+</navLabel> 
+<content src="main_epubch20.xhtml#x22-23700020.7" /></navPoint> 
+ 
+<navPoint id="navPoint-287" playOrder="287"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Review questions</text> 
+</navLabel> 
+<content src="main_epubch20.xhtml#x22-238000" /></navPoint> 
+ 
+<navPoint id="navPoint-288" playOrder="288"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Review
+questions</text> 
+</navLabel> 
+<content src="main_epubch20.xhtml#Q1-22-417" /></navPoint> 
+ 
+<navPoint id="navPoint-289" playOrder="289"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch20.xhtml#x22-239000" /></navPoint> 
+ 
+<navPoint id="navPoint-290" playOrder="290"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch20.xhtml#Q1-22-419" /></navPoint> 
+ 
+<navPoint id="navPoint-291" playOrder="291"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Further reading</text> 
+</navLabel> 
+<content src="main_epubch20.xhtml#x22-240000" /></navPoint> 
+ 
+<navPoint id="navPoint-292" playOrder="292"> 
+<navLabel> 
+<text><navmark type="section"></navmark>
+Further reading</text> 
+</navLabel> 
+<content src="main_epubch20.xhtml#Q1-22-421" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-293" playOrder="293"> 
+<navLabel> 
+<text><navmark type="chapter">21</navmark>  Soft Sensors in Industrial Practice</text> 
+</navLabel> 
+<content src="main_epubch21.xhtml#x23-24100021" /> 
+<navPoint id="navPoint-294" playOrder="294"> 
+<navLabel> 
+<text><navmark type="section">21.1</navmark> Where
+the value comes from</text> 
+</navLabel> 
+<content src="main_epubch21.xhtml#x23-24200021.1" /></navPoint> 
+ 
+<navPoint id="navPoint-295" playOrder="295"> 
+<navLabel> 
+<text><navmark type="section">21.2</navmark> How much better is the information?</text> 
+</navLabel> 
+<content src="main_epubch21.xhtml#x23-24300021.2" /></navPoint> 
+ 
+<navPoint id="navPoint-296" playOrder="296"> 
+<navLabel> 
+<text><navmark type="section">21.3</navmark>
+The market</text> 
+</navLabel> 
+<content src="main_epubch21.xhtml#x23-24400021.3" /></navPoint> 
+ 
+<navPoint id="navPoint-297" playOrder="297"> 
+<navLabel> 
+<text><navmark type="section">21.4</navmark> Vendor tools or open source?</text> 
+</navLabel> 
+<content src="main_epubch21.xhtml#x23-24500021.4" /></navPoint> 
+ 
+<navPoint id="navPoint-298" playOrder="298"> 
+<navLabel> 
+<text><navmark type="section">21.5</navmark> The
+team</text> 
+</navLabel> 
+<content src="main_epubch21.xhtml#x23-24600021.5" /></navPoint> 
+ 
+<navPoint id="navPoint-299" playOrder="299"> 
+<navLabel> 
+<text><navmark type="section">21.6</navmark> Recurring mistakes</text> 
+</navLabel> 
+<content src="main_epubch21.xhtml#x23-24700021.6" /></navPoint> 
+ 
+<navPoint id="navPoint-300" playOrder="300"> 
+<navLabel> 
+<text><navmark type="section">21.7</navmark> Summary</text> 
+</navLabel> 
+<content src="main_epubch21.xhtml#x23-24800021.7" /></navPoint> 
+ 
+<navPoint id="navPoint-301" playOrder="301"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Review
+questions</text> 
+</navLabel> 
+<content src="main_epubch21.xhtml#x23-249000" /></navPoint> 
+ 
+<navPoint id="navPoint-302" playOrder="302"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Review questions</text> 
+</navLabel> 
+<content src="main_epubch21.xhtml#Q1-23-434" /></navPoint> 
+ 
+<navPoint id="navPoint-303" playOrder="303"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch21.xhtml#x23-250000" /></navPoint> 
+ 
+<navPoint id="navPoint-304" playOrder="304"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch21.xhtml#Q1-23-436" /></navPoint> 
+ 
+<navPoint id="navPoint-305" playOrder="305"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark>
+Further reading</text> 
+</navLabel> 
+<content src="main_epubch21.xhtml#x23-251000" /></navPoint> 
+ 
+<navPoint id="navPoint-306" playOrder="306"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Further reading</text> 
+</navLabel> 
+<content src="main_epubch21.xhtml#Q1-23-438" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-307" playOrder="307"> 
+<navLabel> 
+<text><navmark type="chapter">22</navmark>   Outlook</text> 
+</navLabel> 
+<content src="main_epubch22.xhtml#x24-25200022" /> 
+<navPoint id="navPoint-308" playOrder="308"> 
+<navLabel> 
+<text><navmark type="section">22.1</navmark> What
+will not change</text> 
+</navLabel> 
+<content src="main_epubch22.xhtml#x24-25300022.1" /></navPoint> 
+ 
+<navPoint id="navPoint-309" playOrder="309"> 
+<navLabel> 
+<text><navmark type="section">22.2</navmark> Foundation models and time series</text> 
+</navLabel> 
+<content src="main_epubch22.xhtml#x24-25400022.2" /></navPoint> 
+ 
+<navPoint id="navPoint-310" playOrder="310"> 
+<navLabel> 
+<text><navmark type="section">22.3</navmark> Large
+language models</text> 
+</navLabel> 
+<content src="main_epubch22.xhtml#x24-25500022.3" /></navPoint> 
+ 
+<navPoint id="navPoint-311" playOrder="311"> 
+<navLabel> 
+<text><navmark type="section">22.4</navmark> Interpretable networks</text> 
+</navLabel> 
+<content src="main_epubch22.xhtml#x24-25600022.4" /></navPoint> 
+ 
+<navPoint id="navPoint-312" playOrder="312"> 
+<navLabel> 
+<text><navmark type="section">22.5</navmark> Physics-informed
+learning</text> 
+</navLabel> 
+<content src="main_epubch22.xhtml#x24-25700022.5" /></navPoint> 
+ 
+<navPoint id="navPoint-313" playOrder="313"> 
+<navLabel> 
+<text><navmark type="section">22.6</navmark> Industrialised MLOps</text> 
+</navLabel> 
+<content src="main_epubch22.xhtml#x24-25800022.6" /></navPoint> 
+ 
+<navPoint id="navPoint-314" playOrder="314"> 
+<navLabel> 
+<text><navmark type="section">22.7</navmark> Open questions</text> 
+</navLabel> 
+<content src="main_epubch22.xhtml#x24-25900022.7" /></navPoint> 
+ 
+<navPoint id="navPoint-315" playOrder="315"> 
+<navLabel> 
+<text><navmark type="section">22.8</navmark>
+Summary</text> 
+</navLabel> 
+<content src="main_epubch22.xhtml#x24-26000022.8" /></navPoint> 
+ 
+<navPoint id="navPoint-316" playOrder="316"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark>  Review  questions</text> 
+</navLabel> 
+<content src="main_epubch22.xhtml#x24-261000" /></navPoint> 
+ 
+<navPoint id="navPoint-317" playOrder="317"> 
+<navLabel> 
+<text><navmark type="section"></navmark>  Review  questions</text> 
+</navLabel> 
+<content src="main_epubch22.xhtml#Q1-24-449" /></navPoint> 
+ 
+<navPoint id="navPoint-318" playOrder="318"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark>
+Exercises</text> 
+</navLabel> 
+<content src="main_epubch22.xhtml#x24-262000" /></navPoint> 
+ 
+<navPoint id="navPoint-319" playOrder="319"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Exercises</text> 
+</navLabel> 
+<content src="main_epubch22.xhtml#Q1-24-451" /></navPoint> 
+ 
+<navPoint id="navPoint-320" playOrder="320"> 
+<navLabel> 
+<text><navmark type="likesection"></navmark> Further reading</text> 
+</navLabel> 
+<content src="main_epubch22.xhtml#x24-263000" /></navPoint> 
+ 
+<navPoint id="navPoint-321" playOrder="321"> 
+<navLabel> 
+<text><navmark type="section"></navmark> Further reading</text> 
+</navLabel> 
+<content src="main_epubch22.xhtml#Q1-24-453" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-322" playOrder="322"> 
+<navLabel> 
+<text><navmark type="appendix">A</navmark>
+API Reference</text> 
+</navLabel> 
+<content src="main_epubap1.xhtml#x25-264000A" /> 
+<navPoint id="navPoint-323" playOrder="323"> 
+<navLabel> 
+<text><navmark type="section">A.1</navmark> Soft sensor object and simulated operation:
+pysoftsensor.core</text> 
+</navLabel> 
+<content src="main_epubap1.xhtml#x25-265000A.1" /></navPoint> 
+ 
+<navPoint id="navPoint-324" playOrder="324"> 
+<navLabel> 
+<text><navmark type="section">A.2</navmark> Running cases: pysoftsensor.datasets</text> 
+</navLabel> 
+<content src="main_epubap1.xhtml#x25-266000A.2" /></navPoint> 
+ 
+<navPoint id="navPoint-325" playOrder="325"> 
+<navLabel> 
+<text><navmark type="section">A.3</navmark>
+Data  preparation:  pysoftsensor.prep</text> 
+</navLabel> 
+<content src="main_epubap1.xhtml#x25-267000A.3" /></navPoint> 
+ 
+<navPoint id="navPoint-326" playOrder="326"> 
+<navLabel> 
+<text><navmark type="section">A.4</navmark>  Input  selection:
+pysoftsensor.select</text> 
+</navLabel> 
+<content src="main_epubap1.xhtml#x25-268000A.4" /></navPoint> 
+ 
+<navPoint id="navPoint-327" playOrder="327"> 
+<navLabel> 
+<text><navmark type="section">A.5</navmark> Models: pysoftsensor.models</text> 
+</navLabel> 
+<content src="main_epubap1.xhtml#x25-269000A.5" /></navPoint> 
+ 
+<navPoint id="navPoint-328" playOrder="328"> 
+<navLabel> 
+<text><navmark type="section">A.6</navmark>
+Recursive and constrained estimation: pysoftsensor.estimation</text> 
+</navLabel> 
+<content src="main_epubap1.xhtml#x25-270000A.6" /></navPoint> 
+ 
+<navPoint id="navPoint-329" playOrder="329"> 
+<navLabel> 
+<text><navmark type="section">A.7</navmark>
+Reconciliation and data fusion: pysoftsensor.reconcile</text> 
+</navLabel> 
+<content src="main_epubap1.xhtml#x25-271000A.7" /></navPoint> 
+ 
+<navPoint id="navPoint-330" playOrder="330"> 
+<navLabel> 
+<text><navmark type="section">A.8</navmark>
+Validation and continuous validation: pysoftsensor.validate</text> 
+</navLabel> 
+<content src="main_epubap1.xhtml#x25-272000A.8" /></navPoint> 
+ 
+<navPoint id="navPoint-331" playOrder="331"> 
+<navLabel> 
+<text><navmark type="section">A.9</navmark>
+Interpretability:   pysoftsensor.explain</text> 
+</navLabel> 
+<content src="main_epubap1.xhtml#x25-273000A.9" /></navPoint> 
+ 
+<navPoint id="navPoint-332" playOrder="332"> 
+<navLabel> 
+<text><navmark type="section">A.10</navmark>   Deployment:
+pysoftsensor.deploy</text> 
+</navLabel> 
+<content src="main_epubap1.xhtml#x25-274000A.10" /></navPoint> 
+ 
+<navPoint id="navPoint-333" playOrder="333"> 
+<navLabel> 
+<text><navmark type="section">A.11</navmark> Monitoring: pysoftsensor.monitor</text> 
+</navLabel> 
+<content src="main_epubap1.xhtml#x25-275000A.11" /></navPoint> 
+ 
+<navPoint id="navPoint-334" playOrder="334"> 
+<navLabel> 
+<text><navmark type="section">A.12</navmark>
+Adaptation:   pysoftsensor.adapt</text> 
+</navLabel> 
+<content src="main_epubap1.xhtml#x25-276000A.12" /></navPoint> 
+ 
+<navPoint id="navPoint-335" playOrder="335"> 
+<navLabel> 
+<text><navmark type="section">A.13</navmark>   Lifecycle   records:
+pysoftsensor.lifecycle</text> 
+</navLabel> 
+<content src="main_epubap1.xhtml#x25-277000A.13" /></navPoint> 
+ 
+<navPoint id="navPoint-336" playOrder="336"> 
+<navLabel> 
+<text><navmark type="section">A.14</navmark> Figures: pysoftsensor.plotting</text> 
+</navLabel> 
+<content src="main_epubap1.xhtml#x25-278000A.14" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-337" playOrder="337"> 
+<navLabel> 
+<text><navmark type="appendix">B</navmark>
+The Example Gallery</text> 
+</navLabel> 
+<content src="main_epubap2.xhtml#x26-279000B" /> 
+<navPoint id="navPoint-338" playOrder="338"> 
+<navLabel> 
+<text><navmark type="section">B.1</navmark> Soft sensors</text> 
+</navLabel> 
+<content src="main_epubap2.xhtml#x26-280000B.1" /></navPoint> 
+ 
+<navPoint id="navPoint-339" playOrder="339"> 
+<navLabel> 
+<text><navmark type="section">B.2</navmark> Process data</text> 
+</navLabel> 
+<content src="main_epubap2.xhtml#x26-281000B.2" /></navPoint> 
+ 
+<navPoint id="navPoint-340" playOrder="340"> 
+<navLabel> 
+<text><navmark type="section">B.3</navmark> Data
+preparation</text> 
+</navLabel> 
+<content src="main_epubap2.xhtml#x26-282000B.3" /></navPoint> 
+ 
+<navPoint id="navPoint-341" playOrder="341"> 
+<navLabel> 
+<text><navmark type="section">B.4</navmark> Input selection</text> 
+</navLabel> 
+<content src="main_epubap2.xhtml#x26-283000B.4" /></navPoint> 
+ 
+<navPoint id="navPoint-342" playOrder="342"> 
+<navLabel> 
+<text><navmark type="section">B.5</navmark> Data-driven models</text> 
+</navLabel> 
+<content src="main_epubap2.xhtml#x26-284000B.5" /></navPoint> 
+ 
+<navPoint id="navPoint-343" playOrder="343"> 
+<navLabel> 
+<text><navmark type="section">B.6</navmark>
+Hybrid models</text> 
+</navLabel> 
+<content src="main_epubap2.xhtml#x26-285000B.6" /></navPoint> 
+ 
+<navPoint id="navPoint-344" playOrder="344"> 
+<navLabel> 
+<text><navmark type="section">B.7</navmark> Recursive and constrained estimation</text> 
+</navLabel> 
+<content src="main_epubap2.xhtml#x26-286000B.7" /></navPoint> 
+ 
+<navPoint id="navPoint-345" playOrder="345"> 
+<navLabel> 
+<text><navmark type="section">B.8</navmark>
+Reconciliation and data fusion</text> 
+</navLabel> 
+<content src="main_epubap2.xhtml#x26-287000B.8" /></navPoint> 
+ 
+<navPoint id="navPoint-346" playOrder="346"> 
+<navLabel> 
+<text><navmark type="section">B.9</navmark> Validation</text> 
+</navLabel> 
+<content src="main_epubap2.xhtml#x26-288000B.9" /></navPoint> 
+ 
+<navPoint id="navPoint-347" playOrder="347"> 
+<navLabel> 
+<text><navmark type="section">B.10</navmark> Continuous
+validation</text> 
+</navLabel> 
+<content src="main_epubap2.xhtml#x26-289000B.10" /></navPoint> 
+ 
+<navPoint id="navPoint-348" playOrder="348"> 
+<navLabel> 
+<text><navmark type="section">B.11</navmark> Interpretability</text> 
+</navLabel> 
+<content src="main_epubap2.xhtml#x26-290000B.11" /></navPoint> 
+ 
+<navPoint id="navPoint-349" playOrder="349"> 
+<navLabel> 
+<text><navmark type="section">B.12</navmark> Deployment</text> 
+</navLabel> 
+<content src="main_epubap2.xhtml#x26-291000B.12" /></navPoint> 
+ 
+<navPoint id="navPoint-350" playOrder="350"> 
+<navLabel> 
+<text><navmark type="section">B.13</navmark>
+Monitoring</text> 
+</navLabel> 
+<content src="main_epubap2.xhtml#x26-292000B.13" /></navPoint> 
+ 
+<navPoint id="navPoint-351" playOrder="351"> 
+<navLabel> 
+<text><navmark type="section">B.14</navmark> Adaptation</text> 
+</navLabel> 
+<content src="main_epubap2.xhtml#x26-293000B.14" /></navPoint> 
+ 
+<navPoint id="navPoint-352" playOrder="352"> 
+<navLabel> 
+<text><navmark type="section">B.15</navmark> MLOps</text> 
+</navLabel> 
+<content src="main_epubap2.xhtml#x26-294000B.15" /></navPoint> 
+ 
+<navPoint id="navPoint-353" playOrder="353"> 
+<navLabel> 
+<text><navmark type="section">B.16</navmark> Case study:
+distillation column</text> 
+</navLabel> 
+<content src="main_epubap2.xhtml#x26-295000B.16" /></navPoint> 
+ 
+<navPoint id="navPoint-354" playOrder="354"> 
+<navLabel> 
+<text><navmark type="section">B.17</navmark> Case study: polymer reactor</text> 
+</navLabel> 
+<content src="main_epubap2.xhtml#x26-296000B.17" /></navPoint> 
+ 
+<navPoint id="navPoint-355" playOrder="355"> 
+<navLabel> 
+<text><navmark type="section">B.18</navmark> Case
+study: spectroscopy</text> 
+</navLabel> 
+<content src="main_epubap2.xhtml#x26-297000B.18" /></navPoint> 
+ 
+<navPoint id="navPoint-356" playOrder="356"> 
+<navLabel> 
+<text><navmark type="section">B.19</navmark> Energy monitoring</text> 
+</navLabel> 
+<content src="main_epubap2.xhtml#x26-298000B.19" /></navPoint> 
+ 
+<navPoint id="navPoint-357" playOrder="357"> 
+<navLabel> 
+<text><navmark type="section">B.20</navmark> Beyond process
+plants</text> 
+</navLabel> 
+<content src="main_epubap2.xhtml#x26-299000B.20" /></navPoint> 
+ 
+<navPoint id="navPoint-358" playOrder="358"> 
+<navLabel> 
+<text><navmark type="section">B.21</navmark> Industrial practice</text> 
+</navLabel> 
+<content src="main_epubap2.xhtml#x26-300000B.21" /></navPoint> 
+ 
+<navPoint id="navPoint-359" playOrder="359"> 
+<navLabel> 
+<text><navmark type="section">B.22</navmark> Outlook</text> 
+</navLabel> 
+<content src="main_epubap2.xhtml#x26-301000B.22" /></navPoint> 
+ 
+<navPoint id="navPoint-360" playOrder="360"> 
+<navLabel> 
+<text><navmark type="section">B.23</navmark> The running
+                                                                     
+
+                                                                     
+cases</text> 
+</navLabel> 
+<content src="main_epubap2.xhtml#x26-302000B.23" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-361" playOrder="361"> 
+<navLabel> 
+<text><navmark type="appendix">C</navmark>  The Running Cases</text> 
+</navLabel> 
+<content src="main_epubap3.xhtml#x27-303000C" /> 
+<navPoint id="navPoint-362" playOrder="362"> 
+<navLabel> 
+<text><navmark type="section">C.1</navmark> The Pannon Column</text> 
+</navLabel> 
+<content src="main_epubap3.xhtml#x27-304000C.1" /></navPoint> 
+ 
+<navPoint id="navPoint-363" playOrder="363"> 
+<navLabel> 
+<text><navmark type="section">C.2</navmark>
+The Pannon Polymer reactor</text> 
+</navLabel> 
+<content src="main_epubap3.xhtml#x27-305000C.2" /></navPoint> 
+ 
+<navPoint id="navPoint-364" playOrder="364"> 
+<navLabel> 
+<text><navmark type="section">C.3</navmark> Pannon Spectra</text> 
+</navLabel> 
+<content src="main_epubap3.xhtml#x27-306000C.3" /></navPoint> 
+ 
+<navPoint id="navPoint-365" playOrder="365"> 
+<navLabel> 
+<text><navmark type="section">C.4</navmark> Benchmark
+data</text> 
+</navLabel> 
+<content src="main_epubap3.xhtml#x27-307000C.4" /></navPoint> 
+ 
+<navPoint id="navPoint-366" playOrder="366"> 
+<navLabel> 
+<text><navmark type="section">C.5</navmark> The Pannon Furnace</text> 
+</navLabel> 
+<content src="main_epubap3.xhtml#x27-308000C.5" /></navPoint> 
+ 
+<navPoint id="navPoint-367" playOrder="367"> 
+<navLabel> 
+<text><navmark type="section">C.6</navmark> The blending tank and the assembly
+line</text> 
+</navLabel> 
+<content src="main_epubap3.xhtml#x27-309000C.6" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-368" playOrder="368"> 
+<navLabel> 
+<text><navmark type="appendix">D</navmark>  Mathematical Summary</text> 
+</navLabel> 
+<content src="main_epubap4.xhtml#x28-310000D" /> 
+<navPoint id="navPoint-369" playOrder="369"> 
+<navLabel> 
+<text><navmark type="section">D.1</navmark> Partial least squares</text> 
+</navLabel> 
+<content src="main_epubap4.xhtml#x28-311000D.1" /></navPoint> 
+ 
+<navPoint id="navPoint-370" playOrder="370"> 
+<navLabel> 
+<text><navmark type="section">D.2</navmark>
+Residence-time mixing</text> 
+</navLabel> 
+<content src="main_epubap4.xhtml#x28-312000D.2" /></navPoint> 
+ 
+<navPoint id="navPoint-371" playOrder="371"> 
+<navLabel> 
+<text><navmark type="section">D.3</navmark> Data reconciliation</text> 
+</navLabel> 
+<content src="main_epubap4.xhtml#x28-313000D.3" /></navPoint> 
+ 
+<navPoint id="navPoint-372" playOrder="372"> 
+<navLabel> 
+<text><navmark type="section">D.4</navmark> Validation
+metrics</text> 
+</navLabel> 
+<content src="main_epubap4.xhtml#x28-314000D.4" /></navPoint> 
+ 
+<navPoint id="navPoint-373" playOrder="373"> 
+<navLabel> 
+<text><navmark type="section">D.5</navmark> Conformal intervals</text> 
+</navLabel> 
+<content src="main_epubap4.xhtml#x28-315000D.5" /></navPoint> 
+ 
+<navPoint id="navPoint-374" playOrder="374"> 
+<navLabel> 
+<text><navmark type="section">D.6</navmark> Applicability domain</text> 
+</navLabel> 
+<content src="main_epubap4.xhtml#x28-316000D.6" /></navPoint> 
+ 
+<navPoint id="navPoint-375" playOrder="375"> 
+<navLabel> 
+<text><navmark type="section">D.7</navmark>
+Control charts</text> 
+</navLabel> 
+<content src="main_epubap4.xhtml#x28-317000D.7" /></navPoint> 
+ 
+<navPoint id="navPoint-376" playOrder="376"> 
+<navLabel> 
+<text><navmark type="section">D.8</navmark> Drift statistics</text> 
+</navLabel> 
+<content src="main_epubap4.xhtml#x28-318000D.8" /></navPoint> 
+ 
+<navPoint id="navPoint-377" playOrder="377"> 
+<navLabel> 
+<text><navmark type="section">D.9</navmark> Adaptation</text> 
+</navLabel> 
+<content src="main_epubap4.xhtml#x28-319000D.9" /></navPoint> 
+ 
+<navPoint id="navPoint-378" playOrder="378"> 
+<navLabel> 
+<text><navmark type="section">D.10</navmark> The
+same-limit rule</text> 
+</navLabel> 
+<content src="main_epubap4.xhtml#x28-320000D.10" /></navPoint> 
+</navPoint> 
+ 
+<navPoint id="navPoint-379" playOrder="379"> 
+<navLabel> 
+<text><navmark type="appendix">E</navmark>  Glossary</text> 
+</navLabel> 
+<content src="main_epubap5.xhtml#x29-321000E" /></navPoint> 
+ 
+<navPoint id="navPoint-380" playOrder="380"> 
+<navLabel> 
+<text><navmark type="likechapter"></navmark>  Bibliography</text> 
+</navLabel> 
+<content src="main_epubli2.xhtml#x30-322000" /></navPoint> 
+ 
+<navPoint id="navPoint-381" playOrder="381"> 
+<navLabel> 
+<text><navmark type="chapter"></navmark> Bibliography</text> 
+</navLabel> 
+<content src="main_epubli2.xhtml#Q1-30-521" />
+   </navPoint> 
+</navMap>
+   </ncx>

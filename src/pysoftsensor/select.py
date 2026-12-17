@@ -17,7 +17,7 @@ from sklearn.model_selection import TimeSeriesSplit, cross_val_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-__all__ = ["vip", "rank_inputs", "forward_selection", "greedy_sensor_placement"]
+__all__ = ["vip", "rank_inputs", "ols_ranking", "forward_selection", "greedy_sensor_placement"]
 
 
 def vip(pls: PLSRegression, feature_names=None) -> pd.Series:
@@ -135,3 +135,43 @@ def greedy_sensor_placement(cov: pd.DataFrame, target: str, k: int,
         chosen.append(best)
         rows.append((best, best_v, 1 - best_v / var0))
     return pd.DataFrame(rows, columns=["sensor", "target_variance", "explained"]).rename_axis("step")
+
+
+def ols_ranking(X: pd.DataFrame, y, max_terms: int | None = None) -> pd.DataFrame:
+    """Orthogonal least squares (OLS) ranking of candidate explanatory variables.
+
+    Forward selection with Gram–Schmidt orthogonalisation: at every step the candidate whose
+    orthogonalised regressor explains most of the remaining variance of ``y`` (the largest
+    *error reduction ratio*, ERR) is added.  Used for root-cause analysis of energy deviations
+    by Kulcsár et al. (2014).  Returns the selected variables in order with their ERR and the
+    cumulative explained variance.
+    """
+    Z = (X - X.mean()) / X.std(ddof=0).replace(0, 1)
+    y = np.asarray(y, float) - np.mean(y)
+    W = Z.to_numpy(float).copy()
+    names = list(X.columns)
+    chosen, rows = [], []
+    sy = float(y @ y)
+    basis = []
+    for _ in range(min(max_terms or len(names), len(names))):
+        best, best_err, best_w = None, -1.0, None
+        for j, nm in enumerate(names):
+            if nm in chosen:
+                continue
+            w = W[:, j].copy()
+            for b in basis:
+                w -= (b @ w) / (b @ b) * b
+            ww = w @ w
+            if ww < 1e-10 * len(w):
+                continue
+            err = (w @ y) ** 2 / (ww * sy)
+            if err > best_err:
+                best, best_err, best_w = nm, err, w
+        if best is None:
+            break
+        chosen.append(best)
+        basis.append(best_w)
+        rows.append((best, best_err))
+    out = pd.DataFrame(rows, columns=["variable", "ERR"]).set_index("variable")
+    out["cumulative"] = out.ERR.cumsum()
+    return out

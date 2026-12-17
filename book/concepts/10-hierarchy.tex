@@ -1,0 +1,14 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pe-tikz}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{lvl/.style={rectangle, draw=peblue, line width=0.8pt, text=ink, align=left,
+           font=\footnotesize, minimum height=1.05cm, text width=#1, inner sep=4pt}}
+  \def\W{11.4}
+  \node[lvl=9.6cm, fill=pelight, anchor=west] (a) at (0,3.6) {\textbf{Repeatability of the laboratory} \hfill $\sigma^2_{\mathrm{lab}}$\\[-1pt]{\scriptsize QC samples of a reference material; I/MR and EWMA charts}};
+  \node[lvl=9.6cm, fill=cA!10, anchor=west] (b) at (0,2.4) {\textbf{Analyser against laboratory} \hfill $\sigma^2_{\mathrm{lab}}+\sigma^2_{\mathrm{an}}$\\[-1pt]{\scriptsize paired differences; bias test, I/MR chart, Harris index}};
+  \node[lvl=9.6cm, fill=cB!10, anchor=west] (c) at (0,1.2) {\textbf{Soft sensor against laboratory} \hfill $\sigma^2_{\mathrm{lab}}+\sigma^2_{\mathrm{model}}+\sigma^2_{\mathrm{inputs}}$\\[-1pt]{\scriptsize residuals; control charts, Harris index, applicability domain}};
+  \node[lvl=9.6cm, fill=cD!10, anchor=west] (d) at (0,0) {\textbf{Plant performance} \hfill $\sigma^2_{\mathrm{quality}}$ of the product\\[-1pt]{\scriptsize variability around the specification; giveaway; benefit of control}};
+  \draw[pe/flow] (10.25,3.6) -- (10.25,0) node[pos=0.5, right, pe/note, align=left]{each level\\includes the\\variance of\\the level above};
+\end{tikzpicture}
+\end{document}

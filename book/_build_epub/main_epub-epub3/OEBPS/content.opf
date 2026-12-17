@@ -1,0 +1,278 @@
+<?xml version='1.0' encoding='utf-8'?>
+<package unique-identifier='dcidid' version='3.0'
+xmlns='http://www.idpf.org/2007/opf'>
+  <metadata xmlns:dc='http://purl.org/dc/elements/1.1/'
+  xmlns:opf='http://www.idpf.org/2007/opf'>
+    <dc:title>Soft Sensors in Python: A Lifecycle Methodology with
+    the pysoftsensor Toolbox</dc:title>
+    <dc:language>en</dc:language>
+    <dc:identifier id='dcidid'>https://complexsystemsintelligence.github.io/pysoftsensor/pysoftsensor-book.epub</dc:identifier>
+<dc:publisher>University of Pannonia</dc:publisher>
+<dc:rights>CC BY 4.0, https://creativecommons.org/licenses/by/4.0/</dc:rights>
+<dc:subject>soft sensors</dc:subject>
+<dc:subject>process analytics</dc:subject>
+<dc:subject>Python</dc:subject>
+<dc:description>Companion book of the pysoftsensor Python toolbox.</dc:description>
+    <dc:creator>János Abonyi</dc:creator>
+    <dc:creator>Alex Kummer</dc:creator>
+    <dc:creator>Pál Péter Hanzelik</dc:creator>
+    <dc:date>2026-12-17T20:27:00Z</dc:date>
+    <meta property='dcterms:modified'>2026-12-17T20:27:00Z</meta>
+  </metadata>
+  <manifest>
+    <item href='generic_toc.xhtml' id='htmltoc'
+    media-type='application/xhtml+xml' properties='nav'></item>
+    <item href='main_epub.ncx' id='ncx'
+    media-type='application/x-dtbncx+xml'></item>
+    <item href='main_epub.css' id='stylesheet'
+    media-type='text/css'></item>
+    <item href='main_epub.xhtml' id='file1'
+    media-type='application/xhtml+xml'></item>
+    <item href='main_epubli1.xhtml' id='file2'
+    media-type='application/xhtml+xml'></item>
+    <item href='main_epubch1.xhtml' id='file3'
+    media-type='application/xhtml+xml' properties='mathml'></item>
+    <item href='main_epubch2.xhtml' id='file4'
+    media-type='application/xhtml+xml' properties='mathml'></item>
+    <item href='main_epubch3.xhtml' id='file5'
+    media-type='application/xhtml+xml' properties='mathml'></item>
+    <item href='main_epubch4.xhtml' id='file6'
+    media-type='application/xhtml+xml' properties='mathml'></item>
+    <item href='main_epubch5.xhtml' id='file7'
+    media-type='application/xhtml+xml' properties='mathml'></item>
+    <item href='main_epubch6.xhtml' id='file8'
+    media-type='application/xhtml+xml' properties='mathml'></item>
+    <item href='main_epubch7.xhtml' id='file9'
+    media-type='application/xhtml+xml' properties='mathml'></item>
+    <item href='main_epubch8.xhtml' id='file10'
+    media-type='application/xhtml+xml' properties='mathml'></item>
+    <item href='main_epubch9.xhtml' id='file11'
+    media-type='application/xhtml+xml' properties='mathml'></item>
+    <item href='main_epubch10.xhtml' id='file12'
+    media-type='application/xhtml+xml' properties='mathml'></item>
+    <item href='main_epubch11.xhtml' id='file13'
+    media-type='application/xhtml+xml' properties='mathml'></item>
+    <item href='main_epubch12.xhtml' id='file14'
+    media-type='application/xhtml+xml' properties='mathml'></item>
+    <item href='main_epubch13.xhtml' id='file15'
+    media-type='application/xhtml+xml' properties='mathml'></item>
+    <item href='main_epubch14.xhtml' id='file16'
+    media-type='application/xhtml+xml' properties='mathml'></item>
+    <item href='main_epubch15.xhtml' id='file17'
+    media-type='application/xhtml+xml' properties='mathml'></item>
+    <item href='main_epubch16.xhtml' id='file18'
+    media-type='application/xhtml+xml' properties='mathml'></item>
+    <item href='main_epubch17.xhtml' id='file19'
+    media-type='application/xhtml+xml' properties='mathml'></item>
+    <item href='main_epubch18.xhtml' id='file20'
+    media-type='application/xhtml+xml' properties='mathml'></item>
+    <item href='main_epubch19.xhtml' id='file21'
+    media-type='application/xhtml+xml' properties='mathml'></item>
+    <item href='main_epubch20.xhtml' id='file22'
+    media-type='application/xhtml+xml'></item>
+    <item href='main_epubch21.xhtml' id='file23'
+    media-type='application/xhtml+xml' properties='mathml'></item>
+    <item href='main_epubch22.xhtml' id='file24'
+    media-type='application/xhtml+xml'></item>
+    <item href='main_epubap1.xhtml' id='file25'
+    media-type='application/xhtml+xml' properties='mathml'></item>
+    <item href='main_epubap2.xhtml' id='file26'
+    media-type='application/xhtml+xml'></item>
+    <item href='main_epubap3.xhtml' id='file27'
+    media-type='application/xhtml+xml' properties='mathml'></item>
+    <item href='main_epubap4.xhtml' id='file28'
+    media-type='application/xhtml+xml' properties='mathml'></item>
+    <item href='main_epubap5.xhtml' id='file29'
+    media-type='application/xhtml+xml' properties='mathml'></item>
+    <item href='main_epubli2.xhtml' id='file30'
+    media-type='application/xhtml+xml'></item>
+    <item href='cover_epub.jpg' id='cover-image'
+    media-type='image/png' properties='cover-image'></item>
+    <item href='epub.css' id='epub_css' media-type='text/css'>
+    </item>
+    <item href='figures/concepts/01-measurement-gap.png'
+    id='figures-concepts01-measurement-gap_png'
+    media-type='image/png'></item>
+    <item href='figures/concepts/01-lifecycle.png'
+    id='figures-concepts01-lifecycle_png' media-type='image/png'>
+    </item>
+    <item href='figures/concepts/01-column.png'
+    id='figures-concepts01-column_png' media-type='image/png'>
+    </item>
+    <item href='figures/01_introduction/plot_01_introduction_1.png'
+    id='figures-01_introductionplot_01_introduction_1_png'
+    media-type='image/png'></item>
+    <item href='figures/concepts/02-architecture.png'
+    id='figures-concepts02-architecture_png'
+    media-type='image/png'></item>
+    <item href='figures/02_data/plot_02_data_1.png'
+    id='figures-02_dataplot_02_data_1_png' media-type='image/png'>
+    </item>
+    <item href='figures/02_data/plot_02_data_2.png'
+    id='figures-02_dataplot_02_data_2_png' media-type='image/png'>
+    </item>
+    <item href='figures/02_data/plot_02_data_3.png'
+    id='figures-02_dataplot_02_data_3_png' media-type='image/png'>
+    </item>
+    <item href='figures/concepts/03-pipeline.png'
+    id='figures-concepts03-pipeline_png' media-type='image/png'>
+    </item>
+    <item href='figures/03_preparation/plot_03_preparation_1.png'
+    id='figures-03_preparationplot_03_preparation_1_png'
+    media-type='image/png'></item>
+    <item href='figures/03_preparation/plot_03_preparation_2.png'
+    id='figures-03_preparationplot_03_preparation_2_png'
+    media-type='image/png'></item>
+    <item href='figures/concepts/03-alignment.png'
+    id='figures-concepts03-alignment_png' media-type='image/png'>
+    </item>
+    <item href='figures/03_preparation/plot_03_preparation_3.png'
+    id='figures-03_preparationplot_03_preparation_3_png'
+    media-type='image/png'></item>
+    <item href='figures/04_inputs/plot_04_inputs_1.png'
+    id='figures-04_inputsplot_04_inputs_1_png'
+    media-type='image/png'></item>
+    <item href='figures/concepts/05-pls.png'
+    id='figures-concepts05-pls_png' media-type='image/png'></item>
+    <item href='figures/05_models/plot_05_models_1.png'
+    id='figures-05_modelsplot_05_models_1_png'
+    media-type='image/png'></item>
+    <item href='figures/05_models/plot_05_models_2.png'
+    id='figures-05_modelsplot_05_models_2_png'
+    media-type='image/png'></item>
+    <item href='figures/concepts/05-families.png'
+    id='figures-concepts05-families_png' media-type='image/png'>
+    </item>
+    <item href='figures/concepts/06-structures.png'
+    id='figures-concepts06-structures_png' media-type='image/png'>
+    </item>
+    <item href='figures/06_hybrid/plot_06_hybrid_1.png'
+    id='figures-06_hybridplot_06_hybrid_1_png'
+    media-type='image/png'></item>
+    <item href='figures/07_recursive/plot_07_recursive_1.png'
+    id='figures-07_recursiveplot_07_recursive_1_png'
+    media-type='image/png'></item>
+    <item href='figures/07_recursive/plot_07_recursive_2.png'
+    id='figures-07_recursiveplot_07_recursive_2_png'
+    media-type='image/png'></item>
+    <item href='figures/07_recursive/plot_07_recursive_3.png'
+    id='figures-07_recursiveplot_07_recursive_3_png'
+    media-type='image/png'></item>
+    <item href='figures/07_recursive/plot_07_recursive_4.png'
+    id='figures-07_recursiveplot_07_recursive_4_png'
+    media-type='image/png'></item>
+    <item href='figures/08_reconciliation/plot_08_reconciliation_1.png'
+    id='figures-08_reconciliationplot_08_reconciliation_1_png'
+    media-type='image/png'></item>
+    <item href='figures/concepts/08-splits.png'
+    id='figures-concepts08-splits_png' media-type='image/png'>
+    </item>
+    <item href='figures/09_validation/plot_09_validation_1.png'
+    id='figures-09_validationplot_09_validation_1_png'
+    media-type='image/png'></item>
+    <item href='figures/09_validation/plot_09_validation_2.png'
+    id='figures-09_validationplot_09_validation_2_png'
+    media-type='image/png'></item>
+    <item href='figures/11_interpretability/plot_11_interpretability_1.png'
+    id='figures-11_interpretabilityplot_11_interpretability_1_png'
+    media-type='image/png'></item>
+    <item href='figures/11_interpretability/plot_11_interpretability_2.png'
+    id='figures-11_interpretabilityplot_11_interpretability_2_png'
+    media-type='image/png'></item>
+    <item href='figures/concepts/10-deployment.png'
+    id='figures-concepts10-deployment_png' media-type='image/png'>
+    </item>
+    <item href='figures/concepts/12-edge.png'
+    id='figures-concepts12-edge_png' media-type='image/png'></item>
+    <item href='figures/13_monitoring/plot_13_monitoring_1.png'
+    id='figures-13_monitoringplot_13_monitoring_1_png'
+    media-type='image/png'></item>
+    <item href='figures/13_monitoring/plot_13_monitoring_2.png'
+    id='figures-13_monitoringplot_13_monitoring_2_png'
+    media-type='image/png'></item>
+    <item href='figures/concepts/11-signals.png'
+    id='figures-concepts11-signals_png' media-type='image/png'>
+    </item>
+    <item href='figures/concepts/10-hierarchy.png'
+    id='figures-concepts10-hierarchy_png' media-type='image/png'>
+    </item>
+    <item href='figures/10_continuous/plot_10_continuous_1.png'
+    id='figures-10_continuousplot_10_continuous_1_png'
+    media-type='image/png'></item>
+    <item href='figures/10_continuous/plot_10_continuous_2.png'
+    id='figures-10_continuousplot_10_continuous_2_png'
+    media-type='image/png'></item>
+    <item href='figures/concepts/10-triangle.png'
+    id='figures-concepts10-triangle_png' media-type='image/png'>
+    </item>
+    <item href='figures/10_continuous/plot_10_continuous_3.png'
+    id='figures-10_continuousplot_10_continuous_3_png'
+    media-type='image/png'></item>
+    <item href='figures/10_continuous/plot_10_continuous_4.png'
+    id='figures-10_continuousplot_10_continuous_4_png'
+    media-type='image/png'></item>
+    <item href='figures/14_adaptation/plot_14_adaptation_1.png'
+    id='figures-14_adaptationplot_14_adaptation_1_png'
+    media-type='image/png'></item>
+    <item href='figures/concepts/13-mlops.png'
+    id='figures-concepts13-mlops_png' media-type='image/png'>
+    </item>
+    <item href='figures/16_column/plot_16_column_1.png'
+    id='figures-16_columnplot_16_column_1_png'
+    media-type='image/png'></item>
+    <item href='figures/17_polymer/plot_17_polymer_1.png'
+    id='figures-17_polymerplot_17_polymer_1_png'
+    media-type='image/png'></item>
+    <item href='figures/18_spectra/plot_18_spectra_1.png'
+    id='figures-18_spectraplot_18_spectra_1_png'
+    media-type='image/png'></item>
+    <item href='figures/18_spectra/plot_18_spectra_2.png'
+    id='figures-18_spectraplot_18_spectra_2_png'
+    media-type='image/png'></item>
+    <item href='figures/19_energy/plot_19_energy_1.png'
+    id='figures-19_energyplot_19_energy_1_png'
+    media-type='image/png'></item>
+    <item href='figures/19_energy/plot_19_energy_2.png'
+    id='figures-19_energyplot_19_energy_2_png'
+    media-type='image/png'></item>
+    <item href='figures/19_energy/plot_19_energy_3.png'
+    id='figures-19_energyplot_19_energy_3_png'
+    media-type='image/png'></item>
+    <item href='figures/19_energy/plot_19_energy_4.png'
+    id='figures-19_energyplot_19_energy_4_png'
+    media-type='image/png'></item>
+  </manifest>
+  <spine toc='ncx'>
+    <itemref idref='htmltoc' linear='no'></itemref>
+    <itemref idref='file1'></itemref>
+    <itemref idref='file2'></itemref>
+    <itemref idref='file3'></itemref>
+    <itemref idref='file4'></itemref>
+    <itemref idref='file5'></itemref>
+    <itemref idref='file6'></itemref>
+    <itemref idref='file7'></itemref>
+    <itemref idref='file8'></itemref>
+    <itemref idref='file9'></itemref>
+    <itemref idref='file10'></itemref>
+    <itemref idref='file11'></itemref>
+    <itemref idref='file12'></itemref>
+    <itemref idref='file13'></itemref>
+    <itemref idref='file14'></itemref>
+    <itemref idref='file15'></itemref>
+    <itemref idref='file16'></itemref>
+    <itemref idref='file17'></itemref>
+    <itemref idref='file18'></itemref>
+    <itemref idref='file19'></itemref>
+    <itemref idref='file20'></itemref>
+    <itemref idref='file21'></itemref>
+    <itemref idref='file22'></itemref>
+    <itemref idref='file23'></itemref>
+    <itemref idref='file24'></itemref>
+    <itemref idref='file25'></itemref>
+    <itemref idref='file26'></itemref>
+    <itemref idref='file27'></itemref>
+    <itemref idref='file28'></itemref>
+    <itemref idref='file29'></itemref>
+    <itemref idref='file30'></itemref>
+  </spine>
+</package>

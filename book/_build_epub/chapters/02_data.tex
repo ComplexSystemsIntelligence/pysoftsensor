@@ -1,0 +1,244 @@
+\chapter{The Nature of Industrial Process Data}\label{sec-process-data}
+
+
+
+\begin{roadmap}
+
+Machine learning textbooks start from a table of independent samples with a label in the last column. A process plant delivers nothing of the kind: a historian full of autocorrelated, compressed signals sampled every few seconds, a laboratory table with a few hundred results recorded hours after the samples were taken, control loops that hide disturbances, and operating modes that change the relationships between variables. This chapter describes where process data come from and what makes them different, so that the methods of the following chapters can be chosen for the data we actually have.
+
+\textbf{By the end of the chapter, the reader} will be able to describe the data sources of a plant along the ISA-95 levels; explain sampling, compression and the three time stamps of a laboratory result; recognise the effects of feedback control, delays and collinearity on data-driven models; identify operating modes and non-stationarity; and estimate how much information a soft sensor project really has.
+
+\end{roadmap}
+
+\taskcard{Data understanding}{Knowledge of how every data source is produced, stored and timestamped.}{What do the historian, the laboratory system and the analyser really record?}{Historian export, laboratory table, analyser readings, event log.}{A data inventory with sampling, delays, compression and quality issues.}
+
+
+\section{Where the data come from}\label{sec-data-sources}
+
+The information systems of a plant are organised in levels, described by the ISA-95 standard (IEC 62264, \cite{iec62264}) from the physical process up to enterprise planning (\cref{fig:fig-architecture}). For soft sensors three stores matter:
+
+\begin{itemize}
+\item
+  The \textbf{process historian} stores the signals of the control system (DCS, SCADA, PLCs): measured values, set points, controller outputs, valve positions, often thousands of tags at intervals of seconds to minutes, for many years. It is the source of the soft sensor's inputs.
+\item
+  The \textbf{laboratory information management system} (LIMS) stores the laboratory results with their sample identifiers, analysis methods and time stamps. It is the source of the target.
+\item
+  \textbf{Event records} -- alarm and event logs, shift logs, maintenance orders, production plans -- give the context: why the process behaved as it did, when an instrument was replaced, when a new grade started.
+\end{itemize}
+
+\exfig{concepts/02-architecture}{Data sources of a soft sensor along the ISA-95 levels. Inputs come from the historian, targets and checks from the laboratory information system, context from event records; the estimate returns to the control system, the advanced controller and the operators.}{fig-architecture}
+
+A soft sensor closes a loop through these levels: it reads the historian and the laboratory system and writes its estimate back to Level 2, where it is displayed, archived and possibly used by an advanced controller. This placement has consequences that a purely data-scientific view easily misses: the soft sensor must run with the reliability of a control system component, it must use only information that exists at the time of the estimate, and its output becomes part of the data it will later be retrained on.
+
+\section{Sampling, compression and time stamps}\label{sec-sampling}
+
+\subsection{The historian}\label{the-historian}
+
+Historians rarely store every sample. To save space they apply \textbf{compression}: a new value is stored only when it deviates from the line through the previous stored values by more than a dead band (swinging-door and similar algorithms), and the values in between are reconstructed by interpolation when the data are exported. Compression is harmless for trends, but it removes noise, creates artificial straight segments and changes the apparent dynamics of the signals; \cite{thornhill2004} showed that it can distort data-driven analyses such as correlation and spectral analysis. Before exporting data for a soft sensor project it is worth checking the compression settings of the relevant tags, and exporting averages over intervals rather than interpolated snapshots.
+
+\subsection{The laboratory result has three time stamps}\label{the-laboratory-result-has-three-time-stamps}
+
+A laboratory result carries at least three times: the \textbf{sampling time} (when the sample was taken from the process), the \textbf{analysis time} and the \textbf{entry time} (when the result became available in the LIMS). Only the sampling time tells which process state the sample represents; only the entry time tells when the result could have been used. Confusing the two is one of the most common and most damaging errors in soft sensor development:
+
+\begin{itemize}
+\item
+  If the model is trained on the process data at the \textbf{entry time}, it learns the relation between quality and a process state that occurred hours later -- a relation that does not exist.
+\item
+  If the sampling time recorded in the LIMS is the \emph{planned} rather than the actual time, the alignment is off by the delay of the operator's round.
+\item
+  In operation, a result can be used for monitoring or adaptation only after its entry time; simulations of adaptive soft sensors that use results at their sampling time are too optimistic.
+\end{itemize}
+
+\extab{02_data/tbl-lab-times}{The first laboratory results of the Pannon Column. The result becomes available one and a half to four hours after the sample was taken; the true composition at the sampling time is known only in the simulation.}{tbl-lab-times}
+
+\pysnippet{examples/02_data/plot_02_data.py}{s2}
+
+In the column record the laboratory delay ranges from 1.5 to 4.0 hours with a median of 2.8 hours. The \code{pysoftsensor} functions take this into account: \code{prep.align\_lab} builds the training data from the process history before the \textbf{sampling} time, and \code{simulate\_operation} uses a laboratory result only after its \textbf{result} time.
+
+\section{Small data from big data}\label{sec-small-data}
+
+A historian export looks like big data. The column record has 69,120 time stamps of twelve tags -- but only 684 laboratory results. Every supervised model learns from the latter. Moreover, neighbouring laboratory results are not independent: the process changes slowly, and the effective number of independent observations is smaller still. A useful rule of thumb is to count operating conditions rather than samples: how many distinct feed qualities, throughputs, grades and seasons does the record contain? A model can interpolate between them; it cannot be expected to extrapolate beyond them. This is why the choice of inputs and model structure, which encode prior knowledge, matters so much more for soft sensors than for data-rich applications.
+
+\section{Dynamics, delays and feedback control}\label{sec-dynamics-control}
+
+\subsection{Dynamics and delays}\label{dynamics-and-delays}
+
+Process variables respond to changes with \textbf{dead time} (transport delay) and \textbf{time constants} (inertia of holdups). In the column, a change of the reboiler duty reaches the bottom composition after about fifteen minutes of transport delay and then settles with a time constant of about forty minutes; the laboratory sample, in turn, describes the composition at one instant. A soft sensor that uses the instantaneous input values ignores this; one that averages the inputs over a window ending at the sampling time, or shifts each input by its delay, respects it. \cref{sec-data-preparation} shows how to estimate the delays from data.
+
+\subsection{Feedback control hides disturbances}\label{feedback-control-hides-disturbances}
+
+Most interesting process variables are controlled. A controller holds its controlled variable at the set point by moving a manipulated variable; disturbances therefore appear not in the controlled variable but in the manipulated one and in variables outside the loop. \cref{fig:fig-control} shows this in the column: the tray-6 temperature stays close to its set point, while the reboiler duty moves to compensate the feed changes.
+
+\exfig{02_data/plot_02_data_1}{Feedback control in the Pannon Column over three weeks. The controlled tray-6 temperature (top) follows its set point (dashed) closely; the disturbances are visible in the manipulated reboiler duty (middle) and in the bottom composition (bottom), which the controller does not hold constant.}{fig-control}
+
+For a data-driven soft sensor this has two consequences. First, the \textbf{correlation structure of closed-loop data reflects the controller as much as the process}: the relation between the reboiler duty and the composition in the historian is shaped by how the controller reacts to disturbances, and it changes when the controller is retuned. Inputs that are controller outputs or set points are therefore risky (\cref{sec-input-selection}). Second, a controlled variable carries little information about the target \emph{because} it is controlled -- its variation is mostly noise around the set point.
+
+\subsection{Collinearity}\label{collinearity}
+
+Process variables are strongly correlated: temperatures along a column, flows linked by mass balances, pressures linked by hydraulics. \cref{fig:fig-correlation} shows the correlation matrix of the column's tags. Ordinary least squares on such inputs gives unstable coefficients with large variances; latent-variable methods such as PLS, which project the inputs onto a few directions, were developed exactly for this situation \cite{wold2001,kresta1994}.
+
+\exfig{02_data/plot_02_data_2}{Correlation matrix of the Pannon Column tags (development period, running data). Temperatures and flows form correlated blocks; the target (bottom butane content) correlates most with the bottom and tray-12 temperatures and negatively with them.}{fig-correlation}
+
+\section{Operating modes and non-stationarity}\label{sec-nonstationarity}
+
+A process rarely operates in one state for long. \textbf{Operating modes} -- product grades, seasonal specifications, throughput levels, feed sources -- change the relations between variables. Between the modes there are \textbf{transitions}, which are rare, short and often the most important periods for quality. Within a mode, slow \textbf{drifts} -- catalyst deactivation, fouling, instrument ageing -- change the process continuously \cite{kadlec2009,kadlec2011}.
+
+The column has two specifications (winter and summer, with different tray-6 set points), an unmeasured change of the feed in the operation period, reboiler fouling with a cleaning shutdown, and a drifting thermocouple. A principal component analysis of the temperatures shows how the operating point moves over the year (\cref{fig:fig-pca-time}): the score of the first component separates the summer specification, and the second component drifts after the feed change.
+
+\exfig{02_data/plot_02_data_3}{Scores of the first two principal components of the four temperatures and the pressure (hourly means) over eight months, coloured by month. The summer specification and the later feed change move the operating point into regions the first months never visited.}{fig-pca-time}
+
+Non-stationarity is the main reason why soft sensors degrade, and it cannot be removed by better modelling alone: a model can only represent the conditions it has seen. The practical answers are to include physically meaningful inputs that carry the effect of the change (\cref{sec-input-selection}), to use model structures that extrapolate sensibly (\cref{sec-hybrid}), to monitor whether the current inputs are inside the region of the training data (\cref{sec-monitoring}) and to adapt (\cref{sec-adaptation}).
+
+\section{Data quality}\label{sec-data-quality}
+
+Industrial data contain characteristic defects \cite{kadlec2009,pearson2002}:
+
+\begin{itemize}
+\item
+  \textbf{Missing values} -- communication losses, historian outages, instruments out of service.
+\item
+  \textbf{Outliers and spikes} -- electrical interference, instrument faults, transcription errors.
+\item
+  \textbf{Frozen values} -- a transmitter or a communication link stops updating, and the historian repeats the last value for hours.
+\item
+  \textbf{Drift and bias} -- slow changes of sensor calibration.
+\item
+  \textbf{Gross errors in the laboratory data} -- mislabelled samples, contamination, wrong dilution.
+\end{itemize}
+
+A first quality report of the column historian (\cref{tab:tbl-quality}) shows all of these. \cref{sec-data-preparation} deals with them systematically.
+
+\extab{02_data/tbl-quality}{Quality report of the Pannon Column historian (first four months): share of missing values, spikes (Hampel identifier, 4$\sigma$, 1-hour window) and frozen values (unchanged for at least 2 hours), and the range of each tag.}{tbl-quality}
+
+\section{Benchmark datasets}\label{sec-benchmarks}
+
+Besides the simulated cases of this book, a handful of public datasets are widely used to compare soft sensor methods (\cref{tab:tbl-benchmarks}). They are valuable for comparison but limited for methodology: they are short, they have no time stamps or no laboratory delays, and the true value of the target is unknown.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{Public benchmark datasets used in soft sensor research.}\label{tab:tbl-benchmarks}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Size
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Size
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Debutanizer & butane content of the bottom product from 7 temperatures, flows and a pressure & 2 394 samples & \cite{fortuna2007}; OpenML 23516 \\
+Sulphur recovery unit & H₂S and SO₂ in the tail gas from 5 gas and air flows & 10 081 samples & \cite{fortuna2007}; OpenML 23515 \\
+Tennessee Eastman & simulated chemical plant with 41 measured and 12 manipulated variables, 21 faults & simulator & \cite{downs1993} \\
+IndPenSim & industrial-scale penicillin fermentation simulation, 100 batches with Raman spectra & simulator & \cite{goldrick2019} \\
+\end{longtable}
+
+The two Fortuna datasets can be loaded with \code{pss.datasets.load\_debutanizer()} and \code{pss.datasets.load\_sru()} when an internet connection is available; they are not redistributed with the package.
+
+\begin{methodbox}
+
+\textbf{Taking stock of a soft sensor dataset.}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  List the data sources: historian tags (with units, ranges, compression settings), laboratory results (with sampling and entry times, methods), analysers, event records.
+\item
+  Count the laboratory results, and count the distinct operating conditions they cover.
+\item
+  Mark controlled variables, set points and controller outputs among the candidate inputs.
+\item
+  Plot the target and the main inputs over the whole record with the known events; look for modes, transitions and drifts.
+\item
+  Produce a quality report: missing, spiky and frozen values per tag; gross errors in the laboratory data.
+\end{enumerate}
+
+\end{methodbox}
+
+\begin{promptbox}
+
+\begin{itemize}
+\item
+  \emph{``Here is an excerpt of our LIMS export {[}paste{]}. Which column is the sampling time and which the entry time? Point out anything that suggests planned instead of actual sampling times.''}
+\item
+  \emph{``Our historian uses swinging-door compression with these dead bands {[}paste{]}. Which tags are likely to be distorted for a soft sensor with a 30-minute averaging window, and what export settings would you request? Say where you are unsure.''}
+\end{itemize}
+
+\end{promptbox}
+
+\section{Summary}\label{sec-process-data-summary}
+
+\begin{itemize}
+\item
+  Inputs come from the historian, targets from the laboratory system, context from event records; the soft sensor writes back to the control level and must meet its reliability.
+\item
+  Historian compression distorts signals; export averages and check compression settings.
+\item
+  A laboratory result has a sampling time and an entry time. Train on the process state at the sampling time; use the result in operation only after the entry time.
+\item
+  Industrial datasets are big in time stamps and small in labelled, independent information.
+\item
+  Delays and time constants call for windows and shifts; feedback control hides disturbances in manipulated variables and changes data correlations; process variables are collinear.
+\item
+  Operating modes, transitions and drifts make process data non-stationary -- the main cause of soft sensor degradation.
+\item
+  Missing, spiky, frozen and drifting values and laboratory gross errors are the rule.
+\end{itemize}
+
+\section*{Review questions}
+\addcontentsline{toc}{section}{Review questions}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Which ISA-95 levels hold the inputs, the targets and the context of a soft sensor?
+\item
+  How can historian compression distort a data-driven analysis?
+\item
+  What goes wrong if a model is trained on process data at the entry time of the laboratory results?
+\item
+  Why is a controlled variable often a poor input of a soft sensor, and why is a controller output a risky one?
+\item
+  Why does collinearity make ordinary least squares unreliable?
+\item
+  What is the difference between an operating mode, a transition and a drift?
+\end{enumerate}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Wrong time stamp.} Align the column laboratory results with the process data at their \code{result\_time} instead of their \code{sample\_time} and fit the PLS model of \cref{sec-first-sensor}. Compare the time-ordered cross-validation error with the correct alignment.
+\item
+  \textbf{Controller retuning.} Fit a soft sensor that uses \code{Q\_reb} as an input on the first two months and test it on months three and four. Then explain what would happen if the tray-6 temperature controller were retuned.
+\item
+  \textbf{Effective sample size.} Compute the autocorrelation of the true bottom composition at the laboratory sampling times. What lag separates nearly independent samples?
+\item
+  \textbf{Benchmarks.} Load the debutanizer benchmark (internet access needed) and compare its input correlation matrix with \cref{fig:fig-correlation}.
+\end{enumerate}
+
+\section*{Further reading}
+\addcontentsline{toc}{section}{Further reading}
+
+\cite{kadlec2009} characterise process data from the soft sensor developer's point of view; \cite{qin2014} discusses process data analytics more broadly and \cite{ge2013} reviews data-based process monitoring. \cite{thornhill2004} analyse the effects of historian compression. On the information architecture of plants see the ISA-95 standard \cite{iec62264}. The benchmark datasets are described in \cite{fortuna2007}, \cite{downs1993} and \cite{goldrick2019}.

@@ -14,7 +14,7 @@ from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.mixture import GaussianMixture
 from sklearn.preprocessing import StandardScaler
 
-__all__ = ["hampel", "clean_spikes", "flatline", "range_check", "quality_report",
+__all__ = ["segment_timeseries", "hampel", "clean_spikes", "flatline", "range_check", "quality_report",
            "steady_state", "estimate_delay", "align_lab", "lab_outliers",
            "pressure_compensate", "mixing_filter", "LagFeatures", "OperatingRegimes", "SNV", "MSC", "SavGol"]
 
@@ -380,3 +380,54 @@ class SavGol(BaseEstimator, TransformerMixin):
         from scipy.signal import savgol_filter
         return savgol_filter(np.asarray(X, float), self.window, self.polyorder,
                              deriv=self.deriv, axis=1)
+
+
+def segment_timeseries(X, n_segments: int = 20, min_length: int = 24, cost: str = "mean"):
+    """Bottom-up segmentation of a multivariate time series into homogeneous periods.
+
+    Starts from segments of ``min_length`` samples and repeatedly merges the pair of
+    neighbouring segments whose merger increases the total cost least, until ``n_segments``
+    remain.  ``cost='mean'``: within-segment sum of squared deviations from the segment mean of
+    the standardised variables (piecewise-constant fit); ``cost='linear'``: residual sum of
+    squares of a linear regression of the first column on the others within the segment
+    (piecewise-linear *models*, suited to selecting data for energy-targeting models).
+
+    Returns an integer array of segment labels (0, 1, …) aligned with the rows of ``X``.
+    The idea follows the time-series segmentation used for energy targeting by Abonyi et al.
+    (2014), here with a simple and fast bottom-up search instead of fuzzy clustering.
+    """
+    Z = np.asarray(X, float)
+    if Z.ndim == 1:
+        Z = Z[:, None]
+    Z = (Z - np.nanmean(Z, 0)) / (np.nanstd(Z, 0) + 1e-12)
+    Z = np.nan_to_num(Z)
+    n = len(Z)
+    bounds = list(range(0, n, min_length)) + [n]
+    if bounds[-2] == n:
+        bounds.pop(-2)
+    segs = [(bounds[i], bounds[i + 1]) for i in range(len(bounds) - 1)]
+
+    def seg_cost(a, b):
+        Y = Z[a:b]
+        if cost == "mean":
+            return float(((Y - Y.mean(0)) ** 2).sum())
+        A = np.column_stack([np.ones(len(Y)), Y[:, 1:]])
+        coef, *_ = np.linalg.lstsq(A, Y[:, 0], rcond=None)
+        return float(((Y[:, 0] - A @ coef) ** 2).sum())
+
+    costs = [seg_cost(a, b) for a, b in segs]
+    merge = [seg_cost(segs[i][0], segs[i + 1][1]) - costs[i] - costs[i + 1] for i in range(len(segs) - 1)]
+    while len(segs) > n_segments and merge:
+        i = int(np.argmin(merge))
+        a, b = segs[i][0], segs[i + 1][1]
+        segs[i:i + 2] = [(a, b)]
+        costs[i:i + 2] = [seg_cost(a, b)]
+        merge.pop(i)
+        if i < len(merge):
+            merge[i] = seg_cost(a, segs[i + 1][1]) - costs[i] - costs[i + 1]
+        if i > 0:
+            merge[i - 1] = seg_cost(segs[i - 1][0], b) - costs[i - 1] - costs[i]
+    labels = np.empty(n, dtype=int)
+    for k, (a, b) in enumerate(segs):
+        labels[a:b] = k
+    return labels

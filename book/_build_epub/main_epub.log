@@ -1,0 +1,3576 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=latex 2026.12.17)  17 DEC 2026 20:27
+entering extended mode
+**\makeatletter\def\HCode{\futurelet\HCode\HChar}\def\HChar{\ifx"\HCode\def\HCo
+de"##1"{\Link##1}\expandafter\HCode\else\expandafter\Link\fi}\def\Link#1.a.b.c.
+{\AddToHook{class/before}{\RequirePackage[#1,html]{tex4ht}\RequirePackage{tex4e
+book}\Configure{ext}{xhtml}}\let\HCode\documentstyle\def\documentstyle{\let\doc
+umentstyle\HCode\expandafter\def\csname tex4ht\endcsname{#1,html}\def\HCode####
+1{\documentstyle[tex4ht,}\@ifnextchar[{\HCode}{\documentstyle[tex4ht]}}}\makeat
+other\HCode epub.cfg,,charset=utf-8,charset=utf-8,epub3,html5,uni-html4.a.b.c.\
+input "\detokenize{main_epub.tex}"
+(./main_epub.tex (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/tex4ht.sty
+version 2024-01-23-13:44
+Package: tex4ht 
+--------------------------------------
+--- Note --- for _ at preamble, use the command line option `early_'
+--------------------------------------
+--------------------------------------
+--- Note --- for ^ at preamble, use the command line option `early^'
+--------------------------------------
+\tmp:toks=\toks17
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/usepackage.4ht
+version 2024-01-22-12:49
+) (/usr/share/texlive/texmf-dist/tex/latex/tex4ebook/tex4ebook.sty
+Package: tex4ebook 2016/03/31 version 0.1d
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2020/10/05 v2.5k e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count187
+) (/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks18
+) (/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+) (/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)) (/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/graphics-hooks.4ht
+version 2022-08-17-14:25
+) (/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
+) (/etc/texmf/tex/latex/sandbox/graphics.cfg (/usr/share/texlive/texmf-dist/tex
+/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+))
+Package graphics Info: Driver file: dvips.def on input line 107.
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/dvips.def
+File: dvips.def 2022/09/22 v3.1e Graphics/color driver for dvips
+))
+\Gin@req@height=\dimen140
+\Gin@req@width=\dimen141
+)) (/usr/share/texlive/texmf-dist/tex/latex/base/book.cls
+Document Class: book 2023/05/17 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/bk11.clo
+File: bk11.clo 2023/05/17 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count188
+\c@chapter=\count189
+\c@section=\count190
+\c@subsection=\count191
+\c@subsubsection=\count192
+\c@paragraph=\count193
+\c@subparagraph=\count194
+\c@figure=\count195
+\c@table=\count196
+\abovecaptionskip=\skip48
+\belowcaptionskip=\skip49
+\bibindent=\dimen142
+) (./preamble_epub.tex (/usr/share/texlive/texmf-dist/tex/latex/base/inputenc.s
+ty
+Package: inputenc 2021/02/14 v1.3d Input encoding file
+\inpenc@prehook=\toks19
+\inpenc@posthook=\toks20
+) (/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2021/04/29 v2.0v Standard LaTeX package
+)
+   defining Unicode char U+2192 (decimal 8594)
+   defining Unicode char U+21D2 (decimal 8658)
+   defining Unicode char U+27E8 (decimal 10216)
+   defining Unicode char U+27E9 (decimal 10217)
+   defining Unicode char U+2205 (decimal 8709)
+   defining Unicode char U+2248 (decimal 8776)
+   defining Unicode char U+00B0 (decimal 176)
+   defining Unicode char U+25B6 (decimal 9654)
+   defining Unicode char U+2264 (decimal 8804)
+   defining Unicode char U+2265 (decimal 8805)
+   defining Unicode char U+2208 (decimal 8712)
+   defining Unicode char U+03C3 (decimal 963)
+   defining Unicode char U+03C6 (decimal 966)
+   defining Unicode char U+2212 (decimal 8722)
+   defining Unicode char U+00B1 (decimal 177)
+   defining Unicode char U+00B2 (decimal 178)
+   defining Unicode char U+00B3 (decimal 179)
+   defining Unicode char U+00B9 (decimal 185)
+   defining Unicode char U+00B7 (decimal 183)
+   defining Unicode char U+00D7 (decimal 215)
+   defining Unicode char U+0394 (decimal 916)
+   defining Unicode char U+03A3 (decimal 931)
+   defining Unicode char U+03B7 (decimal 951)
+   defining Unicode char U+03B8 (decimal 952)
+   defining Unicode char U+03BB (decimal 955)
+   defining Unicode char U+1D40 (decimal 7488)
+   defining Unicode char U+207B (decimal 8315)
+   defining Unicode char U+2082 (decimal 8322)
+   defining Unicode char U+20AC (decimal 8364)
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/babel-sty-hooks.4ht
+version 2022-11-21-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty
+Package: babel 2024/01/07 v24.1 The Babel package
+\babel@savecnt=\count197
+\U@D=\dimen143
+\l@unhyphenated=\language9
+(/usr/share/texlive/texmf-dist/tex/generic/babel/txtbabel.def)
+\bbl@readstream=\read2
+\bbl@dirlevel=\count198
+(/usr/share/texlive/texmf-dist/tex/generic/babel-english/english.ldf
+Language: english 2017/06/06 v3.3r English support from the babel system
+Package babel Info: Hyphen rules for 'british' set to \l@english
+(babel)             (\language0). Reported on input line 82.
+Package babel Info: Hyphen rules for 'UKenglish' set to \l@english
+(babel)             (\language0). Reported on input line 83.
+Package babel Info: Hyphen rules for 'canadian' set to \l@english
+(babel)             (\language0). Reported on input line 102.
+Package babel Info: Hyphen rules for 'australian' set to \l@english
+(babel)             (\language0). Reported on input line 105.
+Package babel Info: Hyphen rules for 'newzealand' set to \l@english
+(babel)             (\language0). Reported on input line 108.
+)) (/usr/share/texlive/texmf-dist/tex/generic/babel/locale/en/babel-english.tex
+Package babel Info: Importing font and identification data for english
+(babel)             from babel-en.ini. Reported on input line 11.
+) (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2023/05/13 v2.17o AMS math features
+\@mathmargin=\skip50
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2021/08/26 v2.01 AMS text
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks21
+\ex@=\dimen144
+)) (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen145
+) (/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count199
+LaTeX Info: Redefining \frac on input line 234.
+\uproot@=\count266
+\leftroot@=\count267
+LaTeX Info: Redefining \overline on input line 399.
+LaTeX Info: Redefining \colon on input line 410.
+\classnum@=\count268
+\DOTSCASE@=\count269
+LaTeX Info: Redefining \ldots on input line 496.
+LaTeX Info: Redefining \dots on input line 499.
+LaTeX Info: Redefining \cdots on input line 620.
+\Mathstrutbox@=\box51
+\strutbox@=\box52
+LaTeX Info: Redefining \big on input line 722.
+LaTeX Info: Redefining \Big on input line 723.
+LaTeX Info: Redefining \bigg on input line 724.
+LaTeX Info: Redefining \Bigg on input line 725.
+\big@size=\dimen146
+LaTeX Font Info:    Redeclaring font encoding OML on input line 743.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 744.
+\macc@depth=\count270
+LaTeX Info: Redefining \bmod on input line 905.
+LaTeX Info: Redefining \pmod on input line 910.
+LaTeX Info: Redefining \smash on input line 940.
+LaTeX Info: Redefining \relbar on input line 970.
+LaTeX Info: Redefining \Relbar on input line 971.
+\c@MaxMatrixCols=\count271
+\dotsspace@=\muskip16
+\c@parentequation=\count272
+\dspbrk@lvl=\count273
+\tag@help=\toks22
+\row@=\count274
+\column@=\count275
+\maxfields@=\count276
+\andhelp@=\toks23
+\eqnshift@=\dimen147
+\alignsep@=\dimen148
+\tagshift@=\dimen149
+\tagwidth@=\dimen150
+\totwidth@=\dimen151
+\lineht@=\dimen152
+\@envbody=\toks24
+\multlinegap=\skip51
+\multlinetaggap=\skip52
+\mathdisplay@stack=\toks25
+LaTeX Info: Redefining \[ on input line 2953.
+LaTeX Info: Redefining \] on input line 2954.
+) (/usr/share/texlive/texmf-dist/tex/latex/amscls/amsthm.sty
+Package: amsthm 2020/05/29 v2.20.6
+\thm@style=\toks26
+\thm@bodyfont=\toks27
+\thm@headfont=\toks28
+\thm@notefont=\toks29
+\thm@headpunct=\toks30
+\thm@preskip=\skip53
+\thm@postskip=\skip54
+\thm@headsep=\skip55
+\dth@everypar=\toks31
+) (/usr/share/texlive/texmf-dist/tex/latex/tools/bm.sty
+Package: bm 2023/07/08 v1.2f Bold Symbol Support (DPC/FMi)
+\symboldoperators=\mathgroup4
+\symboldletters=\mathgroup5
+\symboldsymbols=\mathgroup6
+Package bm Info: No bold for \OMX/cmex/m/n, using \pmb.
+LaTeX Font Info:    Redeclaring math alphabet \mathbf on input line 149.
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathtools-hooks.4ht
+version 2024-02-06-12:55
+) (/usr/share/texlive/texmf-dist/tex/latex/mathtools/mathtools.sty
+Package: mathtools 2022/06/29 v1.29 mathematical typesetting tools
+(/usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty
+Package: calc 2023/07/08 v4.3 Infix arithmetic (KKT,FJ)
+\calc@Acount=\count277
+\calc@Bcount=\count278
+\calc@Adimen=\dimen153
+\calc@Bdimen=\dimen154
+\calc@Askip=\skip56
+\calc@Bskip=\skip57
+LaTeX Info: Redefining \setlength on input line 80.
+LaTeX Info: Redefining \addtolength on input line 81.
+\calc@Ccount=\count279
+\calc@Cskip=\skip58
+) (/usr/share/texlive/texmf-dist/tex/latex/mathtools/mhsetup.sty
+Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
+)
+\g_MT_multlinerow_int=\count280
+\l_MT_multwidth_dim=\dimen155
+\origjot=\skip59
+\l_MT_shortvdotswithinadjustabove_dim=\dimen156
+\l_MT_shortvdotswithinadjustbelow_dim=\dimen157
+\l_MT_above_intertext_sep=\dimen158
+\l_MT_below_intertext_sep=\dimen159
+\l_MT_above_shortintertext_sep=\dimen160
+\l_MT_below_shortintertext_sep=\dimen161
+\xmathstrut@box=\box53
+\xmathstrut@dim=\dimen162
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/xcolor-hooks.4ht
+version 2020-10-17-13:53
+) (/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2023/11/15 v3.01 LaTeX color extensions (UK)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: dvips.def on input line 274.
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1350.
+Package xcolor Info: Model `RGB' extended on input line 1366.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1368.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1371.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1372.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1373.
+) (/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen163
+\lightrulewidth=\dimen164
+\cmidrulewidth=\dimen165
+\belowrulesep=\dimen166
+\belowbottomsep=\dimen167
+\aboverulesep=\dimen168
+\abovetopsep=\dimen169
+\cmidrulesep=\dimen170
+\cmidrulekern=\dimen171
+\defaultaddspace=\dimen172
+\@cmidla=\count281
+\@cmidlb=\count282
+\@aboverulesep=\dimen173
+\@belowrulesep=\dimen174
+\@thisruleclass=\count283
+\@lastruleclass=\count284
+\@thisrulewidth=\dimen175
+) (/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty
+Package: tabularx 2023/07/08 v2.11c `tabularx' package (DPC)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty
+Package: array 2023/10/16 v2.5g Tabular extension package (FMi)
+\col@sep=\dimen176
+\ar@mcellbox=\box54
+\extrarowheight=\dimen177
+\NC@list=\toks32
+\extratabsurround=\skip60
+\backup@length=\skip61
+\ar@cellbox=\box55
+)
+\TX@col@width=\dimen178
+\TX@old@table=\dimen179
+\TX@old@col=\dimen180
+\TX@target=\dimen181
+\TX@delta=\dimen182
+\TX@cols=\count285
+\TX@ftn=\toks33
+) (/usr/share/texlive/texmf-dist/tex/latex/multirow/multirow.sty
+Package: multirow 2021/03/15 v2.8 Span multiple rows of a table
+\multirow@colwidth=\skip62
+\multirow@cntb=\count286
+\multirow@dima=\skip63
+\bigstrutjot=\dimen183
+) (/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty
+Package: longtable 2023-11-01 v4.19 Multi-page Table package (DPC)
+\LTleft=\skip64
+\LTright=\skip65
+\LTpre=\skip66
+\LTpost=\skip67
+\LTchunksize=\count287
+\LTcapwidth=\dimen184
+\LT@head=\box56
+\LT@firsthead=\box57
+\LT@foot=\box58
+\LT@lastfoot=\box59
+\LT@gbox=\box60
+\LT@cols=\count288
+\LT@rows=\count289
+\c@LT@tables=\count290
+\c@LT@chunks=\count291
+\LT@p@ftn=\toks34
+) (/usr/share/texlive/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count292
+\float@exts=\toks35
+\float@box=\box61
+\@float@everytoks=\toks36
+\@floatcapt=\box62
+) (/usr/share/texlive/texmf-dist/tex/latex/enumitem/enumitem.sty
+Package: enumitem 2019/06/20 v3.9 Customized lists
+\labelindent=\skip68
+\enit@outerparindent=\dimen185
+\enit@toks=\toks37
+\enit@inbox=\box63
+\enit@count@id=\count293
+\enitdp@description=\count294
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/caption-hooks.4ht
+version 2022-11-20-07:09
+) (/usr/share/texlive/texmf-dist/tex/latex/caption/caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen186
+\captionmargin=\dimen187
+\caption@leftmargin=\dimen188
+\caption@rightmargin=\dimen189
+\caption@width=\dimen190
+\caption@indent=\dimen191
+\caption@parindent=\dimen192
+\caption@hangindent=\dimen193
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count295
+\c@continuedfloat=\count296
+Package caption Info: float package is loaded.
+Package caption Info: longtable package is loaded.
+(/usr/share/texlive/texmf-dist/tex/latex/caption/ltcaption.sty
+Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
+)) (/usr/share/texlive/texmf-dist/tex/latex/caption/subcaption.sty
+Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/caption-hooks.4ht
+version 2022-11-20-07:09
+)
+Package caption Info: New subtype `subfigure' on input line 238.
+\c@subfigure=\count297
+Package caption Info: New subtype `subtable' on input line 238.
+\c@subtable=\count298
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/tikz-hooks.4ht
+version 2024-01-15-14:00
+*****************************
+TeX4ht info: Using dvisvgm4ht TikZ driver. Put \def \pgfsysdriver {driver-name}
+ to your document before use of TikZ if you want to another driver. Use tikz+ o
+ption if your TikZ pictures use patterns.
+) (/usr/share/texlive/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (/usr/sha
+re/texlive/texmf-dist/tex/generic/tex4ht/pgf-hooks.4ht
+version 2024-01-15-14:00
+) (/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty (/usr/share/t
+exlive/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (/usr/share/texlive/texmf-
+dist/tex/generic/pgf/utilities/pgfutil-common.tex
+\pgfutil@everybye=\toks38
+\pgfutil@tempdima=\dimen194
+\pgfutil@tempdimb=\dimen195
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def
+\pgfutil@abb=\box64
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (/us
+r/share/texlive/texmf-dist/tex/generic/pgf/pgf.revision.tex)
+Package: pgfrcs 2023-01-15 v3.1.10 (3.1.10)
+))
+Package: pgf 2023-01-15 v3.1.10 (3.1.10)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty (/usr/share
+/texlive/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty (/usr/share/texlive/te
+xmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+Package: pgfsys 2023-01-15 v3.1.10 (3.1.10)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks39
+\pgfkeys@temptoks=\toks40
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered
+.code.tex
+\pgfkeys@tmptoks=\toks41
+))
+\pgf@x=\dimen196
+\pgf@y=\dimen197
+\pgf@xa=\dimen198
+\pgf@ya=\dimen199
+\pgf@xb=\dimen256
+\pgf@yb=\dimen257
+\pgf@xc=\dimen258
+\pgf@yc=\dimen259
+\pgf@xd=\dimen260
+\pgf@yd=\dimen261
+\w@pgf@writea=\write3
+\r@pgf@reada=\read3
+\c@pgf@counta=\count299
+\c@pgf@countb=\count300
+\c@pgf@countc=\count301
+\c@pgf@countd=\count302
+\t@pgf@toka=\toks42
+\t@pgf@tokb=\toks43
+\t@pgf@tokc=\toks44
+\pgf@sys@id@count=\count303
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg
+File: pgf.cfg 2023-01-15 v3.1.10 (3.1.10)
+)
+Driver file for pgf: pgfsys-dvisvgm4ht.def
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-dvisvgm4ht.de
+f
+File: pgfsys-dvisvgm4ht.def 2023-01-15 v3.1.10 (3.1.10)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-dvips.def
+File: pgfsys-dvips.def 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-postsc
+ript.def
+File: pgfsys-common-postscript.def 2023-01-15 v3.1.10 (3.1.10)
+\pgf@objectcount=\count304
+))))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.
+tex
+File: pgfsyssoftpath.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfsyssoftpath@smallbuffer@items=\count305
+\pgfsyssoftpath@bigbuffer@items=\count306
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.
+tex
+File: pgfsysprotocol.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/xcolor-hooks.4ht
+version 2020-10-17-13:53
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+Package: pgfcore 2023-01-15 v3.1.10 (3.1.10)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (/usr/shar
+e/texlive/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (/usr/share/tex
+live/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex
+\pgfmath@dimen=\dimen262
+\pgfmath@count=\count307
+\pgfmath@box=\box65
+\pgfmath@toks=\toks45
+\pgfmath@stack@operand=\toks46
+\pgfmath@stack@operation=\toks47
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonomet
+ric.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.cod
+e.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerari
+thmetics.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathc
+alc.code.tex) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfloat.
+code.tex
+\c@pgfmathroundto@lastzeros=\count308
+)) (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.te
+x
+File: pgfcorepoints.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@picminx=\dimen263
+\pgf@picmaxx=\dimen264
+\pgf@picminy=\dimen265
+\pgf@picmaxy=\dimen266
+\pgf@pathminx=\dimen267
+\pgf@pathmaxx=\dimen268
+\pgf@pathminy=\dimen269
+\pgf@pathmaxy=\dimen270
+\pgf@xx=\dimen271
+\pgf@xy=\dimen272
+\pgf@yx=\dimen273
+\pgf@yy=\dimen274
+\pgf@zx=\dimen275
+\pgf@zy=\dimen276
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.
+code.tex
+File: pgfcorepathconstruct.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@path@lastx=\dimen277
+\pgf@path@lasty=\dimen278
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code
+.tex
+File: pgfcorepathusage.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@shorten@end@additional=\dimen279
+\pgf@shorten@start@additional=\dimen280
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.te
+x
+File: pgfcorescopes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfpic=\box66
+\pgf@hbox=\box67
+\pgf@layerbox@main=\box68
+\pgf@picture@serial@count=\count309
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.c
+ode.tex
+File: pgfcoregraphicstate.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgflinewidth=\dimen281
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformation
+s.code.tex
+File: pgfcoretransformations.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@pt@x=\dimen282
+\pgf@pt@y=\dimen283
+\pgf@pt@temp=\dimen284
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+File: pgfcorequick.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.t
+ex
+File: pgfcoreobjects.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing
+.code.tex
+File: pgfcorepathprocessing.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.te
+x
+File: pgfcorearrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfarrowsep=\dimen285
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+File: pgfcoreshade.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@max=\dimen286
+\pgf@sys@shading@range@num=\count310
+\pgf@shadingcount=\count311
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+File: pgfcoreimage.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.
+tex
+File: pgfcoreexternal.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfexternal@startupbox=\box69
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.te
+x
+File: pgfcorelayers.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.c
+ode.tex
+File: pgfcoretransparency.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.
+tex
+File: pgfcorepatterns.code.tex 2023-01-15 v3.1.10 (3.1.10)
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex
+File: pgfcorerdf.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+File: pgfmoduleshapes.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfnodeparttextbox=\box70
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65
+.sty
+Package: pgfcomp-version-0-65 2023-01-15 v3.1.10 (3.1.10)
+\pgf@nodesepstart=\dimen287
+\pgf@nodesepend=\dimen288
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18
+.sty
+Package: pgfcomp-version-1-18 2023-01-15 v3.1.10 (3.1.10)
+)) (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (/usr/shar
+e/texlive/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty (/usr/share/texlive/te
+xmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex)) (/usr/share/texlive/texmf
+-dist/tex/latex/pgf/math/pgfmath.sty (/usr/share/texlive/texmf-dist/tex/generic
+/pgf/math/pgfmath.code.tex)) (/usr/share/texlive/texmf-dist/tex/generic/pgf/uti
+lities/pgffor.code.tex
+Package: pgffor 2023-01-15 v3.1.10 (3.1.10)
+\pgffor@iter=\dimen289
+\pgffor@skip=\dimen290
+\pgffor@stack=\toks48
+\pgffor@toks=\toks49
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+Package: tikz 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers
+.code.tex
+File: pgflibraryplothandlers.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@plot@mark@count=\count312
+\pgfplotmarksize=\dimen291
+)
+\tikz@lastx=\dimen292
+\tikz@lasty=\dimen293
+\tikz@lastxsaved=\dimen294
+\tikz@lastysaved=\dimen295
+\tikz@lastmovetox=\dimen296
+\tikz@lastmovetoy=\dimen297
+\tikzleveldistance=\dimen298
+\tikzsiblingdistance=\dimen299
+\tikz@figbox=\box71
+\tikz@figbox@bg=\box72
+\tikz@tempbox=\box73
+\tikz@tempbox@bg=\box74
+\tikztreelevel=\count313
+\tikznumberofchildren=\count314
+\tikznumberofcurrentchild=\count315
+\tikz@fig@count=\count316
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+File: pgfmodulematrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfmatrixcurrentrow=\count317
+\pgfmatrixcurrentcolumn=\count318
+\pgf@matrix@numberofcolumns=\count319
+)
+\tikz@expandcount=\count320
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))) (/usr/share/texlive/texmf-dist/tex/latex/adjustbox/adjustbox.sty
+Package: adjustbox 2022/10/17 v1.3a Adjusting TeX boxes (trim, clip, ...)
+(/usr/share/texlive/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkeyval.tex (/usr/share/texl
+ive/texmf-dist/tex/generic/xkeyval/xkvutils.tex
+\XKV@toks=\toks50
+\XKV@tempa@toks=\toks51
+)
+\XKV@depth=\count321
+File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
+)) (/usr/share/texlive/texmf-dist/tex/latex/adjustbox/adjcalc.sty
+Package: adjcalc 2012/05/16 v1.1 Provides advanced setlength with multiple back
+-ends (calc, etex, pgfmath)
+) (/usr/share/texlive/texmf-dist/tex/latex/adjustbox/trimclip.sty
+Package: trimclip 2020/08/19 v1.2 Trim and clip general TeX material
+(/usr/share/texlive/texmf-dist/tex/latex/collectbox/collectbox.sty
+Package: collectbox 2022/10/17 v0.4c Collect macro arguments as boxes
+\collectedbox=\box75
+)
+\tc@llx=\dimen300
+\tc@lly=\dimen301
+\tc@urx=\dimen302
+\tc@ury=\dimen303
+Package trimclip Info: Using driver 'tc-dvips.def'.
+(/usr/share/texlive/texmf-dist/tex/latex/adjustbox/tc-dvips.def
+File: tc-dvips.def 2019/01/04 v2.2 Clipping driver for dvips
+))
+\adjbox@Width=\dimen304
+\adjbox@Height=\dimen305
+\adjbox@Depth=\dimen306
+\adjbox@Totalheight=\dimen307
+\adjbox@pwidth=\dimen308
+\adjbox@pheight=\dimen309
+\adjbox@pdepth=\dimen310
+\adjbox@ptotalheight=\dimen311
+(/usr/share/texlive/texmf-dist/tex/latex/ifoddpage/ifoddpage.sty
+Package: ifoddpage 2022/10/18 v1.2 Conditionals for odd/even page detection
+\c@checkoddpage=\count322
+) (/usr/share/texlive/texmf-dist/tex/latex/varwidth/varwidth.sty
+Package: varwidth 2009/03/30 ver 0.92;  Variable-width minipages
+\@vwid@box=\box76
+\sift@deathcycles=\count323
+\@vwid@loff=\dimen312
+\@vwid@roff=\dimen313
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.
+code.tex
+File: pgflibraryarrows.meta.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgfarrowinset=\dimen314
+\pgfarrowlength=\dimen315
+\pgfarrowwidth=\dimen316
+\pgfarrowlinewidth=\dimen317
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarypositioning.code.tex
+File: tikzlibrarypositioning.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryshapes.geometric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/shapes/pgflibraryshape
+s.geometric.code.tex
+File: pgflibraryshapes.geometric.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarycalc.code.tex
+File: tikzlibrarycalc.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryfit.code.tex
+File: tikzlibraryfit.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarybackgrounds.code.tex
+File: tikzlibrarybackgrounds.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@layerbox@background=\box77
+\pgf@layerboxsaved@background=\box78
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarydecorations.pathreplacing.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarydecorations.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduledecorations.cod
+e.tex
+\pgfdecoratedcompleteddistance=\dimen318
+\pgfdecoratedremainingdistance=\dimen319
+\pgfdecoratedinputsegmentcompleteddistance=\dimen320
+\pgfdecoratedinputsegmentremainingdistance=\dimen321
+\pgf@decorate@distancetomove=\dimen322
+\pgf@decorate@repeatstate=\count324
+\pgfdecorationsegmentamplitude=\dimen323
+\pgfdecorationsegmentlength=\dimen324
+)
+\tikz@lib@dec@box=\box79
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrary
+decorations.pathreplacing.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarymatrix.code.tex
+File: tikzlibrarymatrix.code.tex 2023-01-15 v3.1.10 (3.1.10)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryfadings.code.tex
+File: tikzlibraryfadings.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryfadings.code
+.tex
+File: pgflibraryfadings.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarybending.code.tex
+File: tikzlibrarybending.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulebending.code.te
+x
+File: pgfmodulebending.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulenonlineartransf
+ormations.code.tex
+File: pgfmodulenonlineartransformations.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgftransformnonlinearflatness=\dimen325
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibrarycurvilinear.
+code.tex
+File: pgflibrarycurvilinear.code.tex 2023-01-15 v3.1.10 (3.1.10)
+\pgf@curvilinear@time@a=\dimen326
+\pgf@curvilinear@length@a=\dimen327
+\pgf@curvilinear@length@b=\dimen328
+\pgf@curvilinear@length@c=\dimen329
+\pgf@curvilinear@length@d=\dimen330
+)
+\pgf@arrows@the@rigidity=\dimen331
+)) (/usr/share/texlive/texmf-dist/tex/latex/pgfplots/pgfplots.sty (/usr/share/t
+exlive/texmf-dist/tex/generic/pgfplots/pgfplots.revision.tex)
+Package: pgfplots 2021/05/15 v1.18.1 Data Visualization (1.18.1)
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/tikz-hooks.4ht
+version 2024-01-15-14:00
+) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.code.tex (/usr/s
+hare/texlive/texmf-dist/tex/generic/pgfplots/pgfplotscore.code.tex
+\t@pgfplots@toka=\toks52
+\t@pgfplots@tokb=\toks53
+\t@pgfplots@tokc=\toks54
+\pgfplots@tmpa=\dimen332
+\c@pgfplots@coordindex=\count325
+\c@pgfplots@scanlineindex=\count326
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/sys/pgfplotssysgeneric.code
+.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/pgfplotslibrary.code.t
+ex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/oldpgfcompatib/pgfplotsoldp
+gfsupp_loader.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryfpu.code.tex
+)
+Package pgfplots: loading complementary utilities for your pgf version...
+\t@pgf@toka=\toks55
+\t@pgf@tokb=\toks56
+\t@pgf@tokc=\toks57
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/oldpgfcompatib/pgfplotsoldp
+gfsupp_pgfutil-common-lists.tex)) (/usr/share/texlive/texmf-dist/tex/generic/pg
+fplots/util/pgfplotsutil.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotslists
+tructure.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotslists
+tructureext.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsarray
+.code.tex
+\c@pgfplotsarray@tmp=\count327
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsmatri
+x.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/numtable/pgfplotstableshare
+d.code.tex
+\c@pgfplotstable@counta=\count328
+\t@pgfplotstable@a=\toks58
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsdeque
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.code.te
+x
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.data.co
+de.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsutil.verb.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/pgflibrarypgfplots.sur
+fshading.code.tex
+\c@pgfplotslibrarysurf@no=\count329
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotscolormap.code.
+tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotscolor.code.tex
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsstackedplots.code.t
+ex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsplothandlers.code.t
+ex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsmeshplothandler.cod
+e.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsmeshplotimage.code.
+tex))) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.scaling.cod
+e.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotscoordprocessing.cod
+e.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.errorbars.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.markers.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsticks.code.tex) (
+/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.paths.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarydecorations.pathmorphing.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrary
+decorations.pathmorphing.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/tikzlibrarypgfplots.co
+ntourlua.code.tex)
+\pgfplots@numplots=\count330
+\pgfplots@xmin@reg=\dimen333
+\pgfplots@xmax@reg=\dimen334
+\pgfplots@ymin@reg=\dimen335
+\pgfplots@ymax@reg=\dimen336
+\pgfplots@zmin@reg=\dimen337
+\pgfplots@zmax@reg=\dimen338
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryplotmarks.code.tex
+File: tikzlibraryplotmarks.code.tex 2023-01-15 v3.1.10 (3.1.10)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplotmarks.co
+de.tex
+File: pgflibraryplotmarks.code.tex 2023-01-15 v3.1.10 (3.1.10)
+))) (/usr/share/texlive/texmf-dist/tex/latex/algorithm2e/algorithm2e.sty
+Package: algorithm2e 2017/07/18 v5.2 algorithms environments
+\c@AlgoLine=\count331
+(/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty
+Package: ifthen 2022/04/13 v1.1d Standard LaTeX ifthen package (DPC)
+)
+\algocf@hangindent=\skip69
+(/usr/share/texlive/texmf-dist/tex/latex/tools/xspace.sty
+Package: xspace 2014/10/28 v1.13 Space after command names (DPC,MH)
+) (/usr/share/texlive/texmf-dist/tex/latex/relsize/relsize.sty
+Package: relsize 2013/03/29 ver 4.1
+)
+\skiptotal=\skip70
+\skiplinenumber=\skip71
+\skiprule=\skip72
+\skiphlne=\skip73
+\skiptext=\skip74
+\skiplength=\skip75
+\algomargin=\skip76
+\skipalgocfslide=\skip77
+\algowidth=\dimen339
+\inoutsize=\dimen340
+\inoutindent=\dimen341
+\interspacetitleruled=\dimen342
+\interspacealgoruled=\dimen343
+\interspacetitleboxruled=\dimen344
+\algocf@ruledwidth=\skip78
+\algocf@inoutbox=\box80
+\algocf@inputbox=\box81
+\AlCapSkip=\skip79
+\AlCapHSkip=\skip80
+\algoskipindent=\skip81
+\algocf@nlbox=\box82
+\algocf@hangingbox=\box83
+\algocf@untilbox=\box84
+\algocf@skipuntil=\skip82
+\algocf@capbox=\box85
+\algocf@lcaptionbox=\skip83
+\algoheightruledefault=\skip84
+\algoheightrule=\skip85
+\algotitleheightruledefault=\skip86
+\algotitleheightrule=\skip87
+\c@algocfline=\count332
+\c@algocfproc=\count333
+\c@algocf=\count334
+\algocf@algoframe=\box86
+\algocf@algobox=\box87
+) (/usr/share/texlive/texmf-dist/tex/latex/listings/listings.sty
+\lst@mode=\count335
+\lst@gtempboxa=\box88
+\lst@token=\toks59
+\lst@length=\count336
+\lst@currlwidth=\dimen345
+\lst@column=\count337
+\lst@pos=\count338
+\lst@lostspace=\dimen346
+\lst@width=\dimen347
+\lst@newlines=\count339
+\lst@lineno=\count340
+\lst@maxwidth=\dimen348
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty
+File: lstmisc.sty 2023/02/27 1.9 (Carsten Heinz)
+\c@lstnumber=\count341
+\lst@skipnumbers=\count342
+\lst@framebox=\box89
+) (/usr/share/texlive/texmf-dist/tex/latex/listings/listings.cfg
+File: listings.cfg 2023/02/27 1.9 listings configuration
+))
+Package: listings 2023/02/27 1.9 (Carsten Heinz)
+(/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcolorbox.sty
+Package: tcolorbox 2024/01/10 version 6.2.0 text color boxes
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/pgf-hooks.4ht
+version 2024-01-15-14:00
+) (/usr/share/texlive/texmf-dist/tex/latex/tools/verbatim.sty
+Package: verbatim 2023-11-06 v1.5v LaTeX2e package for verbatim enhancements
+\every@verbatim=\toks60
+\verbatim@line=\toks61
+\verbatim@in@stream=\read4
+) (/usr/share/texlive/texmf-dist/tex/latex/environ/environ.sty
+Package: environ 2014/05/04 v0.3 A new way to define environments
+(/usr/share/texlive/texmf-dist/tex/latex/trimspaces/trimspaces.sty
+Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
+))
+\tcb@titlebox=\box90
+\tcb@upperbox=\box91
+\tcb@lowerbox=\box92
+\tcb@phantombox=\box93
+\c@tcbbreakpart=\count343
+\c@tcblayer=\count344
+\c@tcolorbox@number=\count345
+\l__tcobox_tmpa_box=\box94
+\l__tcobox_tmpa_dim=\dimen349
+\tcb@temp=\box95
+\tcb@temp=\box96
+\tcb@temp=\box97
+\tcb@temp=\box98
+(/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbraster.code.tex
+Library (tcolorbox): 'tcbraster.code.tex' version '6.2.0'
+\c@tcbrastercolumn=\count346
+\c@tcbrasterrow=\count347
+\c@tcbrasternum=\count348
+\c@tcbraster=\count349
+) (/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbskins.code.tex
+Library (tcolorbox): 'tcbskins.code.tex' version '6.2.0'
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/tikz-hooks.4ht
+version 2024-01-15-14:00
+) (/usr/share/texlive/texmf-dist/tex/latex/tikzfill/tikzfill.image.sty
+Package: tikzfill.image 2023/08/08 v1.0.1 Image filling library for TikZ
+(/usr/share/texlive/texmf-dist/tex/latex/tikzfill/tikzfill-common.sty
+Package: tikzfill-common 2023/08/08 v1.0.1 Auxiliary code for tikzfill
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/tikz-hooks.4ht
+version 2024-01-15-14:00
+))
+(/usr/share/texlive/texmf-dist/tex/latex/tikzfill/tikzlibraryfill.image.code.te
+x
+File: tikzlibraryfill.image.code.tex 2023/08/08 v1.0.1 Image filling library
+\l__tikzfill_img_box=\box99
+)) (/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbskinsjigsaw.code.tex
+Library (tcolorbox): 'tcbskinsjigsaw.code.tex' version '6.2.0'
+)) (/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbbreakable.code.tex
+Library (tcolorbox): 'tcbbreakable.code.tex' version '6.2.0'
+(/usr/share/texlive/texmf-dist/tex/latex/pdfcol/pdfcol.sty
+Package: pdfcol 2022-09-21 v1.7 Handle new color stacks for pdfTeX (HO)
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+) (/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2022/02/03 v1.0f TeX engine tests
+)
+Package pdfcol Info: Interface disabled because of missing PDF mode of pdfTeX.
+)
+Package pdfcol Info: pdfTeX's color stacks are not available.
+\tcb@testbox=\box100
+\tcb@totalupperbox=\box101
+\tcb@totallowerbox=\box102
+) (/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbhooks.code.tex
+Library (tcolorbox): 'tcbhooks.code.tex' version '6.2.0'
+) (/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbtheorems.code.tex
+Library (tcolorbox): 'tcbtheorems.code.tex' version '6.2.0'
+) (/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbfitting.code.tex
+Library (tcolorbox): 'tcbfitting.code.tex' version '6.2.0'
+\tcbfitdim=\dimen350
+\tcb@lowerfitdim=\dimen351
+\tcb@upperfitdim=\dimen352
+\tcb@cur@hbadness=\count350
+) (/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcblistingsutf8.code.tex
+Library (tcolorbox): 'tcblistingsutf8.code.tex' version '6.2.0'
+(/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcblistings.code.tex
+Library (tcolorbox): 'tcblistings.code.tex' version '6.2.0'
+(/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcblistingscore.code.tex
+Library (tcolorbox): 'tcblistingscore.code.tex' version '6.2.0'
+(/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbprocessing.code.tex
+Library (tcolorbox): 'tcbprocessing.code.tex' version '6.2.0'
+)
+\c@tcblisting=\count351
+)) (/usr/share/texlive/texmf-dist/tex/latex/listingsutf8/listingsutf8.sty
+Package: listingsutf8 2019-12-10 v1.5 Allow UTF-8 in listings input (HO)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode is ignored in DVI mode.
+) (/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+)))) (/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbexternal.code.tex
+Library (tcolorbox): 'tcbexternal.code.tex' version '6.2.0'
+) (/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbmagazine.code.tex
+Library (tcolorbox): 'tcbmagazine.code.tex' version '6.2.0'
+) (/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbvignette.code.tex
+Library (tcolorbox): 'tcbvignette.code.tex' version '6.2.0'
+) (/usr/share/texlive/texmf-dist/tex/latex/tcolorbox/tcbposter.code.tex
+Library (tcolorbox): 'tcbposter.code.tex' version '6.2.0'
+)) (/usr/share/texlive/texmf-dist/tex/generic/xstring/xstring.sty (/usr/share/t
+exlive/texmf-dist/tex/generic/xstring/xstring.tex
+\xs_counta=\count352
+\xs_countb=\count353
+)
+Package: xstring 2023/08/22 v1.86 String manipulations (CT)
+) (/usr/share/texmf/tex/latex/lm/lmodern.sty
+Package: lmodern 2015/05/01 v1.6.1 Latin Modern Fonts
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmr/m/n --> OT1/lmr/m/n on input line 22.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `normal'
+(Font)                  OML/cmm/m/it --> OML/lmm/m/it on input line 23.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
+(Font)                  OMS/cmsy/m/n --> OMS/lmsy/m/n on input line 24.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
+(Font)                  OMX/cmex/m/n --> OMX/lmex/m/n on input line 25.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 26.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `bold'
+(Font)                  OML/cmm/b/it --> OML/lmm/b/it on input line 27.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
+(Font)                  OMS/cmsy/b/n --> OMS/lmsy/b/n on input line 28.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
+(Font)                  OMX/cmex/m/n --> OMX/lmex/m/n on input line 29.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 31.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/cmss/m/n --> OT1/lmss/m/n on input line 32.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
+(Font)                  OT1/cmr/m/it --> OT1/lmr/m/it on input line 33.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
+(Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 34.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 35.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/cmss/bx/n --> OT1/lmss/bx/n on input line 36.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  OT1/cmr/bx/it --> OT1/lmr/bx/it on input line 37.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 38.
+) (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup7
+\symAMSb=\mathgroup8
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+)) (./cover/brand.tex
+LaTeX Font Info:    Trying to load font information for T1+Raleway-TLF on input
+ line 26.
+(/usr/share/texlive/texmf-dist/tex/latex/raleway/T1Raleway-TLF.fd
+File: T1Raleway-TLF.fd 2014/07/28 (autoinst) Font definitions for T1/Raleway-TL
+F.
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/hyperref-hooks.4ht
+version 2023-09-17-08:01
+) (/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2024-01-20 v7.01h Hypertext links for LaTeX
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+) (/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+) (/usr/share/texlive/texmf-dist/tex/latex/auxhook/auxhook.sty
+Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
+
+Package auxhook Warning: Cannot patch \document,
+(auxhook)                using \AtBeginDocument instead.
+
+) (/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2023-11-26 v2.56 Cross-referencing by name of section
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+) (/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+)
+\c@section@level=\count354
+)
+\@linkdim=\dimen353
+\Hy@linkcounter=\count355
+\Hy@pagecounter=\count356
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2024-01-20 v7.01h Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+) (/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count357
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2024-01-20 v7.01h Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Option `colorlinks' set `true' on input line 4062.
+Package hyperref Info: Option `colorlinks' set `true' on input line 4062.
+Package hyperref Info: Hyper figures OFF on input line 4179.
+Package hyperref Info: Link nesting OFF on input line 4184.
+Package hyperref Info: Hyper index ON on input line 4187.
+Package hyperref Info: Plain pages OFF on input line 4194.
+Package hyperref Info: Backreferencing OFF on input line 4199.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4446.
+\c@Hy@tempcnt=\count358
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4784.
+\XeTeXLinkMargin=\dimen354
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count359
+\Field@Width=\dimen355
+\Fld@charsize=\dimen356
+\Field@toks=\toks62
+Package hyperref Info: Hyper figures OFF on input line 6063.
+Package hyperref Info: Link nesting OFF on input line 6068.
+Package hyperref Info: Hyper index ON on input line 6071.
+Package hyperref Info: backreferencing OFF on input line 6078.
+Package hyperref Info: Link coloring ON on input line 6081.
+Package hyperref Info: Link coloring with OCG OFF on input line 6088.
+Package hyperref Info: PDF/A mode OFF on input line 6093.
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty
+Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
+package with kernel methods
+)
+\Hy@abspage=\count360
+
+Package hyperref Message: Stopped early.
+
+)
+Package hyperref Info: Driver: htex4ht.
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/htex4ht.def
+File: htex4ht.def 2024-01-20 v7.01h Hyperref driver for TeX4ht
+Package hyperref Info: tex4ht is already loaded.
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/cleveref-hooks.4ht
+version 2021-06-30-14:33
+) (/usr/share/texlive/texmf-dist/tex/latex/cleveref/cleveref.sty
+Package: cleveref 2018/03/27 v0.21.4 Intelligent cross-referencing
+Package cleveref Info: `hyperref' support loaded on input line 2370.
+LaTeX Info: Redefining \cref on input line 2370.
+LaTeX Info: Redefining \Cref on input line 2370.
+LaTeX Info: Redefining \crefrange on input line 2370.
+LaTeX Info: Redefining \Crefrange on input line 2370.
+LaTeX Info: Redefining \cpageref on input line 2370.
+LaTeX Info: Redefining \Cpageref on input line 2370.
+LaTeX Info: Redefining \cpagerefrange on input line 2370.
+LaTeX Info: Redefining \Cpagerefrange on input line 2370.
+LaTeX Info: Redefining \labelcref on input line 2370.
+LaTeX Info: Redefining \labelcpageref on input line 2370.
+Package cleveref Info: `amsthm' support loaded on input line 3026.
+Package cleveref Info: `listings' support loaded on input line 3131.
+Package cleveref Info: `algorithm2e' support loaded on input line 3147.
+) (/usr/share/texlive/texmf-dist/tex/latex/csquotes/csquotes.sty
+Package: csquotes 2022-09-14 v5.2n context-sensitive quotations (JAW)
+\csq@reset=\count361
+\csq@gtype=\count362
+\csq@glevel=\count363
+\csq@qlevel=\count364
+\csq@maxlvl=\count365
+\csq@tshold=\count366
+\csq@ltx@everypar=\toks63
+(/usr/share/texlive/texmf-dist/tex/latex/csquotes/csquotes.def
+File: csquotes.def 2022-09-14 v5.2n csquotes generic definitions (JAW)
+)
+Package csquotes Info: Trying to load configuration file 'csquotes.cfg'...
+Package csquotes Info: ... configuration file loaded successfully.
+(/usr/share/texlive/texmf-dist/tex/latex/csquotes/csquotes.cfg
+File: csquotes.cfg 
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/biblatex-hooks.4ht
+version 2021-11-05-15:12
+) (/usr/share/texlive/texmf-dist/tex/latex/biblatex/biblatex.sty
+Package: biblatex 2023/03/05 v3.19 programmable bibliographies (PK/MW)
+(/usr/share/texlive/texmf-dist/tex/latex/logreq/logreq.sty
+Package: logreq 2010/08/04 v1.0 xml request logger
+\lrq@indent=\count367
+(/usr/share/texlive/texmf-dist/tex/latex/logreq/logreq.def
+File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
+))
+\c@tabx@nest=\count368
+\c@listtotal=\count369
+\c@listcount=\count370
+\c@liststart=\count371
+\c@liststop=\count372
+\c@citecount=\count373
+\c@citetotal=\count374
+\c@multicitecount=\count375
+\c@multicitetotal=\count376
+\c@instcount=\count377
+\c@maxnames=\count378
+\c@minnames=\count379
+\c@maxitems=\count380
+\c@minitems=\count381
+\c@citecounter=\count382
+\c@maxcitecounter=\count383
+\c@savedcitecounter=\count384
+\c@uniquelist=\count385
+\c@uniquename=\count386
+\c@refsection=\count387
+\c@refsegment=\count388
+\c@maxextratitle=\count389
+\c@maxextratitleyear=\count390
+\c@maxextraname=\count391
+\c@maxextradate=\count392
+\c@maxextraalpha=\count393
+\c@abbrvpenalty=\count394
+\c@highnamepenalty=\count395
+\c@lownamepenalty=\count396
+\c@maxparens=\count397
+\c@parenlevel=\count398
+\blx@tempcnta=\count399
+\blx@tempcntb=\count400
+\blx@tempcntc=\count401
+\c@blx@maxsection=\count402
+\blx@maxsegment@0=\count403
+\blx@notetype=\count404
+\blx@parenlevel@text=\count405
+\blx@parenlevel@foot=\count406
+\blx@sectionciteorder@0=\count407
+\blx@sectionciteorderinternal@0=\count408
+\blx@entrysetcounter=\count409
+\blx@biblioinstance=\count410
+\labelnumberwidth=\skip88
+\labelalphawidth=\skip89
+\biblabelsep=\skip90
+\bibitemsep=\skip91
+\bibnamesep=\skip92
+\bibinitsep=\skip93
+\bibparsep=\skip94
+\bibhang=\skip95
+\blx@bcfin=\read5
+\blx@bcfout=\write4
+\blx@langwohyphens=\language10
+\c@mincomprange=\count411
+\c@maxcomprange=\count412
+\c@mincompwidth=\count413
+Package biblatex Info: Trying to load biblatex default data model...
+Package biblatex Info: ... file 'blx-dm.def' found.
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-dm.def
+File: blx-dm.def 2023/03/05 v3.19 biblatex localization (PK/MW)
+)
+Package biblatex Info: Trying to load biblatex style data model...
+Package biblatex Info: ... file 'numeric.dbx' not found.
+Package biblatex Info: Trying to load biblatex custom data model...
+Package biblatex Info: ... file 'biblatex-dm.cfg' not found.
+\c@afterword=\count414
+\c@savedafterword=\count415
+\c@annotator=\count416
+\c@savedannotator=\count417
+\c@author=\count418
+\c@savedauthor=\count419
+\c@bookauthor=\count420
+\c@savedbookauthor=\count421
+\c@commentator=\count422
+\c@savedcommentator=\count423
+\c@editor=\count424
+\c@savededitor=\count425
+\c@editora=\count426
+\c@savededitora=\count427
+\c@editorb=\count428
+\c@savededitorb=\count429
+\c@editorc=\count430
+\c@savededitorc=\count431
+\c@foreword=\count432
+\c@savedforeword=\count433
+\c@holder=\count434
+\c@savedholder=\count435
+\c@introduction=\count436
+\c@savedintroduction=\count437
+\c@namea=\count438
+\c@savednamea=\count439
+\c@nameb=\count440
+\c@savednameb=\count441
+\c@namec=\count442
+\c@savednamec=\count443
+\c@translator=\count444
+\c@savedtranslator=\count445
+\c@shortauthor=\count446
+\c@savedshortauthor=\count447
+\c@shorteditor=\count448
+\c@savedshorteditor=\count449
+\c@labelname=\count450
+\c@savedlabelname=\count451
+\c@institution=\count452
+\c@savedinstitution=\count453
+\c@lista=\count454
+\c@savedlista=\count455
+\c@listb=\count456
+\c@savedlistb=\count457
+\c@listc=\count458
+\c@savedlistc=\count459
+\c@listd=\count460
+\c@savedlistd=\count461
+\c@liste=\count462
+\c@savedliste=\count463
+\c@listf=\count464
+\c@savedlistf=\count465
+\c@location=\count466
+\c@savedlocation=\count467
+\c@organization=\count468
+\c@savedorganization=\count469
+\c@origlocation=\count470
+\c@savedoriglocation=\count471
+\c@origpublisher=\count472
+\c@savedorigpublisher=\count473
+\c@publisher=\count474
+\c@savedpublisher=\count475
+\c@language=\count476
+\c@savedlanguage=\count477
+\c@origlanguage=\count478
+\c@savedoriglanguage=\count479
+\c@pageref=\count480
+\c@savedpageref=\count481
+\shorthandwidth=\skip96
+\shortjournalwidth=\skip97
+\shortserieswidth=\skip98
+\shorttitlewidth=\skip99
+\shortauthorwidth=\skip100
+\shorteditorwidth=\skip101
+\locallabelnumberwidth=\skip102
+\locallabelalphawidth=\skip103
+\localshorthandwidth=\skip104
+\localshortjournalwidth=\skip105
+\localshortserieswidth=\skip106
+\localshorttitlewidth=\skip107
+\localshortauthorwidth=\skip108
+\localshorteditorwidth=\skip109
+Package biblatex Info: Trying to load compatibility code...
+Package biblatex Info: ... file 'blx-compat.def' found.
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-compat.def
+File: blx-compat.def 2023/03/05 v3.19 biblatex compatibility (PK/MW)
+)
+Package biblatex Info: Trying to load generic definitions...
+Package biblatex Info: ... file 'biblatex.def' found.
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/biblatex.def
+File: biblatex.def 2023/03/05 v3.19 biblatex compatibility (PK/MW)
+\c@textcitecount=\count482
+\c@textcitetotal=\count483
+\c@textcitemaxnames=\count484
+\c@biburlbigbreakpenalty=\count485
+\c@biburlbreakpenalty=\count486
+\c@biburlnumpenalty=\count487
+\c@biburlucpenalty=\count488
+\c@biburllcpenalty=\count489
+\biburlbigskip=\muskip18
+\biburlnumskip=\muskip19
+\biburlucskip=\muskip20
+\biburllcskip=\muskip21
+\c@smartand=\count490
+)
+Package biblatex Info: Trying to load bibliography style 'numeric'...
+Package biblatex Info: ... file 'numeric.bbx' found.
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/bbx/numeric.bbx
+File: numeric.bbx 2023/03/05 v3.19 biblatex bibliography style (PK/MW)
+Package biblatex Info: Trying to load bibliography style 'standard'...
+Package biblatex Info: ... file 'standard.bbx' found.
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/bbx/standard.bbx
+File: standard.bbx 2023/03/05 v3.19 biblatex bibliography style (PK/MW)
+\c@bbx:relatedcount=\count491
+\c@bbx:relatedtotal=\count492
+))
+Package biblatex Info: Trying to load citation style 'numeric'...
+Package biblatex Info: ... file 'numeric.cbx' found.
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/cbx/numeric.cbx
+File: numeric.cbx 2023/03/05 v3.19 biblatex citation style (PK/MW)
+Package biblatex Info: Redefining '\cite'.
+Package biblatex Info: Redefining '\parencite'.
+Package biblatex Info: Redefining '\footcite'.
+Package biblatex Info: Redefining '\footcitetext'.
+Package biblatex Info: Redefining '\smartcite'.
+Package biblatex Info: Redefining '\supercite'.
+Package biblatex Info: Redefining '\textcite'.
+Package biblatex Info: Redefining '\textcites'.
+Package biblatex Info: Redefining '\cites'.
+Package biblatex Info: Redefining '\parencites'.
+Package biblatex Info: Redefining '\smartcites'.
+)
+Package biblatex Info: Trying to load configuration file...
+Package biblatex Info: ... file 'biblatex.cfg' found.
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/biblatex.cfg
+File: biblatex.cfg 
+)
+Package biblatex Info: Input encoding 'utf8' detected.
+Package biblatex Info: Document encoding is UTF8 ....
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/expl3-hooks.4ht
+version 2020-10-17-13:53
+) (/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+Package: expl3 2024-01-22 L3 programming layer (loader) 
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-dvips.def
+File: l3backend-dvips.def 2024-01-04 L3 backend support: dvips
+\l__pdf_internal_box=\box103
+\g__pdf_backend_object_int=\count493
+\l__pdf_backend_content_box=\box104
+\l__pdf_backend_model_box=\box105
+\g__pdf_backend_annotation_int=\count494
+\g__pdf_backend_link_int=\count495
+\g__pdf_backend_link_sf_int=\count496
+))
+Package biblatex Info: ... and expl3
+(biblatex)             2024-01-22 L3 programming layer (loader) 
+(biblatex)             is new enough (at least 2020/04/06),
+(biblatex)             setting 'casechanger=expl3'.
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-case-expl3.sty (/usr/shar
+e/texlive/texmf-dist/tex/generic/tex4ht/expl3-hooks.4ht
+version 2020-10-17-13:53
+) (/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty (/usr/s
+hare/texlive/texmf-dist/tex/generic/tex4ht/expl3-hooks.4ht
+version 2020-10-17-13:53
+)
+Package: xparse 2023-10-10 L3 Experimental document command parser
+)
+Package: blx-case-expl3 2023/03/05 v3.19 expl3 case changing code for biblatex
+))
+\c@definition=\count497
+\c@example=\count498
+\c@proposition=\count499
+\c@remark=\count500
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+File: lstlang1.sty 2023/02/27 1.9 listings language file
+)
+\c@tcb@cnt@algobox=\count501
+) (./epub.cfg (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/tex4ht.4ht
+version 2024-01-10-14:44
+--------------------------------------
+--- Note --- for additional information, use the command line option `info'
+--------------------------------------
+::::::::::::::::::::::::::::::::::::::::::
+ TeX4ht info is available in the log file 
+::::::::::::::::::::::::::::::::::::::::::
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/tex4ht.sty
+version 2024-01-23-13:44
+l.870 --- TeX4ht warning --- nonprimitive \everypar ---
+--- needs --- tex4ht main_epub ---
+\tmp:cnt=\count502
+\openout15 = `main_epub.tmp'.
+
+(./main_epub.tmp)
+\tmp:dim=\skip110
+(./main_epub.xref)
+\:refout=\write5
+\openout5 = `main_epub.xref'.
+
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+--------------------------------------
+--- Note --- to remove the <?xml version=...?> processing instruction use the c
+ommand line option `no-VERSION'
+--------------------------------------
+--------------------------------------
+--- Note --- to remove the DOCTYPE declaration use the command line option `no-
+DOCTYPE'
+--------------------------------------
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)
+--------------------------------------
+--- Note --- for marking of the base font, use the command line option `fonts+'
+
+--------------------------------------
+--------------------------------------
+--- Note --- for non active _, use the command line option `no_'
+--------------------------------------
+--------------------------------------
+--- Note --- for _ of catcode 13, use the command line option `_13'
+--------------------------------------
+--------------------------------------
+--- Note --- for non active ^, use the command line option `no^'
+--------------------------------------
+--------------------------------------
+--- Note --- for ^ of catcode 13, use the command line option `^13'
+--------------------------------------
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+--------------------------------------
+--- Note --- to ignore CSS font decoration, use the `NoFonts' command line opti
+on
+--------------------------------------
+--------------------------------------
+--- Note --- for jpg bitmaps of pictures, use the `jpg' command line option. (C
+haracter bitmaps are controled only by `g' records of tex4ht.env and `-g' switc
+hes of tex4ht.c) 
+--------------------------------------
+--------------------------------------
+--- Note --- for gif bitmaps of pictures, use the `gif' command line option. (C
+haracter bitmaps are controled only by `g' records of tex4ht.env and `-g' switc
+hes of tex4ht.c) 
+--------------------------------------
+--------------------------------------
+--- Note --- for content and toc in 2 frames, use the command line option `fram
+es'
+--------------------------------------
+--------------------------------------
+--- Note --- for content, toc, and footnotes in 3 frames, use the command line 
+option `frames-fn'
+--------------------------------------
+--------------------------------------
+--- Note --- for file extension name xht, use the command line option `xht'
+--------------------------------------
+TeX4ht package options: charset=utf-8,epub3,html5,uni-html4,html,xhtml,mathml
+--------------------------------------
+--- Note --- To print a timestamp, use the command line option timestamp
+--------------------------------------
+--------------------------------------
+--- Note --- to ignore CSS code, use the command line option `-css
+--------------------------------------
+--------------------------------------
+--- Note --- for inline CSS code, use the command line option `css-in'
+--------------------------------------
+--------------------------------------
+--- Note --- for pop ups on mouse over, use the command line option `mouseover'
+
+--------------------------------------
+--------------------------------------
+--- Note --- for addressing images in a subdirectory, use the command line opti
+on `imgdir:.../'
+--------------------------------------
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+--------------------------------------
+--- Note --- To print a timestamp, use the command line option timestamp
+--------------------------------------
+--------------------------------------
+--- Note --- We use a default CSS style. Use the `nostyle' option if you want t
+o use custom a CSS design
+--------------------------------------
+)
+\:tokwrite=\toks64
+\:tokpage=\toks65
+--------------------------------------
+--- Note --- for back links to toc, use the command line option `sections+'
+--------------------------------------
+--------------------------------------
+--- Note --- for linear crosslinks of pages, use the command line option `next'
+
+--------------------------------------
+\openout15 = `main_epub.4ct'.
+
+\:tocout=\write6
+\openout6 = `main_epub.4tc'.
+
+(main_epub.4tc) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/latex.4ht
+version 2023-11-09-13:34
+LaTeX Info: Redefining \_ on input line 180.
+LaTeX Info: Redefining \begin on input line 598.
+LaTeX Info: Redefining \end on input line 646.
+LaTeX Info: Redefining \, on input line 808.
+LaTeX Info: Redefining \; on input line 809.
+LaTeX Info: Redefining \! on input line 810.
+LaTeX Info: Redefining \: on input line 811.
+LaTeX Info: Redefining \> on input line 812.
+--------------------------------------
+--- Note --- for links into captions, instead of float heads, use the command l
+ine option `refcaption'
+--------------------------------------
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+--------------------------------------
+--- Note --- For mini tocs immediately aftter the header use the command line o
+ption `minitoc<'
+--------------------------------------
+--------------------------------------
+--- Note --- for enumerated list elements with valued data, use the command lin
+e option `enumerate+'
+--------------------------------------
+--------------------------------------
+--- Note --- for enumerated list elements li's with value attributes, use the c
+ommand line option `enumerate-'
+--------------------------------------
+--------------------------------------
+--- Note --- for CSS2 code, use the command line option `css2'
+--------------------------------------
+--------------------------------------
+--- Note --- for pictorial tabular, use the command line option `pic-tabular'
+--------------------------------------
+--------------------------------------
+--- Note --- for bitmap fbox'es, use the command line option `pic-fbox'
+--------------------------------------
+--------------------------------------
+--- Note --- for bitmap framebox'es, use the command line option `pic-framebox'
+
+--------------------------------------
+--------------------------------------
+--- Note --- for inline footnotes use command line option `fn-in'
+--------------------------------------
+--------------------------------------
+--- Note --- for tracing of latex font commands, use the command line option `f
+onts'
+--------------------------------------
+--------------------------------------
+--- Note --- for width specifications of tabular p entries, use the `p-width' c
+ommand line option or a configuration similar to \Configure{HColWidth}{\HCode{ 
+style="width:\HColWidth"}}
+--------------------------------------
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/fontmath.4ht
+version 2022-10-25-13:59
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+\tmp:bx=\box106
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 14
+27.
+(/usr/share/texmf/tex/latex/lm/t1lmr.fd
+File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+) [1
+
+\providecommand \oddpage@label [2]{}
+]
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 1
+433.
+(/usr/share/texmf/tex/latex/lm/ot1lmr.fd
+File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 1
+433.
+(/usr/share/texmf/tex/latex/lm/omllmm.fd
+File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
+1433.
+(/usr/share/texmf/tex/latex/lm/omslmsy.fd
+File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
+1433.
+(/usr/share/texmf/tex/latex/lm/omxlmex.fd
+File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10.95> on input line 1433.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <8> on input line 1433.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <6> on input line 1433.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 143
+3.
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 143
+3.
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+) [2] [3] [4] [5] [6] [7] [8] [9] [10] [11] [12] [13] [14] [15] [16] [17] [18] 
+[19] [20] [21] [22] [23] [24] [25] [26] [27] [28] [29] [30] [31] [32] [33] [34]
+[35] [36] [37] [38] [39] [40] [41] [42] [43] [44] [45] [46] [47] [48] [49] [50]
+[51] [52] [53]) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/latex/tex4ebook/tex4ebook.4ht
+\opf:htmlid=\count503
+\navpoint=\count504
+(/usr/share/texlive/texmf-dist/tex/latex/tex4ebook/tex4ebook-epub3.4ht
+\:toccount=\count505
+\footnotebox=\box107
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/graphicx.4ht
+version 2022-01-12-13:53
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/graphics.4ht
+version 2022-03-20-14:29
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+--------------------------------------
+--- Note --- if included graphics are of degraded quality, try the command line
+ options `graphics-num' or `graphics-'. The `num' should provide the density of
+ pixels in the bitmaps (e.g., 110). 
+--------------------------------------
+--------------------------------------
+--- Note --- for setting image dimensions, try the option `Gin-dim'; to use per
+cents instead of units, use `Gin-perecent'; for key dimensions when bounding bo
+x is unavailable try `Gin-dim+'; neither is recommended
+--------------------------------------
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/dvips.4ht
+version 2009-05-21-09:32
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/book.4ht
+version 2023-04-10-13:46
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+--------------------------------------
+--- Note --- for automatic sectioning pagination, use the command line option `
+1', `2', `3', '4', '5', '6', or '7'
+--------------------------------------
+--------------------------------------
+--- Note --- for files named derived from section titles, use the command line 
+option `sec-filename'
+--------------------------------------
+--------------------------------------
+--- Note --- for i-columns index, use the command line option `index=i' (e.g., 
+index=2)
+--------------------------------------
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/inputenc.4ht
+version 2009-05-21-09:32
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/babel.4ht
+version 2022-07-24-13:45
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/english.4ht
+version 2009-05-21-09:32
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/amsmath.4ht
+version 2023-08-13-13:20
+\tmp:muskip=\muskip22
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/amstext.4ht
+version 2009-05-21-09:32
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/amsbsy.4ht
+version 2009-05-21-09:32
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/amsopn.4ht
+version 2009-05-21-09:32
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/amsthm.4ht
+version 2009-05-21-09:32
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/bm.4ht
+version 2009-05-21-09:32
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathtools.4ht
+version 2021-06-20-09:36
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/xcolor.4ht
+version 2023-12-03-13:24
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/color.4ht
+version 2022-02-01-14:27
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/color.4ht
+version 2022-02-01-14:27
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/booktabs.4ht
+version 2009-05-21-09:32
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/tabularx.4ht
+version 2009-05-21-09:32
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/array.4ht
+version 2023-11-12-08:00
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/multirow.4ht
+version 2021-06-20-09:36
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/longtable.4ht
+version 2023-04-10-13:46
+\LT:box=\box108
+\LT:ebox=\box109
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+--------------------------------------
+--- Note --- for pictorial longtable, use the command line option `pic-longtabl
+e'
+--------------------------------------
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/float.4ht
+version 2009-05-21-09:32
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/enumitem.4ht
+version 2023-12-17-13:16
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/caption.4ht
+version 2022-11-22-14:29
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/subcaption.4ht
+version 2023-06-08-13:14
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/pgf.4ht
+version 2009-05-21-09:32
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/adjustbox.4ht
+version 2022-01-09-07:36
+\c@adjustbox@4ht=\count506
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/ifthen.4ht
+version 2022-06-08-14:13
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/listings.4ht
+version 2023-07-25-12:42
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+--------------------------------------
+--- Note --- to ensure proper alignments use fixed size fonts (see listings.dtx
+)
+--------------------------------------
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/tcolorbox.4ht
+version 2024-01-15-13:12
+\c@:tcbcolcount=\count507
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/verbatim.4ht
+version 2021-07-04-09:13
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/amssymb.4ht
+version 2009-05-21-09:32
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+[54] [55] [56] [57] [58] [59] [60] [61] [62] [63] [64] [65] [66] [67] [68] [69]
+[70] [71] [72] [73] [74] [75] [76] [77] [78] [79] [80] [81] [82] [83] [84] [85]
+[86] [87] [88] [89] [90] [91] [92] [93] [94] [95] [96] [97] [98] [99] [100] [10
+1] [102] [103] [104] [105] [106] [107] [108] [109] [110] [111] [112] [113] [114
+] [115] [116] [117] [118] [119] [120] [121] [122] [123] [124] [125] [126] [127]
+[128] [129] [130] [131] [132] [133] [134] [135] [136] [137] [138] [139] [140] [
+141] [142] [143] [144] [145] [146] [147] [148] [149] [150] [151] [152] [153] [1
+54] [155] [156] [157] [158] [159] [160] [161] [162] [163] [164] [165] [166] [16
+7] [168] [169] [170] [171] [172] [173] [174] [175] [176] [177] [178] [179] [180
+] [181] [182] [183] [184] [185] [186] [187] [188] [189] [190] [191] [192] [193]
+[194] [195] [196] [197] [198] [199] [200] [201] [202] [203] [204] [205] [206] [
+207] [208] [209] [210] [211] [212] [213] [214] [215] [216] [217] [218] [219] [2
+20] [221] [222] [223] [224] [225] [226] [227] [228] [229] [230] [231] [232] [23
+3] [234] [235] [236] [237] [238] [239] [240] [241] [242] [243] [244] [245] [246
+] [247] [248] [249] [250] [251] [252] [253] [254] [255] [256] [257]) (/usr/shar
+e/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/amsfonts.4ht
+version 2009-05-21-09:32
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/hyperref.4ht
+version 2024-01-16-13:47
+LaTeX Info: Redefining \autoref on input line 88.
+\Hy@SectionHShift=\skip111
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/nameref.4ht
+version 2022-12-30-15:46
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/pd1enc.4ht
+version 2009-05-21-09:32
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/url.4ht
+version 2023-02-19-10:11
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+--------------------------------------
+--- Note --- for URL encoding within href use the command line option `url-enc'
+
+--------------------------------------
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/cleveref.4ht
+version 2023-05-18-14:15
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/csquotes.4ht
+version 2020-11-26-13:59
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/biblatex.4ht
+version 2023-12-11-13:31
+\sv:sec:cnt=\count508
+\c@bib=\count509
+\blx@unitmark=\skip112
+(/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+)) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html4.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/unicode.4ht
+version 2023-04-02-08:01
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/mathml.4ht
+version 2024-01-30-13:46
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html-mml.4ht
+version 2022-10-31-13:02
+) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/html5.4ht
+version 2023-10-09-13:31
+))
+Package csquotes Info: Checking for multilingual support...
+Package csquotes Info: ... found 'babel' package.
+Package csquotes Info: Adjusting default style.
+Package csquotes Info: Redefining alias 'default' -> 'english'.
+
+Package biblatex Warning: Patching footnotes failed.
+(biblatex)                Footnote detection will not work.
+
+(./main_epub.aux
+
+LaTeX Warning: Label `tab:tbl-fusion' multiply defined.
+
+
+LaTeX Warning: Label `tab:tbl-fusion@cref' multiply defined.
+
+)
+\openout1 = `main_epub.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 14.
+LaTeX Font Info:    ... okay on input line 14.
+
+LaTeX Warning: First page is already shipped out, ignoring
+               \AtBeginDvi on input line 14.
+
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: End \AtBeginDocument code.
+Package pgfplots notification 'compat/show suggested version=true': document ha
+s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
+
+\c@lstlisting=\count510
+Package hyperref Info: Link coloring ON on input line 14.
+Package biblatex Info: Trying to load language 'english'...
+Package biblatex Info: ... file 'english.lbx' found.
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/english.lbx
+File: english.lbx 2023/03/05 v3.19 biblatex localization (PK/MW)
+)
+Package biblatex Info: Input encoding 'utf8' detected.
+Package biblatex Info: Automatic encoding selection.
+(biblatex)             Assuming data encoding 'utf8'.
+\openout4 = `main_epub.bcf'.
+
+Package biblatex Info: Trying to load bibliographic data...
+Package biblatex Info: ... file 'main_epub.bbl' found.
+(./main_epub.bbl)
+Package biblatex Info: Reference section=0 on input line 14.
+Package biblatex Info: Reference segment=0 on input line 14.
+--- file main_epub.css ---
+) [1] [2
+
+] [3]
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <12> on input line 10.
+[1]
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 1
+5.
+(/usr/share/texmf/tex/latex/lm/ts1lmr.fd
+File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 1
+5.
+(/usr/share/texmf/tex/latex/lm/t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 15.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 15.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 15.
+(./chapters/00_preface.tex [2]
+--- file main_epubli1.xhtml ---
+[3
+
+] [4] [5]) (./chapters/01_introduction.tex [6] [7] [8
+
+]
+Chapter 1.
+--- file main_epubch1.xhtml ---
+[9
+
+] [10] [11] [12
+
+]
+l.27 --- TeX4ht warning --- File `"figures/concepts/01-measurement-gap.xbb"' no
+t found ---
+l.27 --- TeX4ht warning --- Cannot determine size of graphic in "figures/concep
+ts/01-measurement-gap.xbb" (no BoundingBox) ---
+l. 27 --- needs --- figures/concepts/01-measurement-gap.png ---
+[13
+
+] [14
+
+] [15] [16] [17] [18
+
+]
+l.80 --- TeX4ht warning --- File `"figures/concepts/01-lifecycle.xbb"' not foun
+d ---
+l.80 --- TeX4ht warning --- Cannot determine size of graphic in "figures/concep
+ts/01-lifecycle.xbb" (no BoundingBox) ---
+l. 80 --- needs --- figures/concepts/01-lifecycle.png ---
+[19
+
+] [20
+
+] [21
+
+]
+l.91 --- TeX4ht warning --- File `"figures/concepts/01-column.xbb"' not found -
+--
+l.91 --- TeX4ht warning --- Cannot determine size of graphic in "figures/concep
+ts/01-column.xbb" (no BoundingBox) ---
+l. 91 --- needs --- figures/concepts/01-column.png ---
+[22
+
+] (../../examples/01_introduction/plot_01_introduction.py
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <9> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 24.
+) (../../examples/01_introduction/plot_01_introduction.py) [23
+
+] [24
+
+]
+l.103 --- TeX4ht warning --- File `"figures/01_introduction/plot_01_introductio
+n_1.xbb"' not found ---
+l.103 --- TeX4ht warning --- Cannot determine size of graphic in "figures/01_in
+troduction/plot_01_introduction_1.xbb" (no BoundingBox) ---
+l. 103 --- needs --- figures/01_introduction/plot_01_introduction_1.png ---
+[25
+
+] (../../examples/01_introduction/plot_01_introduction.py) [26
+
+] [27] [28
+
+] (./tables/01_introduction/tbl-first-sensor.tex) [29
+
+] [30
+
+] [31] [32] [33] [34] [35] [36]) (./chapters/02_data.tex [37] [38
+
+]
+Chapter 2.
+--- file main_epubch2.xhtml ---
+[39
+
+] [40] [41] [42
+
+]
+l.29 --- TeX4ht warning --- File `"figures/concepts/02-architecture.xbb"' not f
+ound ---
+l.29 --- TeX4ht warning --- Cannot determine size of graphic in "figures/concep
+ts/02-architecture.xbb" (no BoundingBox) ---
+l. 29 --- needs --- figures/concepts/02-architecture.png ---
+[43
+
+] [44
+
+] [45] [46
+
+] (./tables/02_data/tbl-lab-times.tex) [47
+
+] (../../examples/02_data/plot_02_data.py) [48
+
+] [49] [50
+
+]
+l.72 --- TeX4ht warning --- File `"figures/02_data/plot_02_data_1.xbb"' not fou
+nd ---
+l.72 --- TeX4ht warning --- Cannot determine size of graphic in "figures/02_dat
+a/plot_02_data_1.xbb" (no BoundingBox) ---
+l. 72 --- needs --- figures/02_data/plot_02_data_1.png ---
+[51
+
+] [52
+
+] [53
+
+]
+l.80 --- TeX4ht warning --- File `"figures/02_data/plot_02_data_2.xbb"' not fou
+nd ---
+l.80 --- TeX4ht warning --- Cannot determine size of graphic in "figures/02_dat
+a/plot_02_data_2.xbb" (no BoundingBox) ---
+l. 80 --- needs --- figures/02_data/plot_02_data_2.png ---
+[54
+
+] [55
+
+] [56
+
+]
+l.88 --- TeX4ht warning --- File `"figures/02_data/plot_02_data_3.xbb"' not fou
+nd ---
+l.88 --- TeX4ht warning --- Cannot determine size of graphic in "figures/02_dat
+a/plot_02_data_3.xbb" (no BoundingBox) ---
+l. 88 --- needs --- figures/02_data/plot_02_data_3.png ---
+[57
+
+] [58
+
+] [59
+
+] (./tables/02_data/tbl-quality.tex) [60
+
+] [61
+
+] [62] [63] [64] [65] [66]) (./chapters/03_preparation.tex [67] [68
+
+]
+Chapter 3.
+--- file main_epubch3.xhtml ---
+[69
+
+] [70] [71] [72
+
+]
+l.20 --- TeX4ht warning --- File `"figures/concepts/03-pipeline.xbb"' not found
+ ---
+l.20 --- TeX4ht warning --- Cannot determine size of graphic in "figures/concep
+ts/03-pipeline.xbb" (no BoundingBox) ---
+l. 20 --- needs --- figures/concepts/03-pipeline.png ---
+[73
+
+] [74
+
+] [75] [76
+
+]
+l.39 --- TeX4ht warning --- File `"figures/03_preparation/plot_03_preparation_1
+.xbb"' not found ---
+l.39 --- TeX4ht warning --- Cannot determine size of graphic in "figures/03_pre
+paration/plot_03_preparation_1.xbb" (no BoundingBox) ---
+l. 39 --- needs --- figures/03_preparation/plot_03_preparation_1.png ---
+[77
+
+] (../../examples/03_preparation/plot_03_preparation.py) [78
+
+] [79] [80
+
+]
+l.57 --- TeX4ht warning --- File `"figures/03_preparation/plot_03_preparation_2
+.xbb"' not found ---
+l.57 --- TeX4ht warning --- Cannot determine size of graphic in "figures/03_pre
+paration/plot_03_preparation_2.xbb" (no BoundingBox) ---
+l. 57 --- needs --- figures/03_preparation/plot_03_preparation_2.png ---
+[81
+
+] [82
+
+] [83] [84
+
+]
+l.73 --- TeX4ht warning --- File `"figures/concepts/03-alignment.xbb"' not foun
+d ---
+l.73 --- TeX4ht warning --- Cannot determine size of graphic in "figures/concep
+ts/03-alignment.xbb" (no BoundingBox) ---
+l. 73 --- needs --- figures/concepts/03-alignment.png ---
+[85
+
+] [86
+
+] [87
+
+]
+l.77 --- TeX4ht warning --- File `"figures/03_preparation/plot_03_preparation_3
+.xbb"' not found ---
+l.77 --- TeX4ht warning --- Cannot determine size of graphic in "figures/03_pre
+paration/plot_03_preparation_3.xbb" (no BoundingBox) ---
+l. 77 --- needs --- figures/03_preparation/plot_03_preparation_3.png ---
+[88
+
+] [89
+
+] [90
+
+] (./tables/03_preparation/tbl-lab-outliers.tex) [91
+
+] (../../examples/03_preparation/plot_03_preparation.py) [92
+
+] [93] [94
+
+] (./tables/03_preparation/tbl-regimes.tex) [95
+
+] [96
+
+] [97] [98
+
+] (./tables/03_preparation/tbl-features.tex) [99
+
+] [100
+
+] [101] [102]) (./chapters/04_inputs.tex [103] [104
+
+]
+Chapter 4.
+--- file main_epubch4.xhtml ---
+[105
+
+] [106] [107] [108] [109] [110
+
+] (./tables/04_inputs/tbl-ranking.tex) [111
+
+] [112
+
+] [113
+
+]
+l.64 --- TeX4ht warning --- File `"figures/04_inputs/plot_04_inputs_1.xbb"' not
+ found ---
+l.64 --- TeX4ht warning --- Cannot determine size of graphic in "figures/04_inp
+uts/plot_04_inputs_1.xbb" (no BoundingBox) ---
+l. 64 --- needs --- figures/04_inputs/plot_04_inputs_1.png ---
+[114
+
+] [115
+
+] [116
+
+] (./tables/04_inputs/tbl-stability.tex) [117
+
+] [118
+
+] [119] [120
+
+] (./tables/04_inputs/tbl-placement.tex) [121
+
+] [122
+
+] [123] [124]) (./chapters/05_models.tex [125] [126
+
+]
+Chapter 5.
+--- file main_epubch5.xhtml ---
+[127
+
+] [128] [129] [130] [131
+
+]
+l.54 --- TeX4ht warning --- File `"figures/concepts/05-pls.xbb"' not found ---
+l.54 --- TeX4ht warning --- Cannot determine size of graphic in "figures/concep
+ts/05-pls.xbb" (no BoundingBox) ---
+l. 54 --- needs --- figures/concepts/05-pls.png ---
+[132
+
+] [133
+
+] [134
+
+]
+l.58 --- TeX4ht warning --- File `"figures/05_models/plot_05_models_1.xbb"' not
+ found ---
+l.58 --- TeX4ht warning --- Cannot determine size of graphic in "figures/05_mod
+els/plot_05_models_1.xbb" (no BoundingBox) ---
+l. 58 --- needs --- figures/05_models/plot_05_models_1.png ---
+[135
+
+] [136
+
+] [137
+
+] (./tables/05_models/tbl-polymer-fir.tex) [138
+
+] [139
+
+] [140] [141] [142
+
+] (./tables/05_models/tbl-model-comparison.tex) [143
+
+] [144
+
+] [145
+
+]
+l.113 --- TeX4ht warning --- File `"figures/05_models/plot_05_models_2.xbb"' no
+t found ---
+l.113 --- TeX4ht warning --- Cannot determine size of graphic in "figures/05_mo
+dels/plot_05_models_2.xbb" (no BoundingBox) ---
+l. 113 --- needs --- figures/05_models/plot_05_models_2.png ---
+[146
+
+] [147
+
+] [148] [149] [150] [151
+
+]
+l.166 --- TeX4ht warning --- File `"figures/concepts/05-families.xbb"' not foun
+d ---
+l.166 --- TeX4ht warning --- Cannot determine size of graphic in "figures/conce
+pts/05-families.xbb" (no BoundingBox) ---
+l. 166 --- needs --- figures/concepts/05-families.png ---
+[152
+
+] [153
+
+] [154] [155]) (./chapters/06_hybrid.tex [156] [157
+
+] [158
+
+]
+Chapter 6.
+--- file main_epubch6.xhtml ---
+[159] [160] [161] [162
+
+]
+l.31 --- TeX4ht warning --- File `"figures/concepts/06-structures.xbb"' not fou
+nd ---
+l.31 --- TeX4ht warning --- Cannot determine size of graphic in "figures/concep
+ts/06-structures.xbb" (no BoundingBox) ---
+l. 31 --- needs --- figures/concepts/06-structures.png ---
+[163
+
+] [164
+
+] [165] (../../examples/06_hybrid/plot_06_hybrid.py) [166] [167
+
+] (./tables/06_hybrid/tbl-kinetic.tex) [168
+
+] [169
+
+] [170
+
+] (./tables/06_hybrid/tbl-hybrid-cv.tex) [171
+
+] [172
+
+] [173
+
+]
+l.84 --- TeX4ht warning --- File `"figures/06_hybrid/plot_06_hybrid_1.xbb"' not
+ found ---
+l.84 --- TeX4ht warning --- Cannot determine size of graphic in "figures/06_hyb
+rid/plot_06_hybrid_1.xbb" (no BoundingBox) ---
+l. 84 --- needs --- figures/06_hybrid/plot_06_hybrid_1.png ---
+[174
+
+] [175
+
+] [176
+
+] (./tables/06_hybrid/tbl-hybrid-operation.tex) [177
+
+] [178
+
+] [179] [180] [181]) (./chapters/07_recursive.tex [182] [183
+
+] [184
+
+]
+Chapter 7.
+--- file main_epubch7.xhtml ---
+[185] [186]
+LaTeX Font Info:    Trying to load font information for OT1+lmss on input line 
+26.
+(/usr/share/texmf/tex/latex/lm/ot1lmss.fd
+File: ot1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+) [187] [188] [189] [190] [191] (../../examples/07_recursive/plot_07_recursive.
+py
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <9> on input line 34.
+) (../../examples/07_recursive/plot_07_recursive.py) [192] [193
+
+] (./tables/07_recursive/tbl-blending.tex) [194
+
+] [195
+
+] [196
+
+]
+l.90 --- TeX4ht warning --- File `"figures/07_recursive/plot_07_recursive_1.xbb
+"' not found ---
+l.90 --- TeX4ht warning --- Cannot determine size of graphic in "figures/07_rec
+ursive/plot_07_recursive_1.xbb" (no BoundingBox) ---
+l. 90 --- needs --- figures/07_recursive/plot_07_recursive_1.png ---
+[197
+
+] [198
+
+] [199
+
+]
+l.94 --- TeX4ht warning --- File `"figures/07_recursive/plot_07_recursive_2.xbb
+"' not found ---
+l.94 --- TeX4ht warning --- Cannot determine size of graphic in "figures/07_rec
+ursive/plot_07_recursive_2.xbb" (no BoundingBox) ---
+l. 94 --- needs --- figures/07_recursive/plot_07_recursive_2.png ---
+[200
+
+] [201
+
+] (../../examples/07_recursive/plot_07_recursive.py) [202] [203
+
+]
+l.111 --- TeX4ht warning --- File `"figures/07_recursive/plot_07_recursive_3.xb
+b"' not found ---
+l.111 --- TeX4ht warning --- Cannot determine size of graphic in "figures/07_re
+cursive/plot_07_recursive_3.xbb" (no BoundingBox) ---
+l. 111 --- needs --- figures/07_recursive/plot_07_recursive_3.png ---
+[204
+
+] [205
+
+] [206
+
+] (./tables/07_recursive/tbl-line.tex) [207
+
+] (../../examples/07_recursive/plot_07_recursive.py) [208
+
+] [209] [210
+
+]
+l.131 --- TeX4ht warning --- File `"figures/07_recursive/plot_07_recursive_4.xb
+b"' not found ---
+l.131 --- TeX4ht warning --- Cannot determine size of graphic in "figures/07_re
+cursive/plot_07_recursive_4.xbb" (no BoundingBox) ---
+l. 131 --- needs --- figures/07_recursive/plot_07_recursive_4.png ---
+[211
+
+] [212
+
+] [213]) (./chapters/08_reconciliation.tex [214]
+Chapter 8.
+--- file main_epubch8.xhtml ---
+[215
+
+] [216] [217] [218] [219
+
+]
+l.40 --- TeX4ht warning --- File `"figures/08_reconciliation/plot_08_reconcilia
+tion_1.xbb"' not found ---
+l.40 --- TeX4ht warning --- Cannot determine size of graphic in "figures/08_rec
+onciliation/plot_08_reconciliation_1.xbb" (no BoundingBox) ---
+l. 40 --- needs --- figures/08_reconciliation/plot_08_reconciliation_1.png ---
+[220
+
+] [221
+
+] [222] [223] [224
+
+] (./tables/08_reconciliation/tbl-fusion.tex) [225
+
+] [226
+
+] [227
+
+] (./tables/08_reconciliation/tbl-spectral-fusion.tex) [228
+
+] [229
+
+] [230] [231]) (./chapters/09_validation.tex [232] [233
+
+] [234
+
+]
+Chapter 9.
+--- file main_epubch9.xhtml ---
+[235] [236] [237] [238] [239
+
+]
+l.36 --- TeX4ht warning --- File `"figures/concepts/08-splits.xbb"' not found -
+--
+l.36 --- TeX4ht warning --- Cannot determine size of graphic in "figures/concep
+ts/08-splits.xbb" (no BoundingBox) ---
+l. 36 --- needs --- figures/concepts/08-splits.png ---
+[240
+
+] [241
+
+] [242
+
+] (./tables/09_validation/tbl-schemes.tex) [243
+
+] [244
+
+] (../../examples/09_validation/plot_09_validation.py) [245] [246] [247
+
+] (./tables/09_validation/tbl-indicators.tex) [248
+
+] [249
+
+] [250
+
+]
+l.97 --- TeX4ht warning --- File `"figures/09_validation/plot_09_validation_1.x
+bb"' not found ---
+l.97 --- TeX4ht warning --- Cannot determine size of graphic in "figures/09_val
+idation/plot_09_validation_1.xbb" (no BoundingBox) ---
+l. 97 --- needs --- figures/09_validation/plot_09_validation_1.png ---
+[251
+
+] [252
+
+] [253
+
+]
+l.119 --- TeX4ht warning --- File `"figures/09_validation/plot_09_validation_2.
+xbb"' not found ---
+l.119 --- TeX4ht warning --- Cannot determine size of graphic in "figures/09_va
+lidation/plot_09_validation_2.xbb" (no BoundingBox) ---
+l. 119 --- needs --- figures/09_validation/plot_09_validation_2.png ---
+[254
+
+] [255
+
+] [256
+
+] (./tables/09_validation/tbl-analyser.tex) [257
+
+] [258
+
+] [259] [260]) (./chapters/11_interpretability.tex [261] [262
+
+]
+Chapter 10.
+--- file main_epubch10.xhtml ---
+[263
+
+] [264] [265] [266] [267
+
+]
+l.35 --- TeX4ht warning --- File `"figures/11_interpretability/plot_11_interpre
+tability_1.xbb"' not found ---
+l.35 --- TeX4ht warning --- Cannot determine size of graphic in "figures/11_int
+erpretability/plot_11_interpretability_1.xbb" (no BoundingBox) ---
+l. 35 --- needs --- figures/11_interpretability/plot_11_interpretability_1.png 
+---
+[268
+
+] [269
+
+] [270
+
+]
+l.45 --- TeX4ht warning --- File `"figures/11_interpretability/plot_11_interpre
+tability_2.xbb"' not found ---
+l.45 --- TeX4ht warning --- Cannot determine size of graphic in "figures/11_int
+erpretability/plot_11_interpretability_2.xbb" (no BoundingBox) ---
+l. 45 --- needs --- figures/11_interpretability/plot_11_interpretability_2.png 
+---
+[271
+
+] [272
+
+] [273] [274
+
+] (./tables/11_interpretability/tbl-importance.tex) [275
+
+] [276
+
+] [277
+
+] (./tables/11_interpretability/tbl-sign-check.tex) [278
+
+] [279
+
+] [280] [281]) (./chapters/12_deployment.tex [282] [283
+
+] [284
+
+]
+Chapter 11.
+--- file main_epubch11.xhtml ---
+[285] [286] [287] [288] [289
+
+]
+l.44 --- TeX4ht warning --- File `"figures/concepts/10-deployment.xbb"' not fou
+nd ---
+l.44 --- TeX4ht warning --- Cannot determine size of graphic in "figures/concep
+ts/10-deployment.xbb" (no BoundingBox) ---
+l. 44 --- needs --- figures/concepts/10-deployment.png ---
+[290
+
+] [291
+
+] [292
+
+]
+l.50 --- TeX4ht warning --- File `"figures/concepts/12-edge.xbb"' not found ---
+
+l.50 --- TeX4ht warning --- Cannot determine size of graphic in "figures/concep
+ts/12-edge.xbb" (no BoundingBox) ---
+l. 50 --- needs --- figures/concepts/12-edge.png ---
+[293
+
+] [294
+
+] (../../examples/12_deployment/plot_12_deployment.py) [295] [296
+
+] (./tables/12_deployment/tbl-online-batch.tex) [297
+
+] [298
+
+] [299] [300] [301] [302] [303] [304] [305] [306]) (./chapters/13_monitoring.te
+x [307] [308
+
+]
+Chapter 12.
+--- file main_epubch12.xhtml ---
+[309
+
+] [310] [311] [312] [313
+
+]
+l.32 --- TeX4ht warning --- File `"figures/13_monitoring/plot_13_monitoring_1.x
+bb"' not found ---
+l.32 --- TeX4ht warning --- Cannot determine size of graphic in "figures/13_mon
+itoring/plot_13_monitoring_1.xbb" (no BoundingBox) ---
+l. 32 --- needs --- figures/13_monitoring/plot_13_monitoring_1.png ---
+[314
+
+] [315
+
+] [316
+
+] (./tables/13_monitoring/tbl-domain-month.tex) [317
+
+] [318
+
+] [319] [320
+
+] (./tables/13_monitoring/tbl-psi.tex) [321
+
+] [322
+
+] [323] [324
+
+]
+l.70 --- TeX4ht warning --- File `"figures/13_monitoring/plot_13_monitoring_2.x
+bb"' not found ---
+l.70 --- TeX4ht warning --- Cannot determine size of graphic in "figures/13_mon
+itoring/plot_13_monitoring_2.xbb" (no BoundingBox) ---
+l. 70 --- needs --- figures/13_monitoring/plot_13_monitoring_2.png ---
+[325
+
+] [326
+
+] [327
+
+] (./tables/13_monitoring/tbl-first-alarm.tex) [328
+
+] [329
+
+] [330] [331
+
+]
+l.88 --- TeX4ht warning --- File `"figures/concepts/11-signals.xbb"' not found 
+---
+l.88 --- TeX4ht warning --- Cannot determine size of graphic in "figures/concep
+ts/11-signals.xbb" (no BoundingBox) ---
+l. 88 --- needs --- figures/concepts/11-signals.png ---
+[332
+
+] [333
+
+] [334] [335]) (./chapters/10_continuous.tex [336] [337
+
+] [338
+
+]
+Chapter 13.
+--- file main_epubch13.xhtml ---
+[339] [340] [341] [342
+
+]
+l.19 --- TeX4ht warning --- File `"figures/concepts/10-hierarchy.xbb"' not foun
+d ---
+l.19 --- TeX4ht warning --- Cannot determine size of graphic in "figures/concep
+ts/10-hierarchy.xbb" (no BoundingBox) ---
+l. 19 --- needs --- figures/concepts/10-hierarchy.png ---
+[343
+
+] (../../examples/10_continuous/plot_10_continuous.py) [344
+
+] [345] [346
+
+]
+l.33 --- TeX4ht warning --- File `"figures/10_continuous/plot_10_continuous_1.x
+bb"' not found ---
+l.33 --- TeX4ht warning --- Cannot determine size of graphic in "figures/10_con
+tinuous/plot_10_continuous_1.xbb" (no BoundingBox) ---
+l. 33 --- needs --- figures/10_continuous/plot_10_continuous_1.png ---
+[347
+
+] [348
+
+] [349
+
+]
+l.39 --- TeX4ht warning --- File `"figures/10_continuous/plot_10_continuous_2.x
+bb"' not found ---
+l.39 --- TeX4ht warning --- Cannot determine size of graphic in "figures/10_con
+tinuous/plot_10_continuous_2.xbb" (no BoundingBox) ---
+l. 39 --- needs --- figures/10_continuous/plot_10_continuous_2.png ---
+[350
+
+] [351
+
+] [352
+
+]
+l.49 --- TeX4ht warning --- File `"figures/concepts/10-triangle.xbb"' not found
+ ---
+l.49 --- TeX4ht warning --- Cannot determine size of graphic in "figures/concep
+ts/10-triangle.xbb" (no BoundingBox) ---
+l. 49 --- needs --- figures/concepts/10-triangle.png ---
+[353
+
+] (../../examples/10_continuous/plot_10_continuous.py) [354
+
+] [355
+
+]
+l.55 --- TeX4ht warning --- File `"figures/10_continuous/plot_10_continuous_3.x
+bb"' not found ---
+l.55 --- TeX4ht warning --- Cannot determine size of graphic in "figures/10_con
+tinuous/plot_10_continuous_3.xbb" (no BoundingBox) ---
+l. 55 --- needs --- figures/10_continuous/plot_10_continuous_3.png ---
+[356
+
+] [357
+
+] [358
+
+] (./tables/10_continuous/tbl-suspects.tex) [359
+
+] [360
+
+] (../../examples/10_continuous/plot_10_continuous.py) [361] [362
+
+]
+l.76 --- TeX4ht warning --- File `"figures/10_continuous/plot_10_continuous_4.x
+bb"' not found ---
+l.76 --- TeX4ht warning --- Cannot determine size of graphic in "figures/10_con
+tinuous/plot_10_continuous_4.xbb" (no BoundingBox) ---
+l. 76 --- needs --- figures/10_continuous/plot_10_continuous_4.png ---
+[363
+
+] [364
+
+] [365
+
+] (./tables/10_continuous/tbl-harris.tex) [366
+
+] [367
+
+] [368]) (./chapters/14_adaptation.tex [369] [370
+
+]
+Chapter 14.
+--- file main_epubch14.xhtml ---
+[371] [372] [373] [374] [375
+
+] (./tables/14_adaptation/tbl-adapt.tex) [376
+
+] [377
+
+] [378
+
+] (./tables/14_adaptation/tbl-adapt-month.tex) [379
+
+] [380
+
+] [381
+
+]
+l.51 --- TeX4ht warning --- File `"figures/14_adaptation/plot_14_adaptation_1.x
+bb"' not found ---
+l.51 --- TeX4ht warning --- Cannot determine size of graphic in "figures/14_ada
+ptation/plot_14_adaptation_1.xbb" (no BoundingBox) ---
+l. 51 --- needs --- figures/14_adaptation/plot_14_adaptation_1.png ---
+[382
+
+] [383
+
+] [384
+
+] (./tables/14_adaptation/tbl-gain.tex) [385
+
+] [386
+
+] [387
+
+] (./tables/14_adaptation/tbl-masking.tex) [388
+
+] [389
+
+] [390] [391] [392]) (./chapters/15_mlops.tex [393] [394
+
+]
+Chapter 15.
+--- file main_epubch15.xhtml ---
+[395
+
+] [396] [397] [398
+
+]
+l.26 --- TeX4ht warning --- File `"figures/concepts/13-mlops.xbb"' not found --
+-
+l.26 --- TeX4ht warning --- Cannot determine size of graphic in "figures/concep
+ts/13-mlops.xbb" (no BoundingBox) ---
+l. 26 --- needs --- figures/concepts/13-mlops.png ---
+[399
+
+] [400
+
+] [401] [402] [403] (../../examples/15_mlops/plot_15_mlops.py) (../../examples/
+15_mlops/plot_15_mlops.py) [404] (../../examples/15_mlops/plot_15_mlops.py) [40
+5] [406] [407] [408] [409] [410]) (./chapters/16_column.tex [411] [412
+
+]
+Chapter 16.
+--- file main_epubch16.xhtml ---
+[413
+
+] [414] [415] [416
+
+] (./tables/16_column/tbl-column-quality.tex) [417
+
+] (../../examples/16_column/plot_16_column.py) [418
+
+] [419
+
+] (./tables/16_column/tbl-column-candidates.tex) [420
+
+] (../../examples/16_column/plot_16_column.py) [421
+
+] [422
+
+] (./tables/16_column/tbl-column-acceptance.tex) [423
+
+] [424
+
+] [425
+
+] (./tables/16_column/tbl-column-events.tex) [426
+
+] [427
+
+] [428
+
+]
+l.69 --- TeX4ht warning --- File `"figures/16_column/plot_16_column_1.xbb"' not
+ found ---
+l.69 --- TeX4ht warning --- Cannot determine size of graphic in "figures/16_col
+umn/plot_16_column_1.xbb" (no BoundingBox) ---
+l. 69 --- needs --- figures/16_column/plot_16_column_1.png ---
+[429
+
+] [430
+
+] [431] [432]) (./chapters/17_polymer.tex [433] [434
+
+]
+Chapter 17.
+--- file main_epubch17.xhtml ---
+[435
+
+] [436] (../../examples/17_polymer/plot_17_polymer.py) [437] [438] [439
+
+] (./tables/17_polymer/tbl-polymer-grades.tex) [440
+
+] [441
+
+] [442
+
+] (./tables/17_polymer/tbl-polymer-operation.tex) [443
+
+] [444
+
+] [445
+
+] (./tables/17_polymer/tbl-polymer-switching.tex) [446
+
+] [447
+
+] [448
+
+]
+l.65 --- TeX4ht warning --- File `"figures/17_polymer/plot_17_polymer_1.xbb"' n
+ot found ---
+l.65 --- TeX4ht warning --- Cannot determine size of graphic in "figures/17_pol
+ymer/plot_17_polymer_1.xbb" (no BoundingBox) ---
+l. 65 --- needs --- figures/17_polymer/plot_17_polymer_1.png ---
+[449
+
+] (../../examples/17_polymer/plot_17_polymer.py) [450
+
+] [451] [452]) (./chapters/18_spectra.tex [453] [454
+
+]
+Chapter 18.
+--- file main_epubch18.xhtml ---
+[455
+
+] [456] [457] [458
+
+]
+l.35 --- TeX4ht warning --- File `"figures/18_spectra/plot_18_spectra_1.xbb"' n
+ot found ---
+l.35 --- TeX4ht warning --- Cannot determine size of graphic in "figures/18_spe
+ctra/plot_18_spectra_1.xbb" (no BoundingBox) ---
+l. 35 --- needs --- figures/18_spectra/plot_18_spectra_1.png ---
+[459
+
+] [460
+
+] [461
+
+] (./tables/18_spectra/tbl-preprocessing.tex) [462
+
+] [463
+
+] [464
+
+]
+l.60 --- TeX4ht warning --- File `"figures/18_spectra/plot_18_spectra_2.xbb"' n
+ot found ---
+l.60 --- TeX4ht warning --- Cannot determine size of graphic in "figures/18_spe
+ctra/plot_18_spectra_2.xbb" (no BoundingBox) ---
+l. 60 --- needs --- figures/18_spectra/plot_18_spectra_2.png ---
+[465
+
+] [466
+
+] [467
+
+] (./tables/18_spectra/tbl-fusion.tex) [468
+
+] [469
+
+] [470] [471] [472]) (./chapters/19_energy.tex [473] [474
+
+]
+Chapter 19.
+--- file main_epubch19.xhtml ---
+[475
+
+] [476] [477] [478] (../../examples/19_energy/plot_19_energy.py) [479] [480
+
+]
+l.39 --- TeX4ht warning --- File `"figures/19_energy/plot_19_energy_1.xbb"' not
+ found ---
+l.39 --- TeX4ht warning --- Cannot determine size of graphic in "figures/19_ene
+rgy/plot_19_energy_1.xbb" (no BoundingBox) ---
+l. 39 --- needs --- figures/19_energy/plot_19_energy_1.png ---
+[481
+
+] (../../examples/19_energy/plot_19_energy.py) [482
+
+] [483
+
+] (./tables/19_energy/tbl-targets.tex) [484
+
+] [485
+
+] [486
+
+]
+l.53 --- TeX4ht warning --- File `"figures/19_energy/plot_19_energy_2.xbb"' not
+ found ---
+l.53 --- TeX4ht warning --- Cannot determine size of graphic in "figures/19_ene
+rgy/plot_19_energy_2.xbb" (no BoundingBox) ---
+l. 53 --- needs --- figures/19_energy/plot_19_energy_2.png ---
+[487
+
+] (../../examples/19_energy/plot_19_energy.py) [488
+
+] [489
+
+]
+l.63 --- TeX4ht warning --- File `"figures/19_energy/plot_19_energy_3.xbb"' not
+ found ---
+l.63 --- TeX4ht warning --- Cannot determine size of graphic in "figures/19_ene
+rgy/plot_19_energy_3.xbb" (no BoundingBox) ---
+l. 63 --- needs --- figures/19_energy/plot_19_energy_3.png ---
+[490
+
+] [491
+
+] [492
+
+] (./tables/19_energy/tbl-monthly.tex) [493
+
+] (../../examples/19_energy/plot_19_energy.py) [494
+
+] [495
+
+] (./tables/19_energy/tbl-rootcause.tex) [496
+
+] [497
+
+] [498
+
+]
+l.77 --- TeX4ht warning --- File `"figures/19_energy/plot_19_energy_4.xbb"' not
+ found ---
+l.77 --- TeX4ht warning --- Cannot determine size of graphic in "figures/19_ene
+rgy/plot_19_energy_4.xbb" (no BoundingBox) ---
+l. 77 --- needs --- figures/19_energy/plot_19_energy_4.png ---
+[499
+
+] [500
+
+] [501]) (./chapters/20_beyond.tex [502]
+Chapter 20.
+--- file main_epubch20.xhtml ---
+[503
+
+] [504] [505] [506] [507] [508] [509] [510] [511]) (./chapters/21_practice.tex 
+[512] [513
+
+] [514
+
+]
+Chapter 21.
+--- file main_epubch21.xhtml ---
+[515] [516] [517] [518] [519
+
+] (./tables/21_practice/tbl-information.tex) [520
+
+] [521
+
+] [522
+
+] (./tables/21_practice/tbl-economics.tex) [523
+
+] [524
+
+] [525] [526] [527] [528] [529] [530]) (./chapters/22_outlook.tex [531] [532
+
+]
+Chapter 22.
+--- file main_epubch22.xhtml ---
+[533
+
+] [534] [535] [536] [537] [538] [539]) [540] (./chapters/A_api.tex [541
+
+] [542
+
+]
+Appendix A.
+--- file main_epubap1.xhtml ---
+[543] [544] [545] [546] [547] [548] [549] [550] [551] [552] [553] [554] [555] [
+556] [557] [558] [559] [560] [561] [562] [563] [564] [565] [566] [567] [568] [5
+69] [570] [571] [572] [573] [574] [575]) (./chapters/B_examples.tex [576] [577
+
+] [578
+
+]
+Appendix B.
+--- file main_epubap2.xhtml ---
+[579] [580] [581] [582] [583] [584] [585] [586] [587] [588] [589] [590] [591] [
+592] [593] [594] [595] [596] [597] [598]) (./chapters/C_cases.tex [599] [600
+
+]
+Appendix C.
+--- file main_epubap3.xhtml ---
+[601
+
+] [602
+
+] (./tables/C_cases/tbl-app-column-tags.tex) [603
+
+] [604
+
+] [605
+
+] (./tables/C_cases/tbl-app-column-events.tex) [606
+
+] [607
+
+] [608
+
+] (./tables/C_cases/tbl-app-polymer-grades.tex) [609
+
+] [610
+
+] [611
+
+] (./tables/C_cases/tbl-app-polymer-tags.tex) [612
+
+] [613
+
+] [614
+
+] (./tables/C_cases/tbl-app-spectra-tags.tex) [615
+
+] [616
+
+] [617
+
+] (./tables/C_cases/tbl-app-furnace-tags.tex) [618
+
+] [619
+
+] [620
+
+] (./tables/C_cases/tbl-app-furnace-events.tex) [621
+
+] [622
+
+] [623
+
+] (./tables/C_cases/tbl-app-activities.tex) [624
+
+]) (./chapters/D_mathematics.tex [625
+
+] [626
+
+]
+Appendix D.
+--- file main_epubap4.xhtml ---
+[627
+
+] [628] [629] [630] [631] [632] [633]) (./chapters/E_glossary.tex [634] [635
+
+] [636
+
+]
+Appendix E.
+--- file main_epubap5.xhtml ---
+[637]) [638] [639
+
+] [640
+
+]
+--- file main_epubli2.xhtml ---
+[641] [642] [643] [644] [645] [646] [647] [648] [649] [650] [651] [652] [653] [
+654] [655] [656] [657] [658] [659] [660] [661] [662] [663] [664] [665] [666] [6
+67] [668] [669] [670] [671] [672] [673] [674] [675] [676] [677] [678] [679] [68
+0] [681] [682] [683] [684] [685] [686] [687] [688] [689] [690] [691] [692] [693
+] [694] [695] [696] [697] [698] [699] [700] [701] [702] [703] [704] [705] [706]
+[707] [708] [709] [710] [711] (./main_epub.4ct [712] [713] [714] [715])
+
+Package caption Warning: Unused \captionsetup[table] on input line 86.
+See the caption package documentation for explanation.
+
+[716] [717
+
+] (./main_epub.aux)
+ ***********
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+ ***********
+
+LaTeX Warning: There were multiply-defined labels.
+
+Package logreq Info: Writing requests to 'main_epub.run.xml'.
+\openout1 = `main_epub.run.xml'.
+
+ ) 
+Here is how much of TeX's memory you used:
+ 66978 strings out of 476107
+ 1455056 string characters out of 5793958
+ 2475070 words of memory out of 5000000
+ 87077 multiletter control sequences out of 15000+600000
+ 706570 words of font info for 148 fonts, out of 8000000 for 9000
+ 59 hyphenation exceptions out of 8191
+ 97i,14n,113p,1787b,2260s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+Output written on main_epub.dvi (977 pages, 2481036 bytes).

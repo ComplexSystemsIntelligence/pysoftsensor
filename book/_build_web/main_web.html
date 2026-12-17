@@ -1,0 +1,602 @@
+<!DOCTYPE html> 
+<html lang='en' xml:lang='en'> 
+<head> <title>Soft Sensors in Python: A Lifecycle Methodology with the pysoftsensor
+Toolbox</title> 
+<meta charset='utf-8' /> 
+<meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' /> 
+<meta content='width=device-width,initial-scale=1' name='viewport' /> 
+<link href='main_web.css' rel='stylesheet' type='text/css' /> 
+<meta content='main_web.tex' name='src' /> 
+</head><body>
+   <div class='maketitle'>
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+
+<h2 class='titleHead'>Soft Sensors in Python: A Lifecycle Methodology
+with the pysoftsensor Toolbox</h2>
+ <div class='author'><span class='ec-lmr-12'>János Abonyi </span><br class='and' /><span class='ec-lmr-12'>Alex Kummer </span><br class='and' /><span class='ec-lmr-12'>Pál Péter Hanzelik</span></div>
+<br />
+<div class='date'><span class='ec-lmr-12'>Version 1.0, December 2026</span></div>
+                                                                     
+
+                                                                     
+   </div>
+<div class='center'>
+<!-- l. 11 --><p class='noindent'>
+</p><!-- l. 12 --><p class='noindent'><span class='ec-lmr-10'>János Abonyi, Alex Kummer, Pál Péter Hanzelik</span><br />
+<span class='ec-lmr-10'>University of Pannonia, Veszprém, Hungary</span></p></div>
+<!-- l. 15 --><p class='noindent'><span class='ts1-lmr10-'>©</span><span class='ec-lmr-10'> 2026 János Abonyi, Alex Kummer, Pál Péter Hanzelik. This book is licensed
+under the Creative Commons Attribution 4.0 International License (CC BY
+4.0, </span><a class='url' href='https://creativecommons.org/licenses/by/4.0/'><span class='ec-lmtt-10'>https://creativecommons.org/licenses/by/4.0/</span></a><span class='ec-lmr-10'>): it may be copied,
+redistributed, and adapted for any purpose, provided the source is credited.
+The </span><span class='ec-lmtt-10'>pysoftsensor </span><span class='ec-lmr-10'>software described in the book is released under the MIT
+License.</span>
+</p><!-- l. 17 --><p class='noindent'><span class='ec-lmr-10'>Software: </span><a class='url' href='https://github.com/ComplexSystemsIntelligence/pysoftsensor'><span class='ec-lmtt-10'>https://github.com/ComplexSystemsIntelligence/pysoftsensor</span></a><br class='newline' /><span class='ec-lmr-10'>Documentation: </span><a class='url' href='https://complexsystemsintelligence.github.io/pysoftsensor'><span class='ec-lmtt-10'>https://complexsystemsintelligence.github.io/pysoftsensor</span></a><br class='newline' /><span class='ec-lmr-10'>Installation: </span><span class='ec-lmtt-10'>pip install pysoftsensor</span>
+</p><!-- l. 21 --><p class='noindent'><span class='ec-lmr-10'>The research summarized in this book was supported by the National Research,
+Development and Innovation Office of Hungary (NKFIH) through the OTKA K 143482
+project.</span>
+</p><!-- l. 23 --><p class='noindent'><span class='ec-lmr-10'>This web edition is generated from the same LaTeX source as the PDF edition;
+equations, figures, and numbering follow the PDF. Every figure that shows a computed
+result was produced by an example script of the package.</span>
+                                                                     
+
+                                                                     
+</p>
+   <div class='tableofcontents'>
+   <span class='likechapterToc'><a href='main_webli1.html#x2-1000' id='QQ2-2-1'>Preface</a></span>
+<br />   <span class='chapterToc'> <a href='main_webli1.html#Q1-2-2'>Preface</a></span>
+<br />   <span class='likesectionToc'><a href='main_webli1.html#x2-2000' id='QQ2-2-3'>Who is this book for?</a></span>
+<br />   <span class='likesectionToc'><a href='main_webli1.html#x2-3000' id='QQ2-2-4'>How the book is organised</a></span>
+<br />   <span class='likesectionToc'><a href='main_webli1.html#x2-4000' id='QQ2-2-5'>The running cases</a></span>
+<br />   <span class='likesectionToc'><a href='main_webli1.html#x2-5000' id='QQ2-2-6'>The pysoftsensor toolbox</a></span>
+<br />   <span class='likesectionToc'><a href='main_webli1.html#x2-6000' id='QQ2-2-7'>Conventions</a></span>
+<br />   <span class='likesectionToc'><a href='main_webli1.html#x2-7000' id='QQ2-2-8'>Acknowledgements</a></span>
+<br />   <span class='chapterToc'>1 <a href='main_webch1.html#x3-80001' id='QQ2-3-9'>What a Soft Sensor Does</a></span>
+<br />   <span class='sectionToc'>1.1 <a href='main_webch1.html#x3-90001.1' id='QQ2-3-10'>The measurement gap</a></span>
+<br />   <span class='sectionToc'>1.2 <a href='main_webch1.html#x3-100001.2' id='QQ2-3-12'>What soft sensors are used for</a></span>
+<br />   <span class='sectionToc'>1.3 <a href='main_webch1.html#x3-110001.3' id='QQ2-3-13'>Types of soft sensors</a></span>
+<br />   <span class='sectionToc'>1.4 <a href='main_webch1.html#x3-120001.4' id='QQ2-3-14'>The lifecycle of a soft sensor</a></span>
+<br />   <span class='sectionToc'>1.5 <a href='main_webch1.html#x3-130001.5' id='QQ2-3-16'>Three running cases</a></span>
+<br />   <span class='sectionToc'>1.6 <a href='main_webch1.html#x3-140001.6' id='QQ2-3-21'>A first soft sensor – and why it is not enough</a></span>
+<br />   <span class='sectionToc'>1.7 <a href='main_webch1.html#x3-150001.7' id='QQ2-3-24'>The pysoftsensor package</a></span>
+<br />   <span class='sectionToc'>1.8 <a href='main_webch1.html#x3-160001.8' id='QQ2-3-26'>Summary</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch1.html#x3-17000' id='QQ2-3-27'>Review questions</a></span>
+<br />   <span class='sectionToc'><a href='main_webch1.html#Q1-3-28'>Review questions</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch1.html#x3-18000' id='QQ2-3-29'>Exercises</a></span>
+<br />   <span class='sectionToc'><a href='main_webch1.html#Q1-3-30'>Exercises</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch1.html#x3-19000' id='QQ2-3-31'>Further reading</a></span>
+<br />   <span class='sectionToc'><a href='main_webch1.html#Q1-3-32'>Further reading</a></span>
+<br />   <span class='chapterToc'>2 <a href='main_webch2.html#x4-200002' id='QQ2-4-33'>The Nature of Industrial Process Data</a></span>
+                                                                     
+
+                                                                     
+<br />   <span class='sectionToc'>2.1 <a href='main_webch2.html#x4-210002.1' id='QQ2-4-34'>Where the data come from</a></span>
+<br />   <span class='sectionToc'>2.2 <a href='main_webch2.html#x4-220002.2' id='QQ2-4-36'>Sampling, compression and time stamps</a></span>
+<br />   <span class='sectionToc'>2.3 <a href='main_webch2.html#x4-250002.3' id='QQ2-4-41'>Small data from big data</a></span>
+<br />   <span class='sectionToc'>2.4 <a href='main_webch2.html#x4-260002.4' id='QQ2-4-42'>Dynamics, delays and feedback control</a></span>
+<br />   <span class='sectionToc'>2.5 <a href='main_webch2.html#x4-300002.5' id='QQ2-4-48'>Operating modes and non-stationarity</a></span>
+<br />   <span class='sectionToc'>2.6 <a href='main_webch2.html#x4-310002.6' id='QQ2-4-50'>Data quality</a></span>
+<br />   <span class='sectionToc'>2.7 <a href='main_webch2.html#x4-320002.7' id='QQ2-4-52'>Benchmark datasets</a></span>
+<br />   <span class='sectionToc'>2.8 <a href='main_webch2.html#x4-330002.8' id='QQ2-4-54'>Summary</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch2.html#x4-34000' id='QQ2-4-55'>Review questions</a></span>
+<br />   <span class='sectionToc'><a href='main_webch2.html#Q1-4-56'>Review questions</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch2.html#x4-35000' id='QQ2-4-57'>Exercises</a></span>
+<br />   <span class='sectionToc'><a href='main_webch2.html#Q1-4-58'>Exercises</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch2.html#x4-36000' id='QQ2-4-59'>Further reading</a></span>
+<br />   <span class='sectionToc'><a href='main_webch2.html#Q1-4-60'>Further reading</a></span>
+<br />   <span class='chapterToc'>3 <a href='main_webch3.html#x5-370003' id='QQ2-5-61'>Preparing Data: Cleaning, Alignment and Delays</a></span>
+<br />   <span class='sectionToc'>3.1 <a href='main_webch3.html#x5-380003.1' id='QQ2-5-62'>A preparation pipeline</a></span>
+<br />   <span class='sectionToc'>3.2 <a href='main_webch3.html#x5-390003.2' id='QQ2-5-64'>Cleaning the historian</a></span>
+<br />   <span class='sectionToc'>3.3 <a href='main_webch3.html#x5-430003.3' id='QQ2-5-70'>Estimating delays</a></span>
+<br />   <span class='sectionToc'>3.4 <a href='main_webch3.html#x5-440003.4' id='QQ2-5-72'>Aligning laboratory results</a></span>
+<br />   <span class='sectionToc'>3.5 <a href='main_webch3.html#x5-450003.5' id='QQ2-5-75'>Laboratory gross errors</a></span>
+<br />   <span class='sectionToc'>3.6 <a href='main_webch3.html#x5-460003.6' id='QQ2-5-77'>Steady states and operating regimes</a></span>
+<br />   <span class='sectionToc'>3.7 <a href='main_webch3.html#x5-490003.7' id='QQ2-5-82'>Features from process knowledge</a></span>
+<br />   <span class='sectionToc'>3.8 <a href='main_webch3.html#x5-500003.8' id='QQ2-5-84'>Summary</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch3.html#x5-51000' id='QQ2-5-85'>Review questions</a></span>
+<br />   <span class='sectionToc'><a href='main_webch3.html#Q1-5-86'>Review questions</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch3.html#x5-52000' id='QQ2-5-87'>Exercises</a></span>
+<br />   <span class='sectionToc'><a href='main_webch3.html#Q1-5-88'>Exercises</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch3.html#x5-53000' id='QQ2-5-89'>Further reading</a></span>
+<br />   <span class='sectionToc'><a href='main_webch3.html#Q1-5-90'>Further reading</a></span>
+<br />   <span class='chapterToc'>4 <a href='main_webch4.html#x6-540004' id='QQ2-6-91'>Choosing Inputs and Placing Sensors</a></span>
+<br />   <span class='sectionToc'>4.1 <a href='main_webch4.html#x6-550004.1' id='QQ2-6-92'>Why fewer inputs</a></span>
+<br />   <span class='sectionToc'>4.2 <a href='main_webch4.html#x6-560004.2' id='QQ2-6-93'>Candidates from process knowledge</a></span>
+                                                                     
+
+                                                                     
+<br />   <span class='sectionToc'>4.3 <a href='main_webch4.html#x6-570004.3' id='QQ2-6-94'>Filter methods: ranking inputs</a></span>
+<br />   <span class='sectionToc'>4.4 <a href='main_webch4.html#x6-580004.4' id='QQ2-6-96'>Wrapper methods: selecting subsets</a></span>
+<br />   <span class='sectionToc'>4.5 <a href='main_webch4.html#x6-600004.5' id='QQ2-6-100'>Placing sensors</a></span>
+<br />   <span class='sectionToc'>4.6 <a href='main_webch4.html#x6-610004.6' id='QQ2-6-102'>Summary</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch4.html#x6-62000' id='QQ2-6-103'>Review questions</a></span>
+<br />   <span class='sectionToc'><a href='main_webch4.html#Q1-6-104'>Review questions</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch4.html#x6-63000' id='QQ2-6-105'>Exercises</a></span>
+<br />   <span class='sectionToc'><a href='main_webch4.html#Q1-6-106'>Exercises</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch4.html#x6-64000' id='QQ2-6-107'>Further reading</a></span>
+<br />   <span class='sectionToc'><a href='main_webch4.html#Q1-6-108'>Further reading</a></span>
+<br />   <span class='chapterToc'>5 <a href='main_webch5.html#x7-650005' id='QQ2-7-109'>Data-Driven Model Families</a></span>
+<br />   <span class='sectionToc'>5.1 <a href='main_webch5.html#x7-660005.1' id='QQ2-7-110'>What the model has to do</a></span>
+<br />   <span class='sectionToc'>5.2 <a href='main_webch5.html#x7-670005.2' id='QQ2-7-111'>Linear latent-variable models</a></span>
+<br />   <span class='sectionToc'>5.3 <a href='main_webch5.html#x7-680005.3' id='QQ2-7-114'>Dynamic models</a></span>
+<br />   <span class='sectionToc'>5.4 <a href='main_webch5.html#x7-690005.4' id='QQ2-7-116'>Nonlinear global models</a></span>
+<br />   <span class='sectionToc'>5.5 <a href='main_webch5.html#x7-700005.5' id='QQ2-7-117'>Local and just-in-time models</a></span>
+<br />   <span class='sectionToc'>5.6 <a href='main_webch5.html#x7-710005.6' id='QQ2-7-118'>Additive models</a></span>
+<br />   <span class='sectionToc'>5.7 <a href='main_webch5.html#x7-720005.7' id='QQ2-7-119'>Comparing the families</a></span>
+<br />   <span class='sectionToc'>5.8 <a href='main_webch5.html#x7-730005.8' id='QQ2-7-122'>Choosing a model family</a></span>
+<br />   <span class='sectionToc'>5.9 <a href='main_webch5.html#x7-740005.9' id='QQ2-7-125'>Summary</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch5.html#x7-75000' id='QQ2-7-126'>Review questions</a></span>
+<br />   <span class='sectionToc'><a href='main_webch5.html#Q1-7-127'>Review questions</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch5.html#x7-76000' id='QQ2-7-128'>Exercises</a></span>
+<br />   <span class='sectionToc'><a href='main_webch5.html#Q1-7-129'>Exercises</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch5.html#x7-77000' id='QQ2-7-130'>Further reading</a></span>
+<br />   <span class='sectionToc'><a href='main_webch5.html#Q1-7-131'>Further reading</a></span>
+<br />   <span class='chapterToc'>6 <a href='main_webch6.html#x8-780006' id='QQ2-8-132'>Hybrid and Semi-Mechanistic Models</a></span>
+<br />   <span class='sectionToc'>6.1 <a href='main_webch6.html#x8-790006.1' id='QQ2-8-133'>Why hybrid models</a></span>
+<br />   <span class='sectionToc'>6.2 <a href='main_webch6.html#x8-800006.2' id='QQ2-8-135'>The melt index of a polyethylene reactor</a></span>
+<br />   <span class='sectionToc'>6.3 <a href='main_webch6.html#x8-810006.3' id='QQ2-8-136'>A semi-mechanistic soft sensor</a></span>
+<br />   <span class='sectionToc'>6.4 <a href='main_webch6.html#x8-820006.4' id='QQ2-8-139'>Comparison with data-driven soft sensors</a></span>
+<br />   <span class='sectionToc'>6.5 <a href='main_webch6.html#x8-830006.5' id='QQ2-8-143'>State estimation and observers</a></span>
+                                                                     
+
+                                                                     
+<br />   <span class='sectionToc'>6.6 <a href='main_webch6.html#x8-840006.6' id='QQ2-8-144'>Physics-informed machine learning</a></span>
+<br />   <span class='sectionToc'>6.7 <a href='main_webch6.html#x8-850006.7' id='QQ2-8-145'>Summary</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch6.html#x8-86000' id='QQ2-8-146'>Review questions</a></span>
+<br />   <span class='sectionToc'><a href='main_webch6.html#Q1-8-147'>Review questions</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch6.html#x8-87000' id='QQ2-8-148'>Exercises</a></span>
+<br />   <span class='sectionToc'><a href='main_webch6.html#Q1-8-149'>Exercises</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch6.html#x8-88000' id='QQ2-8-150'>Further reading</a></span>
+<br />   <span class='sectionToc'><a href='main_webch6.html#Q1-8-151'>Further reading</a></span>
+<br />   <span class='chapterToc'>7 <a href='main_webch7.html#x9-890007' id='QQ2-9-152'>Recursive and Constrained Estimation</a></span>
+<br />   <span class='sectionToc'>7.1 <a href='main_webch7.html#x9-900007.1' id='QQ2-9-153'>Soft sensors as estimators</a></span>
+<br />   <span class='sectionToc'>7.2 <a href='main_webch7.html#x9-910007.2' id='QQ2-9-154'>Recursive least squares with forgetting</a></span>
+<br />   <span class='sectionToc'>7.3 <a href='main_webch7.html#x9-920007.3' id='QQ2-9-155'>Prior knowledge as constraints</a></span>
+<br />   <span class='sectionToc'>7.4 <a href='main_webch7.html#x9-930007.4' id='QQ2-9-156'>Estimating unmeasured inlet properties of a blending tank</a></span>
+<br />   <span class='sectionToc'>7.5 <a href='main_webch7.html#x9-940007.5' id='QQ2-9-162'>Activity times on an assembly line</a></span>
+<br />   <span class='sectionToc'>7.6 <a href='main_webch7.html#x9-950007.6' id='QQ2-9-166'>A semi-mechanistic soft sensor with an extended Kalman filter</a></span>
+<br />   <span class='sectionToc'>7.7 <a href='main_webch7.html#x9-960007.7' id='QQ2-9-169'>Choosing the estimator</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch7.html#x9-97000' id='QQ2-9-170'>Exercises</a></span>
+<br />   <span class='chapterToc'>8 <a href='main_webch8.html#x10-980008' id='QQ2-10-171'>Data Reconciliation and Data Fusion</a></span>
+<br />   <span class='sectionToc'>8.1 <a href='main_webch8.html#x10-990008.1' id='QQ2-10-172'>Why measurements need reconciling</a></span>
+<br />   <span class='sectionToc'>8.2 <a href='main_webch8.html#x10-1000008.2' id='QQ2-10-173'>Gross errors in brief</a></span>
+<br />   <span class='sectionToc'>8.3 <a href='main_webch8.html#x10-1010008.3' id='QQ2-10-175'>Reconciliation and soft sensors</a></span>
+<br />   <span class='sectionToc'>8.4 <a href='main_webch8.html#x10-1020008.4' id='QQ2-10-176'>Fusing estimates of the same quantity</a></span>
+<br />   <span class='sectionToc'>8.5 <a href='main_webch8.html#x10-1050008.5' id='QQ2-10-181'>Summary</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch8.html#x10-106000' id='QQ2-10-182'>Review questions</a></span>
+<br />   <span class='sectionToc'><a href='main_webch8.html#Q1-10-183'>Review questions</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch8.html#x10-107000' id='QQ2-10-184'>Exercises</a></span>
+<br />   <span class='sectionToc'><a href='main_webch8.html#Q1-10-185'>Exercises</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch8.html#x10-108000' id='QQ2-10-186'>Further reading</a></span>
+<br />   <span class='sectionToc'><a href='main_webch8.html#Q1-10-187'>Further reading</a></span>
+<br />   <span class='chapterToc'>9 <a href='main_webch9.html#x11-1090009' id='QQ2-11-188'>Validation and Uncertainty</a></span>
+<br />   <span class='sectionToc'>9.1 <a href='main_webch9.html#x11-1100009.1' id='QQ2-11-189'>What validation must show</a></span>
+<br />   <span class='sectionToc'>9.2 <a href='main_webch9.html#x11-1110009.2' id='QQ2-11-190'>Splitting time-ordered data</a></span>
+                                                                     
+
+                                                                     
+<br />   <span class='sectionToc'>9.3 <a href='main_webch9.html#x11-1120009.3' id='QQ2-11-193'>The laboratory is not the truth</a></span>
+<br />   <span class='sectionToc'>9.4 <a href='main_webch9.html#x11-1130009.4' id='QQ2-11-195'>Industrial accuracy indicators</a></span>
+<br />   <span class='sectionToc'>9.5 <a href='main_webch9.html#x11-1140009.5' id='QQ2-11-197'>Prediction intervals</a></span>
+<br />   <span class='sectionToc'>9.6 <a href='main_webch9.html#x11-1150009.6' id='QQ2-11-199'>Validating online analysers</a></span>
+<br />   <span class='sectionToc'>9.7 <a href='main_webch9.html#x11-1160009.7' id='QQ2-11-202'>The validation report</a></span>
+<br />   <span class='sectionToc'>9.8 <a href='main_webch9.html#x11-1170009.8' id='QQ2-11-203'>Summary</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch9.html#x11-118000' id='QQ2-11-204'>Review questions</a></span>
+<br />   <span class='sectionToc'><a href='main_webch9.html#Q1-11-205'>Review questions</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch9.html#x11-119000' id='QQ2-11-206'>Exercises</a></span>
+<br />   <span class='sectionToc'><a href='main_webch9.html#Q1-11-207'>Exercises</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch9.html#x11-120000' id='QQ2-11-208'>Further reading</a></span>
+<br />   <span class='sectionToc'><a href='main_webch9.html#Q1-11-209'>Further reading</a></span>
+<br />   <span class='chapterToc'>10 <a href='main_webch10.html#x12-12100010' id='QQ2-12-210'>Interpretable Soft Sensors</a></span>
+<br />   <span class='sectionToc'>10.1 <a href='main_webch10.html#x12-12200010.1' id='QQ2-12-211'>Why interpretability matters for soft sensors</a></span>
+<br />   <span class='sectionToc'>10.2 <a href='main_webch10.html#x12-12300010.2' id='QQ2-12-212'>Interpretable by construction</a></span>
+<br />   <span class='sectionToc'>10.3 <a href='main_webch10.html#x12-12800010.3' id='QQ2-12-219'>Post-hoc explanations</a></span>
+<br />   <span class='sectionToc'>10.4 <a href='main_webch10.html#x12-12900010.4' id='QQ2-12-221'>Checking a model against physics</a></span>
+<br />   <span class='sectionToc'>10.5 <a href='main_webch10.html#x12-13000010.5' id='QQ2-12-223'>Explaining the soft sensor to operators</a></span>
+<br />   <span class='sectionToc'>10.6 <a href='main_webch10.html#x12-13100010.6' id='QQ2-12-224'>Summary</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch10.html#x12-132000' id='QQ2-12-225'>Review questions</a></span>
+<br />   <span class='sectionToc'><a href='main_webch10.html#Q1-12-226'>Review questions</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch10.html#x12-133000' id='QQ2-12-227'>Exercises</a></span>
+<br />   <span class='sectionToc'><a href='main_webch10.html#Q1-12-228'>Exercises</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch10.html#x12-134000' id='QQ2-12-229'>Further reading</a></span>
+<br />   <span class='sectionToc'><a href='main_webch10.html#Q1-12-230'>Further reading</a></span>
+<br />   <span class='chapterToc'>11 <a href='main_webch11.html#x13-13500011' id='QQ2-13-231'>Deployment: From Notebook to Plant</a></span>
+<br />   <span class='sectionToc'>11.1 <a href='main_webch11.html#x13-13600011.1' id='QQ2-13-232'>What changes in operation</a></span>
+<br />   <span class='sectionToc'>11.2 <a href='main_webch11.html#x13-13700011.2' id='QQ2-13-233'>Deployment architectures</a></span>
+<br />   <span class='sectionToc'>11.3 <a href='main_webch11.html#x13-13800011.3' id='QQ2-13-235'>An edge framework for development and operation</a></span>
+<br />   <span class='sectionToc'>11.4 <a href='main_webch11.html#x13-13900011.4' id='QQ2-13-237'>One object for development and operation</a></span>
+<br />   <span class='sectionToc'>11.5 <a href='main_webch11.html#x13-14000011.5' id='QQ2-13-240'>Interfaces</a></span>
+<br />   <span class='sectionToc'>11.6 <a href='main_webch11.html#x13-14100011.6' id='QQ2-13-241'>Fail-safe behaviour</a></span>
+                                                                     
+
+                                                                     
+<br />   <span class='sectionToc'>11.7 <a href='main_webch11.html#x13-14200011.7' id='QQ2-13-243'>Commissioning</a></span>
+<br />   <span class='sectionToc'>11.8 <a href='main_webch11.html#x13-14300011.8' id='QQ2-13-244'>Summary</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch11.html#x13-144000' id='QQ2-13-245'>Review questions</a></span>
+<br />   <span class='sectionToc'><a href='main_webch11.html#Q1-13-246'>Review questions</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch11.html#x13-145000' id='QQ2-13-247'>Exercises</a></span>
+<br />   <span class='sectionToc'><a href='main_webch11.html#Q1-13-248'>Exercises</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch11.html#x13-146000' id='QQ2-13-249'>Further reading</a></span>
+<br />   <span class='sectionToc'><a href='main_webch11.html#Q1-13-250'>Further reading</a></span>
+<br />   <span class='chapterToc'>12 <a href='main_webch12.html#x14-14700012' id='QQ2-14-251'>Monitoring a Soft Sensor in Operation</a></span>
+<br />   <span class='sectionToc'>12.1 <a href='main_webch12.html#x14-14800012.1' id='QQ2-14-252'>Two kinds of signals</a></span>
+<br />   <span class='sectionToc'>12.2 <a href='main_webch12.html#x14-14900012.2' id='QQ2-14-253'>The applicability domain</a></span>
+<br />   <span class='sectionToc'>12.3 <a href='main_webch12.html#x14-15000012.3' id='QQ2-14-256'>Input drift tests</a></span>
+<br />   <span class='sectionToc'>12.4 <a href='main_webch12.html#x14-15100012.4' id='QQ2-14-258'>Residual control charts</a></span>
+<br />   <span class='sectionToc'>12.5 <a href='main_webch12.html#x14-15200012.5' id='QQ2-14-261'>Gross errors in operation</a></span>
+<br />   <span class='sectionToc'>12.6 <a href='main_webch12.html#x14-15300012.6' id='QQ2-14-262'>From signals to actions</a></span>
+<br />   <span class='sectionToc'>12.7 <a href='main_webch12.html#x14-15400012.7' id='QQ2-14-264'>Summary</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch12.html#x14-155000' id='QQ2-14-265'>Review questions</a></span>
+<br />   <span class='sectionToc'><a href='main_webch12.html#Q1-14-266'>Review questions</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch12.html#x14-156000' id='QQ2-14-267'>Exercises</a></span>
+<br />   <span class='sectionToc'><a href='main_webch12.html#Q1-14-268'>Exercises</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch12.html#x14-157000' id='QQ2-14-269'>Further reading</a></span>
+<br />   <span class='sectionToc'><a href='main_webch12.html#Q1-14-270'>Further reading</a></span>
+<br />   <span class='chapterToc'>13 <a href='main_webch13.html#x15-15800013' id='QQ2-15-271'>Continuous Validation of Analysers and Soft Sensors</a></span>
+<br />   <span class='sectionToc'>13.1 <a href='main_webch13.html#x15-15900013.1' id='QQ2-15-272'>Why validation must be continuous</a></span>
+<br />   <span class='sectionToc'>13.2 <a href='main_webch13.html#x15-16000013.2' id='QQ2-15-274'>Level 1: the laboratory in statistical control</a></span>
+<br />   <span class='sectionToc'>13.3 <a href='main_webch13.html#x15-16100013.3' id='QQ2-15-277'>Level 2: analyser and soft sensor against the laboratory</a></span>
+<br />   <span class='sectionToc'>13.4 <a href='main_webch13.html#x15-16200013.4' id='QQ2-15-279'>Level 3: the validation triangle</a></span>
+<br />   <span class='sectionToc'>13.5 <a href='main_webch13.html#x15-16300013.5' id='QQ2-15-284'>Level 4: the modified Harris index</a></span>
+<br />   <span class='sectionToc'>13.6 <a href='main_webch13.html#x15-16400013.6' id='QQ2-15-288'>An automated validation report</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch13.html#x15-165000' id='QQ2-15-289'>Exercises</a></span>
+<br />   <span class='chapterToc'>14 <a href='main_webch14.html#x16-16600014' id='QQ2-16-290'>Adaptation and Maintenance</a></span>
+<br />   <span class='sectionToc'>14.1 <a href='main_webch14.html#x16-16700014.1' id='QQ2-16-291'>Why soft sensors drift</a></span>
+                                                                     
+
+                                                                     
+<br />   <span class='sectionToc'>14.2 <a href='main_webch14.html#x16-16800014.2' id='QQ2-16-292'>Three levels of adaptation</a></span>
+<br />   <span class='sectionToc'>14.3 <a href='main_webch14.html#x16-16900014.3' id='QQ2-16-296'>Tuning the bias update</a></span>
+<br />   <span class='sectionToc'>14.4 <a href='main_webch14.html#x16-17000014.4' id='QQ2-16-298'>When adaptation hides a fault</a></span>
+<br />   <span class='sectionToc'>14.5 <a href='main_webch14.html#x16-17100014.5' id='QQ2-16-300'>Maintenance</a></span>
+<br />   <span class='sectionToc'>14.6 <a href='main_webch14.html#x16-17200014.6' id='QQ2-16-301'>Summary</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch14.html#x16-173000' id='QQ2-16-302'>Review questions</a></span>
+<br />   <span class='sectionToc'><a href='main_webch14.html#Q1-16-303'>Review questions</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch14.html#x16-174000' id='QQ2-16-304'>Exercises</a></span>
+<br />   <span class='sectionToc'><a href='main_webch14.html#Q1-16-305'>Exercises</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch14.html#x16-175000' id='QQ2-16-306'>Further reading</a></span>
+<br />   <span class='sectionToc'><a href='main_webch14.html#Q1-16-307'>Further reading</a></span>
+<br />   <span class='chapterToc'>15 <a href='main_webch15.html#x17-17600015' id='QQ2-17-308'>MLOps for Soft Sensors</a></span>
+<br />   <span class='sectionToc'>15.1 <a href='main_webch15.html#x17-17700015.1' id='QQ2-17-309'>Why soft sensors need MLOps</a></span>
+<br />   <span class='sectionToc'>15.2 <a href='main_webch15.html#x17-17800015.2' id='QQ2-17-310'>The lifecycle: CRISP-ML(Q) for soft sensors</a></span>
+<br />   <span class='sectionToc'>15.3 <a href='main_webch15.html#x17-17900015.3' id='QQ2-17-313'>The soft sensor card</a></span>
+<br />   <span class='sectionToc'>15.4 <a href='main_webch15.html#x17-18000015.4' id='QQ2-17-316'>The model registry</a></span>
+<br />   <span class='sectionToc'>15.5 <a href='main_webch15.html#x17-18100015.5' id='QQ2-17-318'>Releasing a new version</a></span>
+<br />   <span class='sectionToc'>15.6 <a href='main_webch15.html#x17-18200015.6' id='QQ2-17-319'>People and roles</a></span>
+<br />   <span class='sectionToc'>15.7 <a href='main_webch15.html#x17-18300015.7' id='QQ2-17-320'>Governance and regulation</a></span>
+<br />   <span class='sectionToc'>15.8 <a href='main_webch15.html#x17-18400015.8' id='QQ2-17-321'>Summary</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch15.html#x17-185000' id='QQ2-17-322'>Review questions</a></span>
+<br />   <span class='sectionToc'><a href='main_webch15.html#Q1-17-323'>Review questions</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch15.html#x17-186000' id='QQ2-17-324'>Exercises</a></span>
+<br />   <span class='sectionToc'><a href='main_webch15.html#Q1-17-325'>Exercises</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch15.html#x17-187000' id='QQ2-17-326'>Further reading</a></span>
+<br />   <span class='sectionToc'><a href='main_webch15.html#Q1-17-327'>Further reading</a></span>
+<br />   <span class='chapterToc'>16 <a href='main_webch16.html#x18-18800016' id='QQ2-18-328'>Case Study: The Pannon Column from Start to Finish</a></span>
+<br />   <span class='sectionToc'>16.1 <a href='main_webch16.html#x18-18900016.1' id='QQ2-18-329'>Charter</a></span>
+<br />   <span class='sectionToc'>16.2 <a href='main_webch16.html#x18-19000016.2' id='QQ2-18-330'>Data and preparation</a></span>
+<br />   <span class='sectionToc'>16.3 <a href='main_webch16.html#x18-19100016.3' id='QQ2-18-333'>Choosing the sensor</a></span>
+<br />   <span class='sectionToc'>16.4 <a href='main_webch16.html#x18-19200016.4' id='QQ2-18-336'>Operation against the acceptance criteria</a></span>
+<br />   <span class='sectionToc'>16.5 <a href='main_webch16.html#x18-19300016.5' id='QQ2-18-338'>Did the monitoring see the events?</a></span>
+                                                                     
+
+                                                                     
+<br />   <span class='sectionToc'>16.6 <a href='main_webch16.html#x18-19400016.6' id='QQ2-18-340'>Soft sensor, analyser and laboratory</a></span>
+<br />   <span class='sectionToc'>16.7 <a href='main_webch16.html#x18-19500016.7' id='QQ2-18-342'>Lessons</a></span>
+<br />   <span class='sectionToc'>16.8 <a href='main_webch16.html#x18-19600016.8' id='QQ2-18-343'>Summary</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch16.html#x18-197000' id='QQ2-18-344'>Review questions</a></span>
+<br />   <span class='sectionToc'><a href='main_webch16.html#Q1-18-345'>Review questions</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch16.html#x18-198000' id='QQ2-18-346'>Exercises</a></span>
+<br />   <span class='sectionToc'><a href='main_webch16.html#Q1-18-347'>Exercises</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch16.html#x18-199000' id='QQ2-18-348'>Further reading</a></span>
+<br />   <span class='sectionToc'><a href='main_webch16.html#Q1-18-349'>Further reading</a></span>
+<br />   <span class='chapterToc'>17 <a href='main_webch17.html#x19-20000017' id='QQ2-19-350'>Case Study: Melt Index in Grade Transitions</a></span>
+<br />   <span class='sectionToc'>17.1 <a href='main_webch17.html#x19-20100017.1' id='QQ2-19-351'>The business case</a></span>
+<br />   <span class='sectionToc'>17.2 <a href='main_webch17.html#x19-20200017.2' id='QQ2-19-352'>Data and model</a></span>
+<br />   <span class='sectionToc'>17.3 <a href='main_webch17.html#x19-20300017.3' id='QQ2-19-354'>Validation across grades</a></span>
+<br />   <span class='sectionToc'>17.4 <a href='main_webch17.html#x19-20400017.4' id='QQ2-19-356'>Operation: a new catalyst batch</a></span>
+<br />   <span class='sectionToc'>17.5 <a href='main_webch17.html#x19-20500017.5' id='QQ2-19-358'>When is the product on specification?</a></span>
+<br />   <span class='sectionToc'>17.6 <a href='main_webch17.html#x19-20600017.6' id='QQ2-19-361'>The card and the lessons</a></span>
+<br />   <span class='sectionToc'>17.7 <a href='main_webch17.html#x19-20700017.7' id='QQ2-19-363'>Summary</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch17.html#x19-208000' id='QQ2-19-364'>Review questions</a></span>
+<br />   <span class='sectionToc'><a href='main_webch17.html#Q1-19-365'>Review questions</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch17.html#x19-209000' id='QQ2-19-366'>Exercises</a></span>
+<br />   <span class='sectionToc'><a href='main_webch17.html#Q1-19-367'>Exercises</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch17.html#x19-210000' id='QQ2-19-368'>Further reading</a></span>
+<br />   <span class='sectionToc'><a href='main_webch17.html#Q1-19-369'>Further reading</a></span>
+<br />   <span class='chapterToc'>18 <a href='main_webch18.html#x20-21100018' id='QQ2-20-370'>Case Study: Spectroscopic Soft Sensors</a></span>
+<br />   <span class='sectionToc'>18.1 <a href='main_webch18.html#x20-21200018.1' id='QQ2-20-371'>From spectra to concentrations</a></span>
+<br />   <span class='sectionToc'>18.2 <a href='main_webch18.html#x20-21300018.2' id='QQ2-20-373'>Pre-processing as part of the model</a></span>
+<br />   <span class='sectionToc'>18.3 <a href='main_webch18.html#x20-21400018.3' id='QQ2-20-375'>Reading the regression vector</a></span>
+<br />   <span class='sectionToc'>18.4 <a href='main_webch18.html#x20-21500018.4' id='QQ2-20-377'>Fusing spectra and process data</a></span>
+<br />   <span class='sectionToc'>18.5 <a href='main_webch18.html#x20-21600018.5' id='QQ2-20-379'>Maintaining a spectroscopic sensor</a></span>
+<br />   <span class='sectionToc'>18.6 <a href='main_webch18.html#x20-21700018.6' id='QQ2-20-380'>Summary</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch18.html#x20-218000' id='QQ2-20-381'>Review questions</a></span>
+<br />   <span class='sectionToc'><a href='main_webch18.html#Q1-20-382'>Review questions</a></span>
+                                                                     
+
+                                                                     
+<br />   <span class='likesectionToc'><a href='main_webch18.html#x20-219000' id='QQ2-20-383'>Exercises</a></span>
+<br />   <span class='sectionToc'><a href='main_webch18.html#Q1-20-384'>Exercises</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch18.html#x20-220000' id='QQ2-20-385'>Further reading</a></span>
+<br />   <span class='sectionToc'><a href='main_webch18.html#Q1-20-386'>Further reading</a></span>
+<br />   <span class='chapterToc'>19 <a href='main_webch19.html#x21-22100019' id='QQ2-21-387'>Energy Monitoring with Soft Sensors</a></span>
+<br />   <span class='sectionToc'>19.1 <a href='main_webch19.html#x21-22200019.1' id='QQ2-21-388'>The energy target is a soft sensor</a></span>
+<br />   <span class='sectionToc'>19.2 <a href='main_webch19.html#x21-22300019.2' id='QQ2-21-389'>The Pannon Furnace</a></span>
+<br />   <span class='sectionToc'>19.3 <a href='main_webch19.html#x21-22400019.3' id='QQ2-21-390'>Operating regimes from time-series segmentation</a></span>
+<br />   <span class='sectionToc'>19.4 <a href='main_webch19.html#x21-22500019.4' id='QQ2-21-393'>A best-practice energy target</a></span>
+<br />   <span class='sectionToc'>19.5 <a href='main_webch19.html#x21-22600019.5' id='QQ2-21-397'>Monitoring the deviation</a></span>
+<br />   <span class='sectionToc'>19.6 <a href='main_webch19.html#x21-22700019.6' id='QQ2-21-401'>Root cause analysis</a></span>
+<br />   <span class='sectionToc'>19.7 <a href='main_webch19.html#x21-22800019.7' id='QQ2-21-405'>Beyond the furnace</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch19.html#x21-229000' id='QQ2-21-406'>Exercises</a></span>
+<br />   <span class='chapterToc'>20 <a href='main_webch20.html#x22-23000020' id='QQ2-22-407'>Soft Sensors beyond Process Plants</a></span>
+<br />   <span class='sectionToc'>20.1 <a href='main_webch20.html#x22-23100020.1' id='QQ2-22-408'>What carries over</a></span>
+<br />   <span class='sectionToc'>20.2 <a href='main_webch20.html#x22-23200020.2' id='QQ2-22-410'>Manufacturing lines and human work</a></span>
+<br />   <span class='sectionToc'>20.3 <a href='main_webch20.html#x22-23300020.3' id='QQ2-22-411'>Vehicles and mobile machines</a></span>
+<br />   <span class='sectionToc'>20.4 <a href='main_webch20.html#x22-23400020.4' id='QQ2-22-412'>Buildings and utilities</a></span>
+<br />   <span class='sectionToc'>20.5 <a href='main_webch20.html#x22-23500020.5' id='QQ2-22-413'>Bioprocesses</a></span>
+<br />   <span class='sectionToc'>20.6 <a href='main_webch20.html#x22-23600020.6' id='QQ2-22-414'>At the edge</a></span>
+<br />   <span class='sectionToc'>20.7 <a href='main_webch20.html#x22-23700020.7' id='QQ2-22-415'>Summary</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch20.html#x22-238000' id='QQ2-22-416'>Review questions</a></span>
+<br />   <span class='sectionToc'><a href='main_webch20.html#Q1-22-417'>Review questions</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch20.html#x22-239000' id='QQ2-22-418'>Exercises</a></span>
+<br />   <span class='sectionToc'><a href='main_webch20.html#Q1-22-419'>Exercises</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch20.html#x22-240000' id='QQ2-22-420'>Further reading</a></span>
+<br />   <span class='sectionToc'><a href='main_webch20.html#Q1-22-421'>Further reading</a></span>
+<br />   <span class='chapterToc'>21 <a href='main_webch21.html#x23-24100021' id='QQ2-23-422'>Soft Sensors in Industrial Practice</a></span>
+<br />   <span class='sectionToc'>21.1 <a href='main_webch21.html#x23-24200021.1' id='QQ2-23-423'>Where the value comes from</a></span>
+<br />   <span class='sectionToc'>21.2 <a href='main_webch21.html#x23-24300021.2' id='QQ2-23-424'>How much better is the information?</a></span>
+<br />   <span class='sectionToc'>21.3 <a href='main_webch21.html#x23-24400021.3' id='QQ2-23-427'>The market</a></span>
+<br />   <span class='sectionToc'>21.4 <a href='main_webch21.html#x23-24500021.4' id='QQ2-23-428'>Vendor tools or open source?</a></span>
+                                                                     
+
+                                                                     
+<br />   <span class='sectionToc'>21.5 <a href='main_webch21.html#x23-24600021.5' id='QQ2-23-430'>The team</a></span>
+<br />   <span class='sectionToc'>21.6 <a href='main_webch21.html#x23-24700021.6' id='QQ2-23-431'>Recurring mistakes</a></span>
+<br />   <span class='sectionToc'>21.7 <a href='main_webch21.html#x23-24800021.7' id='QQ2-23-432'>Summary</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch21.html#x23-249000' id='QQ2-23-433'>Review questions</a></span>
+<br />   <span class='sectionToc'><a href='main_webch21.html#Q1-23-434'>Review questions</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch21.html#x23-250000' id='QQ2-23-435'>Exercises</a></span>
+<br />   <span class='sectionToc'><a href='main_webch21.html#Q1-23-436'>Exercises</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch21.html#x23-251000' id='QQ2-23-437'>Further reading</a></span>
+<br />   <span class='sectionToc'><a href='main_webch21.html#Q1-23-438'>Further reading</a></span>
+<br />   <span class='chapterToc'>22 <a href='main_webch22.html#x24-25200022' id='QQ2-24-439'>Outlook</a></span>
+<br />   <span class='sectionToc'>22.1 <a href='main_webch22.html#x24-25300022.1' id='QQ2-24-440'>What will not change</a></span>
+<br />   <span class='sectionToc'>22.2 <a href='main_webch22.html#x24-25400022.2' id='QQ2-24-441'>Foundation models and time series</a></span>
+<br />   <span class='sectionToc'>22.3 <a href='main_webch22.html#x24-25500022.3' id='QQ2-24-442'>Large language models</a></span>
+<br />   <span class='sectionToc'>22.4 <a href='main_webch22.html#x24-25600022.4' id='QQ2-24-443'>Interpretable networks</a></span>
+<br />   <span class='sectionToc'>22.5 <a href='main_webch22.html#x24-25700022.5' id='QQ2-24-444'>Physics-informed learning</a></span>
+<br />   <span class='sectionToc'>22.6 <a href='main_webch22.html#x24-25800022.6' id='QQ2-24-445'>Industrialised MLOps</a></span>
+<br />   <span class='sectionToc'>22.7 <a href='main_webch22.html#x24-25900022.7' id='QQ2-24-446'>Open questions</a></span>
+<br />   <span class='sectionToc'>22.8 <a href='main_webch22.html#x24-26000022.8' id='QQ2-24-447'>Summary</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch22.html#x24-261000' id='QQ2-24-448'>Review questions</a></span>
+<br />   <span class='sectionToc'><a href='main_webch22.html#Q1-24-449'>Review questions</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch22.html#x24-262000' id='QQ2-24-450'>Exercises</a></span>
+<br />   <span class='sectionToc'><a href='main_webch22.html#Q1-24-451'>Exercises</a></span>
+<br />   <span class='likesectionToc'><a href='main_webch22.html#x24-263000' id='QQ2-24-452'>Further reading</a></span>
+<br />   <span class='sectionToc'><a href='main_webch22.html#Q1-24-453'>Further reading</a></span>
+<br />   <span class='appendixToc'>A <a href='main_webap1.html#x25-264000A' id='QQ2-25-454'>API Reference</a></span>
+<br />   <span class='sectionToc'>A.1 <a href='main_webap1.html#x25-265000A.1' id='QQ2-25-455'>Soft sensor object and simulated operation: <span class='ec-lmtt-10x-x-109'>pysoftsensor.core</span></a></span>
+<br />   <span class='sectionToc'>A.2 <a href='main_webap1.html#x25-266000A.2' id='QQ2-25-456'>Running cases: <span class='ec-lmtt-10x-x-109'>pysoftsensor.datasets</span></a></span>
+<br />   <span class='sectionToc'>A.3 <a href='main_webap1.html#x25-267000A.3' id='QQ2-25-457'>Data preparation: <span class='ec-lmtt-10x-x-109'>pysoftsensor.prep</span></a></span>
+<br />   <span class='sectionToc'>A.4 <a href='main_webap1.html#x25-268000A.4' id='QQ2-25-458'>Input selection: <span class='ec-lmtt-10x-x-109'>pysoftsensor.select</span></a></span>
+<br />   <span class='sectionToc'>A.5 <a href='main_webap1.html#x25-269000A.5' id='QQ2-25-459'>Models: <span class='ec-lmtt-10x-x-109'>pysoftsensor.models</span></a></span>
+<br />   <span class='sectionToc'>A.6 <a href='main_webap1.html#x25-270000A.6' id='QQ2-25-460'>Recursive and constrained estimation: <span class='ec-lmtt-10x-x-109'>pysoftsensor.estimation</span></a></span>
+<br />   <span class='sectionToc'>A.7 <a href='main_webap1.html#x25-271000A.7' id='QQ2-25-461'>Reconciliation and data fusion: <span class='ec-lmtt-10x-x-109'>pysoftsensor.reconcile</span></a></span>
+                                                                     
+
+                                                                     
+<br />   <span class='sectionToc'>A.8 <a href='main_webap1.html#x25-272000A.8' id='QQ2-25-462'>Validation and continuous validation: <span class='ec-lmtt-10x-x-109'>pysoftsensor.validate</span></a></span>
+<br />   <span class='sectionToc'>A.9 <a href='main_webap1.html#x25-273000A.9' id='QQ2-25-463'>Interpretability: <span class='ec-lmtt-10x-x-109'>pysoftsensor.explain</span></a></span>
+<br />   <span class='sectionToc'>A.10 <a href='main_webap1.html#x25-274000A.10' id='QQ2-25-464'>Deployment: <span class='ec-lmtt-10x-x-109'>pysoftsensor.deploy</span></a></span>
+<br />   <span class='sectionToc'>A.11 <a href='main_webap1.html#x25-275000A.11' id='QQ2-25-465'>Monitoring: <span class='ec-lmtt-10x-x-109'>pysoftsensor.monitor</span></a></span>
+<br />   <span class='sectionToc'>A.12 <a href='main_webap1.html#x25-276000A.12' id='QQ2-25-466'>Adaptation: <span class='ec-lmtt-10x-x-109'>pysoftsensor.adapt</span></a></span>
+<br />   <span class='sectionToc'>A.13 <a href='main_webap1.html#x25-277000A.13' id='QQ2-25-467'>Lifecycle records: <span class='ec-lmtt-10x-x-109'>pysoftsensor.lifecycle</span></a></span>
+<br />   <span class='sectionToc'>A.14 <a href='main_webap1.html#x25-278000A.14' id='QQ2-25-468'>Figures: <span class='ec-lmtt-10x-x-109'>pysoftsensor.plotting</span></a></span>
+<br />   <span class='appendixToc'>B <a href='main_webap2.html#x26-279000B' id='QQ2-26-469'>The Example Gallery</a></span>
+<br />   <span class='sectionToc'>B.1 <a href='main_webap2.html#x26-280000B.1' id='QQ2-26-470'>Soft sensors</a></span>
+<br />   <span class='sectionToc'>B.2 <a href='main_webap2.html#x26-281000B.2' id='QQ2-26-471'>Process data</a></span>
+<br />   <span class='sectionToc'>B.3 <a href='main_webap2.html#x26-282000B.3' id='QQ2-26-472'>Data preparation</a></span>
+<br />   <span class='sectionToc'>B.4 <a href='main_webap2.html#x26-283000B.4' id='QQ2-26-473'>Input selection</a></span>
+<br />   <span class='sectionToc'>B.5 <a href='main_webap2.html#x26-284000B.5' id='QQ2-26-474'>Data-driven models</a></span>
+<br />   <span class='sectionToc'>B.6 <a href='main_webap2.html#x26-285000B.6' id='QQ2-26-475'>Hybrid models</a></span>
+<br />   <span class='sectionToc'>B.7 <a href='main_webap2.html#x26-286000B.7' id='QQ2-26-476'>Recursive and constrained estimation</a></span>
+<br />   <span class='sectionToc'>B.8 <a href='main_webap2.html#x26-287000B.8' id='QQ2-26-477'>Reconciliation and data fusion</a></span>
+<br />   <span class='sectionToc'>B.9 <a href='main_webap2.html#x26-288000B.9' id='QQ2-26-478'>Validation</a></span>
+<br />   <span class='sectionToc'>B.10 <a href='main_webap2.html#x26-289000B.10' id='QQ2-26-479'>Continuous validation</a></span>
+<br />   <span class='sectionToc'>B.11 <a href='main_webap2.html#x26-290000B.11' id='QQ2-26-480'>Interpretability</a></span>
+<br />   <span class='sectionToc'>B.12 <a href='main_webap2.html#x26-291000B.12' id='QQ2-26-481'>Deployment</a></span>
+<br />   <span class='sectionToc'>B.13 <a href='main_webap2.html#x26-292000B.13' id='QQ2-26-482'>Monitoring</a></span>
+<br />   <span class='sectionToc'>B.14 <a href='main_webap2.html#x26-293000B.14' id='QQ2-26-483'>Adaptation</a></span>
+<br />   <span class='sectionToc'>B.15 <a href='main_webap2.html#x26-294000B.15' id='QQ2-26-484'>MLOps</a></span>
+<br />   <span class='sectionToc'>B.16 <a href='main_webap2.html#x26-295000B.16' id='QQ2-26-485'>Case study: distillation column</a></span>
+<br />   <span class='sectionToc'>B.17 <a href='main_webap2.html#x26-296000B.17' id='QQ2-26-486'>Case study: polymer reactor</a></span>
+<br />   <span class='sectionToc'>B.18 <a href='main_webap2.html#x26-297000B.18' id='QQ2-26-487'>Case study: spectroscopy</a></span>
+<br />   <span class='sectionToc'>B.19 <a href='main_webap2.html#x26-298000B.19' id='QQ2-26-488'>Energy monitoring</a></span>
+<br />   <span class='sectionToc'>B.20 <a href='main_webap2.html#x26-299000B.20' id='QQ2-26-489'>Beyond process plants</a></span>
+<br />   <span class='sectionToc'>B.21 <a href='main_webap2.html#x26-300000B.21' id='QQ2-26-490'>Industrial practice</a></span>
+<br />   <span class='sectionToc'>B.22 <a href='main_webap2.html#x26-301000B.22' id='QQ2-26-491'>Outlook</a></span>
+<br />   <span class='sectionToc'>B.23 <a href='main_webap2.html#x26-302000B.23' id='QQ2-26-492'>The running cases</a></span>
+<br />   <span class='appendixToc'>C <a href='main_webap3.html#x27-303000C' id='QQ2-27-493'>The Running Cases</a></span>
+                                                                     
+
+                                                                     
+<br />   <span class='sectionToc'>C.1 <a href='main_webap3.html#x27-304000C.1' id='QQ2-27-494'>The Pannon Column</a></span>
+<br />   <span class='sectionToc'>C.2 <a href='main_webap3.html#x27-305000C.2' id='QQ2-27-497'>The Pannon Polymer reactor</a></span>
+<br />   <span class='sectionToc'>C.3 <a href='main_webap3.html#x27-306000C.3' id='QQ2-27-500'>Pannon Spectra</a></span>
+<br />   <span class='sectionToc'>C.4 <a href='main_webap3.html#x27-307000C.4' id='QQ2-27-502'>Benchmark data</a></span>
+<br />   <span class='sectionToc'>C.5 <a href='main_webap3.html#x27-308000C.5' id='QQ2-27-503'>The Pannon Furnace</a></span>
+<br />   <span class='sectionToc'>C.6 <a href='main_webap3.html#x27-309000C.6' id='QQ2-27-506'>The blending tank and the assembly line</a></span>
+<br />   <span class='appendixToc'>D <a href='main_webap4.html#x28-310000D' id='QQ2-28-508'>Mathematical Summary</a></span>
+<br />   <span class='sectionToc'>D.1 <a href='main_webap4.html#x28-311000D.1' id='QQ2-28-509'>Partial least squares</a></span>
+<br />   <span class='sectionToc'>D.2 <a href='main_webap4.html#x28-312000D.2' id='QQ2-28-510'>Residence-time mixing</a></span>
+<br />   <span class='sectionToc'>D.3 <a href='main_webap4.html#x28-313000D.3' id='QQ2-28-511'>Data reconciliation</a></span>
+<br />   <span class='sectionToc'>D.4 <a href='main_webap4.html#x28-314000D.4' id='QQ2-28-512'>Validation metrics</a></span>
+<br />   <span class='sectionToc'>D.5 <a href='main_webap4.html#x28-315000D.5' id='QQ2-28-513'>Conformal intervals</a></span>
+<br />   <span class='sectionToc'>D.6 <a href='main_webap4.html#x28-316000D.6' id='QQ2-28-514'>Applicability domain</a></span>
+<br />   <span class='sectionToc'>D.7 <a href='main_webap4.html#x28-317000D.7' id='QQ2-28-515'>Control charts</a></span>
+<br />   <span class='sectionToc'>D.8 <a href='main_webap4.html#x28-318000D.8' id='QQ2-28-516'>Drift statistics</a></span>
+<br />   <span class='sectionToc'>D.9 <a href='main_webap4.html#x28-319000D.9' id='QQ2-28-517'>Adaptation</a></span>
+<br />   <span class='sectionToc'>D.10 <a href='main_webap4.html#x28-320000D.10' id='QQ2-28-518'>The same-limit rule</a></span>
+<br />   <span class='appendixToc'>E <a href='main_webap5.html#x29-321000E' id='QQ2-29-519'>Glossary</a></span>
+<br />   <span class='likechapterToc'><a href='main_webli2.html#x30-322000' id='QQ2-30-520'>Bibliography</a></span>
+<br />   <span class='chapterToc'> <a href='main_webli2.html#Q1-30-521'>Bibliography</a></span>
+   </div>
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+
+                                                                     
+<!-- l. 1 --><p class='indent'>
+                                                                     
+
+                                                                     
+<a id='x1-263009r439'></a>
+</p>
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+<p><a id='x1-278002r439'></a>
+                                                                     
+
+                                                                     
+<a id='x1-302002r439'></a>
+                                                                     
+
+                                                                     
+<a id='x1-309004r439'></a>
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+<a id='x1-320001r439'></a>
+                                                                     
+
+                                                                     
+                                                                     
+
+                                                                     
+ 
+</p></body> 
+</html>

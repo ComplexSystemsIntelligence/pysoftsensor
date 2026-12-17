@@ -17,7 +17,7 @@ from scipy import stats
 from sklearn.base import BaseEstimator, RegressorMixin, clone
 
 __all__ = ["BlockedTimeSplit", "metrics", "cross_validate", "cross_val_predictions", "SplitConformal",
-           "RollingConformal", "AnalyserReport", "analyser_check"]
+           "RollingConformal", "AnalyserReport", "analyser_check", "harris_index", "rolling_harris_index", "imr_chart", "validation_triangle"]
 
 
 class BlockedTimeSplit:
@@ -243,3 +243,114 @@ def analyser_check(analyser: pd.Series, lab: pd.DataFrame, tolerance: str = "20m
     pairs["alarm"] = pairs["alarm_i"] | pairs["alarm_ewma"]
     alarms = pairs[["time", "d", "ewma", "alarm_i", "alarm_ewma", "alarm"]]
     return AnalyserReport(pairs, mu, sd, float(t_stat), float(p), (lcl, ucl), alarms)
+
+
+# --------------------------------------------------------------------------------------------
+# continuous validation: modified Harris index, I–MR charts, the validation triangle
+# --------------------------------------------------------------------------------------------
+def harris_index(residuals, order: int = 5) -> dict:
+    """Modified Harris index of a residual sequence (Abonyi, Farsang, Kulcsár 2014).
+
+    The residuals ``I_t`` between a reference (primary test method or analyser) and a soft
+    sensor or analyser are predicted by an autoregressive model of order ``order``,
+    ``F_{t+1} = f(I_t, …, I_{t−M})``, fitted by least squares.  With ``e_t = I_t − F_t`` the
+    one-step prediction error,
+
+        η = 1 − σ²_e / σ²_I .
+
+    η ≈ 0: the residuals are unpredictable noise – the measurement system is as good as its
+    noise allows.  η → 1: most of the residual variance is systematic (bias, drift,
+    autocorrelated error) and could be removed by maintenance or adaptation.  The index adapts
+    the minimum-variance benchmark of control performance assessment (Harris et al. 1999) to
+    the monitoring of analysers and soft sensors.
+
+    Returns η, the variances, the AR coefficients and the predictions.
+    """
+    r = np.asarray(pd.Series(residuals).dropna(), float)
+    r0 = r                          # the mean (bias) counts as predictable, removable error
+    M = order
+    if len(r0) <= 3 * M:
+        raise ValueError("too few residuals for the chosen order")
+    A = np.column_stack([np.ones(len(r0) - M)] + [r0[M - i - 1:len(r0) - i - 1] for i in range(M)])
+    target = r0[M:]
+    coef, *_ = np.linalg.lstsq(A, target, rcond=None)
+    F = A @ coef
+    e = target - F
+    var_I = float(np.mean(target ** 2))         # mean square: bias counts as removable error
+    var_e = float(np.var(e))
+    return {"eta": 1.0 - var_e / var_I, "var_I": var_I, "var_e": var_e, "coef": coef,
+            "prediction": F, "residual": target}
+
+
+def rolling_harris_index(residuals: pd.Series, window: int = 60, order: int = 3,
+                         step: int = 1) -> pd.Series:
+    """Modified Harris index on a moving window of the residual sequence."""
+    s = pd.Series(residuals).dropna()
+    out = {}
+    for k in range(window, len(s) + 1, step):
+        out[s.index[k - 1]] = harris_index(s.iloc[k - window:k], order)["eta"]
+    return pd.Series(out, name="eta")
+
+
+def imr_chart(values, ref=None, L: float = 3.0) -> pd.DataFrame:
+    """Individuals and moving-range chart as in ASTM D6299 (quality-control samples).
+
+    ``ref`` gives the samples that set the limits (default: all).  σ is estimated as
+    MR̄/1.128; the MR chart limit is 3.267·MR̄.  Returns the value, moving range, limits and
+    the flags ``I_out`` and ``MR_out``.
+    """
+    v = pd.Series(values).astype(float)
+    rv = v if ref is None else pd.Series(ref).astype(float)
+    mr_ref = rv.diff().abs().dropna()
+    center = rv.mean()
+    mrbar = mr_ref.mean()
+    sigma = mrbar / 1.128
+    out = pd.DataFrame({"value": v, "MR": v.diff().abs()})
+    out["center"], out["LCL"], out["UCL"] = center, center - L * sigma, center + L * sigma
+    out["MR_UCL"] = 3.267 * mrbar
+    out["I_out"] = (out.value < out.LCL) | (out.value > out.UCL)
+    out["MR_out"] = out.MR > out.MR_UCL
+    return out
+
+
+def validation_triangle(analyser: pd.Series, sensor: pd.Series, lab: pd.DataFrame,
+                        freq: str = "1D", tolerance: str = "15min", k: float = 3.0,
+                        ref=None) -> pd.DataFrame:
+    """Pairwise comparison of an online analyser, a soft sensor and the laboratory.
+
+    The three measure the same quality.  Analyser and soft sensor are compared continuously
+    (period means of their difference, ``freq``); each laboratory result is compared with both
+    at its sampling time.  A difference is flagged when it leaves its reference behaviour by more
+    than ``k`` robust standard deviations; the reference is the period ``ref`` (a slice of
+    timestamps, e.g. ``slice("2026-05-01", "2026-05-31")``) or, by default, the whole record.  When two of the three agree and the third
+    disagrees with both, the third is named the suspect – the simultaneous and indirect
+    validation of analysers and soft sensors proposed by Abonyi et al. (2014).
+    """
+    a = analyser.dropna().sort_index()
+    s = sensor.dropna().sort_index()
+    both = pd.concat([a.rename("a"), s.reindex(a.index, method="nearest", tolerance=pd.Timedelta(tolerance)).rename("s")],
+                     axis=1).dropna()
+    d_as = (both.a - both.s).resample(freq).mean()
+    L = lab.dropna(subset=["value"]).sort_values("sample_time")
+    t = pd.DatetimeIndex(L.sample_time)
+    a_at = a.reindex(t, method="nearest", tolerance=pd.Timedelta(tolerance)).to_numpy()
+    s_at = s.reindex(t, method="nearest", tolerance=pd.Timedelta(tolerance)).to_numpy()
+    d_la = pd.Series(L.value.to_numpy() - a_at, index=t).resample(freq).mean()
+    d_ls = pd.Series(L.value.to_numpy() - s_at, index=t).resample(freq).mean()
+    out = pd.DataFrame({"analyser-sensor": d_as, "lab-analyser": d_la, "lab-sensor": d_ls})
+
+    def robust_sd(x):
+        x = x.dropna()
+        return 1.4826 * np.median(np.abs(x - np.median(x))) if len(x) else np.nan
+
+    base = out if ref is None else out.loc[ref]
+    flags = pd.DataFrame({c: (out[c] - base[c].median()).abs() > k * robust_sd(base[c])
+                          for c in out.columns})
+    for c in out.columns:
+        out[c + " flag"] = flags[c]
+    fa, fl_a, fl_s = flags["analyser-sensor"], flags["lab-analyser"], flags["lab-sensor"]
+    suspect = np.where(fa & fl_a & ~fl_s, "analyser",
+                       np.where(fa & fl_s & ~fl_a, "soft sensor",
+                                np.where(~fa & fl_a & fl_s, "laboratory", "")))
+    out["suspect"] = suspect
+    return out

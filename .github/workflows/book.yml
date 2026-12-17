@@ -1,0 +1,68 @@
+# Build the book (figures and tables from the example scripts, appendices, PDF), its EPUB
+# and web editions, and publish them on the documentation site: pysoftsensor-book.pdf,
+# pysoftsensor-book.epub and the web edition in book/.
+name: book
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "book/**"
+      - "examples/**"
+      - ".github/workflows/book.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-extra \
+            texlive-science texlive-pictures texlive-extra-utils texlive-bibtex-extra texlive-plain-generic \
+            biber latexmk poppler-utils dvisvgm tidy
+      - run: pip install -e ".[book]"
+      - run: bash book/build.sh
+      - name: Check that the display face is embedded
+        run: |
+          for f in book/_build/main.pdf book/cover/cover.pdf; do
+            pdffonts "$f" | grep -q Raleway || { echo "::error::Raleway is missing from $f"; exit 1; }
+            if pdffonts "$f" | grep -qE '^F[0-9]+ +Type 3'; then
+              echo "::error::$f contains bitmap fallback fonts"; exit 1
+            fi
+          done
+      - name: Show the LaTeX errors
+        if: failure()
+        run: grep -n -A8 '^!' book/_build/main.log | head -80 || tail -80 book/_build/main.log
+      - run: python book/epub/make_epub.py
+      - run: python book/web/make_web.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: book
+          path: |
+            book/_build/main.pdf
+            book/_build_epub/pysoftsensor-book.epub
+      - name: Publish on gh-pages
+        run: |
+          git fetch -q origin gh-pages
+          git worktree add -q ../site origin/gh-pages
+          cp book/_build/main.pdf ../site/pysoftsensor-book.pdf
+          cp book/_build_epub/pysoftsensor-book.epub ../site/pysoftsensor-book.epub
+          rm -rf ../site/book && cp -r book/_build_web/site ../site/book
+          cd ../site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pysoftsensor-book.pdf pysoftsensor-book.epub book
+          git commit -q -m "Book for ${GITHUB_SHA::7}" || exit 0
+          git push -q origin HEAD:gh-pages

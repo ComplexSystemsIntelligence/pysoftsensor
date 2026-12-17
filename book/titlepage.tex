@@ -1,0 +1,39 @@
+% Title page and imprint (verso). Version and date come from main.tex.
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north east, inner sep=0] at ([xshift=-22mm,yshift=-24mm]current page.north east) {\fclogo[0.5]};
+\end{tikzpicture}
+\vspace*{38mm}
+\noindent{\color{fcverm}\rule{1.6cm}{2.2pt}}\par\vspace{14pt}
+\noindent{\fcblack\fontsize{30}{35}\selectfont\color{fcink}Soft Sensors\\in Python\par}
+\vspace{14pt}
+\noindent{\fcmedium\fontsize{16}{20}\selectfont\color{fcbrand}A lifecycle methodology with {\ttfamily\mdseries\upshape pysoftsensor}\par}
+\vspace{40mm}
+\noindent{\fcsemi\fontsize{15}{19}\selectfont\color{fcink}J\'anos Abonyi\\Alex Kummer\\P\'al P\'eter Hanzelik\par}
+\vspace{4pt}
+\noindent{\fclightface\fontsize{11}{14}\selectfont\color{fcgray}University of Pannonia, Veszpr\'em\par}
+\vfill
+\noindent{\fcmedium\small\color{fcgray}Version \fcversion\enspace\textperiodcentered\enspace\fcdate\par}
+\end{titlepage}
+\newpage
+\thispagestyle{empty}
+{\small\raggedright
+\vspace*{\fill}
+\noindent\textbf{Soft Sensors in Python. A lifecycle methodology with \texttt{pysoftsensor}}\\
+J\'anos Abonyi, Alex Kummer, P\'al P\'eter Hanzelik\\
+Version \fcversion, \fcdate
+
+\bigskip
+\noindent\textcopyright~2026 J\'anos Abonyi, Alex Kummer, P\'al P\'eter Hanzelik. This book is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0, \url{https://creativecommons.org/licenses/by/4.0/}): it may be copied, redistributed, and adapted for any purpose, provided the source is credited. The \texttt{pysoftsensor} software described in the book is released under the MIT License.
+
+\bigskip
+\noindent Software: \url{https://github.com/ComplexSystemsIntelligence/pysoftsensor}\\
+Documentation: \url{https://complexsystemsintelligence.github.io/pysoftsensor}\\
+Installation: \texttt{pip install pysoftsensor}
+
+\bigskip
+\noindent The methods of the book build on the soft sensor research of the group at the University of Pannonia, among others the doctoral work of P\'al P\'eter Hanzelik (\emph{Integrated methodologies for data-driven soft sensor enhancement}, 2025), Tibor Kulcs\'ar and Bal\'azs Feil. The classic debutaniser and sulphur recovery unit benchmarks of Fortuna et al.\ (2007) are downloaded from OpenML and not redistributed. The research summarised in this book was supported by the National Research, Development and Innovation Office of Hungary (NKFIH), grant OTKA K~143482.
+
+\bigskip
+\noindent Typeset with \LaTeX\ in Libertinus Serif, Raleway, and IBM Plex Mono. Every figure that shows a computed result was produced by an example script of the package. The cover shows the process signals of the simulated plants of the package, one standardised measurement per line, and the estimate of the column soft sensor with its laboratory results.
+\par}

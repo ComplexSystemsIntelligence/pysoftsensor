@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -26,6 +28,20 @@ jobs:
       - run: sphinx-build -b html docs docs/_build/html -j auto
         env:
           MPLBACKEND: Agg
+      - name: Notebooks for Colab (notebooks/auto_examples/<chapter>/<script>.ipynb)
+        run: |
+          cd docs
+          find auto_examples -name "*.ipynb" | while read f; do
+            mkdir -p "_build/html/notebooks/$(dirname "$f")"; cp "$f" "_build/html/notebooks/$f"; done
+      - name: Keep the published book (PDF, EPUB and web edition)
+        run: |
+          git fetch -q origin gh-pages || true
+          if git rev-parse -q --verify origin/gh-pages >/dev/null; then
+            for f in pysoftsensor-book.pdf pysoftsensor-book.epub; do
+              git show "origin/gh-pages:$f" > "docs/_build/html/$f" 2>/dev/null || rm -f "docs/_build/html/$f"
+            done
+            git archive origin/gh-pages book 2>/dev/null | tar -x -C docs/_build/html || true
+          fi
       - name: Publish on the gh-pages branch
         env:
           GH_TOKEN: ${{ github.token }}

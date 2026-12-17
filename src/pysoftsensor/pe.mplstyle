@@ -1,4 +1,4 @@
-# pe.mplstyle – matplotlib style of the Pannon textbook series (consistent with the TikZ figures)
+# pe.mplstyle – matplotlib style of the toolbox series (Okabe–Ito colours of the book figures)
 font.family:        sans-serif
 font.sans-serif:    IBM Plex Sans, DejaVu Sans, Arial
 font.size:          10
@@ -11,7 +11,7 @@ axes.spines.top:    False
 axes.spines.right:  False
 axes.grid:          True
 axes.axisbelow:     True
-axes.prop_cycle:    cycler('color', ['2E6DB4', 'C8711E', '7A4EAB', '1F9077', 'B23A48', '6B7785'])
+axes.prop_cycle:    cycler('color', ['0072B2', 'D55E00', '009E73', 'E69F00', '56B4E9', 'CC79A7', '6B7785'])
 grid.color:         E6EAEE
 grid.linewidth:     0.5
 xtick.color:        6B7785

@@ -1,0 +1,30 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pe-tikz}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{b/.style={pe/box, minimum width=2.9cm, minimum height=0.9cm, align=center, font=\scriptsize},
+           zone/.style={draw=#1, line width=0.8pt, rounded corners=4pt, fill=#1!5, dashed},
+           zl/.style={font=\footnotesize\bfseries, text=#1, anchor=north west}}
+  \draw[zone=peblue] (-0.3,-0.3) rectangle (6.6,5.6); \node[zl=peblue] at (-0.2,5.5) {Factory};
+  \draw[zone=cD] (7.4,-0.3) rectangle (14.1,5.6); \node[zl=cD] at (7.5,5.5) {Cloud};
+  \node[b] (proc) at (1.5,4.4) {process and\\control system};
+  \node[b] (lab) at (1.5,2.4) {laboratory\\(results by QR code)};
+  \node[b, fill=pelight, minimum height=1.6cm] (edge) at (5.0,3.4) {\textbf{edge device}\\collects data\\runs released models\\flags deviations};
+  \node[b] (op) at (5.0,0.6) {operators and\\laboratory staff};
+  \node[b] (store) at (9.0,4.4) {data store};
+  \node[b] (dev) at (12.4,4.4) {model development\\(CRISP-ML)};
+  \node[b] (test) at (12.4,2.4) {virtual test unit};
+  \node[b] (reg) at (9.0,2.4) {model registry\\(PMML, metadata)};
+  \node[b] (dash) at (9.0,0.6) {dashboards\\and reports};
+  \draw[pe/thin] (proc) -- (edge);
+  \draw[pe/thin] (lab) -- (edge);
+  \draw[pe/thin] (edge) -- (op);
+  \draw[pe/flow] (edge.north east) to[out=20,in=180] node[above, pe/note]{data} (store.west);
+  \draw[pe/thin] (store) -- (dev);
+  \draw[pe/thin] (dev) -- (test);
+  \draw[pe/thin] (test) -- node[above, pe/note]{accepted} (reg);
+  \draw[pe/flow] (reg.west) to[out=180,in=0] node[pos=0.35, below=1pt, pe/note]{deploy} (edge.east);
+  \draw[pe/thin] (store) -- (dash);
+  \draw[pe/back] (op.east) -- node[above, pe/note, fill=white, inner sep=1pt]{validation request} (dash.west);
+\end{tikzpicture}
+\end{document}

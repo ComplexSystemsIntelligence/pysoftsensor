@@ -28,6 +28,7 @@ Modules
    prep
    select
    models
+   estimation
    reconcile
    validate
    explain
