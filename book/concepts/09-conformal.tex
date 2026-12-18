@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pe-tikz}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % left: data split
+  \node[pe/stepfill, minimum width=2.9cm, minimum height=0.8cm, font=\scriptsize] (tr) at (0,3.4) {training part\\fit the model $f$};
+  \node[pe/step, minimum width=2.9cm, minimum height=0.8cm, font=\scriptsize, draw=cB] (ca) at (0,2.0) {calibration part ($n$ samples)\\residuals $r_i=|y_i-f(\mathbf x_i)|$};
+  \node[pe/step, minimum width=2.9cm, minimum height=0.8cm, font=\scriptsize, draw=cD] (ne) at (0,0.6) {new sample $\mathbf x$\\interval $f(\mathbf x)\pm q$};
+  \draw[pe/flow] (tr) -- (ca); \draw[pe/flow] (ca) -- (ne);
+  % middle: sorted residuals
+  \begin{scope}[xshift=2.6cm, yshift=0.2cm]
+    \foreach \h [count=\i] in {0.12,0.18,0.22,0.3,0.34,0.41,0.47,0.55,0.62,0.7,0.79,0.9,1.02,1.15,1.31,1.5,1.72,2.0,2.4}{
+      \pgfmathsetmacro{\c}{ifthenelse(\i==18,1,0)}
+      \ifnum\i=18 \fill[cB] (\i*0.2,0) rectangle ++(0.14,\h);
+      \else \fill[cB!35] (\i*0.2,0) rectangle ++(0.14,\h); \fi}
+    \draw[muted, line width=0.5pt] (0.1,0) -- (4.0,0);
+    \draw[cB, dashed, line width=0.8pt] (0.1,2.0) -- (4.0,2.0) node[right, font=\scriptsize, text=cB]{$q$};
+    \node[pe/note, align=center] at (2.0,-0.35) {calibration residuals, sorted};
+    \node[pe/note, align=center, text=cB] at (2.0,2.75) {$q$ = the $\lceil (n+1)(1-\alpha)\rceil$-th smallest};
+  \end{scope}
+  % right: interval on a time series
+  \begin{scope}[xshift=7.6cm, yshift=0.2cm]
+    \fill[cD!15] plot[smooth] coordinates {(0,1.9) (0.8,2.2) (1.6,1.6) (2.4,2.5) (3.2,2.1) (4.0,2.6)} -- plot[smooth] coordinates {(4.0,0.6) (3.2,0.1) (2.4,0.5) (1.6,-0.4) (0.8,0.2) (0,-0.1)} -- cycle;
+    \draw[cD, line width=1.1pt] plot[smooth] coordinates {(0,0.9) (0.8,1.2) (1.6,0.6) (2.4,1.5) (3.2,1.1) (4.0,1.6)};
+    \foreach \x/\y in {0.4/1.2,1.2/0.7,2.0/1.4,2.8/1.0,3.6/1.9}{\fill[ink] (\x,\y) circle (1.6pt);}
+    \fill[cB] (1.9,2.3) circle (1.8pt);
+    \draw[muted, line width=0.5pt] (0,-0.6) -- (4.1,-0.6);
+    \node[pe/note] at (2.0,-0.9) {time};
+    \node[pe/note, text=cD, align=center] at (2.0,3.0) {coverage $\ge 1-\alpha$ if calibration and\\future samples are exchangeable};
+    \node[pe/note, text=cB, anchor=west] at (2.05,2.35) {miss};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

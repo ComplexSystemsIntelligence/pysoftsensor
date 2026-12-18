@@ -65,6 +65,39 @@ All three have the same weakness on process data: \textbf{correlated inputs}. Sh
 
 \extab{11_interpretability/tbl-importance}{Permutation importance (increase of RMSE in ln C4 when the input is shuffled, last third of the development data) for PLS and a random forest trained on the first two thirds. The two models distribute the importance differently among the correlated temperatures.}{tbl-importance}
 
+\subsection{Shapley values}\label{sec-shapley}
+
+Of the three, Shapley values deserve a closer look, because they generalise the exact contributions of linear models \eqref{eq-contributions} to any model. They come from cooperative game theory \cite{shapley1953}: a group of players -- here the inputs -- produce a joint gain -- here the deviation of the estimate from a reference -- and the question is how to share the gain fairly. The \emph{value} of a coalition \(S\) of inputs is the estimate the model gives when the inputs in \(S\) take the values of the case being explained and the others are drawn from reference data \(\mathbf b\), typically the training set,
+
+\begin{equation}
+v(S) = \mathbb{E}_{\mathbf b}\, f(\mathbf x_S, \mathbf b_{\bar S}),
+\end{equation}
+
+so that \(v(\emptyset)\) is the average estimate \(\bar y\) and \(v(N) = f(\mathbf x)\) the estimate itself. The Shapley value of input \(j\) is the average of its marginal contributions \(v(S\cup\{j\}) - v(S)\) over all orders in which the inputs can join:
+
+\begin{equation}
+\phi_j = \sum_{S \subseteq N\setminus\{j\}} \frac{|S|!\,(p-|S|-1)!}{p!}\,\bigl[v(S\cup\{j\}) - v(S)\bigr] .
+\label{eq-shapley}
+\end{equation}
+
+The weights count how many of the \(p!\) orderings pass through each coalition (\cref{fig:fig-shapley-concept}). Shapley values are the only attribution that adds up exactly, \(\sum_j \phi_j = f(\mathbf x) - \bar y\), gives the same credit to inputs that act identically, and gives none to an input that changes nothing. For a linear model with the training data as reference they coincide with the contributions \eqref{eq-contributions}. The SHAP method of \cite{lundberg2017} made them popular by fast approximations for tree ensembles and neural networks; for a soft sensor with a handful of inputs, \texttt{pss.explain.shapley\_values} simply evaluates all \(2^p\) coalitions, and switches to sampling random orderings for larger \(p\) \cite{strumbelj2014}.
+
+\exfig{concepts/11-shapley}{Shapley values for three inputs of the column soft sensor. Each node is a coalition of inputs whose values are taken from the case explained; the Shapley value of the bottom temperature averages its four marginal contributions (vermilion edges), weighted by the share of input orderings that pass through each edge.}{fig-shapley-concept}
+
+\pysnippet{examples/11_interpretability/plot_11_interpretability.py}{shapley}
+
+\extab{11_interpretability/tbl-shapley}{Shapley values (contributions to ln C4) of two estimates from the last third of the development data, for the random forest and the PLS model of \cref{tab:tbl-importance}, with the reference value (average estimate over the training data) and the estimate. They add up: base value plus contributions gives the estimate.}{tbl-shapley}
+
+\exfig{11_interpretability/plot_11_interpretability_3}{The first estimate of \cref{tab:tbl-shapley} explained: starting from the base value (dashed), each input moves the estimate (solid line). The random forest attributes most of the deviation to the bottom temperature; PLS, extrapolating linearly, distributes it among all four inputs, with partly cancelling contributions.}{fig-shapley}
+
+The example shows what Shapley values reveal in practice (\cref{tab:tbl-shapley}, \cref{fig:fig-shapley}). The two estimates of the random forest are almost identical, and so are their explanations: the last third of the development data lies at the edge of the training range, where a forest can only repeat its outermost leaves. PLS gives two different estimates with different attributions, because it extrapolates along its coefficients. An explanation does not tell which model is right -- the applicability domain and the residuals do (\cref{sec-applicability-domain}) -- but it makes the difference in behaviour visible in a few numbers.
+
+The definition of \(v(S)\) above draws the missing inputs independently of the present ones (an \emph{interventional} reference). With correlated temperatures this again creates combinations that the column never visits; conditional versions avoid this at the price of a model of the input distribution \cite{aas2021}. Shapley values of a soft sensor should therefore be read with the correlation of its inputs in mind.
+
+\begin{companionbox}
+The \drbook{14-data-driven-soft-sensors}{Data-driven soft sensors} chapter of the companion book on data reconciliation discusses the same model families from the reconciliation side, and the \dsbook{07-model-evaluation}{model evaluation} and \dsbook{08-regression}{regression} chapters of the \emph{Data Science} textbook \cite{datasciencebook} introduce importance measures and model interpretation in general.
+\end{companionbox}
+
 Post-hoc explanations are useful for \textbf{debugging} -- finding that a model relies on a tag it should not -- and for \textbf{communication}, if their assumptions are stated. They are not a substitute for a model whose structure is understood.
 
 \section{Checking a model against physics}\label{sec-physics-check}
@@ -173,7 +206,7 @@ For operators the most useful explanation is usually not a plot of coefficients 
 \item
   \textbf{Monotone additive model.} Fit the additive model with only the pressure-compensated bottom temperature and check that its shape function is monotone over the whole range.
 \item
-  \textbf{SHAP.} If the \code{shap} package is available, compute SHAP values for the random forest of \cref{tab:tbl-importance} and compare them with the linear contributions of PLS on the same samples.
+  \textbf{Shapley values.} Compute \code{pss.explain.shapley\_values} for twenty estimates of the random forest of \cref{tab:tbl-importance}, once with the training data and once with a recent normal week as reference. How do the attributions change, and why?
 \item
   \textbf{Sign check with fewer inputs.} Refit the model with the pressure-compensated temperatures only. Do all signs now agree with expectations?
 \end{enumerate}

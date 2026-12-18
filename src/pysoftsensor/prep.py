@@ -14,7 +14,7 @@ from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.mixture import GaussianMixture
 from sklearn.preprocessing import StandardScaler
 
-__all__ = ["segment_timeseries", "hampel", "clean_spikes", "flatline", "range_check", "quality_report",
+__all__ = ["smote", "borderline_smote", "band_powers", "segment_timeseries", "hampel", "clean_spikes", "flatline", "range_check", "quality_report",
            "steady_state", "estimate_delay", "align_lab", "lab_outliers",
            "pressure_compensate", "mixing_filter", "LagFeatures", "OperatingRegimes", "SNV", "MSC", "SavGol"]
 
@@ -431,3 +431,109 @@ def segment_timeseries(X, n_segments: int = 20, min_length: int = 24, cost: str 
     for k, (a, b) in enumerate(segs):
         labels[a:b] = k
     return labels
+
+
+# --------------------------------------------------------------------------- imbalanced classes
+def _interpolate(Xc, nn_idx, n_new, rng, seeds=None):
+    """n_new synthetic samples on segments between seed samples and their minority neighbours."""
+    seeds = np.arange(len(Xc)) if seeds is None else np.asarray(seeds)
+    if n_new <= 0 or len(seeds) == 0:
+        return np.empty((0, Xc.shape[1]))
+    i = rng.choice(seeds, n_new)
+    j = nn_idx[i, rng.integers(0, nn_idx.shape[1], n_new)]
+    gap = rng.random((n_new, 1))
+    return Xc[i] + gap * (Xc[j] - Xc[i])
+
+
+def smote(X, y, k: int = 5, target=None, random_state: int = 0):
+    """Synthetic Minority Oversampling Technique (Chawla et al., 2002).
+
+    Every minority class is filled up to ``target`` samples (default: the size of the largest
+    class).  A synthetic sample lies on the segment between a randomly chosen sample of the
+    class and one of its ``k`` nearest neighbours *within the class*:
+    x_new = x_i + gap · (x_nn − x_i), gap ~ U(0, 1).
+
+    Returns ``X_res, y_res, synthetic`` (a boolean array marking the new samples).  Features
+    should be on comparable scales, since neighbours are found by Euclidean distance.
+    """
+    from sklearn.neighbors import NearestNeighbors
+    rng = np.random.default_rng(random_state)
+    X = np.asarray(X, float)
+    y = np.asarray(y)
+    classes, counts = np.unique(y, return_counts=True)
+    target = counts.max() if target is None else target
+    newX, newy = [X], [y]
+    for c, n in zip(classes, counts):
+        if n >= target or n < 2:
+            continue
+        Xc = X[y == c]
+        kk = min(k, n - 1)
+        nn = NearestNeighbors(n_neighbors=kk + 1).fit(Xc).kneighbors(Xc, return_distance=False)[:, 1:]
+        S = _interpolate(Xc, nn, target - n, rng)
+        newX.append(S)
+        newy.append(np.full(len(S), c, dtype=y.dtype))
+    Xr = np.vstack(newX)
+    yr = np.concatenate(newy)
+    synth = np.r_[np.zeros(len(X), bool), np.ones(len(Xr) - len(X), bool)]
+    return Xr, yr, synth
+
+
+def borderline_smote(X, y, k: int = 5, m: int = 10, target=None, random_state: int = 0,
+                     return_groups: bool = False):
+    """Borderline-SMOTE (Han, Wang and Mao, 2005; variant 1).
+
+    For each minority sample, its ``m`` nearest neighbours in the *whole* data set decide its
+    group: NOISE if all of them belong to other classes, DANGER (borderline) if at least half
+    do, SAFE otherwise.  Synthetic samples are generated only from DANGER samples, towards
+    their ``k`` nearest neighbours of the same class -- where the class boundary is and where
+    a classifier needs more examples -- and never from samples that look like mislabelled
+    noise.  Classes without DANGER samples fall back to ordinary SMOTE.
+
+    Returns ``X_res, y_res, synthetic`` and, with ``return_groups``, a Series of the group of
+    every original sample (``"safe"``, ``"danger"``, ``"noise"``, or ``"majority"``).
+    """
+    from sklearn.neighbors import NearestNeighbors
+    rng = np.random.default_rng(random_state)
+    X = np.asarray(X, float)
+    y = np.asarray(y)
+    classes, counts = np.unique(y, return_counts=True)
+    target = counts.max() if target is None else target
+    nn_all = NearestNeighbors(n_neighbors=m + 1).fit(X).kneighbors(X, return_distance=False)[:, 1:]
+    groups = np.array(["majority"] * len(X), dtype=object)
+    newX, newy = [X], [y]
+    for c, n in zip(classes, counts):
+        if n >= target:
+            continue
+        idx = np.flatnonzero(y == c)
+        other = (y[nn_all[idx]] != c).sum(axis=1)
+        g = np.where(other == m, "noise", np.where(other >= m / 2, "danger", "safe"))
+        groups[idx] = g
+        if n < 2:
+            continue
+        Xc = X[idx]
+        kk = min(k, n - 1)
+        nn = NearestNeighbors(n_neighbors=kk + 1).fit(Xc).kneighbors(Xc, return_distance=False)[:, 1:]
+        seeds = np.flatnonzero(g == "danger")
+        if len(seeds) == 0:
+            seeds = np.flatnonzero(g != "noise")
+        S = _interpolate(Xc, nn, target - n, rng, seeds)
+        newX.append(S)
+        newy.append(np.full(len(S), c, dtype=y.dtype))
+    Xr = np.vstack(newX)
+    yr = np.concatenate(newy)
+    synth = np.r_[np.zeros(len(X), bool), np.ones(len(Xr) - len(X), bool)]
+    if return_groups:
+        return Xr, yr, synth, pd.Series(groups)
+    return Xr, yr, synth
+
+
+def band_powers(signal, fs: float, bands, nperseg: int | None = None) -> np.ndarray:
+    """Average power spectral density of a signal in frequency bands (Welch's method).
+
+    ``signal`` is a 1-D window or a 2-D array of windows (one per row); ``bands`` a list of
+    ``(f_low, f_high)`` pairs in Hz.  Returns one row of band powers per window.
+    """
+    from scipy.signal import welch
+    S = np.atleast_2d(np.asarray(signal, float))
+    f, P = welch(S, fs=fs, nperseg=nperseg or min(S.shape[1], 64), axis=-1)
+    return np.column_stack([P[:, (f >= lo) & (f < hi)].mean(axis=1) for lo, hi in bands])

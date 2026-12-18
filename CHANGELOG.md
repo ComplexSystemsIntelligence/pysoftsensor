@@ -8,12 +8,13 @@ the example gallery).
 
 - `datasets`: three simulated cases with known truth and documented planted events – Pannon
   Column (debutanizer), Pannon Polymer (melt index during grade transitions), Pannon Spectra
-  (NIR-like spectra with process data), Pannon Furnace (energy monitoring), a blending tank and
+  (NIR-like spectra with process data), Pannon Furnace (energy monitoring), machine states from vibration, a blending tank and
   an assembly line (recursive estimation); loaders of the debutanizer and SRU benchmarks.
 - `prep`: laboratory alignment with transport delays, delay estimation, Hampel filter, frozen
   values, range checks, quality report, steady-state detection, operating regimes, lag features,
   pressure compensation, residence-time mixing filter, SNV, MSC and Savitzky–Golay, bottom-up
-  time-series segmentation.
+  time-series segmentation, SMOTE and Borderline-SMOTE, spectral band powers.
+- `explain`: Shapley values (exact for few inputs, sampled otherwise).
 - `select`: correlation, mutual information, VIP and Lasso ranking, orthogonal least squares
   ranking, forward selection, greedy sensor placement.
 - `estimation`: recursive least squares with forgetting and projection onto bounds, equality
@@ -24,7 +25,9 @@ the example gallery).
 - `reconcile`: linear data reconciliation, global and measurement tests, serial elimination.
 - `validate`: time-ordered splits, industrial metrics, split and rolling conformal intervals,
   SPC evaluation of online analysers, I/MR charts (ASTM D6299), the validation triangle of
-  laboratory, analyser and soft sensor, the modified Harris index.
+  laboratory, analyser and soft sensor, the modified Harris index, cross-validation with
+  oversampling inside the folds, the reproducibility limit and a model board with validation
+  requests.
 - `explain`, `monitor`, `adapt`, `lifecycle`, `deploy`: contributions and importance;
   applicability domain, Shewhart, EWMA and CUSUM charts, PSI and KS tests; bias update, RLS,
   moving windows, retraining rules; soft sensor card and model registry; online runner, REST

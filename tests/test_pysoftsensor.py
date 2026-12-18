@@ -198,3 +198,44 @@ def test_furnace_and_line():
     assert {"Q_fuel", "T_in", "O2"} <= set(f.process.columns)
     L = pss.datasets.make_assembly_line(n_products=50)
     assert len(L["records"]) == 50 * len(L["stations"])
+
+
+def test_smote_and_borderline():
+    rng = np.random.default_rng(0)
+    X = np.r_[rng.normal(0, 1, (200, 2)), rng.normal(2, 1, (20, 2))]
+    y = np.r_[np.zeros(200, int), np.ones(20, int)]
+    Xr, yr, syn = pss.prep.smote(X, y)
+    assert (yr == 1).sum() == 200 and syn.sum() == 180
+    Xb, yb, sb, g = pss.prep.borderline_smote(X, y, return_groups=True)
+    assert (yb == 1).sum() == 200 and set(g[y == 1]) <= {"safe", "danger", "noise"}
+
+
+def test_machine_states_cv():
+    from sklearn.tree import DecisionTreeClassifier
+    d = pss.datasets.make_machine_states()
+    assert d["features"].shape == (2299, 15)
+    r = pss.validate.oversampled_cv(DecisionTreeClassifier(max_depth=4, random_state=0),
+                                    d["features"], d["labels"], pss.prep.borderline_smote,
+                                    n_splits=3, scheme="inside")
+    assert 0 < r["macro_recall"] <= 1 and r["confusion"].to_numpy().sum() == 2299
+
+
+def test_shapley_linear_matches_contributions():
+    from sklearn.linear_model import LinearRegression
+    rng = np.random.default_rng(1)
+    X = pd.DataFrame(rng.normal(size=(100, 3)), columns=list("abc"))
+    yv = X @ [1.0, -2.0, 0.5] + 0.1 * rng.normal(size=100)
+    m = LinearRegression().fit(X, yv)
+    sv = pss.explain.shapley_values(m, X.iloc[:5], X)
+    lc = pss.explain.linear_contributions(m, X.iloc[:5], X)
+    assert np.allclose(sv[list("abc")].to_numpy(), lc.to_numpy(), atol=1e-8)
+    assert np.allclose(sv[list("abc")].sum(axis=1) + sv["base"], m.predict(X.iloc[:5]))
+
+
+def test_model_board():
+    b = pss.validate.ModelBoard(n_request=3).register("good", 1.0).register("bad", 1.0)
+    req = [b.add("bad", i, 2.0, 0.0) for i in range(3)]
+    for i in range(3):
+        b.add("good", i, 0.1, 0.0)
+    assert req == [False, False, True]
+    assert b.ranking().index[0] == "bad"

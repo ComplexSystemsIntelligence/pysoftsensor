@@ -40,7 +40,7 @@ If all errors are random, the constraint residual \(\mathbf{r} = \mathbf{A}\math
 \exfig{08_reconciliation/plot_08_reconciliation_1}{Data reconciliation of a mixer–splitter network over 200 hours. Top: the measured and reconciled flow of the biased meter F3 and its true value. Bottom: the p-value of the global test; after the bias appears at hour 100 the test rejects most of the time.}{fig-reconciliation}
 
 \begin{hintbox}{A companion book on data reconciliation}
-This chapter treats reconciliation only as far as soft sensors need it. Linear, nonlinear and dynamic reconciliation, bilinear component balances, gross error detection and identification, observability and redundancy analysis, sensor network design and parameter estimation are developed with Python code in the companion open book \emph{Data Reconciliation in Python: Where models meet measurements} \cite{datarecbook}, \url{https://complexsystemsintelligence.github.io/datareconciliation/book.html}.
+This chapter treats reconciliation only as far as soft sensors need it. The companion open book \emph{Data Reconciliation in Python: Where models meet measurements} \cite{datarecbook} develops the subject with Python code: process models as graphs, \drbook{04-linear-reconciliation}{linear}, \drbook{05-nonlinear-reconciliation}{nonlinear}, \drbook{07-dynamic-reconciliation}{dynamic} and \drbook{08-hierarchical-and-multi-scale-reconciliation}{multi-scale} reconciliation, gross errors and model errors, the design of measurement networks and parameter estimation. Its second half is about soft sensors seen from the balances: data-driven, hybrid and adaptive soft sensors built on reconciled data, monitoring and the applicability domain, and deployment (\url{\drurl/}).
 \end{hintbox}
 
 \section{Reconciliation and soft sensors}\label{sec-reconciliation-soft-sensors}
@@ -137,6 +137,10 @@ The spectra carry most of the information; the process variables alone are far l
 \end{promptbox}
 
 \applink{reconciliation}{Data reconciliation of a mixer: adjustments and the global test}
+
+\begin{companionbox}
+The data reconciliation book \cite{datarecbook} develops everything this chapter only sketches: \drbook{04-linear-reconciliation}{linear} and \drbook{05-nonlinear-reconciliation}{nonlinear reconciliation}, \drbook{06-when-the-assumptions-fail-gross}{gross errors}, \drbook{09-designing-measurement-networks}{measurement network design} and, closest to this book, \drbook{15-reconciliation-before-and-beside-the}{reconciliation before and beside the soft sensor}.
+\end{companionbox}
 
 \section{Summary}\label{sec-reconciliation-summary}
 

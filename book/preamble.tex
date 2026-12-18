@@ -379,3 +379,10 @@
 \graphicspath{{figures/}}
 \captionsetup{font=small}
 \setlist{nosep}
+
+% links to the companion books of the series
+\newcommand{\drurl}{https://complexsystemsintelligence.github.io/datareconciliation/book}
+\newcommand{\dsurl}{https://complexsystemsintelligence.github.io/data-mining/chapters}
+\newcommand{\drbook}[2]{\href{\drurl/#1.html}{\emph{#2}}}
+\newcommand{\dsbook}[2]{\href{\dsurl/#1.html}{\emph{#2}}}
+\newenvironment{companionbox}{\begin{hintbox}{In the companion books}}{\end{hintbox}}

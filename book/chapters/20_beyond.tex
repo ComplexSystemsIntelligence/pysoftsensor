@@ -4,7 +4,7 @@
 
 The soft sensor idea -- estimate what you cannot measure from what you can, with a model -- is older than its name in the process industries and reaches far beyond them. This chapter surveys four other fields in which the methodology of this book applies with small changes: discrete manufacturing and human work, vehicles and mobile machines, buildings and utilities, and bioprocesses. For each it names what is estimated, what is different about the data, and which of the earlier chapters carry over unchanged. It ends with the edge devices on which many of these sensors run.
 
-\textbf{By the end of the chapter, the reader} will be able to recognise soft sensor problems outside process plants; describe how event data, vibration signals and building data differ from process historian data; and transfer the lifecycle methodology of the book to such applications.
+\textbf{By the end of the chapter, the reader} will be able to recognise soft sensor problems outside process plants; describe how event data, vibration signals and building data differ from process historian data; build a classifier-type soft sensor for imbalanced machine states with Borderline-SMOTE and validate it without leaking synthetic data; and transfer the lifecycle methodology of the book to such applications.
 
 \end{roadmap}
 
@@ -64,6 +64,49 @@ In assembly, the quantity that is hard to measure is often a time: how long an o
 
 What differs from a process plant is the data: \textbf{events} (a fixture closed, a product entered a station) rather than sampled signals, and the variability of human work. Feature engineering turns event streams into durations and counts; validation must respect the grouping of data by operator and product type, much as the column's data were split by time (\cref{sec-splits}).
 
+\section{Machine states from a retrofitted vibration sensor}\label{sec-machine-states}
+
+Older machine tools rarely report what they are doing. \emph{Smart retrofitting} adds a cheap sensor to such a machine and a model that turns the sensor signal into the information a modern production system expects. In the study of \cite{kummer2022smote}, a low-cost three-axis MEMS accelerometer, sampled at 24 Hz and placed on top of a CNC machine of a small manufacturing company, was turned into a soft sensor of the machine's operating state: production, downtime, localisation of the part, part replacement, tool replacement and transition. The target is a class, not a number, but the lifecycle is the same: logged states serve as the laboratory, spectral features as the inputs, and a classifier as the model.
+
+\pysnippet{examples/20_beyond/plot_20_beyond.py}{data}
+
+\paragraph{Spectral fingerprints.} Every state moves the machine in its own way and leaves its own fingerprint in the frequency domain. The power spectral density of a window of the acceleration signal, estimated by Welch's method, is averaged in five bands of 1 Hz between 0 and 5 Hz for each of the three axes; the fifteen band powers (on a logarithmic scale) are the inputs of the classifier. \texttt{datasets.make\_machine\_states} simulates such data with the class sizes of the original study (1185 production windows, 20 tool replacements) and with a few per cent of mislabelled windows, as manual logging produces (\cref{fig:fig-vibration}).
+
+\exfig{20_beyond/plot_20_beyond_1}{Vertical acceleration of a CNC machine in three states (left) and the median power spectral density of each state (right). The states differ in the frequency and strength of their characteristic tones; the five 1-Hz bands between the grey lines give the inputs of the classifier.}{fig-vibration}
+
+\paragraph{An imbalanced problem.} The machine produces most of the time and is idle much of the rest; tool replacement happens a few dozen times. A classifier trained on such data minimises its overall error by predicting the frequent states and largely ignoring the rare ones -- which are exactly the ones a production manager wants to count. Four kinds of remedies exist: adapting the classifier, ensembles, cost-sensitive learning, and resampling the training data \cite{kummer2022smote}. Resampling is the most common: undersampling removes samples of the majority classes, oversampling adds samples to the minority classes.
+
+\paragraph{SMOTE.} Copying minority samples adds no information and invites overfitting. The \textbf{Synthetic Minority Oversampling Technique} (SMOTE) creates new samples instead \cite{chawla2002}. It takes a minority sample \(\mathbf x_i\), finds its \(k\) nearest neighbours \emph{within the same class}, picks one of them, \(\mathbf x_{\mathrm{nn}}\), and places a synthetic sample at a random point of the segment between the two,
+
+\begin{equation}
+\mathbf x_{\mathrm{new}} = \mathbf x_i + g\,(\mathbf x_{\mathrm{nn}} - \mathbf x_i), \qquad g \sim U(0,1),
+\label{eq-smote}
+\end{equation}
+
+until the class reaches the size of the largest one (\cref{fig:fig-smote-concept}, left). The synthetic samples fill the region spanned by the class rather than piling up on existing points. Because neighbours are found by Euclidean distance, the inputs must be on comparable scales.
+
+\exfig{concepts/20-smote}{SMOTE creates synthetic samples on segments between a minority sample and one of its nearest minority neighbours (left). Borderline-SMOTE first sorts the minority samples by their neighbourhood in the whole data set and creates new samples only from the borderline (DANGER) samples, never from isolated ones that look like mislabelled noise (right).}{fig-smote-concept}
+
+\paragraph{Borderline-SMOTE.} Not every minority sample needs reinforcement. Samples deep inside their own class are classified correctly anyway; isolated samples surrounded by another class are often mislabelled. \textbf{Borderline-SMOTE} \cite{han2005} therefore looks at the \(m\) nearest neighbours of each minority sample in the \emph{whole} data set: if all of them belong to other classes, the sample is NOISE; if at least half do, it is in DANGER -- on the border, where misclassification happens; otherwise it is SAFE. Synthetic samples are created only from the DANGER samples (\cref{fig:fig-smote-concept}, right). This was the method of the original study, which used the implementation of the \texttt{imbalanced-learn} package \cite{lemaitre2017}; \texttt{pss.prep.borderline\_smote} implements it with scikit-learn alone and also returns the group of every sample.
+
+\pysnippet{examples/20_beyond/plot_20_beyond.py}{smote}
+
+\exfig{20_beyond/plot_20_beyond_2}{The vibration features projected onto their first two principal components. The rare transition state lies between production and downtime; Borderline-SMOTE marks 39 of its 52 windows as borderline and 13 as noise, and places the synthetic windows (dark) along the border.}{fig-borderline}
+
+\paragraph{Validation with synthetic data.} Oversampling changes the training data, and it is easy to let it change the test data as well. If the whole data set is oversampled before it is split into folds, synthetic samples interpolated from a real sample end up in other folds than that sample, and the model is tested on points that are, in effect, mixtures of its own training data. The correct scheme oversamples \emph{inside each training fold} and scores the model on the untouched, real samples of the test fold only. \texttt{pss.validate.oversampled\_cv} runs both schemes and the baseline without oversampling, with stratified ten-fold cross-validation.
+
+\pysnippet{examples/20_beyond/plot_20_beyond.py}{cv}
+
+\extab{20_beyond/tbl-smote}{Stratified ten-fold cross-validation of three classifiers of the machine state: macro-averaged precision, recall and F1 on the real windows, without oversampling, with Borderline-SMOTE inside the training folds, and with Borderline-SMOTE applied before splitting (last column: scored on real and synthetic windows together).}{tbl-smote}
+
+\exfig{20_beyond/plot_20_beyond_3}{Recall of each machine state with a random forest, without oversampling and with Borderline-SMOTE inside the training folds. Oversampling lifts the rare states -- tool replacement from 0.30 to 0.60, transition from 0 to 0.31 -- at a small cost for the frequent ones.}{fig-state-recall}
+
+\cref{tab:tbl-smote} and \cref{fig:fig-state-recall} show three lessons. First, without oversampling the classifiers recognise the frequent states and miss the rare ones: the random forest never predicts a transition. Oversampling inside the folds raises the macro-averaged recall of the random forest from 0.58 to 0.68 -- every state now counts equally in training -- while its macro precision falls slightly, because the boundaries move towards the majority classes and some production windows are now called something else. Whether this trade is worth it depends on the purpose: counting tool changes needs recall, a utilisation report needs precision. In the original study, with its own data and the macro average precision as criterion, Borderline-SMOTE improved the models by about 50\,\% and made the rare states recognisable at all \cite{kummer2022smote}. Second, oversampling before splitting looks much better than it is: 0.91 macro precision on real and synthetic test windows, and still 0.77 on the real ones, against 0.66 for the honest scheme. Third, as always, the logged labels are not the truth: the mislabelled production and downtime windows set a ceiling for the precision of these two states, as the laboratory error does for a quality soft sensor (\cref{sec-lab-error}).
+
+\begin{methodbox}
+\textbf{A state soft sensor from a retrofitted sensor.} (1) Log the states for a representative period and attach an inexpensive sensor -- vibration, current, sound -- to the machine. (2) Cut the signal into windows and describe each window by band powers of its spectrum or other time- and frequency-domain features. (3) Inspect the class frequencies; plan for imbalance from the start. (4) Oversample the rare states with Borderline-SMOTE \emph{inside the training folds only}, and score on real samples. (5) Compare several classifiers by macro-averaged precision and recall and by the recall of the states that matter. (6) Deploy, and monitor the predicted state distribution and new labelled periods as for any soft sensor (\cref{sec-monitoring}).
+\end{methodbox}
+
 \section{Vehicles and mobile machines}\label{sec-vehicles}
 
 Vehicles are full of soft sensors -- estimates of slip, tyre forces, loads, battery state -- and their vibrations carry information about the road. \cite{nagy2023} developed a low-cost, multi-sensor road quality monitoring system for passenger cars: accelerometers and gyroscopes at several points of the vehicle, signals resampled by spatial frequency to remove the dependence on speed, features from the power spectrum and principal component analysis, and a decision-tree classifier assigning road sections to four quality classes, tested on real roads. The study also examined how much the sensors on the axle add to those in the cabin -- the sensor placement question of \cref{sec-placement} in a new setting.
@@ -114,6 +157,10 @@ Many of these sensors run where the data are produced: on a vehicle's control un
 \end{itemize}
 
 \end{promptbox}
+
+\begin{companionbox}
+\dsbook{09-classification}{Classification} in the \emph{Data Science} textbook \cite{datasciencebook} introduces the classifiers and the evaluation of imbalanced problems used in the machine-state example.
+\end{companionbox}
 
 \section{Summary}\label{sec-beyond-summary}
 

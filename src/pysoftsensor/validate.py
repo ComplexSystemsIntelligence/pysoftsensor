@@ -16,7 +16,7 @@ import pandas as pd
 from scipy import stats
 from sklearn.base import BaseEstimator, RegressorMixin, clone
 
-__all__ = ["BlockedTimeSplit", "metrics", "cross_validate", "cross_val_predictions", "SplitConformal",
+__all__ = ["oversampled_cv", "reproducibility_limit", "ModelBoard", "BlockedTimeSplit", "metrics", "cross_validate", "cross_val_predictions", "SplitConformal",
            "RollingConformal", "AnalyserReport", "analyser_check", "harris_index", "rolling_harris_index", "imr_chart", "validation_triangle"]
 
 
@@ -354,3 +354,128 @@ def validation_triangle(analyser: pd.Series, sensor: pd.Series, lab: pd.DataFram
                                 np.where(~fa & fl_a & fl_s, "laboratory", "")))
     out["suspect"] = suspect
     return out
+
+
+# --------------------------------------------------------------------------- classification
+def oversampled_cv(estimator, X, y, sampler=None, n_splits: int = 10, scheme: str = "inside",
+                   random_state: int = 0) -> dict:
+    """Stratified cross-validation of a classifier trained on oversampled data.
+
+    ``scheme="inside"`` (correct): the minority classes are oversampled *within each training
+    fold* and the model is scored on the untouched real samples of the test fold.
+    ``scheme="before"`` (a common pitfall, shown for comparison): the whole data set is
+    oversampled first and then split, so synthetic samples -- interpolated between real
+    samples that may sit in the test fold -- appear in both training and test folds; scores
+    are reported on all test samples and on the real ones only.
+    ``scheme="none"``: no oversampling.
+
+    ``sampler(X, y)`` must return ``X_res, y_res, synthetic`` (e.g.
+    :func:`pysoftsensor.prep.borderline_smote`).  Returns a dict with the macro average
+    precision and recall, the confusion matrix (real test samples) and the class labels.
+    """
+    from sklearn.base import clone
+    from sklearn.metrics import confusion_matrix, f1_score, precision_score, recall_score
+    from sklearn.model_selection import StratifiedKFold
+    X = np.asarray(X, float)
+    y = np.asarray(y)
+    labels = np.unique(y)
+    cv = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=random_state)
+    yt, yp, yt_all, yp_all = [], [], [], []
+    if scheme == "before":
+        Xa, ya, syn = sampler(X, y)
+        for tr, te in cv.split(Xa, ya):
+            m = clone(estimator).fit(Xa[tr], ya[tr])
+            pr = m.predict(Xa[te])
+            yt_all.append(ya[te])
+            yp_all.append(pr)
+            real = ~syn[te]
+            yt.append(ya[te][real])
+            yp.append(pr[real])
+    else:
+        for tr, te in cv.split(X, y):
+            Xtr, ytr = X[tr], y[tr]
+            if scheme == "inside":
+                Xtr, ytr, _ = sampler(Xtr, ytr)
+            m = clone(estimator).fit(Xtr, ytr)
+            yt.append(y[te])
+            yp.append(m.predict(X[te]))
+    yt = np.concatenate(yt)
+    yp = np.concatenate(yp)
+    out = {"macro_precision": precision_score(yt, yp, labels=labels, average="macro", zero_division=0),
+           "macro_recall": recall_score(yt, yp, labels=labels, average="macro", zero_division=0),
+           "macro_f1": f1_score(yt, yp, labels=labels, average="macro", zero_division=0),
+           "recall": pd.Series(recall_score(yt, yp, labels=labels, average=None, zero_division=0), index=labels),
+           "confusion": pd.DataFrame(confusion_matrix(yt, yp, labels=labels), index=labels, columns=labels),
+           "precision": pd.Series(precision_score(yt, yp, labels=labels, average=None, zero_division=0), index=labels),
+           "labels": labels}
+    if yt_all:
+        ya_ = np.concatenate(yt_all)
+        pa_ = np.concatenate(yp_all)
+        out["macro_precision_with_synthetic"] = precision_score(ya_, pa_, labels=labels, average="macro",
+                                                                zero_division=0)
+    return out
+
+
+# --------------------------------------------------------------------------- operation board
+def reproducibility_limit(s_R: float) -> float:
+    """Reproducibility limit R = 2.8 · s_R (ISO 5725-6): two results obtained in different
+    laboratories differ by more than R with a probability of about 5 %."""
+    return 2.8 * float(s_R)
+
+
+class ModelBoard:
+    """Ranking of deployed soft sensor models by their agreement with the reference method.
+
+    Every model is judged against the reproducibility limit ``R`` of the reference measurement
+    of its target (after Hanzelik et al., 2022): an estimate whose deviation from a new
+    reference result exceeds ``R`` is an *indication*.  The board ranks the models by the
+    share of indications among recent reference results (the overshoot), worst first, and
+    raises a validation request for a model when its count of indications since its last
+    validation reaches ``n_request``.
+
+    Use :meth:`add` for every new reference result, :meth:`ranking` for the board and
+    :meth:`validated` after a model has been checked or recalibrated.
+    """
+
+    def __init__(self, n_request: int = 10, window: int = 50):
+        self.n_request = n_request
+        self.window = window
+        self.limits = {}
+        self.records = []
+        self._since = {}
+
+    def register(self, name: str, R: float):
+        self.limits[name] = float(R)
+        self._since[name] = 0
+        return self
+
+    def add(self, name: str, time, estimate: float, reference: float) -> bool:
+        """Record one comparison; returns True if it raises a validation request."""
+        dev = float(estimate) - float(reference)
+        flag = abs(dev) > self.limits[name]
+        self._since[name] += int(flag)
+        request = self._since[name] >= self.n_request
+        self.records.append({"model": name, "time": time, "deviation": dev, "indication": flag,
+                             "request": request})
+        if request:
+            self._since[name] = 0
+        return request
+
+    def validated(self, name: str):
+        self._since[name] = 0
+
+    @property
+    def log(self) -> pd.DataFrame:
+        return pd.DataFrame(self.records)
+
+    def ranking(self) -> pd.DataFrame:
+        L = self.log
+        rows = {}
+        for name, g in L.groupby("model"):
+            g = g.tail(self.window)
+            rows[name] = {"R": self.limits[name], "results": len(g),
+                          "overshoot [%]": 100 * g.indication.mean(),
+                          "mean |deviation| / R": (g.deviation.abs() / self.limits[name]).mean(),
+                          "pending indications": self._since[name],
+                          "validation requests": int(L[L.model == name].request.sum())}
+        return pd.DataFrame(rows).T.sort_values("overshoot [%]", ascending=False)

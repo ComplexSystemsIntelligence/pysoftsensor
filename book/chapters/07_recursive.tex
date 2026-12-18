@@ -58,7 +58,9 @@ The simplest way to respect them is to keep the recursive update \eqref{eq-rls} 
 \label{eq-projection}
 \end{equation}
 
-The weighting by \(\mP_k^{-1}\) matters. Parameters that are well determined by the data are moved little; poorly determined ones absorb the correction. The projected estimate replaces \(\hat\vtheta_k\) in the next update, so the recursion itself stays within the feasible set. The same projection turns a Kalman filter into a constrained Kalman filter \cite{simon2010}, and it is the method of our blending study \cite{abonyi2019}.
+The weighting by \(\mP_k^{-1}\) matters (\cref{fig:fig-projection}). Parameters that are well determined by the data are moved little; poorly determined ones absorb the correction. The projected estimate replaces \(\hat\vtheta_k\) in the next update, so the recursion itself stays within the feasible set. The same projection turns a Kalman filter into a constrained Kalman filter \cite{simon2010}, and it is the method of our blending study \cite{abonyi2019}.
+
+\exfig{concepts/07-projection}{Projection of a recursive estimate onto its physical limits. The nearest point in the Euclidean sense ignores how well the data determine each direction; the projection in the metric of the inverse covariance is the first point of the feasible set reached by the growing uncertainty ellipse of the estimate.}{fig-projection}
 
 \begin{methodbox}
 \textbf{Constrained recursive estimation.} (1) Write the measurement equation in the regression form \eqref{eq-linear-regression} from a balance or process model. (2) Collect the prior knowledge: nominal values, physical ranges, balances. (3) Choose the memory -- a forgetting factor, a window length or the process noise of a Kalman filter -- from the expected speed of change. (4) At each sample, update the estimate and its covariance, then project the estimate onto the feasible set with \eqref{eq-projection}. (5) Guard against wind-up with a bound on the trace of the covariance. (6) Judge the estimator on simulated data with known truth before trusting it on the plant.
@@ -142,6 +144,10 @@ Over five months and ten grade transitions, the relative error of the melt index
 \end{itemize}
 
 In every case, \textbf{test the estimator on simulated data with known truth} first. The estimation problems of this chapter all have directions that the data determine poorly, and only a simulation reveals whether the estimates in those directions are information or noise.
+
+\begin{companionbox}
+\drbook{07-dynamic-reconciliation}{Dynamic reconciliation}, \drbook{10-reconciliation-and-parameter-estimation}{Reconciliation and parameter estimation} and \drbook{12-bayesian-and-learning-based-reconciliation}{Bayesian and learning-based reconciliation} in the data reconciliation book \cite{datarecbook} treat Kalman filtering, moving-horizon estimation and constrained parameter estimation from the reconciliation side.
+\end{companionbox}
 
 \begin{summarybox}{}
 \begin{itemize}

@@ -86,6 +86,10 @@ The same structure fits most energy monitoring tasks of the process industry: st
 \textbf{Energy targeting as a soft sensor.} (1) Define the target as the energy a well-run plant needs under the current conditions. (2) Choose as inputs only variables that legitimately drive the demand; keep performance variables out. (3) Segment the data into operating regimes and select, in each, the segments of best demonstrated practice. (4) Fit the target to the selected data, with local models where the regimes differ in their physics, and validate it on data it has not seen. (5) Monitor the deviation with its cumulative sum and an EWMA chart. (6) Rank the candidate causes of the deviation on the period of interest with orthogonal least squares and random forests. (7) Re-establish the target after changes of the plant -- never adapt it automatically.
 \end{methodbox}
 
+\begin{companionbox}
+\dsbook{05-clustering}{Clustering} and \dsbook{12-time-series}{Analysing time series} in the \emph{Data Science} textbook \cite{datasciencebook} introduce the segmentation and clustering methods used here; reconciled energy and mass balances (\cite{datarecbook}, \drbook{08-hierarchical-and-multi-scale-reconciliation}{hierarchical and multi-scale reconciliation}) make energy targets more reliable.
+\end{companionbox}
+
 \begin{summarybox}{}
 \begin{itemize}
 \item An energy target is a soft sensor: an estimate of an unmeasurable quantity from routine data, with the full lifecycle of validation, monitoring and maintenance.

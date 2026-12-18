@@ -96,6 +96,16 @@ When the relation between inputs and target is markedly nonlinear and the data c
 
 Local models build a new model for every query from the training samples most similar to it. \textbf{Locally weighted PLS} (LW-PLS) weights all training samples by their similarity to the query and fits a weighted PLS model \cite{kim2011}; \textbf{just-in-time} (JIT) learning selects the \(k\) nearest samples and fits any local model \cite{cheng2004}. Local models capture nonlinearity and multiple regimes with simple, well-understood building blocks, and they adapt naturally: a new laboratory result is simply added to the database. Long-term industrial applications of JIT-based inferential control have been reported \cite{kim2013}. Their costs are computation at prediction time, the choice of the similarity measure and the neighbourhood size, and the same weakness as every data-driven model outside the data: a query far from all training samples has no good neighbours.
 
+The mechanics are simple (\cref{fig:fig-jit}). For a query \(\mathbf x_q\), every training sample receives a similarity weight, for example
+
+\begin{equation}
+w_i = \exp\!\left(-\frac{d(\mathbf x_i, \mathbf x_q)^2}{2\,h^2}\right),
+\end{equation}
+
+with \(d\) the Euclidean or Mahalanobis distance and \(h\) a bandwidth; JIT learning keeps only the \(k\) samples with the largest weights. A weighted linear or PLS model fitted to these samples gives the estimate for \(\mathbf x_q\) and is then discarded. The bandwidth plays the role of the forgetting factor of recursive estimation (\cref{sec-rls}) in input space instead of time: a small \(h\) follows local curvature but rests on few samples, a large \(h\) approaches the global model.
+
+\exfig{concepts/05-jit}{Just-in-time and locally weighted modelling. Training samples are weighted by their similarity to the query (marker size); a local linear model built for the query follows the nonlinear relationship (dashed) that a global linear model misses.}{fig-jit}
+
 \section{Additive models}\label{sec-additive}
 
 A \textbf{generalised additive model} (GAM) writes the estimate as a sum of smooth univariate functions, \(\hat y = b + \sum_j s_j(x_j)\) \cite{hastie1986}. Each shape function can be plotted and checked against physical expectations -- monotonicity, saturation, plausible slopes -- which makes additive models a middle ground between linear models and black boxes \cite{caruana2015}. \code{pss.models.SplineGAM} represents each \(s_j\) with cubic B-splines and a ridge penalty chosen by cross-validation; \cref{sec-interpretability} uses it for interpretation.
@@ -199,6 +209,10 @@ A sensible default sequence follows from \cref{tab:tbl-families} and \cref{fig:f
 \end{promptbox}
 
 \applink{pls-components}{PLS: latent variables, collinearity and the bias–variance trade-off}
+
+\begin{companionbox}
+The \dsbook{08-regression}{regression} and \dsbook{10-deep-learning}{neural network} chapters of the \emph{Data Science} textbook \cite{datasciencebook} introduce the model families used here; \drbook{14-data-driven-soft-sensors}{Data-driven soft sensors} in the data reconciliation book \cite{datarecbook} builds them on reconciled data.
+\end{companionbox}
 
 \section{Summary}\label{sec-models-summary}
 

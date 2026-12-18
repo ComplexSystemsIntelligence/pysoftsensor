@@ -160,7 +160,7 @@ SCHOLAR_META = f"""<meta name="citation_title" content="{TITLE}: {SUBTITLE}" />
    {{"@type": "Person", "name": "Alex Kummer", "sameAs": "https://orcid.org/0000-0002-6550-5101",
    "affiliation": {{"@type": "CollegeOrUniversity", "name": "University of Pannonia"}}}},
    {{"@type": "Person", "name": "Pál Péter Hanzelik", "sameAs": "https://orcid.org/0000-0002-4518-2915"}}],
- "datePublished": "2026-12-18", "inLanguage": "en", "bookFormat": "https://schema.org/EBook", "numberOfPages": 270,
+ "datePublished": "2026-12-18", "inLanguage": "en", "bookFormat": "https://schema.org/EBook", "numberOfPages": 288,
  "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/",
  "url": "{BASE}",
  "publisher": {{"@type": "Organization", "name": "University of Pannonia, Complex Systems Intelligence"}},

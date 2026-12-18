@@ -81,7 +81,7 @@ The card is stored as JSON or YAML next to the model, so that machines can read 
 
 \section{The model registry}\label{sec-registry}
 
-A registry keeps every version of every sensor with its card and its \textbf{stage}: \emph{staging} (validated, in shadow mode), \emph{production} (in use) or \emph{archived} (replaced or retired). The production version is always the one the online system loads; a rollback is a promotion of the previous version. \code{pss.ModelRegistry} implements this with folders and a JSON index; the same concepts map one-to-one to the model registry of MLflow when a tracking server is available.
+A registry keeps every version of every sensor with its card and its \textbf{stage}: \emph{staging} (validated, in shadow mode), \emph{production} (in use) or \emph{archived} (replaced or retired). The production version is always the one the online system loads; a rollback is a promotion of the previous version. \code{pss.ModelRegistry} implements this with folders and a JSON index; the same concepts map one-to-one to the model registry of MLflow when a tracking server is available. A compact deployment of this kind, with MLflow as registry, message queues for data and YAML-defined experiments, is described in \cref{sec-edge-framework} \cite{ipkovich2026}; the edge framework of the same section shows how a registry entry travels to the plant as a PMML file with its metadata.
 
 \pysnippet{examples/15_mlops/plot_15_mlops.py}{s3}
 

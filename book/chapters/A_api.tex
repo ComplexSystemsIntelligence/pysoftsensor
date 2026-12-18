@@ -21,6 +21,8 @@ The public objects of the package, module by module, with their call signatures 
 \code{make\_blending} {\footnotesize\color{fcgray}function} & Well-mixed blending tank with five inlet streams of unmeasured property. \\[2pt]
 \code{make\_assembly\_line} {\footnotesize\color{fcgray}function} & Paced assembly line with fixture sensors: activity times of a wire-harness-type product. \\[2pt]
 \code{make\_furnace} {\footnotesize\color{fcgray}function} & Pannon Furnace: fired duty of a crude/vacuum furnace for energy monitoring. \\[2pt]
+\code{make\_machine\_states} {\footnotesize\color{fcgray}function} & Vibration windows of a CNC machine with logged operating states. \\[2pt]
+\code{MACHINE\_STATES} {\footnotesize\color{fcgray}constant} &  \\[2pt]
 \code{BLENDING\_NOMINAL} {\footnotesize\color{fcgray}constant} &  \\[2pt]
 \code{ACTIVITY\_NOMINAL} {\footnotesize\color{fcgray}constant} &  \\[2pt]
 \code{STATION\_ACTIVITIES} {\footnotesize\color{fcgray}constant} &  \\[2pt]
@@ -31,6 +33,9 @@ The public objects of the package, module by module, with their call signatures 
 \section{Data preparation: \code{pysoftsensor.prep}}
 {\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
 \toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{smote} {\footnotesize\color{fcgray}function} & Synthetic Minority Oversampling Technique (Chawla et al., 2002). \\[2pt]
+\code{borderline\_smote} {\footnotesize\color{fcgray}function} & Borderline-SMOTE (Han, Wang and Mao, 2005; variant 1). \\[2pt]
+\code{band\_powers} {\footnotesize\color{fcgray}function} & Average power spectral density of a signal in frequency bands (Welch's method). \\[2pt]
 \code{segment\_timeseries} {\footnotesize\color{fcgray}function} & Bottom-up segmentation of a multivariate time series into homogeneous periods. \\[2pt]
 \code{hampel} {\footnotesize\color{fcgray}function} & Hampel identifier: flag points far from the rolling median. \\[2pt]
 \code{clean\_spikes} {\footnotesize\color{fcgray}function} & Apply hampel column by column; returns the cleaned frame and the outlier mask. \\[2pt]
@@ -93,6 +98,9 @@ The public objects of the package, module by module, with their call signatures 
 \section{Validation and continuous validation: \code{pysoftsensor.validate}}
 {\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
 \toprule Object & Purpose \\\midrule\endfirsthead\toprule Object & Purpose \\\midrule\endhead\bottomrule\endfoot
+\code{oversampled\_cv} {\footnotesize\color{fcgray}function} & Stratified cross-validation of a classifier trained on oversampled data. \\[2pt]
+\code{reproducibility\_limit} {\footnotesize\color{fcgray}function} & Reproducibility limit R = 2.8 · s\_R (ISO 5725-6): two results obtained in different laboratories differ by more than R with a probability of about 5 \%. \\[2pt]
+\code{ModelBoard} {\footnotesize\color{fcgray}class} & Ranking of deployed soft sensor models by their agreement with the reference method. \\[2pt]
 \code{BlockedTimeSplit} {\footnotesize\color{fcgray}class} & Time-ordered splitter with a gap. \\[2pt]
 \code{metrics} {\footnotesize\color{fcgray}function} & Industrial accuracy indicators of a soft sensor. \\[2pt]
 \code{cross\_validate} {\footnotesize\color{fcgray}function} & Fit and score estimator on every split; returns one row of metrics per fold. \\[2pt]
@@ -113,6 +121,7 @@ The public objects of the package, module by module, with their call signatures 
 \code{linear\_contributions} {\footnotesize\color{fcgray}function} & Contribution of each input to each estimate of a linear model. \\[2pt]
 \code{importance} {\footnotesize\color{fcgray}function} & Permutation importance: increase of the error when an input is shuffled. \\[2pt]
 \code{dependence} {\footnotesize\color{fcgray}function} & Partial dependence of the estimate on one input (averaged over the other inputs). \\[2pt]
+\code{shapley\_values} {\footnotesize\color{fcgray}function} & Shapley values of the inputs for each estimate (interventional, model-agnostic). \\[2pt]
 \end{longtable}}
 
 \section{Deployment: \code{pysoftsensor.deploy}}

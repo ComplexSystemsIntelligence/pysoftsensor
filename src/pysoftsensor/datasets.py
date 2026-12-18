@@ -28,7 +28,7 @@ import numpy as np
 import pandas as pd
 
 __all__ = ["ProcessData", "make_column", "make_polymer", "make_spectra", "make_blending",
-           "make_assembly_line", "make_furnace", "BLENDING_NOMINAL", "ACTIVITY_NOMINAL",
+           "make_assembly_line", "make_furnace", "make_machine_states", "MACHINE_STATES", "BLENDING_NOMINAL", "ACTIVITY_NOMINAL",
            "STATION_ACTIVITIES",
            "load_debutanizer", "load_sru"]
 
@@ -791,3 +791,66 @@ def load_sru() -> pd.DataFrame:  # pragma: no cover - needs network
     Downloaded from OpenML (dataset 23515; needs internet access).
     """
     return _openml(23515)
+
+
+# --------------------------------------------------------------------------- machine states
+#: state: (number of windows, z-axis tones (Hz, amplitude), x/y amplitude, broadband noise)
+MACHINE_STATES = {
+    "production":       (1185, [(0.6, 0.050), (2.4, 0.060), (4.2, 0.030)], 0.035, 0.030),
+    "downtime":         (729,  [(0.6, 0.006)], 0.006, 0.012),
+    "localisation":     (167,  [(0.6, 0.035), (2.4, 0.030)], 0.025, 0.025),
+    "part replacement": (146,  [(0.5, 0.015), (3.0, 0.012)], 0.012, 0.018),
+    "tool replacement": (20,   [(1.0, 0.020), (3.6, 0.015)], 0.012, 0.016),
+    "transition":       (52,   [(0.6, 0.030), (2.4, 0.040), (4.2, 0.012)], 0.025, 0.022),
+}
+
+
+def make_machine_states(window_s: float = 10.0, fs: float = 24.0, mislabel: float = 0.08,
+                        seed: int = 11) -> dict:
+    """Vibration windows of a CNC machine with logged operating states.
+
+    A three-axis accelerometer on top of the machine is sampled at ``fs`` Hz (24 Hz, as the
+    low-cost MEMS sensor of the retrofitting study of Kummer et al., 2022).  Every window of
+    ``window_s`` seconds belongs to one of six states with very different frequencies --
+    production and downtime dominate, tool replacement is rare (:data:`MACHINE_STATES`).
+    Each state leaves its fingerprint in the spectrum: characteristic tones whose frequency
+    and amplitude vary from window to window, plus broadband noise.  A fraction ``mislabel``
+    of the production and downtime windows carries the wrong label, as manual logging does.
+
+    Returns a dict with ``signals`` (array windows × 3 axes × samples), ``labels`` (the
+    logged state of each window), ``true_labels``, ``fs`` and ``features`` -- a DataFrame of
+    the mean power spectral density in five 1-Hz bands per axis (0-1 ... 4-5 Hz), log10.
+    """
+    from .prep import band_powers
+    rng = np.random.default_rng(seed)
+    n = int(window_s * fs)
+    t = np.arange(n) / fs
+    sig, lab = [], []
+    for state, (count, tones, a_xy, noise) in MACHINE_STATES.items():
+        for _ in range(count):
+            w = np.zeros((3, n))
+            for f, a in tones:
+                ff = f * rng.normal(1, 0.10)
+                aa = a * rng.lognormal(0, 0.45)
+                ph = rng.uniform(0, 2 * np.pi)
+                w[2] += aa * np.sin(2 * np.pi * ff * t + ph)
+                w[0] += 0.4 * aa * np.sin(2 * np.pi * ff * t + ph + 1.0)
+                w[1] += 0.3 * aa * np.sin(2 * np.pi * ff * t + ph + 2.0)
+            w[:2] += a_xy * rng.lognormal(0, 0.4) * rng.standard_normal((2, n)) * 0.5
+            w += noise * rng.lognormal(0, 0.35) * rng.standard_normal((3, n))
+            sig.append(w)
+            lab.append(state)
+    sig = np.array(sig)
+    true = np.array(lab, dtype=object)
+    logged = true.copy()
+    swap = np.isin(true, ["production", "downtime"]) & (rng.random(len(true)) < mislabel)
+    logged[swap] = np.where(true[swap] == "production", "downtime", "production")
+    bands = [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5.01)]
+    feats = {}
+    for a, axis in enumerate("xyz"):
+        P = band_powers(sig[:, a, :], fs, bands, nperseg=n)
+        for b, (lo, hi) in enumerate(bands):
+            feats[f"p{axis}_{lo}-{int(hi)}Hz"] = np.log10(P[:, b] + 1e-12)
+    order = rng.permutation(len(true))
+    return {"signals": sig[order], "labels": logged[order], "true_labels": true[order], "fs": fs,
+            "features": pd.DataFrame(feats).iloc[order].reset_index(drop=True)}

@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pe-tikz}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{co/.style={pe/box, minimum width=1.75cm, minimum height=0.62cm, font=\scriptsize},
+           add/.style={-{Stealth[length=1.8mm]}, line width=0.9pt, draw=cB},
+           oth/.style={line width=0.5pt, draw=grid}}
+  % lattice of coalitions of three inputs
+  \node[co] (e) at (0,0) {$\{\}$ \; $v=\bar y$};
+  \node[co] (a) at (-2.6,1.6) {$\{T_6\}$};
+  \node[co, draw=cB, fill=cB!8] (b) at (0,1.6) {$\{T_{\mathrm b}\}$};
+  \node[co] (c) at (2.6,1.6) {$\{P\}$};
+  \node[co, draw=cB, fill=cB!8] (ab) at (-2.6,3.2) {$\{T_6,T_{\mathrm b}\}$};
+  \node[co] (ac) at (0,3.2) {$\{T_6,P\}$};
+  \node[co, draw=cB, fill=cB!8] (bc) at (2.6,3.2) {$\{T_{\mathrm b},P\}$};
+  \node[co, minimum width=2.6cm] (abc) at (0,4.8) {$\{T_6,T_{\mathrm b},P\}$ \; $v=f(\mathbf x)$};
+  \foreach \u/\v in {e/a,e/c,a/ac,c/ac,ac/abc,a/ab,c/bc}{\draw[oth] (\u) -- (\v);}
+  \draw[add] (e) -- node[left, pe/note, text=cB]{$\tfrac13$} (b);
+  \draw[add] (a) -- node[left, pe/note, text=cB, pos=0.45]{$\tfrac16$} (ab);
+  \draw[add] (c) -- node[right, pe/note, text=cB, pos=0.45]{$\tfrac16$} (bc);
+  \draw[add] (ac) -- node[right, pe/note, text=cB]{$\tfrac13$} (abc);
+  \draw[oth] (b) -- (ab); \draw[oth] (b) -- (bc); \draw[oth] (ab) -- (abc); \draw[oth] (bc) -- (abc);
+  % explanation
+  \node[anchor=west, align=left, font=\footnotesize, text=ink, text width=6.4cm] at (4.6,3.6)
+   {\textbf{Value of a coalition} $S$: the average estimate when the inputs in $S$ take the values of the case explained and the others come from the reference data,\\[2pt]
+    $v(S)=\mathbb{E}_{\mathbf b}\, f(\mathbf x_S,\mathbf b_{\bar S})$.};
+  \node[anchor=west, align=left, font=\footnotesize, text=ink, text width=6.4cm] at (4.6,1.55)
+   {\textbf{Shapley value} of $T_{\mathrm b}$: the weighted average of the four \textcolor{cB}{marginal contributions} $v(S\cup\{T_{\mathrm b}\})-v(S)$ -- one for every coalition it can join, weighted by how many orderings of the inputs pass through that edge.};
+  \node[anchor=west, align=left, font=\footnotesize, text=ink, text width=6.4cm] at (4.6,0.05)
+   {\textbf{Efficiency}: $\phi_{T_6}+\phi_{T_{\mathrm b}}+\phi_P = f(\mathbf x)-\bar y$.};
+\end{tikzpicture}
+\end{document}

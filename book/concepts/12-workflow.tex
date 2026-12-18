@@ -1,0 +1,25 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pe-tikz}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{s/.style={pe/stepfill, minimum width=2.6cm, minimum height=0.95cm, align=center, font=\scriptsize}}
+  \node[s] (dev) at (0,2.4) {develop\\(cross-validation)};
+  \node[s] (vt) at (3.6,2.4) {virtual test unit\\(replay recent samples)};
+  \node[pe/decision, font=\scriptsize, align=center, inner sep=1pt] (ok) at (7.1,2.4) {expert\\approves?};
+  \node[s] (pkg) at (10.6,2.4) {package with metadata\\and version};
+  \node[s] (edge) at (10.6,0) {run on the edge device};
+  \node[s] (board) at (7.1,0) {compare with each new\\reference result};
+  \node[pe/decision, font=\scriptsize, align=center, inner sep=1pt] (ten) at (3.6,0) {10 indications\\beyond $R$?};
+  \node[s] (val) at (0,0) {validation request\\to the laboratory};
+  \draw[pe/flow] (dev) -- (vt);
+  \draw[pe/flow] (vt) -- (ok);
+  \draw[pe/flow] (ok) -- node[above, pe/note]{yes} (pkg);
+  \draw[pe/back] (ok.north) -- ++(0,0.7) -| node[pos=0.25, above, pe/note]{no: revise} (dev.north);
+  \draw[pe/flow] (pkg) -- (edge);
+  \draw[pe/flow] (edge) -- (board);
+  \draw[pe/flow] (board) -- (ten);
+  \draw[pe/flow] (ten) -- node[above, pe/note]{yes} (val);
+  \draw[pe/back] (ten.south) -- ++(0,-0.6) -| node[pos=0.25, below, pe/note]{no: keep running} (board.south);
+  \draw[pe/flow] (val) -- node[left, pe/note]{retrain or recalibrate} (dev);
+\end{tikzpicture}
+\end{document}

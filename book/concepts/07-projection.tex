@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pe-tikz}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % feasible box
+  \fill[cD!10, draw=cD, line width=0.9pt] (0,0) rectangle (3.2,2.6);
+  \node[pe/note, text=cD, anchor=south west] at (0.05,0.05) {physical limits};
+  \draw[muted, line width=0.5pt, -{Stealth[length=2mm]}] (-0.4,-0.4) -- (6.2,-0.4) node[below left, pe/note]{$\theta_1$};
+  \draw[muted, line width=0.5pt, -{Stealth[length=2mm]}] (-0.4,-0.4) -- (-0.4,4.0) node[above, pe/note]{$\theta_2$};
+  % unconstrained estimate and covariance ellipses
+  \coordinate (u) at (4.6,3.2);
+  \foreach \s in {0.5,1.0}{\draw[cA, line width=0.6pt, opacity=0.8] (u) ellipse [x radius=1.15*\s, y radius=0.42*\s, rotate=38];}
+  \draw[cB, line width=0.6pt, dashed] (u) ellipse [x radius=1.15*1.486, y radius=0.42*1.486, rotate=38];
+  \fill[cA] (u) circle (2.3pt);
+  \node[font=\scriptsize, text=cA, anchor=south west] at ($(u)+(0.1,0.1)$) {RLS estimate $\hat{\boldsymbol\theta}$};
+  % Euclidean projection
+  \coordinate (pe) at (3.2,2.6);
+  \draw[muted, line width=0.7pt, dashed] (u) -- (pe);
+  \fill[muted] (pe) circle (2pt);
+  \node[pe/note, anchor=south east] at ($(pe)+(-0.05,0.1)$) {nearest point (Euclidean)};
+  % metric projection: tangent of ellipse with box edge x=3.2
+  \coordinate (pq) at (3.2,2.323);
+  \draw[cB, line width=1.0pt, -{Stealth[length=2.2mm]}] (u) -- (pq);
+  \fill[cB] (pq) circle (2.4pt);
+  \node[font=\scriptsize, text=cB, align=right, anchor=north east] at ($(pq)+(-0.1,-0.35)$) {projection in the\\$\mathbf P^{-1}$ metric: first\\contact of the growing\\uncertainty ellipse};
+  \node[font=\scriptsize, text=ink, align=left, anchor=west, text width=4.2cm] at (6.6,1.9) {The correction moves the estimate mostly along the direction the data determine poorly (the long axis of the uncertainty ellipse) and little along the well-determined one.};
+\end{tikzpicture}
+\end{document}

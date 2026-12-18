@@ -1,0 +1,49 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pe-tikz}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{maj/.style={circle, fill=cA!55, inner sep=0pt, minimum size=4pt},
+           mi/.style={circle, fill=cB, inner sep=0pt, minimum size=5.5pt},
+           syn/.style={circle, draw=pebluedark, fill=white, line width=0.8pt, inner sep=0pt, minimum size=5pt}}
+  % ---------- left: SMOTE interpolation
+  \begin{scope}
+    \node[pe/label, anchor=west] at (-0.2,4.3) {\textbf{SMOTE}: interpolate between minority neighbours};
+    \foreach \x/\y in {0.3/0.4,0.8/1.4,1.5/0.6,0.4/2.3,2.4/0.3,2.9/1.5,0.2/3.4,1.2/3.6,3.6/0.8,3.5/2.6,2.2/3.3,4.2/1.8,4.4/3.2}{\node[maj] at (\x,\y) {};}
+    \node[mi] (xi) at (1.9,2.0) {};
+    \node[mi] (n1) at (2.9,2.5) {};
+    \node[mi] (n2) at (1.4,1.5) {};
+    \node[mi] (n3) at (2.5,1.1) {};
+    \node[mi] at (3.4,3.6) {};
+    \draw[cB, dashed, line width=0.6pt] (xi) circle (1.2);
+    \foreach \n in {n1,n2,n3}{\draw[cB!60, line width=0.5pt] (xi) -- (\n);}
+    \draw[pebluedark, line width=1.1pt] (xi) -- (n1);
+    \node[syn] (s) at ($(xi)!0.55!(n1)$) {};
+    \node[pe/note, text=ink, anchor=east] at (xi.west) {$\mathbf x_i$};
+    \node[pe/note, text=ink, anchor=west] at (n1.east) {$\mathbf x_{\mathrm{nn}}$};
+    \node[pe/note, text=pebluedark, anchor=south east, align=right] at ($(s)+(-0.35,0.75)$) {$\mathbf x_{\mathrm{new}}=\mathbf x_i+g\,(\mathbf x_{\mathrm{nn}}-\mathbf x_i)$\\$g\sim U(0,1)$};
+    \node[pe/note, anchor=north] at (2.2,-0.15) {$k=3$ nearest minority neighbours inside the dashed circle};
+  \end{scope}
+  % ---------- right: Borderline groups
+  \begin{scope}[xshift=6.3cm]
+    \node[pe/label, anchor=west] at (-0.2,4.3) {\textbf{Borderline-SMOTE}: grow only the border};
+    \fill[cA!6] (0,0) -- (2.2,0) .. controls (2.6,1.8) and (2.0,2.6) .. (2.6,4.0) -- (0,4.0) -- cycle;
+    \foreach \x/\y in {0.3/0.5,0.8/1.4,1.4/0.6,0.4/2.3,1.7/2.2,0.3/3.4,1.2/3.5,1.9/3.1,1.0/0.2,1.1/2.8,2.0/1.1}{\node[maj] at (\x,\y) {};}
+    \node[mi] (sa1) at (4.0,1.0) {}; \node[mi] at (4.4,2.0) {}; \node[mi] at (3.7,3.0) {}; \node[mi] at (4.6,3.4) {};
+    \node[mi] (d1) at (2.7,1.3) {}; \node[mi] (d2) at (2.5,2.6) {}; \node[mi] (d3) at (2.9,3.6) {};
+    \node[mi] (no) at (0.9,1.9) {};
+    \foreach \d in {d1,d2,d3}{\draw[pebluedark, line width=0.9pt, double=white, double distance=0.6pt] (\d) circle (0.18);}
+    \draw[muted, line width=0.8pt] (no) ++(-0.16,-0.16) -- ++(0.32,0.32) (no) ++(-0.16,0.16) -- ++(0.32,-0.32);
+    \node[syn] at ($(d1)!0.5!(d2)$) {}; \node[syn] at ($(d2)!0.4!(d3)$) {}; \node[syn] at ($(d1)!0.45!(sa1)$) {};
+    \node[pe/note, text=pebluedark, anchor=west] at (5.0,3.5) {\textbf{DANGER}: at least half};
+    \node[pe/note, text=pebluedark, anchor=west] at (5.0,3.15) {of the $m$ neighbours from other};
+    \node[pe/note, text=pebluedark, anchor=west] at (5.0,2.8) {classes -- seeds of new samples};
+    \node[pe/note, text=ink, anchor=west] at (5.0,2.0) {\textbf{SAFE}: mostly own class};
+    \node[pe/note, text=muted, anchor=west] at (5.0,1.3) {\textbf{NOISE}: all neighbours from};
+    \node[pe/note, text=muted, anchor=west] at (5.0,0.95) {other classes -- likely a};
+    \node[pe/note, text=muted, anchor=west] at (5.0,0.6) {mislabelled sample, not used};
+  \end{scope}
+  \node[maj] at (0.2,-0.85) {}; \node[pe/note, anchor=west] at (0.35,-0.85) {majority class};
+  \node[mi] at (2.4,-0.85) {}; \node[pe/note, anchor=west] at (2.55,-0.85) {minority class};
+  \node[syn] at (4.6,-0.85) {}; \node[pe/note, anchor=west] at (4.75,-0.85) {synthetic sample};
+\end{tikzpicture}
+\end{document}

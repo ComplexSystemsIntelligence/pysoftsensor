@@ -90,7 +90,9 @@ An estimate without uncertainty invites over-confidence. A \textbf{prediction in
   Take \(q\) as the \(\lceil (n+1)(1-\alpha) \rceil\)-th smallest residual.
 \end{enumerate}
 
-If the calibration and the future samples are exchangeable, the interval covers the true value with probability at least \(1-\alpha\). \code{pss.SoftSensor} calibrates \(q\) on the newest \code{calib\_fraction} of the training data; \code{pss.validate.SplitConformal} wraps any regressor.
+\exfig{concepts/09-conformal}{Split conformal prediction. The model is fitted on one part of the data; the absolute residuals on a separate calibration part are sorted, and their \(\lceil (n+1)(1-\alpha)\rceil\)-th smallest value \(q\) gives the half-width of the interval for every new estimate.}{fig-conformal-concept}
+
+The construction is shown in \cref{fig:fig-conformal-concept}. Its logic is a ranking argument: if a new residual and the \(n\) calibration residuals are exchangeable, the new one is equally likely to take any rank among the \(n+1\), so it exceeds the chosen order statistic with probability at most \(\alpha\). No assumption about the model or the error distribution is needed. If the calibration and the future samples are exchangeable, the interval covers the true value with probability at least \(1-\alpha\). \code{pss.SoftSensor} calibrates \(q\) on the newest \code{calib\_fraction} of the training data; \code{pss.validate.SplitConformal} wraps any regressor.
 
 The guarantee rests on exchangeability, which drift violates. \textbf{Rolling conformal} intervals take \(q\) from the most recent laboratory residuals instead, so the interval widens when the sensor starts to err (\code{pss.validate.RollingConformal}, used by \code{simulate\_operation}). \cref{fig:fig-coverage} compares the two on the column's operation period, judged against the truth.
 
@@ -156,6 +158,10 @@ The validation of a soft sensor ends with a report that becomes part of its card
 \end{itemize}
 
 \end{promptbox}
+
+\begin{companionbox}
+\dsbook{07-model-evaluation}{Foundations of supervised learning and model evaluation} in the \emph{Data Science} textbook \cite{datasciencebook} introduces cross-validation, bias and variance and error measures in general.
+\end{companionbox}
 
 \section{Summary}\label{sec-validation-summary}
 

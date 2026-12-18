@@ -79,3 +79,41 @@ coef = pd.Series(pls.coef_, index=INPUTS)
 pss.plotting.show_table(pd.DataFrame({"expected": pd.Series(expected),
               "model": np.where(coef < 0, "−", "+"),
               "sensitivity [ln C4 per unit]": coef.round(3)}), '11_interpretability/tbl-sign-check')
+
+# %%
+# Shapley values of single estimates
+# [snippet:shapley]
+rows = X.iloc[te].iloc[[20, 90]]                       # two estimates to explain
+background = X.iloc[tr]                                 # the reference: training data
+phi_rf = pss.explain.shapley_values(rf, rows, background, max_background=100)
+phi_pls = pss.explain.shapley_values(pl, rows, background, max_background=100)
+# [/snippet:shapley]
+tabs = {}
+for lab_, phi in [("random forest", phi_rf), ("PLS", phi_pls)]:
+    for k, (idx, r) in enumerate(phi.iterrows()):
+        tabs[(lab_, f"estimate {k + 1}")] = r
+shap_tab = pd.DataFrame(tabs).T
+shap_tab["estimate"] = [rf.predict(rows.iloc[[k]])[0] if m == "random forest" else pl.predict(rows.iloc[[k]])[0]
+                        for (m, e), k in zip(shap_tab.index, [0, 1, 0, 1])]
+shap_tab.index = [f"{a}, {b}" for a, b in shap_tab.index]
+pss.plotting.show_table(shap_tab.round(3), "11_interpretability/tbl-shapley")
+
+fig, ax = plt.subplots(1, 2, figsize=(6.4, 2.5), sharey=True)
+for a, (lab_, phi) in zip(ax, [("random forest", phi_rf), ("PLS", phi_pls)]):
+    r = phi.iloc[0]
+    level = r["base"]
+    for k, c in enumerate(INPUTS):
+        v = r[c]
+        a.barh(k, v, left=level, color="#D55E00" if v > 0 else "#0072B2", height=0.6)
+        a.text(level + v + (0.004 if v >= 0 else -0.004), k, f"{v:+.3f}", va="center",
+               ha="left" if v >= 0 else "right", fontsize=7)
+        level += v
+    a.axvline(r["base"], color="#6B7785", lw=0.8, ls="--")
+    a.axvline(level, color="#14304A", lw=1.0)
+    lo, hi = a.get_xlim()
+    a.set_xlim(lo - 0.15, hi + 0.12)
+    a.set_yticks(range(len(INPUTS)), INPUTS)
+    a.set_title(lab_, fontsize=9)
+    a.set_xlabel("ln C4")
+ax[0].invert_yaxis()
+plt.tight_layout()

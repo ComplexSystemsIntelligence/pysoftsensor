@@ -27,7 +27,9 @@ T^2 = \sum_{a=1}^{k} \frac{t_a^2}{\lambda_a}, \qquad
 \label{eq-t2-spe}
 \end{equation}
 
-where \(t_a\) are the scores on the first \(k\) principal components, \(\lambda_a\) their variances and \(\mathbf P\) the loadings. \textbf{T²} measures the distance \emph{within} the model plane -- an unusual but familiar combination of inputs; \textbf{SPE} measures the distance \emph{from} the plane -- a combination that breaks the correlation structure of the training data, typical of a faulty sensor or a new phenomenon. Their limits follow from the F distribution and from the approximation of \cite{jackson1979}; \code{pss.monitor.ApplicabilityDomain} computes both, and every \code{SoftSensor} carries one.
+where \(t_a\) are the scores on the first \(k\) principal components, \(\lambda_a\) their variances and \(\mathbf P\) the loadings. \textbf{T²} measures the distance \emph{within} the model plane -- an unusual but familiar combination of inputs; \textbf{SPE} measures the distance \emph{from} the plane -- a combination that breaks the correlation structure of the training data, typical of a faulty sensor or a new phenomenon. \cref{fig:fig-t2spe} shows the geometry. Their limits follow from the F distribution and from the approximation of \cite{jackson1979}; \code{pss.monitor.ApplicabilityDomain} computes both, and every \code{SoftSensor} carries one.
+
+\exfig{concepts/13-t2spe}{The two distances of the applicability domain. The training inputs span a plane of a few principal components; \(T^2\) measures how far a new input vector lies from the centre \emph{within} this plane, SPE how far it lies \emph{from} the plane.}{fig-t2spe}
 
 \exfig{13_monitoring/plot_13_monitoring_1}{Applicability domain of the column soft sensor over four months of operation: T$^2$ and SPE (hourly means, divided by their 99 \% limits) with the planted events. The heavier crude and several later operating points break the correlation structure of the training data and push the SPE to its limit; the drifting bottom thermocouple drives it far above.}{fig-domain}
 
@@ -121,6 +123,10 @@ Alarm fatigue is as real for soft sensors as for process alarms: a monitoring sc
 \end{itemize}
 
 \end{promptbox}
+
+\begin{companionbox}
+\dsbook{11-anomaly-detection}{Detecting anomalies and deviations} in the \emph{Data Science} textbook \cite{datasciencebook} and \drbook{17-monitoring-diagnosis-and-the-applicability}{Monitoring, diagnosis and the applicability domain} in the data reconciliation book \cite{datarecbook} complement this chapter.
+\end{companionbox}
 
 \section{Summary}\label{sec-monitoring-summary}
 

@@ -1,0 +1,28 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pe-tikz}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[muted, line width=0.5pt, -{Stealth[length=2mm]}] (0,0) -- (8.2,0) node[below left, pe/note]{input $x$};
+  \draw[muted, line width=0.5pt, -{Stealth[length=2mm]}] (0,0) -- (0,4.2) node[above, pe/note]{output $y$};
+  % nonlinear truth
+  \draw[muted, line width=0.6pt, dashed, domain=0.3:7.8, samples=60] plot (\x, {0.6+0.9*\x-0.075*\x*\x});
+  % data with weights by distance to query at x=5.6
+  \foreach \x in {0.5,0.9,1.4,1.8,2.3,2.9,3.3,3.8,4.3,4.7,5.0,5.3,5.6,5.9,6.3,6.6,7.0,7.4}{
+     \pgfmathsetmacro{\yy}{0.6+0.9*\x-0.075*\x*\x+0.18*sin(130*\x)}
+     \pgfmathsetmacro{\w}{exp(-((\x-5.6)^2)/(2*0.8^2))}
+     \pgfmathsetmacro{\r}{1.3+3.2*\w}
+     \fill[cA, opacity={0.25+0.75*\w}] (\x,\yy) circle (\r pt);}
+  % weight kernel
+  \fill[cB!12] plot[domain=3.0:8.0, samples=50] (\x, {0.0+0.9*exp(-((\x-5.6)^2)/(2*0.8^2))}) -- (8.0,0) -- (3.0,0) -- cycle;
+  \draw[cB, line width=0.8pt, domain=3.0:8.0, samples=50] plot (\x, {0.9*exp(-((\x-5.6)^2)/(2*0.8^2))});
+  \node[pe/note, text=cB, anchor=west] at (6.6,0.75) {similarity weights};
+  % query and local model
+  \draw[cB, dashed, line width=0.6pt] (5.6,0) -- (5.6,3.4);
+  \node[pe/note, text=cB, anchor=north] at (5.6,-0.05) {query $\mathbf x_q$};
+  \draw[cB, line width=1.3pt] (4.0,3.25) -- (7.2,3.41);
+  \fill[cB] (5.6,3.33) circle (2.2pt);
+  \node[font=\scriptsize, text=cB, anchor=south west] at (6.0,3.75) {local model, built for this query};
+  % global linear model
+  \draw[cA, line width=1.0pt] (0.3,1.0) -- (7.8,3.95) node[right, font=\scriptsize, text=cA]{global linear model};
+\end{tikzpicture}
+\end{document}
