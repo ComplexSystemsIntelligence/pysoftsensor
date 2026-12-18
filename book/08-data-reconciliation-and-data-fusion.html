@@ -101,7 +101,7 @@ Measured values never satisfy these equations exactly: every meter has
 random errors, and some have systematic ones – a fouled orifice plate, a
 miscalibrated transmitter, a stuck valve position. <span class="ec-lmbx-10x-x-109">Data reconciliation </span>finds
 the values closest to the measurements, in the sense of their accuracies,
-that satisfy the balances exactly [<a id="x10-99001"></a><a href="bibliography.html#cite.0@kuehn1961">66</a>, <a id="x10-99002"></a><a href="bibliography.html#cite.0@crowe1996">67</a>, <a id="x10-99003"></a><a href="bibliography.html#cite.0@narasimhan2000">68</a>]. For linear constraints
+that satisfy the balances exactly [<a id="x10-99001"></a><a href="bibliography.html#cite.0@kuehn1961">67</a>, <a id="x10-99002"></a><a href="bibliography.html#cite.0@crowe1996">68</a>, <a id="x10-99003"></a><a href="bibliography.html#cite.0@narasimhan2000">69</a>]. For linear constraints
 <!-- l. 18 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mstyle mathvariant="bold"><mi>b</mi></mstyle></mrow></math>
 and independent measurement errors with variances
 <!-- l. 18 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></math>
@@ -135,7 +135,7 @@ covariance <!-- l. 38 --><math display="inline" xmlns="http://www.w3.org/1998/Ma
 with a <!-- l. 38 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mi>χ</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>
 distribution, the <span class="ec-lmbx-10x-x-109">measurement test </span>names the measurement with the largest
 standardised adjustment, and <span class="ec-lmbx-10x-x-109">serial elimination </span>removes suspects until the
-global test passes [<a id="x10-100001"></a><a href="bibliography.html#cite.0@narasimhan2000">68</a>]. A five-meter mixer–splitter network with a 4 % bias
+global test passes [<a id="x10-100001"></a><a href="bibliography.html#cite.0@narasimhan2000">69</a>]. A five-meter mixer–splitter network with a 4 % bias
 appearing on one meter in the middle of the record shows the mechanics
 (fig. <a href="#x10-100002r1">8.1</a>): the reconciled value is pulled towards the balances, and the global test
 rejects most of the time once the bias is present. Whether a gross error can be
@@ -153,12 +153,15 @@ most of the time.</span> </span></figcaption><!-- tex4ht:label?: x10-100002r1  -
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/08_reconciliation/plot_08_reconciliation.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/08_reconciliation/plot_08_reconciliation.html" target="_blank" rel="noopener">Example <code>plot_08_reconciliation.py</code> in the gallery</a></p></figure>
 <div class="box hintbox">
 <!-- l. 42 --><p class="nopar"><span class="ec-lmbx-10x-x-109">A companion book on data reconciliation</span>
-</p><!-- l. 43 --><p class="indent">   This chapter treats reconciliation only as far as soft sensors need it. Linear,
-nonlinear and dynamic reconciliation, bilinear component balances, gross error
-detection and identification, observability and redundancy analysis, sensor network
-design and parameter estimation are developed with Python code in the companion
-open book <span class="ec-lmri-10x-x-109">Data Reconciliation in Python: Where models meet measurements </span>[<a id="x10-100003"></a><a href="bibliography.html#cite.0@datarecbook">9</a>],
-<a class="url" href="https://complexsystemsintelligence.github.io/datareconciliation/book.html"><span class="ec-lmtt-10x-x-109">https://complexsystemsintelligence.github.io/datareconciliation/book.html</span></a>.
+</p><!-- l. 43 --><p class="indent">   This chapter treats reconciliation only as far as soft sensors need
+it. The companion open book <span class="ec-lmri-10x-x-109">Data Reconciliation in Python: Where
+models meet measurements </span>[<a id="x10-100003"></a><a href="bibliography.html#cite.0@datarecbook">9</a>] develops the subject with Python code:
+process models as graphs,  <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/04-linear-reconciliation.html"><span class="ec-lmri-10x-x-109">linear</span></a>,  <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/05-nonlinear-reconciliation.html"><span class="ec-lmri-10x-x-109">nonlinear</span></a>,  <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/07-dynamic-reconciliation.html"><span class="ec-lmri-10x-x-109">dynamic</span></a> and  <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/08-hierarchical-and-multi-scale-reconciliation.html"><span class="ec-lmri-10x-x-109">multi-scale</span></a>
+reconciliation, gross errors and model errors, the design of measurement
+networks and parameter estimation. Its second half is about soft sensors seen
+from the balances: data-driven, hybrid and adaptive soft sensors built on
+reconciled data, monitoring and the applicability domain, and deployment
+(<a class="url" href="\drurl/"><span class="ec-lmtt-10x-x-109">\drurl/</span></a>).
 </p>
 </div>
 <h3 class="sectionHead" id="sec-8-3"><span class="titlemark">8.3   </span> <a id="x10-1010008.3"></a>Reconciliation and soft sensors</h3>
@@ -171,24 +174,27 @@ open book <span class="ec-lmri-10x-x-109">Data Reconciliation in Python: Where m
      </li>
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Unmeasured   quantities.  </span>Balances   can   estimate   unmeasured
      streams  when  the  network  is  observable;  combined  with  flowsheet
-     models they estimate states such as catalyst activity. [<a id="x10-101001"></a><a href="bibliography.html#cite.0@farsang2015">69</a>] monitored
+     models they estimate states such as catalyst activity. [<a id="x10-101001"></a><a href="bibliography.html#cite.0@farsang2015">70</a>] monitored
      catalyst deactivation online in this way, by reconciling measurements
      with a flowsheeting model.
      </li>
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Soft sensors as measurements. </span>A soft sensor estimate with a known
      uncertainty can enter the reconciliation as one more measurement; a
      gross error then points either to an instrument or to the soft sensor
+                                                                     
+
+                                                                     
      itself.
      </li>
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Hierarchical  fusion.  </span>When  several  soft  sensors  estimate  related
      quantities – compositions of streams that must balance – reconciling
-     their  estimates  makes  them  consistent  and  more  accurate.  [<a id="x10-101002"></a><a href="bibliography.html#cite.0@hanzelik2025phd">70</a>]
+     their  estimates  makes  them  consistent  and  more  accurate.  [<a id="x10-101002"></a><a href="bibliography.html#cite.0@hanzelik2025phd">71</a>]
      developed this idea as a hierarchical, data-reconciliation-based fusion
      of machine learning models.
      </li>
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Sensor placement. </span>The choice of measurements determines which
      variables are observable and which gross errors detectable; placement
-     for reconciliation must consider operating regimes [<a id="x10-101003"></a><a href="bibliography.html#cite.0@dorgo2019">45</a>].</li></ul>
+     for reconciliation must consider operating regimes [<a id="x10-101003"></a><a href="bibliography.html#cite.0@dorgo2019">46</a>].</li></ul>
 <!-- l. 63 --><p class="nopar">
 </p>
 <h3 class="sectionHead" id="sec-8-4"><span class="titlemark">8.4   </span> <a id="x10-1020008.4"></a>Fusing estimates of the same quantity</h3>
@@ -201,7 +207,7 @@ Three levels are usually distinguished:
      </li>
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Mid-level  fusion  </span>extracts  features  from  each  source  (e.g. latent
      variables) and builds a model on the combined features; multiblock
-     PLS formalises this [<a id="x10-102001"></a><a href="bibliography.html#cite.0@westerhuis1998">71</a>].
+     PLS formalises this [<a id="x10-102001"></a><a href="bibliography.html#cite.0@westerhuis1998">72</a>].
      </li>
 <li class="itemize"><span class="ec-lmbx-10x-x-109">High-level  fusion  </span>combines  the  outputs  of  separate  models,  for
      example by weighted averaging.</li></ul>
@@ -222,7 +228,7 @@ the minimum-variance combination is
 <mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup> <mo class="MathClass-bin" stretchy="false">+</mo> <msubsup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></mfrac><mo class="MathClass-punc" stretchy="false">,</mo>
 </mrow></math></td><td class="eq-no">(8.3)</td></tr></table>
 <!-- l. 86 --><p class="indent">   which is never worse than the better of the two. The bias update of a soft
-sensor (chapter <a href="14-adaptation-and-maintenance.html#x16-16600014">14</a>) is itself a fusion: it combines the fast, possibly biased soft
+sensor (chapter <a href="14-adaptation-and-maintenance.html#x16-17400014">14</a>) is itself a fusion: it combines the fast, possibly biased soft
 sensor with the slow, unbiased laboratory. The conditions behind eq. (<a href="#x10-103001r3">8.3</a>) –
 <span class="ec-lmbx-10x-x-109">unbiased </span>sources with <span class="ec-lmbx-10x-x-109">known </span>and <span class="ec-lmbx-10x-x-109">independent </span>errors – are exactly the ones
 that fail in practice.
@@ -273,7 +279,7 @@ accuracy.
 </p><!-- l. 101 --><p class="indent">   The Pannon Spectra case has two blocks of data for the same samples:
 300-point spectra and four process variables (temperature, two feed flows and a
 density). We compare a PLS model on the spectra (after standard normal variate
-correction, chapter <a href="18-case-study-spectroscopic-soft-sensors.html#x20-21100018">18</a>), a model on the process variables, a low-level
+correction, chapter <a href="18-case-study-spectroscopic-soft-sensors.html#x20-21900018">18</a>), a model on the process variables, a low-level
 fusion of both blocks and a mid-level fusion of the spectral PLS scores
 with the process variables. The models are trained on the first half of
 the record and tested on the second, which was measured after a lamp
@@ -298,8 +304,8 @@ RMSE against the true concentration (w/w %).</span> </span></figcaption><!-- tex
 less accurate. Fusion adds a little, because the temperature explains part
 of the band shifts that SNV cannot remove. Block scaling matters in
 low-level fusion: without it, the 300 spectral variables swamp the four
-process variables. [<a id="x10-104002"></a><a href="bibliography.html#cite.0@hanzelik2025">72</a>] studied the fusion of spectroscopic data for machine
-learning models systematically; chapter <a href="18-case-study-spectroscopic-soft-sensors.html#x20-21100018">18</a> returns to spectroscopic soft
+process variables. [<a id="x10-104002"></a><a href="bibliography.html#cite.0@hanzelik2025">73</a>] studied the fusion of spectroscopic data for machine
+learning models systematically; chapter <a href="18-case-study-spectroscopic-soft-sensors.html#x20-21900018">18</a> returns to spectroscopic soft
 sensors.
 </p><!-- l. 108 --><p class="nopar"><span class="ec-lmbx-10x-x-109">The method in brief</span>
 </p><!-- l. 110 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Reconciling and fusing measurements.</span>
@@ -339,6 +345,14 @@ sensors.
 test</span>: <a class="url" href="\fcdocs /apps/reconciliation.html" target="_blank" rel="noopener"><span class="ec-lmtt-10x-x-109">\fcdocs/apps/reconciliation.html</span></a>
 </p>
 </div>
+<div class="box hintbox">
+<!-- l. 141 --><p class="nopar"><span class="ec-lmbx-10x-x-109">In the companion books</span>
+</p><!-- l. 142 --><p class="indent">   The data reconciliation book [<a id="x10-104008"></a><a href="bibliography.html#cite.0@datarecbook">9</a>] develops everything this chapter only
+sketches:  <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/04-linear-reconciliation.html"><span class="ec-lmri-10x-x-109">linear</span></a> and  <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/05-nonlinear-reconciliation.html"><span class="ec-lmri-10x-x-109">nonlinear reconciliation</span></a>,  <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/06-when-the-assumptions-fail-gross.html"><span class="ec-lmri-10x-x-109">gross errors</span></a>,  <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/09-designing-measurement-networks.html"><span class="ec-lmri-10x-x-109">measurement
+network design</span></a> and, closest to this book,  <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/15-reconciliation-before-and-beside-the.html"><span class="ec-lmri-10x-x-109">reconciliation before and beside the soft
+sensor</span></a>.
+</p>
+</div>
 <h3 class="sectionHead" id="sec-8-5"><span class="titlemark">8.5   </span> <a id="x10-1050008.5"></a>Summary</h3>
 <ul class="itemize1">
 <li class="itemize">Data  reconciliation  adjusts  measurements,  in  proportion  to  their
@@ -358,11 +372,11 @@ test</span>: <a class="url" href="\fcdocs /apps/reconciliation.html" target="_bl
      </li>
 <li class="itemize">Spectra and process variables can be fused at low, mid or high level;
      block scaling and time-ordered validation are essential.</li></ul>
-<!-- l. 156 --><p class="nopar">
+<!-- l. 160 --><p class="nopar">
 </p>
 <h3 class="likesectionHead"><a id="x10-106000"></a>Review questions</h3>
-<p><a id="Q1-10-183"></a>
-</p><!-- l. 160 --><p class="nopar">
+<p><a id="Q1-10-185"></a>
+</p><!-- l. 164 --><p class="nopar">
 </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
    1. </dt><dd class="enumerate-enumitem">Why are inaccurate measurements adjusted more than accurate ones
      in data reconciliation?
@@ -379,11 +393,11 @@ test</span>: <a class="url" href="\fcdocs /apps/reconciliation.html" target="_bl
      best single source?
      </dd><dt class="enumerate-enumitem">
    6. </dt><dd class="enumerate-enumitem">What is block scaling, and why is it needed in low-level fusion?</dd></dl>
-<!-- l. 175 --><p class="nopar">
+<!-- l. 179 --><p class="nopar">
 </p>
 <h3 class="likesectionHead"><a id="x10-107000"></a>Exercises</h3>
-<p><a id="Q1-10-185"></a>
-</p><!-- l. 179 --><p class="nopar">
+<p><a id="Q1-10-187"></a>
+</p><!-- l. 183 --><p class="nopar">
 </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
    1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Serial  elimination. </span>Apply  <span class="ec-lmtt-10x-x-109">DataReconciler.serial_elimination</span>
      to the hours after the bias in fig. <a href="#x10-100002r1">8.1</a>. How often is F5 removed first?
@@ -393,27 +407,24 @@ test</span>: <a class="url" href="\fcdocs /apps/reconciliation.html" target="_bl
      plot the share of rejected hours. What is the smallest detectable bias?
      </dd><dt class="enumerate-enumitem">
    3. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Analyser–soft  sensor  disagreement.  </span>Monitor  the  difference
-                                                                     
-
-                                                                     
      between the gas chromatograph and the soft sensor of the column with
-     an EWMA chart (chapter <a href="12-monitoring-a-soft-sensor-in.html#x14-14700012">12</a>). When does it signal during the analyser
+     an EWMA chart (chapter <a href="12-monitoring-a-soft-sensor-in.html#x14-15500012">12</a>). When does it signal during the analyser
      drift?
      </dd><dt class="enumerate-enumitem">
    4. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">High-level spectral fusion. </span>Average the predictions of the spectral
      and the process model with inverse-variance weights estimated on the
      training half. Compare with table <a href="#x10-104001r2">8.2</a>.</dd></dl>
-<!-- l. 190 --><p class="nopar">
+<!-- l. 194 --><p class="nopar">
 </p>
 <h3 class="likesectionHead"><a id="x10-108000"></a>Further reading</h3>
-<p><a id="Q1-10-187"></a>
-</p><!-- l. 193 --><p class="nopar">[<a id="x10-108001"></a><a href="bibliography.html#cite.0@kuehn1961">66</a>] is the origin of data reconciliation; [<a id="x10-108002"></a><a href="bibliography.html#cite.0@crowe1996">67</a>] reviews its progress and challenges,
-and [<a id="x10-108003"></a><a href="bibliography.html#cite.0@narasimhan2000">68</a>] is the standard textbook of data reconciliation and gross error detection.
-[<a id="x10-108004"></a><a href="bibliography.html#cite.0@farsang2015">69</a>] combine reconciliation with flowsheeting for catalyst monitoring, and [<a id="x10-108005"></a><a href="bibliography.html#cite.0@dorgo2019">45</a>]
+<p><a id="Q1-10-189"></a>
+</p><!-- l. 197 --><p class="nopar">[<a id="x10-108001"></a><a href="bibliography.html#cite.0@kuehn1961">67</a>] is the origin of data reconciliation; [<a id="x10-108002"></a><a href="bibliography.html#cite.0@crowe1996">68</a>] reviews its progress and challenges,
+and [<a id="x10-108003"></a><a href="bibliography.html#cite.0@narasimhan2000">69</a>] is the standard textbook of data reconciliation and gross error detection.
+[<a id="x10-108004"></a><a href="bibliography.html#cite.0@farsang2015">70</a>] combine reconciliation with flowsheeting for catalyst monitoring, and [<a id="x10-108005"></a><a href="bibliography.html#cite.0@dorgo2019">46</a>]
 treat sensor placement for reconciliation. Multiblock PLS is analysed
-by [<a id="x10-108006"></a><a href="bibliography.html#cite.0@westerhuis1998">71</a>]; data fusion of spectroscopic data for machine learning models
-by [<a id="x10-108007"></a><a href="bibliography.html#cite.0@hanzelik2025">72</a>], and hierarchical reconciliation-based fusion of soft sensors in
-[<a id="x10-108008"></a><a href="bibliography.html#cite.0@hanzelik2025phd">70</a>].
+by [<a id="x10-108006"></a><a href="bibliography.html#cite.0@westerhuis1998">72</a>]; data fusion of spectroscopic data for machine learning models
+by [<a id="x10-108007"></a><a href="bibliography.html#cite.0@hanzelik2025">73</a>], and hierarchical reconciliation-based fusion of soft sensors in
+[<a id="x10-108008"></a><a href="bibliography.html#cite.0@hanzelik2025phd">71</a>].
                                                                      
 
                                                                      

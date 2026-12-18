@@ -94,7 +94,7 @@ asks</span> </p></td><td class="td10" id="TBL-9-2-2" style="text-align:left;"> <
 </tr></table>
 <h3 class="sectionHead" id="sec-2-1"><span class="titlemark">2.1   </span> <a id="x4-210002.1"></a>Where the data come from</h3>
 <!-- l. 18 --><p class="nopar">The information systems of a plant are organised in levels, described by the
-ISA-95 standard (IEC 62264, [<a id="x4-21001"></a><a href="bibliography.html#cite.0@iec62264">30</a>]) from the physical process up to enterprise
+ISA-95 standard (IEC 62264, [<a id="x4-21001"></a><a href="bibliography.html#cite.0@iec62264">31</a>]) from the physical process up to enterprise
 planning (fig. <a href="#x4-21002r1">2.1</a>). For soft sensors three stores matter:
 </p>
 <ul class="itemize1">
@@ -137,7 +137,7 @@ previous stored values by more than a dead band (swinging-door and similar
 algorithms), and the values in between are reconstructed by interpolation
 when the data are exported. Compression is harmless for trends, but it
 removes noise, creates artificial straight segments and changes the apparent
-dynamics of the signals; [<a id="x4-23001"></a><a href="bibliography.html#cite.0@thornhill2004">31</a>] showed that it can distort data-driven analyses
+dynamics of the signals; [<a id="x4-23001"></a><a href="bibliography.html#cite.0@thornhill2004">32</a>] showed that it can distort data-driven analyses
 such as correlation and spectral analysis. Before exporting data for a
 soft sensor project it is worth checking the compression settings of the
 relevant tags, and exporting averages over intervals rather than interpolated
@@ -184,8 +184,8 @@ composition at the sampling time is known only in the simulation.</span> </span>
 </tr></table> </div>
 </figure>
 </div>
-<!-- l. 54 --><pre class="lstinputlisting" id="listing-5"><span class="label"><a id="x4-24003r30"></a></span><span style="color:#000000"><span class="ec-lmtt-9">d</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (column.lab.result_time - column.lab.sample_time) / pd.Timedelta(hours=1)</span> 
-</span><span class="label"><a id="x4-24004r31"></a></span><span style="color:#000000"><span class="ec-lmtt-9">n_lab</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n_proc =</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">column</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">lab</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">column</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">process</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+<!-- l. 54 --><pre class="lstinputlisting" id="listing-5"><span class="label"><a id="x4-24003r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">d</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (column.lab.result_time - column.lab.sample_time) / pd.Timedelta(hours=1)</span> 
+</span><span class="label"><a id="x4-24004r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">n_lab</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n_proc =</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">column</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">lab</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">column</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">process</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
    </pre>
 <!-- l. 54 --><p class="noindent"><span class="ec-lmr-8">Example
                                                     </span><span class="ec-lmtt-8">02_data/plot_02_data</span><span class="ec-lmr-8">:</span>
@@ -257,7 +257,7 @@ linked by mass balances, pressures linked by hydraulics. fig. <a href="#x4-2900
 correlation matrix of the column’s tags. Ordinary least squares on such inputs
 gives unstable coefficients with large variances; latent-variable methods such as
 PLS, which project the inputs onto a few directions, were developed exactly for
-this situation [<a id="x4-29001"></a><a href="bibliography.html#cite.0@kresta1994">11</a>, <a id="x4-29002"></a><a href="bibliography.html#cite.0@wold2001">19</a>].
+this situation [<a id="x4-29001"></a><a href="bibliography.html#cite.0@kresta1994">12</a>, <a id="x4-29002"></a><a href="bibliography.html#cite.0@wold2001">20</a>].
 </p>
 <figure class="figure">
 <!-- l. 80 --><p class="noindent"><img alt="Figure 2.3" class="exfig" src="figures/02_data/plot_02_data_2.png"/> <a id="x4-29003r3"></a>
@@ -295,11 +295,11 @@ be removed by better modelling alone: a model can only represent the conditions
 it has seen. The practical answers are to include physically meaningful inputs
 that carry the effect of the change (chapter <a href="04-choosing-inputs-and-placing-sensors.html#x6-540004">4</a>), to use model structures
 that extrapolate sensibly (chapter <a href="06-hybrid-and-semi-mechanistic-models.html#x8-780006">6</a>), to monitor whether the current
-inputs are inside the region of the training data (chapter <a href="12-monitoring-a-soft-sensor-in.html#x14-14700012">12</a>) and to adapt
-(chapter <a href="14-adaptation-and-maintenance.html#x16-16600014">14</a>).
+inputs are inside the region of the training data (chapter <a href="12-monitoring-a-soft-sensor-in.html#x14-15500012">12</a>) and to adapt
+(chapter <a href="14-adaptation-and-maintenance.html#x16-17400014">14</a>).
 </p>
 <h3 class="sectionHead" id="sec-2-6"><span class="titlemark">2.6   </span> <a id="x4-310002.6"></a>Data quality</h3>
-<!-- l. 94 --><p class="nopar">Industrial data contain characteristic defects [<a id="x4-31001"></a><a href="bibliography.html#cite.0@kadlec2009">3</a>, <a id="x4-31002"></a><a href="bibliography.html#cite.0@pearson2002">32</a>]:
+<!-- l. 94 --><p class="nopar">Industrial data contain characteristic defects [<a id="x4-31001"></a><a href="bibliography.html#cite.0@kadlec2009">3</a>, <a id="x4-31002"></a><a href="bibliography.html#cite.0@pearson2002">33</a>]:
 </p>
 <ul class="itemize1">
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Missing   values   </span>–   communication   losses,   historian   outages,
@@ -394,7 +394,7 @@ research.</span></p></caption>
 <!-- l. 149 --><p class="noindent">2
   394
   samples                </p></td><td class="td10" id="TBL-12-25-4" style="text-align:left;">
-<!-- l. 149 --><p class="noindent">[<a id="x4-32002"></a><a href="bibliography.html#cite.0@fortuna2007">10</a>];
+<!-- l. 149 --><p class="noindent">[<a id="x4-32002"></a><a href="bibliography.html#cite.0@fortuna2007">11</a>];
   OpenML
   23516                 </p></td>
 </tr><tr id="TBL-12-26-"><td class="td01" id="TBL-12-26-1" style="text-align:left;">
@@ -417,7 +417,7 @@ unit                     </p></td><td class="td11" id="TBL-12-26-2" style="text-
 <!-- l. 150 --><p class="noindent">10
   081
   samples                </p></td><td class="td10" id="TBL-12-26-4" style="text-align:left;">
-<!-- l. 150 --><p class="noindent">[<a href="bibliography.html#cite.0@fortuna2007">10</a>];
+<!-- l. 150 --><p class="noindent">[<a href="bibliography.html#cite.0@fortuna2007">11</a>];
   OpenML
   23515                 </p></td>
 </tr><tr id="TBL-12-27-"><td class="td01" id="TBL-12-27-1" style="text-align:left;">
@@ -436,7 +436,7 @@ Eastman               </p></td><td class="td11" id="TBL-12-27-2" style="text-ali
   21
   faults                   </p></td><td class="td11" id="TBL-12-27-3" style="text-align:left;">
 <!-- l. 151 --><p class="noindent">simulator              </p></td><td class="td10" id="TBL-12-27-4" style="text-align:left;">
-<!-- l. 151 --><p class="noindent">[<a id="x4-32003"></a><a href="bibliography.html#cite.0@downs1993">33</a>]                    </p></td>
+<!-- l. 151 --><p class="noindent">[<a id="x4-32003"></a><a href="bibliography.html#cite.0@downs1993">34</a>]                    </p></td>
 </tr><tr id="TBL-12-28-"><td class="td01" id="TBL-12-28-1" style="text-align:left;">
 <!-- l. 152 --><p class="noindent">IndPenSim            </p></td><td class="td11" id="TBL-12-28-2" style="text-align:left;">
 <!-- l. 152 --><p class="noindent">industrial-scale
@@ -449,7 +449,7 @@ Eastman               </p></td><td class="td11" id="TBL-12-27-2" style="text-ali
   Raman
   spectra                 </p></td><td class="td11" id="TBL-12-28-3" style="text-align:left;">
 <!-- l. 152 --><p class="noindent">simulator              </p></td><td class="td10" id="TBL-12-28-4" style="text-align:left;">
-<!-- l. 152 --><p class="noindent">[<a id="x4-32004"></a><a href="bibliography.html#cite.0@goldrick2019">34</a>]                    </p></td>
+<!-- l. 152 --><p class="noindent">[<a id="x4-32004"></a><a href="bibliography.html#cite.0@goldrick2019">35</a>]                    </p></td>
 </tr><tr id="TBL-12-31-"><td class="td01" id="TBL-12-31-1" style="text-align:left;">
 <!-- l. 153 --><p class="noindent"> </p></td>
 </tr><tr id="TBL-12-32-"><td class="td01" id="TBL-12-32-1" style="text-align:left;">
@@ -499,7 +499,16 @@ are not redistributed with the package.
      [paste]. Which tags are likely to be distorted for a soft sensor with
      a 30-minute averaging window, and what export settings would you
      request? Say where you are unsure.”</span></li></ul>
-<!-- l. 188 --><p class="nopar">
+<div class="box hintbox">
+<!-- l. 188 --><p class="nopar"><span class="ec-lmbx-10x-x-109">In the companion books</span>
+</p><!-- l. 189 --><p class="indent">   The  <a href="https://complexsystemsintelligence.github.io/data-mining/chapters/02-data-warehouses.html"><span class="ec-lmri-10x-x-109">data warehouse</span></a> and  <a href="https://complexsystemsintelligence.github.io/data-mining/chapters/15-process-analytics.html"><span class="ec-lmri-10x-x-109">industrial process analytics</span></a> chapters of the
+<span class="ec-lmri-10x-x-109">Data Science </span>textbook [<a id="x4-32010"></a><a href="bibliography.html#cite.0@datasciencebook">10</a>] describe how process and business data are
+stored and analysed;  <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/02-measurements-errors-and-the-assumptions.html"><span class="ec-lmri-10x-x-109">Measurements, errors and the assumptions behind
+reconciliation</span></a> in the data reconciliation book [<a id="x4-32011"></a><a href="bibliography.html#cite.0@datarecbook">9</a>] treats measurement errors in
+depth.
+</p>
+</div>
+<!-- l. 192 --><p class="nopar">
 </p>
 <h3 class="sectionHead" id="sec-2-8"><span class="titlemark">2.8   </span> <a id="x4-330002.8"></a>Summary</h3>
 <ul class="itemize1">
@@ -526,11 +535,11 @@ are not redistributed with the package.
      </li>
 <li class="itemize">Missing, spiky, frozen and drifting values and laboratory gross errors
      are the rule.</li></ul>
-<!-- l. 207 --><p class="nopar">
+<!-- l. 211 --><p class="nopar">
 </p>
 <h3 class="likesectionHead"><a id="x4-34000"></a>Review questions</h3>
 <p><a id="Q1-4-56"></a>
-</p><!-- l. 211 --><p class="nopar">
+</p><!-- l. 215 --><p class="nopar">
 </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
    1. </dt><dd class="enumerate-enumitem">Which ISA-95 levels hold the inputs, the targets and the context of a
      soft sensor?
@@ -541,17 +550,20 @@ are not redistributed with the package.
      time of the laboratory results?
      </dd><dt class="enumerate-enumitem">
    4. </dt><dd class="enumerate-enumitem">Why is a controlled variable often a poor input of a soft sensor, and
+                                                                     
+
+                                                                     
      why is a controller output a risky one?
      </dd><dt class="enumerate-enumitem">
    5. </dt><dd class="enumerate-enumitem">Why does collinearity make ordinary least squares unreliable?
      </dd><dt class="enumerate-enumitem">
    6. </dt><dd class="enumerate-enumitem">What is the difference between an operating mode, a transition and a
      drift?</dd></dl>
-<!-- l. 226 --><p class="nopar">
+<!-- l. 230 --><p class="nopar">
 </p>
 <h3 class="likesectionHead"><a id="x4-35000"></a>Exercises</h3>
 <p><a id="Q1-4-58"></a>
-</p><!-- l. 230 --><p class="nopar">
+</p><!-- l. 234 --><p class="nopar">
 </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
    1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Wrong time stamp. </span>Align the column laboratory results with the
      process  data  at  their  <span class="ec-lmtt-10x-x-109">result_time </span>instead  of  their  <span class="ec-lmtt-10x-x-109">sample_time</span>
@@ -569,15 +581,18 @@ are not redistributed with the package.
      </dd><dt class="enumerate-enumitem">
    4. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Benchmarks.  </span>Load  the  debutanizer  benchmark  (internet  access
      needed) and compare its input correlation matrix with fig. <a href="#x4-29003r3">2.3</a>.</dd></dl>
-<!-- l. 241 --><p class="nopar">
+<!-- l. 245 --><p class="nopar">
 </p>
 <h3 class="likesectionHead"><a id="x4-36000"></a>Further reading</h3>
 <p><a id="Q1-4-60"></a>
-</p><!-- l. 244 --><p class="nopar">[<a id="x4-36001"></a><a href="bibliography.html#cite.0@kadlec2009">3</a>] characterise process data from the soft sensor developer’s point of view; [<a id="x4-36002"></a><a href="bibliography.html#cite.0@qin2014">35</a>]
-discusses process data analytics more broadly and [<a id="x4-36003"></a><a href="bibliography.html#cite.0@ge2013">36</a>] reviews data-based process
-monitoring. [<a id="x4-36004"></a><a href="bibliography.html#cite.0@thornhill2004">31</a>] analyse the effects of historian compression. On the information
-architecture of plants see the ISA-95 standard [<a id="x4-36005"></a><a href="bibliography.html#cite.0@iec62264">30</a>]. The benchmark datasets are
-described in [<a id="x4-36006"></a><a href="bibliography.html#cite.0@fortuna2007">10</a>], [<a id="x4-36007"></a><a href="bibliography.html#cite.0@downs1993">33</a>] and [<a id="x4-36008"></a><a href="bibliography.html#cite.0@goldrick2019">34</a>].
+</p><!-- l. 248 --><p class="nopar">[<a id="x4-36001"></a><a href="bibliography.html#cite.0@kadlec2009">3</a>] characterise process data from the soft sensor developer’s point of view; [<a id="x4-36002"></a><a href="bibliography.html#cite.0@qin2014">36</a>]
+                                                                     
+
+                                                                     
+discusses process data analytics more broadly and [<a id="x4-36003"></a><a href="bibliography.html#cite.0@ge2013">37</a>] reviews data-based process
+monitoring. [<a id="x4-36004"></a><a href="bibliography.html#cite.0@thornhill2004">32</a>] analyse the effects of historian compression. On the information
+architecture of plants see the ISA-95 standard [<a id="x4-36005"></a><a href="bibliography.html#cite.0@iec62264">31</a>]. The benchmark datasets are
+described in [<a id="x4-36006"></a><a href="bibliography.html#cite.0@fortuna2007">11</a>], [<a id="x4-36007"></a><a href="bibliography.html#cite.0@downs1993">34</a>] and [<a id="x4-36008"></a><a href="bibliography.html#cite.0@goldrick2019">35</a>].
                                                                      
 
                                                                      

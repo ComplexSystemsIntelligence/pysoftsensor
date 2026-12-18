@@ -24,13 +24,13 @@
 <main class="content">
 
 <!-- l. 1 -->
-<h2 class="chapterHead"><span class="titlemark">Chapter 18</span><br/><a id="x20-21100018"></a>Case Study: Spectroscopic Soft Sensors</h2>
+<h2 class="chapterHead"><span class="titlemark">Chapter 18</span><br/><a id="x20-21900018"></a>Case Study: Spectroscopic Soft Sensors</h2>
 <div class="box roadmap">
 <!-- l. 7 --><p class="indent">   A spectrometer measures hundreds of absorbances at once, and none of them
 is the quantity we want. The step from a spectrum to a concentration is a soft
 sensor – the most widespread kind in the pharmaceutical, food and petrochemical
 industries, under the name of process analytical technology (PAT) or
-chemometric calibration. This chapter applies the lifecycle of chapter <a href="15-mlops-for-soft-sensors.html#x17-17600015">15</a> to the
+chemometric calibration. This chapter applies the lifecycle of chapter <a href="15-mlops-for-soft-sensors.html#x17-18400015">15</a> to the
 Pannon Spectra case: near-infrared-like spectra of a three-component blend,
 distorted by scatter, baseline shifts and a temperature-dependent band shift,
 with a lamp change halfway through. It shows which pre-processing removes
@@ -46,20 +46,20 @@ spectroscopic sensor across instrument changes.
 </p>
 </div>
 <!-- l. 13 --><p class="nopar"></p>
-<table class="tabular" id="TBL-100"><colgroup id="TBL-100-1g"><col id="TBL-100-1"/><col id="TBL-100-2"/></colgroup><tr id="TBL-100-1-"><td class="td01" id="TBL-100-1-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
-stage</span> </p></td><td class="td10" id="TBL-100-1-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">Spectroscopic
+<table class="tabular" id="TBL-102"><colgroup id="TBL-102-1g"><col id="TBL-102-1"/><col id="TBL-102-2"/></colgroup><tr id="TBL-102-1-"><td class="td01" id="TBL-102-1-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
+stage</span> </p></td><td class="td10" id="TBL-102-1-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">Spectroscopic
   calibration
   and
   fusion</span> </p></td>
-</tr><tr id="TBL-100-2-"><td class="td01" id="TBL-100-2-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Good
+</tr><tr id="TBL-102-2-"><td class="td01" id="TBL-102-2-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Good
 practice
-asks</span> </p></td><td class="td10" id="TBL-100-2-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">Robust
+asks</span> </p></td><td class="td10" id="TBL-102-2-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">Robust
   calibration
   across
   instruments
   and
   conditions.</span> </p></td>
-</tr><tr id="TBL-100-3-"><td class="td01" id="TBL-100-3-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-100-3-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">How
+</tr><tr id="TBL-102-3-"><td class="td01" id="TBL-102-3-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-102-3-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">How
   are
   spectra
   turned
@@ -68,14 +68,14 @@ asks</span> </p></td><td class="td10" id="TBL-100-2-2" style="text-align:left;">
   reliable
   concentration
   estimate?</span> </p></td>
-</tr><tr id="TBL-100-4-"><td class="td01" id="TBL-100-4-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-100-4-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">Near-infrared-like
+</tr><tr id="TBL-102-4-"><td class="td01" id="TBL-102-4-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-102-4-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">Near-infrared-like
   spectra,
   process
   variables
   and
   laboratory
   references.</span> </p></td>
-</tr><tr id="TBL-100-5-"><td class="td01" id="TBL-100-5-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-100-5-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">A
+</tr><tr id="TBL-102-5-"><td class="td01" id="TBL-102-5-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-102-5-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">A
   preprocessed,
   validated
   calibration
@@ -85,19 +85,19 @@ asks</span> </p></td><td class="td10" id="TBL-100-2-2" style="text-align:left;">
   with
   process
   data.</span> </p></td>
-</tr><tr id="TBL-100-6-"><td class="td01" id="TBL-100-6-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-102-6-"><td class="td01" id="TBL-102-6-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"> </p></td>
 </tr></table>
-<h3 class="sectionHead" id="sec-18-1"><span class="titlemark">18.1   </span> <a id="x20-21200018.1"></a>From spectra to concentrations</h3>
+<h3 class="sectionHead" id="sec-18-1"><span class="titlemark">18.1   </span> <a id="x20-22000018.1"></a>From spectra to concentrations</h3>
 <!-- l. 18 --><p class="nopar">By the Beer–Lambert law, the absorbance spectrum of a mixture is, ideally, a
 weighted sum of the spectra of its components, the weights being their
 concentrations. A calibration inverts this relation: it estimates the concentration
 of one component from the whole spectrum. Because the spectra of the
 components overlap and the absorbances at neighbouring wavelengths are almost
-perfectly correlated, the natural model is PLS regression on all wavelengths [<a id="x20-212001"></a><a href="bibliography.html#cite.0@wold2001">19</a>,
+perfectly correlated, the natural model is PLS regression on all wavelengths [<a id="x20-220001"></a><a href="bibliography.html#cite.0@wold2001">20</a>,
                                                                      
 
                                                                      
-<a id="x20-212002"></a><a href="bibliography.html#cite.0@geladi1986">47</a>] – the same model as for process soft sensors (chapter <a href="05-data-driven-model-families.html#x7-650005">5</a>), applied to a few
+<a id="x20-220002"></a><a href="bibliography.html#cite.0@geladi1986">48</a>] – the same model as for process soft sensors (chapter <a href="05-data-driven-model-families.html#x7-650005">5</a>), applied to a few
 hundred instead of a few inputs.
 </p><!-- l. 20 --><p class="indent">   Real process spectra deviate from the ideal in ways that have nothing to do
 with composition:
@@ -114,7 +114,7 @@ with composition:
      </li>
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Instrument changes </span>– a new lamp, detector or probe – change the
      baseline and the response.</li></ul>
-<!-- l. 33 --><p class="indent">   The Pannon Spectra case has all four (chapter <a href="c-the-running-cases.html#x27-303000C">C</a>): 480 spectra at 300
+<!-- l. 33 --><p class="indent">   The Pannon Spectra case has all four (chapter <a href="c-the-running-cases.html#x27-317000C">C</a>): 480 spectra at 300
 wavelengths between 1100 and 2500 nm, taken every 45 minutes, each with a
 laboratory reference (repeatability 0.15 w/w %) and with the process
 measurements of the blending step – temperature, the two feed flows and a
@@ -123,26 +123,26 @@ half is used for calibration, the rest of the first half for validation, and the
 half shows the effect of the lamp change.
 </p>
 <figure class="figure">
-<!-- l. 35 --><p class="noindent"><img alt="Figure 18.1" class="exfig" src="figures/18_spectra/plot_18_spectra_1.png"/> <a id="x20-212003r1"></a>
+<!-- l. 35 --><p class="noindent"><img alt="Figure 18.1" class="exfig" src="figures/18_spectra/plot_18_spectra_1.png"/> <a id="x20-220003r1"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 18.1.  </span></span><span class="content"><span class="ec-lmr-10">Spectra  of  the  Pannon  Spectra  case,  raw  (left)  and  after
 first-derivative Savitzky–Golay filtering and standard normal variate scaling (right),
 coloured  by  the  analyte  concentration.  Scatter  and  baseline  dominate  the  raw
-spectra; after pre-processing the differences follow the composition.</span> </span></figcaption><!-- tex4ht:label?: x20-212003r1  -->
+spectra; after pre-processing the differences follow the composition.</span> </span></figcaption><!-- tex4ht:label?: x20-220003r1  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/18_spectra/plot_18_spectra.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/18_spectra/plot_18_spectra.html" target="_blank" rel="noopener">Example <code>plot_18_spectra.py</code> in the gallery</a></p></figure>
-<h3 class="sectionHead" id="sec-18-2"><span class="titlemark">18.2   </span> <a id="x20-21300018.2"></a>Pre-processing as part of the model</h3>
-<!-- l. 39 --><p class="nopar">Each pre-processing method addresses one kind of distortion [<a id="x20-213001"></a><a href="bibliography.html#cite.0@rinnan2009">104</a>]:
+<h3 class="sectionHead" id="sec-18-2"><span class="titlemark">18.2   </span> <a id="x20-22100018.2"></a>Pre-processing as part of the model</h3>
+<!-- l. 39 --><p class="nopar">Each pre-processing method addresses one kind of distortion [<a id="x20-221001"></a><a href="bibliography.html#cite.0@rinnan2009">110</a>]:
 </p>
 <ul class="itemize1">
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Standard normal variate </span>(SNV) centres and scales each spectrum
      by its own mean and standard deviation, removing additive offsets and
-     multiplicative scatter [<a id="x20-213002"></a><a href="bibliography.html#cite.0@barnes1989">105</a>].
+     multiplicative scatter [<a id="x20-221002"></a><a href="bibliography.html#cite.0@barnes1989">111</a>].
      </li>
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Multiplicative scatter correction </span>(MSC) regresses each spectrum
      on the mean calibration spectrum and removes the fitted offset and
-     slope [<a id="x20-213003"></a><a href="bibliography.html#cite.0@geladi1985">106</a>].
+     slope [<a id="x20-221003"></a><a href="bibliography.html#cite.0@geladi1985">112</a>].
      </li>
-<li class="itemize"><span class="ec-lmbx-10x-x-109">Savitzky–Golay derivatives </span>[<a id="x20-213004"></a><a href="bibliography.html#cite.0@savitzky1964">107</a>] remove constant baselines (first
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Savitzky–Golay derivatives </span>[<a id="x20-221004"></a><a href="bibliography.html#cite.0@savitzky1964">113</a>] remove constant baselines (first
      derivative) and linear baselines (second derivative), while smoothing
      the noise; they also sharpen overlapping bands.</li></ul>
 <!-- l. 50 --><p class="indent">   Pre-processing is part of the model: in <span class="ec-lmtt-10x-x-109">pysoftsensor </span>the methods are
@@ -154,23 +154,23 @@ components is chosen by cross-validation with the one-standard-error rule
 </p>
 <div class="table">
 <!-- l. 52 --><p class="indent"> </p><figure class="float">
-<a id="x20-213005r1"></a>
+<a id="x20-221005r1"></a>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 18.1.  </span></span><span class="content"><span class="ec-lmr-10">PLS  calibrations  of  the  analyte  concentration  with  different
 pre-processing: number of components chosen by cross-validation on the calibration
 set, RMSE against the true concentration on the validation set (same lamp) and
-after the lamp change, and the mean error after the lamp change [w/w %].</span> </span></figcaption><!-- tex4ht:label?: x20-213005r1  -->
+after the lamp change, and the mean error after the lamp change [w/w %].</span> </span></figcaption><!-- tex4ht:label?: x20-221005r1  -->
 <div class="tabular">
-<table class="tabular" id="TBL-101"><colgroup id="TBL-101-1g"><col id="TBL-101-1"/><col id="TBL-101-2"/><col id="TBL-101-3"/><col id="TBL-101-4"/><col id="TBL-101-5"/></colgroup><tr id="TBL-101-1-"><td class="td11" id="TBL-101-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-101-1-2" style="text-align:right; white-space:nowrap;"> components  </td><td class="td11" id="TBL-101-1-3" style="text-align:right; white-space:nowrap;"> RMSE validation  </td><td class="td11" id="TBL-101-1-4" style="text-align:right; white-space:nowrap;"> RMSE after lamp change  </td><td class="td11" id="TBL-101-1-5" style="text-align:right; white-space:nowrap;"> bias after lamp change  </td>
-</tr><tr id="TBL-101-2-"><td class="td11" id="TBL-101-2-1" style="text-align:left; white-space:nowrap;"> none                             </td><td class="td11" id="TBL-101-2-2" style="text-align:right; white-space:nowrap;">          6  </td><td class="td11" id="TBL-101-2-3" style="text-align:right; white-space:nowrap;">           0.468  </td><td class="td11" id="TBL-101-2-4" style="text-align:right; white-space:nowrap;">                  0.498  </td><td class="td11" id="TBL-101-2-5" style="text-align:right; white-space:nowrap;">               -0.139  </td></tr><tr id="TBL-101-3-"><td class="td11" id="TBL-101-3-1" style="text-align:left; white-space:nowrap;"> SNV </td><td class="td11" id="TBL-101-3-2" style="text-align:right; white-space:nowrap;"> 5 </td><td class="td11" id="TBL-101-3-3" style="text-align:right; white-space:nowrap;"> 0.453 </td><td class="td11" id="TBL-101-3-4" style="text-align:right; white-space:nowrap;"> 0.355 </td><td class="td11" id="TBL-101-3-5" style="text-align:right; white-space:nowrap;"> -0.063</td>
-</tr><tr id="TBL-101-4-"><td class="td11" id="TBL-101-4-1" style="text-align:left; white-space:nowrap;"> MSC                            </td><td class="td11" id="TBL-101-4-2" style="text-align:right; white-space:nowrap;">          4  </td><td class="td11" id="TBL-101-4-3" style="text-align:right; white-space:nowrap;">           0.478  </td><td class="td11" id="TBL-101-4-4" style="text-align:right; white-space:nowrap;">                  0.345  </td><td class="td11" id="TBL-101-4-5" style="text-align:right; white-space:nowrap;">                0.021  </td>
-</tr><tr id="TBL-101-5-"><td class="td11" id="TBL-101-5-1" style="text-align:left; white-space:nowrap;"> SG 1st derivative            </td><td class="td11" id="TBL-101-5-2" style="text-align:right; white-space:nowrap;">          5  </td><td class="td11" id="TBL-101-5-3" style="text-align:right; white-space:nowrap;">           0.452  </td><td class="td11" id="TBL-101-5-4" style="text-align:right; white-space:nowrap;">                  0.498  </td><td class="td11" id="TBL-101-5-5" style="text-align:right; white-space:nowrap;">               -0.104  </td>
-</tr><tr id="TBL-101-6-"><td class="td11" id="TBL-101-6-1" style="text-align:left; white-space:nowrap;"> SG 2nd derivative           </td><td class="td11" id="TBL-101-6-2" style="text-align:right; white-space:nowrap;">          5  </td><td class="td11" id="TBL-101-6-3" style="text-align:right; white-space:nowrap;">           0.478  </td><td class="td11" id="TBL-101-6-4" style="text-align:right; white-space:nowrap;">                  0.495  </td><td class="td11" id="TBL-101-6-5" style="text-align:right; white-space:nowrap;">               -0.113  </td>
-</tr><tr id="TBL-101-7-"><td class="td11" id="TBL-101-7-1" style="text-align:left; white-space:nowrap;"> SG 1st derivative + SNV  </td><td class="td11" id="TBL-101-7-2" style="text-align:right; white-space:nowrap;">          8  </td><td class="td11" id="TBL-101-7-3" style="text-align:right; white-space:nowrap;">            0.35  </td><td class="td11" id="TBL-101-7-4" style="text-align:right; white-space:nowrap;">                  0.276  </td><td class="td11" id="TBL-101-7-5" style="text-align:right; white-space:nowrap;">               -0.094  </td>
+<table class="tabular" id="TBL-103"><colgroup id="TBL-103-1g"><col id="TBL-103-1"/><col id="TBL-103-2"/><col id="TBL-103-3"/><col id="TBL-103-4"/><col id="TBL-103-5"/></colgroup><tr id="TBL-103-1-"><td class="td11" id="TBL-103-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-103-1-2" style="text-align:right; white-space:nowrap;"> components  </td><td class="td11" id="TBL-103-1-3" style="text-align:right; white-space:nowrap;"> RMSE validation  </td><td class="td11" id="TBL-103-1-4" style="text-align:right; white-space:nowrap;"> RMSE after lamp change  </td><td class="td11" id="TBL-103-1-5" style="text-align:right; white-space:nowrap;"> bias after lamp change  </td>
+</tr><tr id="TBL-103-2-"><td class="td11" id="TBL-103-2-1" style="text-align:left; white-space:nowrap;"> none                             </td><td class="td11" id="TBL-103-2-2" style="text-align:right; white-space:nowrap;">          6  </td><td class="td11" id="TBL-103-2-3" style="text-align:right; white-space:nowrap;">           0.468  </td><td class="td11" id="TBL-103-2-4" style="text-align:right; white-space:nowrap;">                  0.498  </td><td class="td11" id="TBL-103-2-5" style="text-align:right; white-space:nowrap;">               -0.139  </td></tr><tr id="TBL-103-3-"><td class="td11" id="TBL-103-3-1" style="text-align:left; white-space:nowrap;"> SNV </td><td class="td11" id="TBL-103-3-2" style="text-align:right; white-space:nowrap;"> 5 </td><td class="td11" id="TBL-103-3-3" style="text-align:right; white-space:nowrap;"> 0.453 </td><td class="td11" id="TBL-103-3-4" style="text-align:right; white-space:nowrap;"> 0.355 </td><td class="td11" id="TBL-103-3-5" style="text-align:right; white-space:nowrap;"> -0.063</td>
+</tr><tr id="TBL-103-4-"><td class="td11" id="TBL-103-4-1" style="text-align:left; white-space:nowrap;"> MSC                            </td><td class="td11" id="TBL-103-4-2" style="text-align:right; white-space:nowrap;">          4  </td><td class="td11" id="TBL-103-4-3" style="text-align:right; white-space:nowrap;">           0.478  </td><td class="td11" id="TBL-103-4-4" style="text-align:right; white-space:nowrap;">                  0.345  </td><td class="td11" id="TBL-103-4-5" style="text-align:right; white-space:nowrap;">                0.021  </td>
+</tr><tr id="TBL-103-5-"><td class="td11" id="TBL-103-5-1" style="text-align:left; white-space:nowrap;"> SG 1st derivative            </td><td class="td11" id="TBL-103-5-2" style="text-align:right; white-space:nowrap;">          5  </td><td class="td11" id="TBL-103-5-3" style="text-align:right; white-space:nowrap;">           0.452  </td><td class="td11" id="TBL-103-5-4" style="text-align:right; white-space:nowrap;">                  0.498  </td><td class="td11" id="TBL-103-5-5" style="text-align:right; white-space:nowrap;">               -0.104  </td>
+</tr><tr id="TBL-103-6-"><td class="td11" id="TBL-103-6-1" style="text-align:left; white-space:nowrap;"> SG 2nd derivative           </td><td class="td11" id="TBL-103-6-2" style="text-align:right; white-space:nowrap;">          5  </td><td class="td11" id="TBL-103-6-3" style="text-align:right; white-space:nowrap;">           0.478  </td><td class="td11" id="TBL-103-6-4" style="text-align:right; white-space:nowrap;">                  0.495  </td><td class="td11" id="TBL-103-6-5" style="text-align:right; white-space:nowrap;">               -0.113  </td>
+</tr><tr id="TBL-103-7-"><td class="td11" id="TBL-103-7-1" style="text-align:left; white-space:nowrap;"> SG 1st derivative + SNV  </td><td class="td11" id="TBL-103-7-2" style="text-align:right; white-space:nowrap;">          8  </td><td class="td11" id="TBL-103-7-3" style="text-align:right; white-space:nowrap;">            0.35  </td><td class="td11" id="TBL-103-7-4" style="text-align:right; white-space:nowrap;">                  0.276  </td><td class="td11" id="TBL-103-7-5" style="text-align:right; white-space:nowrap;">               -0.094  </td>
 </tr></table> </div>
 </figure>
 </div>
 <!-- l. 54 --><p class="indent">   The combination of a first derivative and SNV gives the most accurate
-calibration (table <a href="#x20-213005r1">18.1</a>). The lamp change, which adds an offset and a slope to
+calibration (table <a href="#x20-221005r1">18.1</a>). The lamp change, which adds an offset and a slope to
 every spectrum, shifts the raw calibration by a small bias but hardly affects
 the pre-processed ones – partly because the methods remove offsets and
 slopes, and partly because the calibration data already contained baseline
@@ -179,22 +179,22 @@ stable day would be much more fragile; the lesson is that <span class="ec-lmbx-1
 data should contain the nuisance variation that operation will
 bring</span>.
 </p>
-<h3 class="sectionHead" id="sec-18-3"><span class="titlemark">18.3   </span> <a id="x20-21400018.3"></a>Reading the regression vector</h3>
+<h3 class="sectionHead" id="sec-18-3"><span class="titlemark">18.3   </span> <a id="x20-22200018.3"></a>Reading the regression vector</h3>
 <!-- l. 58 --><p class="nopar">A spectroscopic calibration can be checked against chemistry. The PLS
 regression vector – the weight of each wavelength in the estimate – should
 be large where the analyte absorbs and where it differs from the other
 components.
 </p>
 <figure class="figure">
-<!-- l. 60 --><p class="noindent"><img alt="Figure 18.2" class="exfig" src="figures/18_spectra/plot_18_spectra_2.png"/> <a id="x20-214001r2"></a>
+<!-- l. 60 --><p class="noindent"><img alt="Figure 18.2" class="exfig" src="figures/18_spectra/plot_18_spectra_2.png"/> <a id="x20-222001r2"></a>
 </p>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 18.2. </span></span><span class="content"><span class="ec-lmr-10">Regression vector of the SG first-derivative + SNV calibration (top)
 and the derivatives of the pure-component spectra of the simulator (bottom). Some
 of the large weights sit on the analyte bands (around 1200, 1700 and 2100–2300
-nm); the oscillating weights above 2400 nm, where no component absorbs, fit noise.</span></span></figcaption><!-- tex4ht:label?: x20-214001r2  -->
+nm); the oscillating weights above 2400 nm, where no component absorbs, fit noise.</span></span></figcaption><!-- tex4ht:label?: x20-222001r2  -->
 </figure>
 <!-- l. 62 --><p class="indent">   The calibration of the Pannon Spectra case passes the check only in part
-(fig. <a href="#x20-214001r2">18.2</a>). Its weights follow the analyte’s bands, but beyond 2400 nm,
+(fig. <a href="#x20-222001r2">18.2</a>). Its weights follow the analyte’s bands, but beyond 2400 nm,
 where none of the components absorbs and the pre-processed spectra
 are almost flat, it puts large oscillating weights on what can only be
 noise. A regression vector with large weights where nothing absorbs is a
@@ -203,7 +203,7 @@ nuisance – and may not survive the next instrument change. Trimming the
 wavelength range to the informative region is the usual remedy (Exercise
 4).
 </p>
-<h3 class="sectionHead" id="sec-18-4"><span class="titlemark">18.4   </span> <a id="x20-21500018.4"></a>Fusing spectra and process data</h3>
+<h3 class="sectionHead" id="sec-18-4"><span class="titlemark">18.4   </span> <a id="x20-22300018.4"></a>Fusing spectra and process data</h3>
 <!-- l. 66 --><p class="nopar">The remaining error of the calibration is more than twice the laboratory’s
 repeatability. Part of it comes from the temperature: the bands shift by 0.6 nm
 per <!-- l. 66 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">∘</mo></math>C,
@@ -218,19 +218,19 @@ baseline.
 </p>
 <div class="table">
 <!-- l. 68 --><p class="indent"> </p><figure class="float">
-<a id="x20-215001r2"></a>
+<a id="x20-223001r2"></a>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 18.2.  </span></span><span class="content"><span class="ec-lmr-10">Data  fusion:  RMSE  [w/w  %]  against  the  true  concentration  of
 calibrations
 using the process data alone, the pre-processed spectra alone, the spectra with
 temperature as an extra input, and the spectra with temperature and temperature</span>
 <!-- l. 68 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math>
-<span class="ec-lmr-10">spectrum interaction terms (every tenth wavelength).</span> </span></figcaption><!-- tex4ht:label?: x20-215001r2  -->
+<span class="ec-lmr-10">spectrum interaction terms (every tenth wavelength).</span> </span></figcaption><!-- tex4ht:label?: x20-223001r2  -->
 <div class="tabular">
-<table class="tabular" id="TBL-102"><colgroup id="TBL-102-1g"><col id="TBL-102-1"/><col id="TBL-102-2"/><col id="TBL-102-3"/></colgroup><tr id="TBL-102-1-"><td class="td11" id="TBL-102-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-102-1-2" style="text-align:right; white-space:nowrap;"> RMSE validation  </td><td class="td11" id="TBL-102-1-3" style="text-align:right; white-space:nowrap;"> RMSE after lamp change  </td>
-</tr><tr id="TBL-102-2-"><td class="td11" id="TBL-102-2-1" style="text-align:left; white-space:nowrap;"> process data (density, T)                                                                                                     </td><td class="td11" id="TBL-102-2-2" style="text-align:right; white-space:nowrap;">            1.32  </td><td class="td11" id="TBL-102-2-3" style="text-align:right; white-space:nowrap;">                   1.31  </td>
-</tr><tr id="TBL-102-3-"><td class="td11" id="TBL-102-3-1" style="text-align:left; white-space:nowrap;"> spectra                                                                                                                             </td><td class="td11" id="TBL-102-3-2" style="text-align:right; white-space:nowrap;">            0.35  </td><td class="td11" id="TBL-102-3-3" style="text-align:right; white-space:nowrap;">                  0.276  </td>
-</tr><tr id="TBL-102-4-"><td class="td11" id="TBL-102-4-1" style="text-align:left; white-space:nowrap;"> spectra + T                                                                                                                      </td><td class="td11" id="TBL-102-4-2" style="text-align:right; white-space:nowrap;">           0.349  </td><td class="td11" id="TBL-102-4-3" style="text-align:right; white-space:nowrap;">                  0.275  </td>
-</tr><tr id="TBL-102-5-"><td class="td11" id="TBL-102-5-1" style="text-align:left; white-space:nowrap;"> spectra + T + T <!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math> spectra  </td><td class="td11" id="TBL-102-5-2" style="text-align:right; white-space:nowrap;">           0.237  </td><td class="td11" id="TBL-102-5-3" style="text-align:right; white-space:nowrap;">                  0.211  </td>
+<table class="tabular" id="TBL-104"><colgroup id="TBL-104-1g"><col id="TBL-104-1"/><col id="TBL-104-2"/><col id="TBL-104-3"/></colgroup><tr id="TBL-104-1-"><td class="td11" id="TBL-104-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-104-1-2" style="text-align:right; white-space:nowrap;"> RMSE validation  </td><td class="td11" id="TBL-104-1-3" style="text-align:right; white-space:nowrap;"> RMSE after lamp change  </td>
+</tr><tr id="TBL-104-2-"><td class="td11" id="TBL-104-2-1" style="text-align:left; white-space:nowrap;"> process data (density, T)                                                                                                     </td><td class="td11" id="TBL-104-2-2" style="text-align:right; white-space:nowrap;">            1.32  </td><td class="td11" id="TBL-104-2-3" style="text-align:right; white-space:nowrap;">                   1.31  </td>
+</tr><tr id="TBL-104-3-"><td class="td11" id="TBL-104-3-1" style="text-align:left; white-space:nowrap;"> spectra                                                                                                                             </td><td class="td11" id="TBL-104-3-2" style="text-align:right; white-space:nowrap;">            0.35  </td><td class="td11" id="TBL-104-3-3" style="text-align:right; white-space:nowrap;">                  0.276  </td>
+</tr><tr id="TBL-104-4-"><td class="td11" id="TBL-104-4-1" style="text-align:left; white-space:nowrap;"> spectra + T                                                                                                                      </td><td class="td11" id="TBL-104-4-2" style="text-align:right; white-space:nowrap;">           0.349  </td><td class="td11" id="TBL-104-4-3" style="text-align:right; white-space:nowrap;">                  0.275  </td>
+</tr><tr id="TBL-104-5-"><td class="td11" id="TBL-104-5-1" style="text-align:left; white-space:nowrap;"> spectra + T + T <!-- l. 8 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">×</mo></math> spectra  </td><td class="td11" id="TBL-104-5-2" style="text-align:right; white-space:nowrap;">           0.237  </td><td class="td11" id="TBL-104-5-3" style="text-align:right; white-space:nowrap;">                  0.211  </td>
 </tr></table> </div>
 </figure>
 </div>
@@ -239,17 +239,17 @@ all components and on the temperature. Temperature as a simple extra input
 does not help either, because the band shift is not additive. Fused with the
 spectra through interaction terms, which let the model correct the shift
 wavelength by wavelength, it removes about a third of the remaining error
-(table <a href="#x20-215001r2">18.2</a>). The same principle carries over from one spectrum and one process
+(table <a href="#x20-223001r2">18.2</a>). The same principle carries over from one spectrum and one process
 variable to several analytical techniques: in refinery laboratory applications,
 fusing the data of different measurements, at the level of the data, of
 extracted features or of the model outputs, improved the accuracy of machine
-learning estimates of product qualities [<a id="x20-215002"></a><a href="bibliography.html#cite.0@hanzelik2025">72</a>]. Running such fused models
-routinely is what the edge framework of section <a href="11-deployment-from-notebook-to-plant.html#x13-13800011.3">11.3</a> was built for. Fusion
+learning estimates of product qualities [<a id="x20-223002"></a><a href="bibliography.html#cite.0@hanzelik2025">73</a>]. Running such fused models
+routinely is what the edge framework of section <a href="11-deployment-from-notebook-to-plant.html#x13-13900011.3">11.3</a> was built for. Fusion
 of this kind is the rule in PAT applications: the spectrum carries the
 chemistry, the process measurements carry the conditions that distort
 it.
 </p>
-<h3 class="sectionHead" id="sec-18-5"><span class="titlemark">18.5   </span> <a id="x20-21600018.5"></a>Maintaining a spectroscopic sensor</h3>
+<h3 class="sectionHead" id="sec-18-5"><span class="titlemark">18.5   </span> <a id="x20-22400018.5"></a>Maintaining a spectroscopic sensor</h3>
 <!-- l. 74 --><p class="nopar">Instrument changes are the typical life events of a spectroscopic soft sensor:
 lamps age and are replaced, probes foul and are cleaned, spectrometers are
 serviced or exchanged. Three tools keep a calibration valid:
@@ -262,21 +262,21 @@ serviced or exchanged. Three tools keep a calibration valid:
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Calibration transfer</span>: when a new instrument behaves differently, a
      few transfer samples measured on both are used to map one to the
      other (direct and piecewise direct standardisation) or to correct the
-     prediction with a slope and bias; the bias update of chapter <a href="14-adaptation-and-maintenance.html#x16-16600014">14</a> is the
+     prediction with a slope and bias; the bias update of chapter <a href="14-adaptation-and-maintenance.html#x16-17400014">14</a> is the
      simplest case.
                                                                      
 
                                                                      
      </li>
-<li class="itemize"><span class="ec-lmbx-10x-x-109">Monitoring</span>: the applicability domain of section <a href="12-monitoring-a-soft-sensor-in.html#x14-14900012.2">12.2</a>, computed on
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Monitoring</span>: the applicability domain of section <a href="12-monitoring-a-soft-sensor-in.html#x14-15700012.2">12.2</a>, computed on
      the pre-processed spectra, flags spectra unlike the calibration – air
      bubbles, a fouled probe, an unexpected component; residual charts
      against the laboratory confirm accuracy. Standards such as ASTM
      D6122 describe the statistical validation of multivariate spectroscopic
-     analysers [<a id="x20-216001"></a><a href="bibliography.html#cite.0@astmd6122">79</a>].</li></ul>
+     analysers [<a id="x20-224001"></a><a href="bibliography.html#cite.0@astmd6122">80</a>].</li></ul>
 <!-- l. 85 --><p class="indent">   In the pharmaceutical industry, spectroscopic calibrations used for process
-control or release are validated and maintained under the PAT framework [<a id="x20-216002"></a><a href="bibliography.html#cite.0@fda2004">100</a>];
-the soft sensor card and the registry of chapter <a href="15-mlops-for-soft-sensors.html#x17-17600015">15</a> fit its documentation and
+control or release are validated and maintained under the PAT framework [<a id="x20-224002"></a><a href="bibliography.html#cite.0@fda2004">106</a>];
+the soft sensor card and the registry of chapter <a href="15-mlops-for-soft-sensors.html#x17-18400015">15</a> fit its documentation and
 change-control requirements.
 </p><!-- l. 87 --><p class="nopar"><span class="ec-lmbx-10x-x-109">The method in brief</span>
 </p><!-- l. 89 --><p class="indent"> <span class="ec-lmbx-10x-x-109">A spectroscopic soft sensor.</span>
@@ -312,9 +312,16 @@ change-control requirements.
 <li class="itemize"><span class="ec-lmri-10x-x-109">“Our NIR analyser’s lamp was replaced and the predictions are biased.
      Explain slope/bias correction and piecewise direct standardisation, and
      how many transfer samples each needs.”</span></li></ul>
-<!-- l. 118 --><p class="nopar">
+<div class="box hintbox">
+<!-- l. 118 --><p class="nopar"><span class="ec-lmbx-10x-x-109">In the companion books</span>
+</p><!-- l. 119 --><p class="indent"> <a href="https://complexsystemsintelligence.github.io/data-mining/chapters/04-exploratory-analysis.html"><span class="ec-lmri-10x-x-109">Exploratory data analysis and dimensionality reduction</span></a> in the <span class="ec-lmri-10x-x-109">Data Science</span>
+textbook [<a id="x20-224008"></a><a href="bibliography.html#cite.0@datasciencebook">10</a>] introduces the principal component analysis behind spectral
+calibration.
 </p>
-<h3 class="sectionHead" id="sec-18-6"><span class="titlemark">18.6   </span> <a id="x20-21700018.6"></a>Summary</h3>
+</div>
+<!-- l. 122 --><p class="nopar">
+</p>
+<h3 class="sectionHead" id="sec-18-6"><span class="titlemark">18.6   </span> <a id="x20-22500018.6"></a>Summary</h3>
 <ul class="itemize1">
 <li class="itemize">Spectroscopic calibrations are soft sensors on hundreds of correlated
      inputs; PLS is their standard model.
@@ -327,17 +334,20 @@ change-control requirements.
      then instrument changes such as a lamp replacement do little harm.
      </li>
 <li class="itemize">The regression vector can be checked against the component spectra.
+                                                                     
+
+                                                                     
      </li>
 <li class="itemize">Fusing process measurements such as temperature with the spectra
      corrects band shifts.
      </li>
 <li class="itemize">Monitoring, transfer samples and bias correction keep a spectroscopic
      sensor valid.</li></ul>
-<!-- l. 135 --><p class="nopar">
+<!-- l. 139 --><p class="nopar">
 </p>
-<h3 class="likesectionHead"><a id="x20-218000"></a>Review questions</h3>
-<p><a id="Q1-20-382"></a>
-</p><!-- l. 139 --><p class="nopar">
+<h3 class="likesectionHead"><a id="x20-226000"></a>Review questions</h3>
+<p><a id="Q1-20-402"></a>
+</p><!-- l. 143 --><p class="nopar">
 </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
    1. </dt><dd class="enumerate-enumitem">Which distortions of a spectrum do SNV, MSC and a second derivative
      remove?
@@ -351,12 +361,15 @@ change-control requirements.
      process data help?
      </dd><dt class="enumerate-enumitem">
    5. </dt><dd class="enumerate-enumitem">What is calibration transfer, and when is it needed?</dd></dl>
-<!-- l. 152 --><p class="nopar">
+<!-- l. 156 --><p class="nopar">
 </p>
-<h3 class="likesectionHead"><a id="x20-219000"></a>Exercises</h3>
-<p><a id="Q1-20-384"></a>
-</p><!-- l. 156 --><p class="nopar">
+<h3 class="likesectionHead"><a id="x20-227000"></a>Exercises</h3>
+<p><a id="Q1-20-404"></a>
+</p><!-- l. 160 --><p class="nopar">
 </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+                                                                     
+
+                                                                     
    1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Window  width. </span>Vary  the  Savitzky–Golay  window  from  7  to  31
      points. How do the number of components and the error change?
      </dd><dt class="enumerate-enumitem">
@@ -366,22 +379,19 @@ change-control requirements.
      </dd><dt class="enumerate-enumitem">
    3. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Slope and bias correction. </span>Use the first ten spectra after the lamp
      change as transfer samples: fit a slope and bias between predictions
-                                                                     
-
-                                                                     
      and references, and apply it to the rest.
      </dd><dt class="enumerate-enumitem">
    4. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Wavelength range. </span>Trim the spectra to 1150–2400 nm, or select
      intervals with the VIP scores of chapter <a href="10-interpretable-soft-sensors.html#x12-12100010">10</a>. Does the regression vector
      become smoother, and does the calibration perform as well?</dd></dl>
-<!-- l. 167 --><p class="nopar">
+<!-- l. 171 --><p class="nopar">
 </p>
-<h3 class="likesectionHead"><a id="x20-220000"></a>Further reading</h3>
-<p><a id="Q1-20-386"></a>
-</p><!-- l. 170 --><p class="nopar">[<a id="x20-220001"></a><a href="bibliography.html#cite.0@wold2001">19</a>] and [<a id="x20-220002"></a><a href="bibliography.html#cite.0@geladi1986">47</a>] introduce PLS regression for chemometrics; [<a id="x20-220003"></a><a href="bibliography.html#cite.0@rinnan2009">104</a>] review spectral
-pre-processing; [<a id="x20-220004"></a><a href="bibliography.html#cite.0@barnes1989">105</a>], [<a id="x20-220005"></a><a href="bibliography.html#cite.0@geladi1985">106</a>] and [<a id="x20-220006"></a><a href="bibliography.html#cite.0@savitzky1964">107</a>] are the original SNV, MSC and
-smoothing papers. [<a id="x20-220007"></a><a href="bibliography.html#cite.0@kim2011">55</a>] apply locally weighted PLS to pharmaceutical
-spectra; ASTM D6122 [<a id="x20-220008"></a><a href="bibliography.html#cite.0@astmd6122">79</a>] and the FDA’s PAT guidance [<a id="x20-220009"></a><a href="bibliography.html#cite.0@fda2004">100</a>] cover
+<h3 class="likesectionHead"><a id="x20-228000"></a>Further reading</h3>
+<p><a id="Q1-20-406"></a>
+</p><!-- l. 174 --><p class="nopar">[<a id="x20-228001"></a><a href="bibliography.html#cite.0@wold2001">20</a>] and [<a id="x20-228002"></a><a href="bibliography.html#cite.0@geladi1986">48</a>] introduce PLS regression for chemometrics; [<a id="x20-228003"></a><a href="bibliography.html#cite.0@rinnan2009">110</a>] review spectral
+pre-processing; [<a id="x20-228004"></a><a href="bibliography.html#cite.0@barnes1989">111</a>], [<a id="x20-228005"></a><a href="bibliography.html#cite.0@geladi1985">112</a>] and [<a id="x20-228006"></a><a href="bibliography.html#cite.0@savitzky1964">113</a>] are the original SNV, MSC and
+smoothing papers. [<a id="x20-228007"></a><a href="bibliography.html#cite.0@kim2011">56</a>] apply locally weighted PLS to pharmaceutical
+spectra; ASTM D6122 [<a id="x20-228008"></a><a href="bibliography.html#cite.0@astmd6122">80</a>] and the FDA’s PAT guidance [<a id="x20-228009"></a><a href="bibliography.html#cite.0@fda2004">106</a>] cover
 validation.
                                                                      
 
@@ -391,7 +401,7 @@ validation.
 <!-- l. 1 --><p class="indent"> <a id="tailmain_webch18.html"></a> </p>
 <nav class='pager'><a class='prev' href='17-case-study-melt-index-in.html'><small>Previous</small>Case Study: Melt Index in Grade Transitions</a><a class='next' href='19-energy-monitoring-with-soft-sensors.html'><small>Next</small>Energy Monitoring with Soft Sensors</a></nav>
 </main>
-<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x20-21200018.1'>18.1 From spectra to concentrations</a></li><li><a href='#x20-21300018.2'>18.2 Pre-processing as part of the model</a></li><li><a href='#x20-21400018.3'>18.3 Reading the regression vector</a></li><li><a href='#x20-21500018.4'>18.4 Fusing spectra and process data</a></li><li><a href='#x20-21600018.5'>18.5 Maintaining a spectroscopic sensor</a></li><li><a href='#x20-21700018.6'>18.6 Summary</a></li><li><a href='#x20-218000'>Review questions</a></li><li><a href='#x20-219000'>Exercises</a></li><li><a href='#x20-220000'>Further reading</a></li></ul></nav></aside>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x20-22000018.1'>18.1 From spectra to concentrations</a></li><li><a href='#x20-22100018.2'>18.2 Pre-processing as part of the model</a></li><li><a href='#x20-22200018.3'>18.3 Reading the regression vector</a></li><li><a href='#x20-22300018.4'>18.4 Fusing spectra and process data</a></li><li><a href='#x20-22400018.5'>18.5 Maintaining a spectroscopic sensor</a></li><li><a href='#x20-22500018.6'>18.6 Summary</a></li><li><a href='#x20-226000'>Review questions</a></li><li><a href='#x20-227000'>Exercises</a></li><li><a href='#x20-228000'>Further reading</a></li></ul></nav></aside>
 </div>
 <footer class='foot'>© 2026 János Abonyi, Alex Kummer, Pál Péter Hanzelik, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../pysoftsensor-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">pysoftsensor</a> (MIT) · <code>pip install pysoftsensor</code></footer>
 </body>

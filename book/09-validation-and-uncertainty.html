@@ -110,7 +110,7 @@ machine learning:
 </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
    1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Time  order  and  autocorrelation.  </span>Neighbouring  samples  are
      similar; a test sample with a training neighbour a few hours away is
-     not a fair test [<a id="x11-110002"></a><a href="bibliography.html#cite.0@bergmeir2018">73</a>, <a id="x11-110003"></a><a href="bibliography.html#cite.0@roberts2017">74</a>].
+     not a fair test [<a id="x11-110002"></a><a href="bibliography.html#cite.0@bergmeir2018">74</a>, <a id="x11-110003"></a><a href="bibliography.html#cite.0@roberts2017">75</a>].
      </dd><dt class="enumerate-enumitem">
    2. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Non-stationarity. </span>The future contains conditions the past did not
      (section <a href="02-the-nature-of-industrial-process.html#x4-300002.5">2.5</a>); a good validation must include them, or at least simulate
@@ -133,8 +133,8 @@ it is the honest default for soft sensors. An <span class="ec-lmbx-10x-x-109">op
 
                                                                      
 step further: the last part of the record is replayed as if the sensor were
-running – with laboratory delays, monitoring and adaptation (chapter <a href="12-monitoring-a-soft-sensor-in.html#x14-14700012">12</a>,
-chapter <a href="14-adaptation-and-maintenance.html#x16-16600014">14</a>).
+running – with laboratory delays, monitoring and adaptation (chapter <a href="12-monitoring-a-soft-sensor-in.html#x14-15500012">12</a>,
+chapter <a href="14-adaptation-and-maintenance.html#x16-17400014">14</a>).
 </p>
 <figure class="figure">
 <!-- l. 36 --><p class="noindent"><img alt="Figure 9.1" class="exfig" src="figures/concepts/08-splits.png"/> <a id="x11-111001r1"></a>
@@ -198,11 +198,11 @@ or for <!-- l. 53 --><math display="inline" xmlns="http://www.w3.org/1998/Math/M
                                                                      
 with the laboratory’s contribution made explicit.
 </p>
-<!-- l. 55 --><pre class="lstinputlisting" id="listing-13"><span class="label"><a id="x11-112003r48"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ok</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ~column.lab.gross_error</span> 
-</span><span class="label"><a id="x11-112004r49"></a></span><span style="color:#000000"><span class="ec-lmtt-9">lab_sd</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">float</span></span><span style="color:#000000"><span class="ec-lmtt-9">((</span></span><span style="color:#000000"><span class="ec-lmtt-9">column</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">lab</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">value</span></span><span style="color:#000000"> <span class="ec-lmtt-9">- column.lab.true)[ok].std())</span> 
-</span><span class="label"><a id="x11-112005r50"></a></span><span style="color:#000000"><span class="ec-lmtt-9">p_fc</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.validate.cross_val_predictions(model, table[INPUTS], table.y)</span> 
-</span><span class="label"><a id="x11-112006r51"></a></span><span style="color:#000000"><span class="ec-lmtt-9">r_sd</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">float</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">np</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">nanstd</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"> <span class="ec-lmtt-9">- p_fc))</span> 
-</span><span class="label"><a id="x11-112007r52"></a></span><span style="color:#000000"><span class="ec-lmtt-9">m_sd</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">float</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">np</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">nanstd</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">truth_t</span></span><span style="color:#000000"> <span class="ec-lmtt-9">- p_fc))</span></span>
+<!-- l. 55 --><pre class="lstinputlisting" id="listing-13"><span class="label"><a id="x11-112003r51"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ok</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ~column.lab.gross_error</span> 
+</span><span class="label"><a id="x11-112004r52"></a></span><span style="color:#000000"><span class="ec-lmtt-9">lab_sd</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">float</span></span><span style="color:#000000"><span class="ec-lmtt-9">((</span></span><span style="color:#000000"><span class="ec-lmtt-9">column</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">lab</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">value</span></span><span style="color:#000000"> <span class="ec-lmtt-9">- column.lab.true)[ok].std())</span> 
+</span><span class="label"><a id="x11-112005r53"></a></span><span style="color:#000000"><span class="ec-lmtt-9">p_fc</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.validate.cross_val_predictions(model, table[INPUTS], table.y)</span> 
+</span><span class="label"><a id="x11-112006r54"></a></span><span style="color:#000000"><span class="ec-lmtt-9">r_sd</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">float</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">np</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">nanstd</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"> <span class="ec-lmtt-9">- p_fc))</span> 
+</span><span class="label"><a id="x11-112007r55"></a></span><span style="color:#000000"><span class="ec-lmtt-9">m_sd</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">float</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">np</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">nanstd</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">truth_t</span></span><span style="color:#000000"> <span class="ec-lmtt-9">- p_fc))</span></span>
    </pre>
 <!-- l. 55 --><p class="noindent"><span class="ec-lmr-8">Example
                                           </span><span class="ec-lmtt-8">09_validation/plot_09_validation</span><span class="ec-lmr-8">:</span>
@@ -270,7 +270,7 @@ mol %.</span> </span></figcaption><!-- tex4ht:label?: x11-113001r2  -->
 <!-- l. 80 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">[</mo><mi>ŷ</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>q</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>ŷ</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>q</mi><mo class="MathClass-close" stretchy="false">]</mo></mrow></math> with
 coverage <!-- l. 81 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mi>α</mi></mrow></math>
 tells the operator how far the true value may be. Conformal prediction gives such
-intervals for any model with a distribution-free guarantee [<a id="x11-114001"></a><a href="bibliography.html#cite.0@vovk2005">75</a>, <a id="x11-114002"></a><a href="bibliography.html#cite.0@lei2018">76</a>, <a id="x11-114003"></a><a href="bibliography.html#cite.0@angelopoulos2023">77</a>]. In its
+intervals for any model with a distribution-free guarantee [<a id="x11-114001"></a><a href="bibliography.html#cite.0@vovk2005">76</a>, <a id="x11-114002"></a><a href="bibliography.html#cite.0@lei2018">77</a>, <a id="x11-114003"></a><a href="bibliography.html#cite.0@angelopoulos2023">78</a>]. In its
 simplest, <span class="ec-lmbx-10x-x-109">split </span>form:
 </p><!-- l. 84 --><p class="indent">
 </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
@@ -283,69 +283,84 @@ simplest, <span class="ec-lmbx-10x-x-109">split </span>form:
    3. </dt><dd class="enumerate-enumitem">Take <!-- l. 90 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>q</mi></mrow></math>
      as the <!-- l. 90 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">⌈</mo><mo class="MathClass-open" stretchy="false">(</mo><mi>n</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mi>α</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-close" stretchy="false">⌉</mo></mrow></math>-th
      smallest residual.</dd></dl>
-<!-- l. 93 --><p class="indent">   If the calibration and the future samples are exchangeable,
-the interval covers the true value with probability at least
-<!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mi>α</mi></mrow></math>. <span class="ec-lmtt-10x-x-109">pss.SoftSensor</span>
-calibrates <!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>q</mi></mrow></math>
+<figure class="figure">
+<!-- l. 93 --><p class="noindent"><img alt="Figure 9.2" class="exfig" src="figures/concepts/09-conformal.png"/> <a id="x11-114007r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.2. </span></span><span class="content"><span class="ec-lmr-10">Split conformal prediction. The model is fitted on one part of the
+data; the absolute residuals on a separate calibration part are sorted, and their</span>
+<!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">⌈</mo><mo class="MathClass-open" stretchy="false">(</mo><mi>n</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mi>α</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-close" stretchy="false">⌉</mo></mrow></math><span class="ec-lmr-10">-th
+smallest value </span><!-- l. 93 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>q</mi></mrow></math>
+<span class="ec-lmr-10">gives the half-width of the interval for every new estimate.</span> </span></figcaption><!-- tex4ht:label?: x11-114007r2  -->
+</figure>
+<!-- l. 95 --><p class="indent">   The construction is shown in fig. <a href="#x11-114007r2">9.2</a>. Its logic is a ranking argument: if a new residual
+and the <!-- l. 95 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math>
+calibration residuals are exchangeable, the new one is equally likely to take any rank
+among the <!-- l. 95 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn></mrow></math>,
+so it exceeds the chosen order statistic with probability at most
+<!-- l. 95 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>α</mi></mrow></math>. No
+assumption about the model or the error distribution is needed. If the calibration and the
+future samples are exchangeable, the interval covers the true value with probability at least
+<!-- l. 95 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mi>α</mi></mrow></math>. <span class="ec-lmtt-10x-x-109">pss.SoftSensor</span>
+calibrates <!-- l. 95 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>q</mi></mrow></math>
 on the newest <span class="ec-lmtt-10x-x-109">calib_fraction </span>of the training data; <span class="ec-lmtt-10x-x-109">pss.validate.SplitConformal</span>
 wraps any regressor.
-</p><!-- l. 95 --><p class="indent">   The guarantee rests on exchangeability, which drift violates. <span class="ec-lmbx-10x-x-109">Rolling conformal</span>
-intervals take <!-- l. 95 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>q</mi></mrow></math>
+</p><!-- l. 97 --><p class="indent">   The guarantee rests on exchangeability, which drift violates. <span class="ec-lmbx-10x-x-109">Rolling conformal</span>
+intervals take <!-- l. 97 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>q</mi></mrow></math>
 from the most recent laboratory residuals instead, so the interval widens when
 the sensor starts to err (<span class="ec-lmtt-10x-x-109">pss.validate.RollingConformal</span>, used by
-<span class="ec-lmtt-10x-x-109">simulate_operation</span>). fig. <a href="#x11-114007r2">9.2</a> compares the two on the column’s operation
+<span class="ec-lmtt-10x-x-109">simulate_operation</span>). fig. <a href="#x11-114008r3">9.3</a> compares the two on the column’s operation
 period, judged against the truth.
 </p>
 <figure class="figure">
-<!-- l. 97 --><p class="noindent"><img alt="Figure 9.2" class="exfig" src="figures/09_validation/plot_09_validation_1.png"/> <a id="x11-114007r2"></a>
+<!-- l. 99 --><p class="noindent"><img alt="Figure 9.3" class="exfig" src="figures/09_validation/plot_09_validation_1.png"/> <a id="x11-114008r3"></a>
 </p>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.2. </span></span><span class="content"><span class="ec-lmr-10">Coverage of 90 % prediction intervals over four months of operation of
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.3. </span></span><span class="content"><span class="ec-lmr-10">Coverage of 90 % prediction intervals over four months of operation of
 a linear-target PLS soft sensor of the column, judged against the true composition.
 A  fixed  split-conformal  interval  over-covers  at  first  and  under-covers  after  the
 process drifts; rolling conformal intervals with bias update stay close to the nominal
-level, widening when the sensor errs.</span> </span></figcaption><!-- tex4ht:label?: x11-114007r2  -->
+level, widening when the sensor errs.</span> </span></figcaption><!-- tex4ht:label?: x11-114008r3  -->
 <p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/09_validation/plot_09_validation.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/09_validation/plot_09_validation.html" target="_blank" rel="noopener">Example <code>plot_09_validation.py</code> in the gallery</a></p></figure>
-<!-- l. 99 --><p class="indent">   Gaussian process regression [<a id="x11-114008"></a><a href="bibliography.html#cite.0@rasmussen2006">51</a>] and ensembles also provide predictive
+<!-- l. 101 --><p class="indent">   Gaussian process regression [<a id="x11-114009"></a><a href="bibliography.html#cite.0@rasmussen2006">52</a>] and ensembles also provide predictive
 variances; they are useful <span class="ec-lmri-10x-x-109">shapes </span>of uncertainty – wider where data are sparse –
 but their calibration should still be checked against held-out laboratory
 results.
 </p>
 <div class="box hintbox">
-<!-- l. 101 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Try it in the browser</span>
-</p><!-- l. 101 --><p class="indent">   The interactive app <span class="ec-lmri-10x-x-109">Conformal prediction intervals: coverage under drift</span>:
+<!-- l. 103 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Try it in the browser</span>
+</p><!-- l. 103 --><p class="indent">   The interactive app <span class="ec-lmri-10x-x-109">Conformal prediction intervals: coverage under drift</span>:
 <a class="url" href="\fcdocs /apps/conformal.html" target="_blank" rel="noopener"><span class="ec-lmtt-10x-x-109">\fcdocs/apps/conformal.html</span></a>
 </p>
 </div>
 <h3 class="sectionHead" id="sec-9-6"><span class="titlemark">9.6   </span> <a id="x11-1150009.6"></a>Validating online analysers</h3>
-<!-- l. 105 --><p class="nopar">Online analysers are validated against the laboratory with the same logic.
-Standard practices exist for process stream analysers in general [<a id="x11-115001"></a><a href="bibliography.html#cite.0@astmd3764">78</a>] and for
-multivariate spectroscopic analysers [<a id="x11-115002"></a><a href="bibliography.html#cite.0@astmd6122">79</a>]; their common core is statistical process
-control of the differences between the analyser and the reference. [<a id="x11-115003"></a><a href="bibliography.html#cite.0@kulcsar2013">80</a>] developed
+<!-- l. 107 --><p class="nopar">Online analysers are validated against the laboratory with the same logic.
+Standard practices exist for process stream analysers in general [<a id="x11-115001"></a><a href="bibliography.html#cite.0@astmd3764">79</a>] and for
+multivariate spectroscopic analysers [<a id="x11-115002"></a><a href="bibliography.html#cite.0@astmd6122">80</a>]; their common core is statistical process
+control of the differences between the analyser and the reference. [<a id="x11-115003"></a><a href="bibliography.html#cite.0@kulcsar2013">81</a>] developed
 an SPC-based performance evaluation of online analysers along these lines.
 <span class="ec-lmtt-10x-x-109">pss.validate.analyser_check </span>implements it:
-</p><!-- l. 108 --><p class="indent">
+</p><!-- l. 110 --><p class="indent">
 </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
    1. </dt><dd class="enumerate-enumitem">Pair every laboratory result with the analyser reading closest to its
      sampling time.
      </dd><dt class="enumerate-enumitem">
-   2. </dt><dd class="enumerate-enumitem">Compute the differences <!-- l. 112 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>y</mi></mrow><mrow><mstyle mathvariant="normal"><mi>analyser</mi></mstyle></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>y</mi></mrow><mrow><mstyle mathvariant="normal"><mi>lab</mi></mstyle></mrow></msub></mrow></math>.
+   2. </dt><dd class="enumerate-enumitem">Compute the differences <!-- l. 114 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>y</mi></mrow><mrow><mstyle mathvariant="normal"><mi>analyser</mi></mstyle></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>y</mi></mrow><mrow><mstyle mathvariant="normal"><mi>lab</mi></mstyle></mrow></msub></mrow></math>.
      </dd><dt class="enumerate-enumitem">
-   3. </dt><dd class="enumerate-enumitem">Estimate the mean and the standard deviation of <!-- l. 114 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi></mrow></math>
+   3. </dt><dd class="enumerate-enumitem">Estimate the mean and the standard deviation of <!-- l. 116 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi></mrow></math>
      (from the moving range) on a reference period, and test the bias.
      </dd><dt class="enumerate-enumitem">
-   4. </dt><dd class="enumerate-enumitem">Monitor <!-- l. 116 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi></mrow></math>
+   4. </dt><dd class="enumerate-enumitem">Monitor <!-- l. 118 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>d</mi></mrow></math>
      with an individuals chart (large errors) and an EWMA chart (small
      persistent biases).</dd></dl>
 <figure class="figure">
-<!-- l. 119 --><p class="noindent"><img alt="Figure 9.3" class="exfig" src="figures/09_validation/plot_09_validation_2.png"/> <a id="x11-115008r3"></a>
+<!-- l. 121 --><p class="noindent"><img alt="Figure 9.4" class="exfig" src="figures/09_validation/plot_09_validation_2.png"/> <a id="x11-115008r4"></a>
 </p>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.3. </span></span><span class="content"><span class="ec-lmr-10">SPC evaluation of the Pannon Column gas chromatograph against
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.4. </span></span><span class="content"><span class="ec-lmr-10">SPC evaluation of the Pannon Column gas chromatograph against
 the  laboratory.  The  individuals  (grey)  and  EWMA  (blue)  statistics  of  the
 analyser–laboratory difference stay within their limits until the planted calibration
-drift (shaded), when the EWMA chart signals persistently.</span> </span></figcaption><!-- tex4ht:label?: x11-115008r3  -->
+drift (shaded), when the EWMA chart signals persistently.</span> </span></figcaption><!-- tex4ht:label?: x11-115008r4  -->
 </figure>
 <div class="table">
-<!-- l. 121 --><p class="indent"> </p><figure class="float">
+<!-- l. 123 --><p class="indent"> </p><figure class="float">
 <a id="x11-115009r3"></a>
 <figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 9.3. </span></span><span class="content"><span class="ec-lmr-10">Summary of the analyser check: number of pairs, bias and standard
 deviation of the differences in the reference period, t-test of the bias, control limits
@@ -362,21 +377,21 @@ of the individuals chart and the number of alarms.</span> </span></figcaption><!
 </tr></table> </div>
 </figure>
 </div>
-<!-- l. 123 --><p class="indent">   The same procedure validates a soft sensor against the laboratory in
-operation – it is exactly the output-side monitoring of chapter <a href="12-monitoring-a-soft-sensor-in.html#x14-14700012">12</a>.
+<!-- l. 125 --><p class="indent">   The same procedure validates a soft sensor against the laboratory in
+operation – it is exactly the output-side monitoring of chapter <a href="12-monitoring-a-soft-sensor-in.html#x14-15500012">12</a>.
 </p>
 <h3 class="sectionHead" id="sec-9-7"><span class="titlemark">9.7   </span> <a id="x11-1160009.7"></a>The validation report</h3>
-<!-- l. 127 --><p class="nopar">The validation of a soft sensor ends with a report that becomes part of its card
-(chapter <a href="15-mlops-for-soft-sensors.html#x17-17600015">15</a>): the acceptance criteria and whether they were met; the data
+<!-- l. 129 --><p class="nopar">The validation of a soft sensor ends with a report that becomes part of its card
+(chapter <a href="15-mlops-for-soft-sensors.html#x17-18400015">15</a>): the acceptance criteria and whether they were met; the data
 and the period used; the validation scheme; the indicators of section <a href="#x11-1130009.4">9.4</a>
 against the laboratory and, where possible, an estimate of the model’s
 own error; the prediction interval and its coverage on held-out data; the
 range of inputs covered; known limitations (conditions not seen, inputs
 with doubtful reliability); and the result of an operation-like replay if
 available.
-</p><!-- l. 129 --><p class="nopar"><span class="ec-lmbx-10x-x-109">The method in brief</span>
-</p><!-- l. 131 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Validating a soft sensor.</span>
-</p><!-- l. 134 --><p class="indent">
+</p><!-- l. 131 --><p class="nopar"><span class="ec-lmbx-10x-x-109">The method in brief</span>
+</p><!-- l. 133 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Validating a soft sensor.</span>
+</p><!-- l. 136 --><p class="indent">
 </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
    1. </dt><dd class="enumerate-enumitem">Write  the  acceptance  criteria  and  the  validation  scheme  before
      modelling; derive them from the sensor’s role.
@@ -393,7 +408,7 @@ available.
      </dd><dt class="enumerate-enumitem">
    5. </dt><dd class="enumerate-enumitem">Validate  analysers  and  soft  sensors  against  the  laboratory  with
      individuals and EWMA charts of the differences.</dd></dl>
-<!-- l. 149 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Sample prompts for an AI assistant</span>
+<!-- l. 151 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Sample prompts for an AI assistant</span>
 </p>
 <ul class="itemize1">
 <li class="itemize"><span class="ec-lmri-10x-x-109">“Our soft sensor will be used as [role]. Propose acceptance criteria
@@ -404,7 +419,14 @@ available.
 <li class="itemize"><span class="ec-lmri-10x-x-109">“Explain split conformal prediction intervals to an operator in five
      sentences,  without  formulas,  and  say  what  can  make  the  stated
      coverage wrong.”</span></li></ul>
-<!-- l. 160 --><p class="nopar">
+<div class="box hintbox">
+<!-- l. 162 --><p class="nopar"><span class="ec-lmbx-10x-x-109">In the companion books</span>
+</p><!-- l. 163 --><p class="indent"> <a href="https://complexsystemsintelligence.github.io/data-mining/chapters/07-model-evaluation.html"><span class="ec-lmri-10x-x-109">Foundations of supervised learning and model evaluation</span></a> in the <span class="ec-lmri-10x-x-109">Data Science</span>
+textbook [<a id="x11-116006"></a><a href="bibliography.html#cite.0@datasciencebook">10</a>] introduces cross-validation, bias and variance and error measures in
+general.
+</p>
+</div>
+<!-- l. 166 --><p class="nopar">
 </p>
 <h3 class="sectionHead" id="sec-9-8"><span class="titlemark">9.8   </span> <a id="x11-1170009.8"></a>Summary</h3>
 <ul class="itemize1">
@@ -416,26 +438,26 @@ available.
      periods.
      </li>
 <li class="itemize">The laboratory’s error is part of every observed residual; estimate the
-     model’s own error by subtracting the laboratory variance.
-     </li>
-<li class="itemize">Report  bias,  RMSE,  share  within  tolerance,  trend  agreement  and
-     maximum error, not just R<!-- l. 170 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math>.
-     </li>
-<li class="itemize">Split
                                                                      
 
                                                                      
+     model’s own error by subtracting the laboratory variance.
+     </li>
+<li class="itemize">Report  bias,  RMSE,  share  within  tolerance,  trend  agreement  and
+     maximum error, not just R<!-- l. 176 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math>.
+     </li>
+<li class="itemize">Split
      conformal intervals have a coverage guarantee under exchangeability;
      under drift, rolling intervals from recent residuals stay calibrated.
      </li>
 <li class="itemize">Online analysers are validated against the laboratory with individuals
      and EWMA charts of the differences – the same tool monitors soft
      sensors.</li></ul>
-<!-- l. 177 --><p class="nopar">
+<!-- l. 183 --><p class="nopar">
 </p>
 <h3 class="likesectionHead"><a id="x11-118000"></a>Review questions</h3>
-<p><a id="Q1-11-205"></a>
-</p><!-- l. 181 --><p class="nopar">
+<p><a id="Q1-11-208"></a>
+</p><!-- l. 187 --><p class="nopar">
 </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
    1. </dt><dd class="enumerate-enumitem">Why should acceptance criteria be fixed before modelling?
      </dd><dt class="enumerate-enumitem">
@@ -452,12 +474,15 @@ available.
      guarantee, and what violates it in process plants?
      </dd><dt class="enumerate-enumitem">
    6. </dt><dd class="enumerate-enumitem">Why does an EWMA chart detect a small analyser bias earlier than
+                                                                     
+
+                                                                     
      an individuals chart?</dd></dl>
-<!-- l. 196 --><p class="nopar">
+<!-- l. 202 --><p class="nopar">
 </p>
 <h3 class="likesectionHead"><a id="x11-119000"></a>Exercises</h3>
-<p><a id="Q1-11-207"></a>
-</p><!-- l. 200 --><p class="nopar">
+<p><a id="Q1-11-210"></a>
+</p><!-- l. 206 --><p class="nopar">
 </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
    1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Gap size. </span>Plot the forward-chaining error of the column soft sensor
      against the gap size (0–30 samples). At what gap does the error stop
@@ -468,22 +493,22 @@ available.
      operation.
      </dd><dt class="enumerate-enumitem">
    3. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Interval width. </span>Implement an interval whose width depends on the
-     applicability-domain distance (T<!-- l. 206 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math>
+     applicability-domain distance (T<!-- l. 212 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math>
      ratio) of the inputs and compare its coverage with the rolling conformal
      interval.
      </dd><dt class="enumerate-enumitem">
    4. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Analyser   reference   period.  </span>Vary   the   reference   period   of
      <span class="ec-lmtt-10x-x-109">analyser_check </span>(20, 40, 80 pairs) and compare the time of the first
      EWMA alarm during the drift.</dd></dl>
-<!-- l. 211 --><p class="nopar">
+<!-- l. 217 --><p class="nopar">
 </p>
 <h3 class="likesectionHead"><a id="x11-120000"></a>Further reading</h3>
-<p><a id="Q1-11-209"></a>
-</p><!-- l. 214 --><p class="nopar">[<a id="x11-120001"></a><a href="bibliography.html#cite.0@bergmeir2018">73</a>] and [<a id="x11-120002"></a><a href="bibliography.html#cite.0@roberts2017">74</a>] discuss cross-validation for dependent data. Conformal prediction is
-introduced by [<a id="x11-120003"></a><a href="bibliography.html#cite.0@vovk2005">75</a>], with regression-specific results in [<a id="x11-120004"></a><a href="bibliography.html#cite.0@lei2018">76</a>] and a gentle
-introduction in [<a id="x11-120005"></a><a href="bibliography.html#cite.0@angelopoulos2023">77</a>]; [<a id="x11-120006"></a><a href="bibliography.html#cite.0@taquet2022">81</a>] describe the MAPIE library. Validation of process
-analysers is the subject of [<a id="x11-120007"></a><a href="bibliography.html#cite.0@astmd3764">78</a>] and [<a id="x11-120008"></a><a href="bibliography.html#cite.0@astmd6122">79</a>], and [<a id="x11-120009"></a><a href="bibliography.html#cite.0@kulcsar2013">80</a>] present SPC-based analyser
-evaluation. [<a id="x11-120010"></a><a href="bibliography.html#cite.0@montgomery2019">82</a>] is the standard reference on control charts.
+<p><a id="Q1-11-212"></a>
+</p><!-- l. 220 --><p class="nopar">[<a id="x11-120001"></a><a href="bibliography.html#cite.0@bergmeir2018">74</a>] and [<a id="x11-120002"></a><a href="bibliography.html#cite.0@roberts2017">75</a>] discuss cross-validation for dependent data. Conformal prediction is
+introduced by [<a id="x11-120003"></a><a href="bibliography.html#cite.0@vovk2005">76</a>], with regression-specific results in [<a id="x11-120004"></a><a href="bibliography.html#cite.0@lei2018">77</a>] and a gentle
+introduction in [<a id="x11-120005"></a><a href="bibliography.html#cite.0@angelopoulos2023">78</a>]; [<a id="x11-120006"></a><a href="bibliography.html#cite.0@taquet2022">82</a>] describe the MAPIE library. Validation of process
+analysers is the subject of [<a id="x11-120007"></a><a href="bibliography.html#cite.0@astmd3764">79</a>] and [<a id="x11-120008"></a><a href="bibliography.html#cite.0@astmd6122">80</a>], and [<a id="x11-120009"></a><a href="bibliography.html#cite.0@kulcsar2013">81</a>] present SPC-based analyser
+evaluation. [<a id="x11-120010"></a><a href="bibliography.html#cite.0@montgomery2019">83</a>] is the standard reference on control charts.
                                                                      
 
                                                                      

@@ -24,7 +24,7 @@
 <main class="content">
 
 <!-- l. 1 -->
-<h2 class="appendixHead"><span class="titlemark">Appendix D</span><br/><a id="x28-310000D"></a>Mathematical Summary</h2>
+<h2 class="appendixHead"><span class="titlemark">Appendix D</span><br/><a id="x28-324000D"></a>Mathematical Summary</h2>
 <!-- l. 3 --><p class="nopar">This appendix collects the formulas behind the methods of the book
 in the form in which <span class="ec-lmtt-10x-x-109">pysoftsensor </span>implements them. Notation:
 <!-- l. 3 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>X</mi></mstyle></mrow></math>
@@ -35,13 +35,13 @@ an estimate, <!-- l. 3 --><math display="inline" xmlns="http://www.w3.org/1998/M
 a residual, <!-- l. 3 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>α</mi></mrow></math>
 a significance level.
 </p>
-<h3 class="sectionHead" id="sec-D-1"><span class="titlemark">D.1   </span> <a id="x28-311000D.1"></a>Partial least squares</h3>
+<h3 class="sectionHead" id="sec-D-1"><span class="titlemark">D.1   </span> <a id="x28-325000D.1"></a>Partial least squares</h3>
 <!-- l. 7 --><p class="nopar">PLS extracts latent components <!-- l. 7 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="bold"><mi>t</mi></mstyle></mrow><mrow><mi>a</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow> <mstyle mathvariant="bold"><mi>X</mi></mstyle></mrow><mrow><mi>a</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msub><msub><mrow><mstyle mathvariant="bold"><mi>w</mi></mstyle></mrow><mrow><mi>a</mi></mrow></msub></mrow></math>
 with weights <!-- l. 7 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="bold"><mi>w</mi></mstyle></mrow><mrow><mi>a</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">∝</mo><msubsup><mrow><mstyle mathvariant="bold"><mi>X</mi></mstyle></mrow><mrow><mi>a</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow><mrow><mi class="MathClass-op">⊤</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow><mrow><mi>a</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msub></mrow></math>,
 i.e. the directions of maximal covariance with the target, deflating
 <!-- l. 7 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>X</mi></mstyle></mrow></math> and
 <!-- l. 7 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>y</mi></mstyle></mrow></math> after each component
-[<a id="x28-311001"></a><a href="bibliography.html#cite.0@wold2001">19</a>, <a id="x28-311002"></a><a href="bibliography.html#cite.0@geladi1986">47</a>]. With <!-- l. 7 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>W</mi></mstyle></mrow></math>,
+[<a id="x28-325001"></a><a href="bibliography.html#cite.0@wold2001">20</a>, <a id="x28-325002"></a><a href="bibliography.html#cite.0@geladi1986">48</a>]. With <!-- l. 7 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>W</mi></mstyle></mrow></math>,
 <!-- l. 7 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>P</mi></mstyle></mrow></math> (loadings
 <!-- l. 7 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="bold"><mi>p</mi></mstyle></mrow><mrow><mi>a</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><msubsup><mrow> <mstyle mathvariant="bold"><mi>X</mi></mstyle></mrow><mrow><mi>a</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow><mrow><mi class="MathClass-op">⊤</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mi>t</mi></mstyle></mrow><mrow><mi>a</mi></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><msubsup><mrow><mstyle mathvariant="bold"><mi>t</mi></mstyle></mrow><mrow><mi>a</mi></mrow><mrow><mi class="MathClass-op">⊤</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mi>t</mi></mstyle></mrow><mrow><mi>a</mi></mrow></msub></mrow></math>) and
 <!-- l. 7 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>q</mi></mstyle></mrow></math>
@@ -75,7 +75,7 @@ a locality parameter; a weighted PLS model is fitted and evaluated at
 <!-- l. 17 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>q</mi></mrow></msub></mrow></math>.
 </p><!-- l. 19 --><p class="nopar">
 </p>
-<h3 class="sectionHead" id="sec-D-2"><span class="titlemark">D.2   </span> <a id="x28-312000D.2"></a>Residence-time mixing</h3>
+<h3 class="sectionHead" id="sec-D-2"><span class="titlemark">D.2   </span> <a id="x28-326000D.2"></a>Residence-time mixing</h3>
 <!-- l. 21 --><p class="nopar">A perfectly mixed vessel with residence time
 <!-- l. 21 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>τ</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>t</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
 (bed mass over production rate) filters a property
@@ -96,7 +96,7 @@ and its recipe inputs, the filter turns the dynamic melt index problem into a
 static regression on mixed inputs (section <a href="06-hybrid-and-semi-mechanistic-models.html#x8-810006.3">6.3</a>).
 </p><!-- l. 29 --><p class="nopar">
 </p>
-<h3 class="sectionHead" id="sec-D-3"><span class="titlemark">D.3   </span> <a id="x28-313000D.3"></a>Data reconciliation</h3>
+<h3 class="sectionHead" id="sec-D-3"><span class="titlemark">D.3   </span> <a id="x28-327000D.3"></a>Data reconciliation</h3>
 <!-- l. 31 --><p class="nopar">Measurements <!-- l. 31 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow></math> with
 covariance <!-- l. 31 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>V</mi></mstyle></mrow></math> must
 satisfy linear balances <!-- l. 31 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>A</mi></mstyle><mstyle mathvariant="bold"><mi>x</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>0</mn></mrow></math>.
@@ -114,10 +114,10 @@ degrees of freedom. The <span class="ec-lmbx-10x-x-109">measurement test </span>
 <!-- l. 37 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math> by its standard
 deviation <!-- l. 37 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><msub><mrow><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>V</mi></mstyle><msup><mrow> <mstyle mathvariant="bold"> <mi>A</mi></mstyle> </mrow><mrow><mi class="MathClass-op">⊤</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo> </mrow> </msup> <msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>A</mi></mstyle> <mstyle mathvariant="bold"> <mi>V</mi></mstyle><msup><mrow> <mstyle mathvariant="bold"> <mi>A</mi></mstyle> </mrow><mrow><mi class="MathClass-op">⊤</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo> </mrow> </msup> <mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn> </mrow> </msup> <mstyle mathvariant="bold"> <mi>A</mi></mstyle> <mstyle mathvariant="bold"> <mi>V</mi></mstyle> <mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mi mathvariant="italic">ii</mi></mrow></msub></mrow></msqrt></mrow></math>
 and compares it with the normal distribution; serial elimination removes the
-most suspect measurement and repeats the test [<a id="x28-313001"></a><a href="bibliography.html#cite.0@narasimhan2000">68</a>].
+most suspect measurement and repeats the test [<a id="x28-327001"></a><a href="bibliography.html#cite.0@narasimhan2000">69</a>].
 </p><!-- l. 39 --><p class="nopar">
 </p>
-<h3 class="sectionHead" id="sec-D-4"><span class="titlemark">D.4   </span> <a id="x28-314000D.4"></a>Validation metrics</h3>
+<h3 class="sectionHead" id="sec-D-4"><span class="titlemark">D.4   </span> <a id="x28-328000D.4"></a>Validation metrics</h3>
 <table class="equation-star"><tr><td>
 <!-- l. 41 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
 <mstyle mathvariant="normal"><mi>RMSE</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo> <msqrt><mrow><mstyle displaystyle="false"><mfrac><mrow> <mn>1</mn>
@@ -138,19 +138,19 @@ laboratory satisfies <!-- l. 47 --><math display="inline" xmlns="http://www.w3.o
                                                                      
 </p><!-- l. 49 --><p class="nopar">
 </p>
-<h3 class="sectionHead" id="sec-D-5"><span class="titlemark">D.5   </span> <a id="x28-315000D.5"></a>Conformal intervals</h3>
+<h3 class="sectionHead" id="sec-D-5"><span class="titlemark">D.5   </span> <a id="x28-329000D.5"></a>Conformal intervals</h3>
 <!-- l. 51 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Split conformal. </span>With <!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>c</mi></mrow></msub></mrow></math> calibration
 residuals, the interval is <!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ŷ</mi> <mo class="MathClass-bin" stretchy="false">±</mo><mi>q</mi></mrow></math>,
 where <!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>q</mi></mrow></math> is
 the <!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-open" stretchy="false">⌈</mo><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>c</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mi>α</mi><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-close" stretchy="false">⌉</mo></mrow></math>-th
 smallest absolute calibration residual; under exchangeability the coverage is at least
-<!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mi>α</mi></mrow></math> [<a id="x28-315001"></a><a href="bibliography.html#cite.0@vovk2005">75</a>, <a id="x28-315002"></a><a href="bibliography.html#cite.0@angelopoulos2023">77</a>]. <span class="ec-lmbx-10x-x-109">Rolling
+<!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mi>α</mi></mrow></math> [<a id="x28-329001"></a><a href="bibliography.html#cite.0@vovk2005">76</a>, <a id="x28-329002"></a><a href="bibliography.html#cite.0@angelopoulos2023">78</a>]. <span class="ec-lmbx-10x-x-109">Rolling
 conformal </span>recomputes <!-- l. 51 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>q</mi></mrow></math>
 from the most recent residuals in operation, trading the exchangeability
 guarantee for adaptation to drift.
 </p><!-- l. 53 --><p class="nopar">
 </p>
-<h3 class="sectionHead" id="sec-D-6"><span class="titlemark">D.6   </span> <a id="x28-316000D.6"></a>Applicability domain</h3>
+<h3 class="sectionHead" id="sec-D-6"><span class="titlemark">D.6   </span> <a id="x28-330000D.6"></a>Applicability domain</h3>
 <!-- l. 55 --><p class="nopar">With a PCA model of <!-- l. 55 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi></mrow></math>
 components of the autoscaled training inputs (scores
 <!-- l. 55 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>t</mi></mrow><mrow><mi>a</mi></mrow></msub></mrow></math>, variances
@@ -167,7 +167,7 @@ components of the autoscaled training inputs (scores
 With <!-- l. 62 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>𝜃</mi></mrow><mrow><mi>i</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
 <!-- nolimits --></mrow><mrow><mi>a</mi><mo class="MathClass-rel" stretchy="false">&gt;</mo><mi>k</mi></mrow></msub><msubsup><mrow><mi>λ</mi></mrow><mrow><mi>a</mi></mrow><mrow><mi>i</mi></mrow></msubsup></mrow></math>
 and <!-- l. 62 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>h</mi></mrow><mrow><mn>0</mn></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mn>2</mn><msub><mrow><mi>𝜃</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>𝜃</mi></mrow><mrow><mn>3</mn></mrow></msub><mo class="MathClass-bin" stretchy="false">∕</mo><mo class="MathClass-open" stretchy="false">(</mo><mn>3</mn><msubsup><mrow><mi>𝜃</mi></mrow><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>,
-the Jackson–Mudholkar limit [<a id="x28-316001"></a><a href="bibliography.html#cite.0@jackson1979">88</a>] is
+the Jackson–Mudholkar limit [<a id="x28-330001"></a><a href="bibliography.html#cite.0@jackson1979">94</a>] is
 </p>
 <table class="equation-star"><tr><td>
 <!-- l. 64 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow>
@@ -184,7 +184,7 @@ with <!-- l. 69 --><math display="inline" xmlns="http://www.w3.org/1998/Math/Mat
 used.
 </p><!-- l. 71 --><p class="nopar">
 </p>
-<h3 class="sectionHead" id="sec-D-7"><span class="titlemark">D.7   </span> <a id="x28-317000D.7"></a>Control charts</h3>
+<h3 class="sectionHead" id="sec-D-7"><span class="titlemark">D.7   </span> <a id="x28-331000D.7"></a>Control charts</h3>
 <!-- l. 73 --><p class="nopar">With target <!-- l. 73 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>μ</mi></mrow></math> and
 <!-- l. 73 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>σ</mi></mrow></math> estimated from the
 average moving range (<!-- l. 73 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover accent="false" class="mml-overline"><mrow><mi mathvariant="italic">MR</mi></mrow><mo accent="true">¯</mo></mover><mo class="MathClass-bin" stretchy="false">∕</mo><mn>1.128</mn></mrow></math>)
@@ -193,17 +193,17 @@ of reference residuals:
 <ul class="itemize1">
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Shewhart: </span>alarm if <!-- l. 77 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mi>r</mi></mrow><mrow><mi>k</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><mi>μ</mi><mo class="MathClass-rel" stretchy="false">|</mo><mo class="MathClass-rel" stretchy="false">&gt;</mo> <mi mathvariant="italic">Lσ</mi></mrow></math>.
      </li>
-<li class="itemize"><span class="ec-lmbx-10x-x-109">EWMA </span>[<a id="x28-317001"></a><a href="bibliography.html#cite.0@roberts1959">90</a>]: <!-- l. 79 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>z</mi></mrow><mrow><mi>k</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>λ</mi><msub><mrow><mi>r</mi></mrow><mrow><mi>k</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mi>λ</mi><mo class="MathClass-close" stretchy="false">)</mo><msub><mrow><mi>z</mi></mrow><mrow><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msub></mrow></math>,
+<li class="itemize"><span class="ec-lmbx-10x-x-109">EWMA </span>[<a id="x28-331001"></a><a href="bibliography.html#cite.0@roberts1959">96</a>]: <!-- l. 79 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>z</mi></mrow><mrow><mi>k</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>λ</mi><msub><mrow><mi>r</mi></mrow><mrow><mi>k</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mi>λ</mi><mo class="MathClass-close" stretchy="false">)</mo><msub><mrow><mi>z</mi></mrow><mrow><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msub></mrow></math>,
      alarm if <!-- l. 79 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-rel" stretchy="false">|</mo><msub><mrow><mi>z</mi></mrow><mrow><mi>k</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><mi>μ</mi><mo class="MathClass-rel" stretchy="false">|</mo><mo class="MathClass-rel" stretchy="false">&gt;</mo> <mi mathvariant="italic">Lσ</mi><msqrt><mrow><mstyle displaystyle="false"><mfrac><mrow> <mi>λ</mi>
 </mrow><mrow><mn>2</mn><mo class="MathClass-bin" stretchy="false">−</mo><mi>λ</mi></mrow></mfrac></mstyle> <mrow><mo fence="true" form="prefix"> [</mo><mrow><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><msup><mrow><mo class="MathClass-open" stretchy="false">(</mo><mn>1</mn> <mo class="MathClass-bin" stretchy="false">−</mo><mi>λ</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow><mrow><mn>2</mn><mi>k</mi></mrow></msup></mrow><mo fence="true" form="postfix">]</mo></mrow></mrow></msqrt></mrow></math>.
      </li>
-<li class="itemize"><span class="ec-lmbx-10x-x-109">CUSUM </span>[<a id="x28-317002"></a><a href="bibliography.html#cite.0@page1954">91</a>]: <!-- l. 81 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mrow><mi>C</mi></mrow><mrow><mi>k</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">+</mo></mrow></msubsup> <mo class="MathClass-rel" stretchy="false">=</mo><mtext class="qopname"> max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mo class="MathClass-open" stretchy="false">(</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><munderover accent="false" accentunder="false"><mrow><mi>C</mi></mrow><mrow><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow><mrow><mo class="MathClass-bin" stretchy="false">+</mo></mrow></munderover> <mo class="MathClass-bin" stretchy="false">+</mo> <msub><mrow><mi>r</mi></mrow><mrow><mi>k</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><mi>μ</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>K</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>,
+<li class="itemize"><span class="ec-lmbx-10x-x-109">CUSUM </span>[<a id="x28-331002"></a><a href="bibliography.html#cite.0@page1954">97</a>]: <!-- l. 81 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mrow><mi>C</mi></mrow><mrow><mi>k</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">+</mo></mrow></msubsup> <mo class="MathClass-rel" stretchy="false">=</mo><mtext class="qopname"> max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mo class="MathClass-open" stretchy="false">(</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><munderover accent="false" accentunder="false"><mrow><mi>C</mi></mrow><mrow><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow><mrow><mo class="MathClass-bin" stretchy="false">+</mo></mrow></munderover> <mo class="MathClass-bin" stretchy="false">+</mo> <msub><mrow><mi>r</mi></mrow><mrow><mi>k</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><mi>μ</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>K</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>,
      <!-- l. 81 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mrow><mi>C</mi></mrow><mrow><mi>k</mi></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo></mrow></msubsup> <mo class="MathClass-rel" stretchy="false">=</mo><mtext class="qopname"> max</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><mo class="MathClass-open" stretchy="false">(</mo><mn>0</mn><mo class="MathClass-punc" stretchy="false">,</mo><munderover accent="false" accentunder="false"><mrow><mi>C</mi></mrow><mrow><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow><mrow><mo class="MathClass-bin" stretchy="false">−</mo></mrow></munderover><mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>r</mi></mrow><mrow><mi>k</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>μ</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>K</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
      with <!-- l. 81 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>K</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mi mathvariant="italic">kσ</mi></mrow></math>;
      alarm if either exceeds <!-- l. 81 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>H</mi> <mo class="MathClass-rel" stretchy="false">=</mo> <mi mathvariant="italic">hσ</mi></mrow></math>.</li></ul>
 <!-- l. 84 --><p class="nopar">
 </p>
-<h3 class="sectionHead" id="sec-D-8"><span class="titlemark">D.8   </span> <a id="x28-318000D.8"></a>Drift statistics</h3>
+<h3 class="sectionHead" id="sec-D-8"><span class="titlemark">D.8   </span> <a id="x28-332000D.8"></a>Drift statistics</h3>
 <!-- l. 86 --><p class="nopar">The <span class="ec-lmbx-10x-x-109">population stability index </span>over bins
 <!-- l. 86 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b</mi></mrow></math> defined by quantiles of
 the reference sample: <!-- l. 86 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="normal"><mi>PSI</mi></mstyle> <mo class="MathClass-rel" stretchy="false">=</mo><msub><mrow> <mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
@@ -212,7 +212,7 @@ with a small constant added to empty bins. The two-sample <span class="ec-lmbx-1
 statistic is the maximal distance between the empirical distribution functions.
 </p><!-- l. 88 --><p class="nopar">
 </p>
-<h3 class="sectionHead" id="sec-D-9"><span class="titlemark">D.9   </span> <a id="x28-319000D.9"></a>Adaptation</h3>
+<h3 class="sectionHead" id="sec-D-9"><span class="titlemark">D.9   </span> <a id="x28-333000D.9"></a>Adaptation</h3>
 <!-- l. 90 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Bias update: </span><!-- l. 90 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>b</mi></mrow><mrow><mi>k</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>b</mi></mrow><mrow><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">+</mo> <mi>γ</mi><mspace class="thinspace" width="0.17em"></mspace><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>y</mi></mrow><mrow><mstyle mathvariant="normal"><mi>lab</mi></mstyle><mo class="MathClass-punc" stretchy="false">,</mo><mi>k</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>ŷ</mi></mrow><mrow><mstyle mathvariant="normal"><mi>raw</mi></mstyle></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>s</mi><mo class="MathClass-punc" stretchy="false">,</mo><mi>k</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>b</mi></mrow><mrow><mi>k</mi><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>, optionally
 with the step limited to <!-- l. 90 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo class="MathClass-bin" stretchy="false">±</mo><msub><mrow><mi mathvariant="normal">Δ</mi></mrow><mrow><mstyle mathvariant="normal"><mi>max</mi></mstyle></mrow></msub></mrow></math>.
 </p><!-- l. 92 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Recursive least squares </span>with forgetting factor
@@ -230,7 +230,7 @@ with the step limited to <!-- l. 90 --><math display="inline" xmlns="http://www.
 samples.
 </p><!-- l. 102 --><p class="nopar">
 </p>
-<h3 class="sectionHead" id="sec-D-10"><span class="titlemark">D.10   </span> <a id="x28-320000D.10"></a>The same-limit rule</h3>
+<h3 class="sectionHead" id="sec-D-10"><span class="titlemark">D.10   </span> <a id="x28-334000D.10"></a>The same-limit rule</h3>
 <!-- l. 104 --><p class="nopar">To keep the probability of violating an upper specification limit
 <!-- l. 104 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>y</mi></mrow><mrow><mstyle mathvariant="normal"><mi>max</mi></mstyle></mrow></msub></mrow></math> at
 <!-- l. 104 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>α</mi></mrow></math>, the mean must stay
@@ -238,7 +238,7 @@ at <!-- l. 104 --><math display="inline" xmlns="http://www.w3.org/1998/Math/Math
 standard deviation from <!-- l. 104 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>σ</mi></mrow><mrow><mn>0</mn></mrow></msub></mrow></math>
 to <!-- l. 104 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>σ</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow></math> allows the
 mean to move by <!-- l. 104 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>z</mi></mrow><mrow><mn>1</mn><mo class="MathClass-bin" stretchy="false">−</mo><mi>α</mi></mrow></msub><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>σ</mi></mrow><mrow><mn>0</mn></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>σ</mi></mrow><mrow><mn>1</mn></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
-at the same violation probability (section <a href="21-soft-sensors-in-industrial-practice.html#x23-24200021.1">21.1</a>).
+at the same violation probability (section <a href="21-soft-sensors-in-industrial-practice.html#x23-25600021.1">21.1</a>).
                                                                      
 
                                                                      
@@ -247,7 +247,7 @@ at the same violation probability (section <a href="21-soft-sensors-in-industri
 <!-- l. 1 --><p class="indent"> <a id="tailmain_webap4.html"></a> </p>
 <nav class='pager'><a class='prev' href='c-the-running-cases.html'><small>Previous</small>The Running Cases</a><a class='next' href='e-glossary.html'><small>Next</small>Glossary</a></nav>
 </main>
-<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x28-311000D.1'>D.1 Partial least squares</a></li><li><a href='#x28-312000D.2'>D.2 Residence-time mixing</a></li><li><a href='#x28-313000D.3'>D.3 Data reconciliation</a></li><li><a href='#x28-314000D.4'>D.4 Validation metrics</a></li><li><a href='#x28-315000D.5'>D.5 Conformal intervals</a></li><li><a href='#x28-316000D.6'>D.6 Applicability domain</a></li><li><a href='#x28-317000D.7'>D.7 Control charts</a></li><li><a href='#x28-318000D.8'>D.8 Drift statistics</a></li><li><a href='#x28-319000D.9'>D.9 Adaptation</a></li><li><a href='#x28-320000D.10'>D.10 The same-limit rule</a></li></ul></nav></aside>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x28-325000D.1'>D.1 Partial least squares</a></li><li><a href='#x28-326000D.2'>D.2 Residence-time mixing</a></li><li><a href='#x28-327000D.3'>D.3 Data reconciliation</a></li><li><a href='#x28-328000D.4'>D.4 Validation metrics</a></li><li><a href='#x28-329000D.5'>D.5 Conformal intervals</a></li><li><a href='#x28-330000D.6'>D.6 Applicability domain</a></li><li><a href='#x28-331000D.7'>D.7 Control charts</a></li><li><a href='#x28-332000D.8'>D.8 Drift statistics</a></li><li><a href='#x28-333000D.9'>D.9 Adaptation</a></li><li><a href='#x28-334000D.10'>D.10 The same-limit rule</a></li></ul></nav></aside>
 </div>
 <footer class='foot'>© 2026 János Abonyi, Alex Kummer, Pál Péter Hanzelik, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../pysoftsensor-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">pysoftsensor</a> (MIT) · <code>pip install pysoftsensor</code></footer>
 </body>

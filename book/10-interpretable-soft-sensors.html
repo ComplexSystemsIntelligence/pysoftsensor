@@ -98,7 +98,7 @@ explanations: <span class="ec-lmbx-10x-x-109">operators</span>, who need to know
 hold after the next change; and <span class="ec-lmbx-10x-x-109">reviewers </span>– process safety, quality assurance,
 regulators – who need evidence that the model respects the physics and fails
 safely.
-</p><!-- l. 20 --><p class="indent">   [<a id="x12-122001"></a><a href="bibliography.html#cite.0@rudin2019">83</a>] argues that for high-stakes decisions one should use models that are
+</p><!-- l. 20 --><p class="indent">   [<a id="x12-122001"></a><a href="bibliography.html#cite.0@rudin2019">84</a>] argues that for high-stakes decisions one should use models that are
 interpretable by design instead of explaining black boxes after the fact, because
 post-hoc explanations are approximations that can be wrong exactly where it
 matters. For soft sensors the argument is strong: chapter <a href="05-data-driven-model-families.html#x7-650005">5</a> showed that
@@ -144,7 +144,7 @@ temperature.</span> </span></figcaption><!-- tex4ht:label?: x12-124002r1  -->
 <!-- l. 39 --><p class="nopar">PLS adds a second level of interpretation: the <span class="ec-lmbx-10x-x-109">loadings </span>show which inputs move
 together in each latent variable, and the <span class="ec-lmbx-10x-x-109">VIP scores </span>(section <a href="04-choosing-inputs-and-placing-sensors.html#x6-570004.3">4.3</a>) summarise
 each input’s importance. The same latent space supports monitoring
-(chapter <a href="12-monitoring-a-soft-sensor-in.html#x14-14700012">12</a>): an estimate based on inputs far from the latent space of the
+(chapter <a href="12-monitoring-a-soft-sensor-in.html#x14-15500012">12</a>): an estimate based on inputs far from the latent space of the
 training data is flagged before it is trusted.
 </p><!-- l. 41 --><p class="nopar">
 </p>
@@ -171,7 +171,7 @@ reviewer can compare them with independent knowledge, and a change in them –
 a catalyst batch, a fouling heat exchanger – has a physical meaning.
 Kolmogorov–Arnold networks aim at a similar goal from the machine learning
 side: their learned univariate edge functions can be inspected and replaced by
-symbolic formulas; [<a id="x12-127001"></a><a href="bibliography.html#cite.0@fricz2026">54</a>] analysed this interpretability on an industrial soft
+symbolic formulas; [<a id="x12-127001"></a><a href="bibliography.html#cite.0@fricz2026">55</a>] analysed this interpretability on an industrial soft
 sensor.
 </p><!-- l. 51 --><p class="nopar">
 </p>
@@ -186,7 +186,7 @@ network – post-hoc methods explain its behaviour:
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Partial dependence</span>: the average estimate as one input varies over
      a grid, with the others fixed at their observed values.
      </li>
-<li class="itemize"><span class="ec-lmbx-10x-x-109">SHAP  values </span>[<a id="x12-128001"></a><a href="bibliography.html#cite.0@lundberg2017">84</a>]:  additive  attributions  of  each  estimate  to  the
+<li class="itemize"><span class="ec-lmbx-10x-x-109">SHAP  values </span>[<a id="x12-128001"></a><a href="bibliography.html#cite.0@lundberg2017">85</a>]:  additive  attributions  of  each  estimate  to  the
      inputs, based on Shapley values from cooperative game theory.</li></ul>
 <!-- l. 64 --><p class="indent">   All three have the same weakness on process data: <span class="ec-lmbx-10x-x-109">correlated inputs</span>.
 Shuffling one of two strongly correlated temperatures creates combinations that
@@ -215,15 +215,134 @@ the correlated temperatures.</span> </span></figcaption><!-- tex4ht:label?: x12-
 </tr></table> </div>
 </figure>
 </div>
-<!-- l. 68 --><p class="indent">   Post-hoc explanations are useful for <span class="ec-lmbx-10x-x-109">debugging </span>– finding that a model relies
+<h4 class="subsectionHead"><span class="titlemark">10.3.1   </span> <a id="x12-12900010.3.1"></a>Shapley values</h4>
+<!-- l. 70 --><p class="nopar">Of the three, Shapley values deserve a closer look, because they generalise the
+exact contributions of linear models (<a href="#x12-124001r1">10.1<!-- tex4ht:ref: eq-contributions  --></a>) to any model. They come from
+cooperative game theory [<a id="x12-129001"></a><a href="bibliography.html#cite.0@shapley1953">86</a>]: a group of players – here the inputs –
+produce a joint gain – here the deviation of the estimate from a reference –
+and the question is how to share the gain fairly. The <span class="ec-lmri-10x-x-109">value </span>of a coalition
+<!-- l. 70 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>S</mi></mrow></math>
+of inputs is the estimate the model gives when the inputs in
+<!-- l. 70 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>S</mi></mrow></math> take
+the values of the case being explained and the others are drawn from reference
+data <!-- l. 70 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle mathvariant="bold"><mi>b</mi></mstyle></mrow></math>,
+typically the training set,
+</p>
+<table class="equation"><tr><td>
+<!-- l. 72 --><p class="indent">
+</p><!-- l. 72 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x12-129002r2"></mstyle><!-- endlabel --><mi>v</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>S</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <msub><mrow><mi>𝔼</mi></mrow><mrow><mstyle mathvariant="bold"><mi>b</mi></mstyle></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><mi>f</mi><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mrow><mi>S</mi></mrow></msub><mo class="MathClass-punc" stretchy="false">,</mo><msub><mrow><mstyle mathvariant="bold"><mi>b</mi></mstyle></mrow><mrow><mover accent="true"><mrow><mi>S</mi></mrow><mo accent="true">¯</mo></mover></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(10.2)</td></tr></table>
+<!-- l. 76 --><p class="indent">   so that <!-- l. 76 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>v</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>∅</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math> is the
+average estimate <!-- l. 76 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ȳ</mi></mrow></math>
+and <!-- l. 76 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>v</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>N</mi><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>f</mi><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+the estimate itself. The Shapley value of input
+<!-- l. 76 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>j</mi></mrow></math> is the average of its
+marginal contributions <!-- l. 76 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>v</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>S</mi> <mo class="MathClass-bin" stretchy="false">∪</mo><mo class="MathClass-open" stretchy="false">{</mo><mi>j</mi><mo class="MathClass-close" stretchy="false">}</mo><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">−</mo><mi>v</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>S</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+over all orders in which the inputs can join:
+</p>
+<table class="equation"><tr><td>
+<!-- l. 78 --><p class="indent">
+</p><!-- l. 78 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x12-129003r3"></mstyle><!-- endlabel --><msub><mrow><mi>ϕ</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo><munder class="msub"><mrow><mo> ∑</mo>
+</mrow><mrow><mi>S</mi><mo class="MathClass-rel" stretchy="false">⊆</mo><mi>N</mi><mo class="MathClass-bin" stretchy="false">∖</mo><mo class="MathClass-open" stretchy="false">{</mo><mi>j</mi><mo class="MathClass-close" stretchy="false">}</mo></mrow></munder><mfrac><mrow><mo class="MathClass-rel" stretchy="false">|</mo><mi>S</mi><mo class="MathClass-rel" stretchy="false">|</mo><mo class="MathClass-punc" stretchy="false">!</mo><mspace class="thinspace" width="0.17em"></mspace><mo class="MathClass-open" stretchy="false">(</mo><mi>p</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mo class="MathClass-rel" stretchy="false">|</mo><mi>S</mi><mo class="MathClass-rel" stretchy="false">|</mo><mo class="MathClass-bin" stretchy="false">−</mo><mn>1</mn><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">!</mo></mrow>
+<mrow><mi>p</mi><mo class="MathClass-punc" stretchy="false">!</mo></mrow></mfrac> <mspace class="thinspace" width="0.17em"></mspace><mrow><mo class="MathClass-open" fence="true" mathsize="1.19em">[</mo><mrow><mi>v</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>S</mi> <mo class="MathClass-bin" stretchy="false">∪</mo><mo class="MathClass-open" stretchy="false">{</mo><mi>j</mi><mo class="MathClass-close" stretchy="false">}</mo><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">−</mo><mi>v</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>S</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow><mo class="MathClass-close" fence="true" mathsize="1.19em">]</mo></mrow><mo class="MathClass-punc" stretchy="false">.</mo>
+</mrow></math></td><td class="eq-no">(10.3)</td></tr></table>
+<!-- l. 83 --><p class="indent">   The weights count how many of the
+<!-- l. 83 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi><mo class="MathClass-punc" stretchy="false">!</mo></mrow></math> orderings
+pass through each coalition (fig. <a href="#x12-129006r3">10.3</a>). Shapley values are the only attribution that adds
+up exactly, <!-- l. 83 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi class="MathClass-op">∑</mi><mo> ⁡<!-- FUNCTION APPLICATION --></mo>
+<!-- nolimits --></mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>ϕ</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-rel" stretchy="false">=</mo> <mi>f</mi><mo class="MathClass-open" stretchy="false">(</mo><mstyle mathvariant="bold"><mi>x</mi></mstyle><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-bin" stretchy="false">−</mo><mi>ȳ</mi></mrow></math>,
+gives the same credit to inputs that act identically, and gives none to an input
+that changes nothing. For a linear model with the training data as reference they
+coincide with the contributions (<a href="#x12-124001r1">10.1<!-- tex4ht:ref: eq-contributions  --></a>). The SHAP method of [<a id="x12-129004"></a><a href="bibliography.html#cite.0@lundberg2017">85</a>] made them
+popular by fast approximations for tree ensembles and neural networks; for a soft
+sensor with a handful of inputs, <span class="ec-lmtt-10x-x-109">pss.explain.shapley_values </span>simply evaluates
+all <!-- l. 83 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mn>2</mn></mrow><mrow><mi>p</mi></mrow></msup></mrow></math>
+coalitions, and switches to sampling random orderings for larger
+<!-- l. 83 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi></mrow></math>
+[<a id="x12-129005"></a><a href="bibliography.html#cite.0@strumbelj2014">87</a>].
+</p>
+<figure class="figure">
+<!-- l. 85 --><p class="noindent"><img alt="Figure 10.3" class="exfig" src="figures/concepts/11-shapley.png"/> <a id="x12-129006r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.3. </span></span><span class="content"><span class="ec-lmr-10">Shapley values for three inputs of the column soft sensor. Each node
+is a coalition of inputs whose values are taken from the case explained; the Shapley
+value of the bottom temperature averages its four marginal contributions (vermilion
+edges), weighted by the share of input orderings that pass through each edge.</span> </span></figcaption><!-- tex4ht:label?: x12-129006r3  -->
+</figure>
+<!-- l. 87 --><pre class="lstinputlisting" id="listing-14"><span class="label"><a id="x12-129008r86"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= X.iloc[te].iloc[[20, 90]]</span>                       </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">two estimates to explain</span> 
+</span><span class="label"><a id="x12-129009r87"></a></span><span style="color:#000000"><span class="ec-lmtt-9">background</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= X.iloc[tr]</span>                                 </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">the reference: training data</span> 
+</span><span class="label"><a id="x12-129010r88"></a></span><span style="color:#000000"><span class="ec-lmtt-9">phi_rf</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.explain.shapley_values(rf, rows, background, max_background=100)</span> 
+</span><span class="label"><a id="x12-129011r89"></a></span><span style="color:#000000"><span class="ec-lmtt-9">phi_pls</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.explain.shapley_values(pl, rows, background, max_background=100)</span></span>
+   </pre>
+<!-- l. 87 --><p class="noindent"><span class="ec-lmr-8">Example
+                                 </span><span class="ec-lmtt-8">11_interpretability/plot_11_interpretability</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/11_interpretability/plot_11_interpretability.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 87 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/11_interpretability/plot_11_interpretability.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p>
+<div class="table">
+<!-- l. 89 --><p class="indent"> </p><figure class="float">
+<a id="x12-129014r2"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 10.2. </span></span><span class="content"><span class="ec-lmr-10">Shapley values (contributions to ln C4) of two estimates from the
+last third of the development data, for the random forest and the PLS model of
+table </span><a href="#x12-128002r1"><span class="ec-lmr-10">10.1</span></a><span class="ec-lmr-10">, with the reference value (average estimate over the training data) and
+the estimate. They add up: base value plus contributions gives the estimate.</span> </span></figcaption><!-- tex4ht:label?: x12-129014r2  -->
+<div class="tabular">
+<table class="tabular" id="TBL-57"><colgroup id="TBL-57-1g"><col id="TBL-57-1"/><col id="TBL-57-2"/><col id="TBL-57-3"/><col id="TBL-57-4"/><col id="TBL-57-5"/><col id="TBL-57-6"/><col id="TBL-57-7"/></colgroup><tr id="TBL-57-1-"><td class="td11" id="TBL-57-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-57-1-2" style="text-align:right; white-space:nowrap;"> T_tray6  </td><td class="td11" id="TBL-57-1-3" style="text-align:right; white-space:nowrap;"> T_tray12  </td><td class="td11" id="TBL-57-1-4" style="text-align:right; white-space:nowrap;"> T_bottom  </td><td class="td11" id="TBL-57-1-5" style="text-align:right; white-space:nowrap;"> P_top  </td><td class="td11" id="TBL-57-1-6" style="text-align:right; white-space:nowrap;">  base  </td><td class="td11" id="TBL-57-1-7" style="text-align:right; white-space:nowrap;"> estimate  </td>
+</tr><tr id="TBL-57-2-"><td class="td11" id="TBL-57-2-1" style="text-align:left; white-space:nowrap;"> random forest, estimate 1  </td><td class="td11" id="TBL-57-2-2" style="text-align:right; white-space:nowrap;">   -0.014  </td><td class="td11" id="TBL-57-2-3" style="text-align:right; white-space:nowrap;">    -0.198  </td><td class="td11" id="TBL-57-2-4" style="text-align:right; white-space:nowrap;">     -0.631  </td><td class="td11" id="TBL-57-2-5" style="text-align:right; white-space:nowrap;">  0.076  </td><td class="td11" id="TBL-57-2-6" style="text-align:right; white-space:nowrap;"> 0.228  </td><td class="td11" id="TBL-57-2-7" style="text-align:right; white-space:nowrap;">   -0.539  </td>
+</tr><tr id="TBL-57-3-"><td class="td11" id="TBL-57-3-1" style="text-align:left; white-space:nowrap;"> random forest, estimate 2  </td><td class="td11" id="TBL-57-3-2" style="text-align:right; white-space:nowrap;">   -0.014  </td><td class="td11" id="TBL-57-3-3" style="text-align:right; white-space:nowrap;">    -0.194  </td><td class="td11" id="TBL-57-3-4" style="text-align:right; white-space:nowrap;">     -0.629  </td><td class="td11" id="TBL-57-3-5" style="text-align:right; white-space:nowrap;">  0.069  </td><td class="td11" id="TBL-57-3-6" style="text-align:right; white-space:nowrap;"> 0.228  </td><td class="td11" id="TBL-57-3-7" style="text-align:right; white-space:nowrap;">   -0.539  </td>
+</tr><tr id="TBL-57-4-"><td class="td11" id="TBL-57-4-1" style="text-align:left; white-space:nowrap;"> PLS, estimate 1              </td><td class="td11" id="TBL-57-4-2" style="text-align:right; white-space:nowrap;">    0.143  </td><td class="td11" id="TBL-57-4-3" style="text-align:right; white-space:nowrap;">    -0.479  </td><td class="td11" id="TBL-57-4-4" style="text-align:right; white-space:nowrap;">     -0.627  </td><td class="td11" id="TBL-57-4-5" style="text-align:right; white-space:nowrap;">  0.295  </td><td class="td11" id="TBL-57-4-6" style="text-align:right; white-space:nowrap;"> 0.232  </td><td class="td11" id="TBL-57-4-7" style="text-align:right; white-space:nowrap;">   -0.436  </td>
+</tr><tr id="TBL-57-5-"><td class="td11" id="TBL-57-5-1" style="text-align:left; white-space:nowrap;"> PLS, estimate 2              </td><td class="td11" id="TBL-57-5-2" style="text-align:right; white-space:nowrap;">    0.141  </td><td class="td11" id="TBL-57-5-3" style="text-align:right; white-space:nowrap;">    -0.525  </td><td class="td11" id="TBL-57-5-4" style="text-align:right; white-space:nowrap;">     -0.734  </td><td class="td11" id="TBL-57-5-5" style="text-align:right; white-space:nowrap;">   0.23  </td><td class="td11" id="TBL-57-5-6" style="text-align:right; white-space:nowrap;"> 0.232  </td><td class="td11" id="TBL-57-5-7" style="text-align:right; white-space:nowrap;">   -0.656  </td>
+</tr></table> </div>
+</figure>
+</div>
+<figure class="figure">
+<!-- l. 91 --><p class="noindent"><img alt="Figure 10.4" class="exfig" src="figures/11_interpretability/plot_11_interpretability_3.png"/> <a id="x12-129015r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.4. </span></span><span class="content"><span class="ec-lmr-10">The first estimate of table </span><a href="#x12-129014r2"><span class="ec-lmr-10">10.2</span></a> <span class="ec-lmr-10">explained: starting from the base
+value  (dashed),  each  input  moves  the  estimate  (solid  line).  The  random  forest
+attributes most of the deviation to the bottom temperature; PLS, extrapolating
+linearly, distributes it among all four inputs, with partly cancelling contributions.</span> </span></figcaption><!-- tex4ht:label?: x12-129015r4  -->
+</figure>
+<!-- l. 93 --><p class="indent">   The example shows what Shapley values reveal in practice (table <a href="#x12-129014r2">10.2</a>,
+fig. <a href="#x12-129015r4">10.4</a>). The two estimates of the random forest are almost identical,
+and so are their explanations: the last third of the development data
+lies at the edge of the training range, where a forest can only repeat its
+outermost leaves. PLS gives two different estimates with different attributions,
+because it extrapolates along its coefficients. An explanation does not tell
+which model is right – the applicability domain and the residuals do
+(section <a href="12-monitoring-a-soft-sensor-in.html#x14-15700012.2">12.2</a>) – but it makes the difference in behaviour visible in a few
+numbers.
+</p><!-- l. 95 --><p class="indent">   The definition of <!-- l. 95 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>v</mi><mo class="MathClass-open" stretchy="false">(</mo><mi>S</mi><mo class="MathClass-close" stretchy="false">)</mo></mrow></math>
+above draws the missing inputs independently of the present ones (an
+<span class="ec-lmri-10x-x-109">interventional </span>reference). With correlated temperatures this again creates
+combinations that the column never visits; conditional versions avoid this at
+the price of a model of the input distribution [<a id="x12-129016"></a><a href="bibliography.html#cite.0@aas2021">88</a>]. Shapley values of a
+soft sensor should therefore be read with the correlation of its inputs in
+mind.
+</p>
+<div class="box hintbox">
+<!-- l. 97 --><p class="nopar"><span class="ec-lmbx-10x-x-109">In the companion books</span>
+</p><!-- l. 98 --><p class="indent">   The  <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/14-data-driven-soft-sensors.html"><span class="ec-lmri-10x-x-109">Data-driven soft sensors</span></a> chapter of the companion book on data
+reconciliation discusses the same model families from the reconciliation side,
+and the  <a href="https://complexsystemsintelligence.github.io/data-mining/chapters/07-model-evaluation.html"><span class="ec-lmri-10x-x-109">model evaluation</span></a> and  <a href="https://complexsystemsintelligence.github.io/data-mining/chapters/08-regression.html"><span class="ec-lmri-10x-x-109">regression</span></a> chapters of the <span class="ec-lmri-10x-x-109">Data Science</span>
+textbook [<a id="x12-129017"></a><a href="bibliography.html#cite.0@datasciencebook">10</a>] introduce importance measures and model interpretation in
+general.
+</p>
+</div>
+<!-- l. 101 --><p class="indent">   Post-hoc explanations are useful for <span class="ec-lmbx-10x-x-109">debugging </span>– finding that a model relies
 on a tag it should not – and for <span class="ec-lmbx-10x-x-109">communication</span>, if their assumptions
 are stated. They are not a substitute for a model whose structure is
 understood.
 </p>
-<h3 class="sectionHead" id="sec-10-4"><span class="titlemark">10.4   </span> <a id="x12-12900010.4"></a>Checking a model against physics</h3>
-<!-- l. 72 --><p class="nopar">Before release, a soft sensor should pass a short <span class="ec-lmbx-10x-x-109">plausibility check </span>against
+<h3 class="sectionHead" id="sec-10-4"><span class="titlemark">10.4   </span> <a id="x12-13000010.4"></a>Checking a model against physics</h3>
+<!-- l. 105 --><p class="nopar">Before release, a soft sensor should pass a short <span class="ec-lmbx-10x-x-109">plausibility check </span>against
 process knowledge:
-</p><!-- l. 75 --><p class="indent">
+                                                                     
+
+                                                                     
+</p><!-- l. 108 --><p class="indent">
 </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
    1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Signs. </span>For each input, the expected direction of its effect (from physics
      or experience) and the model’s direction. A wrong sign usually means
@@ -232,7 +351,7 @@ process knowledge:
    2. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Monotonicity.  </span>Partial  dependence  or  shape  functions  should  be
      monotone where the physics is.
      </dd><dt class="enumerate-enumitem">
-   3. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Magnitudes. </span>Sensitivities should be of plausible size – a 1 <!-- l. 81 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">∘</mo></math>C
+   3. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Magnitudes. </span>Sensitivities should be of plausible size – a 1 <!-- l. 114 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">∘</mo></math>C
      change of a tray temperature should not change the composition by a
      factor of ten.
      </dd><dt class="enumerate-enumitem">
@@ -240,21 +359,21 @@ process knowledge:
      range  should  remain  physically  possible  (positive  compositions,
      bounded fractions).</dd></dl>
 <div class="table">
-<!-- l. 86 --><p class="indent"> </p><figure class="float">
-<a id="x12-129005r2"></a>
-<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 10.2. </span></span><span class="content"><span class="ec-lmr-10">Sign check of the column soft sensor (PLS on ln C4): expected sign
+<!-- l. 119 --><p class="indent"> </p><figure class="float">
+<a id="x12-130005r3"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 10.3. </span></span><span class="content"><span class="ec-lmr-10">Sign check of the column soft sensor (PLS on ln C4): expected sign
 of the effect of each input on the butane content at constant other inputs, the sign
-of the model coefficient, and the sensitivity in ln C4 per unit change of the input.</span> </span></figcaption><!-- tex4ht:label?: x12-129005r2  -->
+of the model coefficient, and the sensitivity in ln C4 per unit change of the input.</span> </span></figcaption><!-- tex4ht:label?: x12-130005r3  -->
 <div class="tabular">
-<table class="tabular" id="TBL-57"><colgroup id="TBL-57-1g"><col id="TBL-57-1"/><col id="TBL-57-2"/><col id="TBL-57-3"/><col id="TBL-57-4"/></colgroup><tr id="TBL-57-1-"><td class="td11" id="TBL-57-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-57-1-2" style="text-align:left; white-space:nowrap;"> expected                                                                                         </td><td class="td11" id="TBL-57-1-3" style="text-align:left; white-space:nowrap;"> model                                                                                            </td><td class="td11" id="TBL-57-1-4" style="text-align:right; white-space:nowrap;"> sensitivity [ln C4 per unit]  </td>
-</tr><tr id="TBL-57-2-"><td class="td11" id="TBL-57-2-1" style="text-align:left; white-space:nowrap;"> T_tray6    </td><td class="td11" id="TBL-57-2-2" style="text-align:left; white-space:nowrap;"> <!-- l. 5 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math> </td><td class="td11" id="TBL-57-2-3" style="text-align:left; white-space:nowrap;"> +                                                                                                  </td><td class="td11" id="TBL-57-2-4" style="text-align:right; white-space:nowrap;">                   0.022  </td>
-</tr><tr id="TBL-57-3-"><td class="td11" id="TBL-57-3-1" style="text-align:left; white-space:nowrap;"> T_tray12   </td><td class="td11" id="TBL-57-3-2" style="text-align:left; white-space:nowrap;"> <!-- l. 6 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math> </td><td class="td11" id="TBL-57-3-3" style="text-align:left; white-space:nowrap;"> <!-- l. 6 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math> </td><td class="td11" id="TBL-57-3-4" style="text-align:right; white-space:nowrap;">                  -0.096  </td>
-</tr><tr id="TBL-57-4-"><td class="td11" id="TBL-57-4-1" style="text-align:left; white-space:nowrap;"> T_bottom  </td><td class="td11" id="TBL-57-4-2" style="text-align:left; white-space:nowrap;"> <!-- l. 7 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math> </td><td class="td11" id="TBL-57-4-3" style="text-align:left; white-space:nowrap;"> <!-- l. 7 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math> </td><td class="td11" id="TBL-57-4-4" style="text-align:right; white-space:nowrap;">                   -0.12  </td>
-</tr><tr id="TBL-57-5-"><td class="td11" id="TBL-57-5-1" style="text-align:left; white-space:nowrap;"> P_top       </td><td class="td11" id="TBL-57-5-2" style="text-align:left; white-space:nowrap;"> +                                                                                                  </td><td class="td11" id="TBL-57-5-3" style="text-align:left; white-space:nowrap;"> +                                                                                                  </td><td class="td11" id="TBL-57-5-4" style="text-align:right; white-space:nowrap;">                   0.647  </td>
+<table class="tabular" id="TBL-58"><colgroup id="TBL-58-1g"><col id="TBL-58-1"/><col id="TBL-58-2"/><col id="TBL-58-3"/><col id="TBL-58-4"/></colgroup><tr id="TBL-58-1-"><td class="td11" id="TBL-58-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-58-1-2" style="text-align:left; white-space:nowrap;"> expected                                                                                         </td><td class="td11" id="TBL-58-1-3" style="text-align:left; white-space:nowrap;"> model                                                                                            </td><td class="td11" id="TBL-58-1-4" style="text-align:right; white-space:nowrap;"> sensitivity [ln C4 per unit]  </td>
+</tr><tr id="TBL-58-2-"><td class="td11" id="TBL-58-2-1" style="text-align:left; white-space:nowrap;"> T_tray6    </td><td class="td11" id="TBL-58-2-2" style="text-align:left; white-space:nowrap;"> <!-- l. 5 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math> </td><td class="td11" id="TBL-58-2-3" style="text-align:left; white-space:nowrap;"> +                                                                                                  </td><td class="td11" id="TBL-58-2-4" style="text-align:right; white-space:nowrap;">                   0.022  </td>
+</tr><tr id="TBL-58-3-"><td class="td11" id="TBL-58-3-1" style="text-align:left; white-space:nowrap;"> T_tray12   </td><td class="td11" id="TBL-58-3-2" style="text-align:left; white-space:nowrap;"> <!-- l. 6 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math> </td><td class="td11" id="TBL-58-3-3" style="text-align:left; white-space:nowrap;"> <!-- l. 6 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math> </td><td class="td11" id="TBL-58-3-4" style="text-align:right; white-space:nowrap;">                  -0.096  </td>
+</tr><tr id="TBL-58-4-"><td class="td11" id="TBL-58-4-1" style="text-align:left; white-space:nowrap;"> T_bottom  </td><td class="td11" id="TBL-58-4-2" style="text-align:left; white-space:nowrap;"> <!-- l. 7 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math> </td><td class="td11" id="TBL-58-4-3" style="text-align:left; white-space:nowrap;"> <!-- l. 7 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math> </td><td class="td11" id="TBL-58-4-4" style="text-align:right; white-space:nowrap;">                   -0.12  </td>
+</tr><tr id="TBL-58-5-"><td class="td11" id="TBL-58-5-1" style="text-align:left; white-space:nowrap;"> P_top       </td><td class="td11" id="TBL-58-5-2" style="text-align:left; white-space:nowrap;"> +                                                                                                  </td><td class="td11" id="TBL-58-5-3" style="text-align:left; white-space:nowrap;"> +                                                                                                  </td><td class="td11" id="TBL-58-5-4" style="text-align:right; white-space:nowrap;">                   0.647  </td>
 </tr></table> </div>
 </figure>
 </div>
-<!-- l. 88 --><p class="indent">   For the column, higher temperatures at fixed pressure mean less butane, and
+<!-- l. 121 --><p class="indent">   For the column, higher temperatures at fixed pressure mean less butane, and
 higher pressure at fixed temperatures means more butane (the same temperature
 corresponds to a lighter mixture at higher pressure). Individual coefficients of a
 multivariate model can nevertheless show unexpected signs when inputs are
@@ -264,25 +383,25 @@ variables, at the shape functions, at a model with fewer inputs – not
 automatically an error. The checks and their outcome belong in the soft sensor
 card.
 </p>
-<h3 class="sectionHead" id="sec-10-5"><span class="titlemark">10.5   </span> <a id="x12-13000010.5"></a>Explaining the soft sensor to operators</h3>
-<!-- l. 92 --><p class="nopar">For operators the most useful explanation is usually not a plot of coefficients but
+<h3 class="sectionHead" id="sec-10-5"><span class="titlemark">10.5   </span> <a id="x12-13100010.5"></a>Explaining the soft sensor to operators</h3>
+<!-- l. 125 --><p class="nopar">For operators the most useful explanation is usually not a plot of coefficients but
 answers to three practical questions, displayed next to the estimate:
 </p>
 <ul class="itemize1">
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Why did the estimate change? </span>The two or three largest contributions
-     over the last hours, in process terms (“bottom temperature <!-- l. 96 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math>1.2
-     <!-- l. 96 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">∘</mo></math>C”).
+     over the last hours, in process terms (“bottom temperature <!-- l. 129 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math>1.2
+     <!-- l. 129 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">∘</mo></math>C”).
      </li>
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Can   I   trust   it   now?   </span>The   prediction   interval   and   the
-     applicability-domain  flag  (chapter <a href="12-monitoring-a-soft-sensor-in.html#x14-14700012">12</a>);  a  clear  visual  distinction
+     applicability-domain  flag  (chapter <a href="12-monitoring-a-soft-sensor-in.html#x14-15500012">12</a>);  a  clear  visual  distinction
      between a normal estimate and one outside the validated range.
      </li>
 <li class="itemize"><span class="ec-lmbx-10x-x-109">What happens if I change something? </span>A what-if calculation for
      the main manipulated variables, with the warning that a data-driven
      model describes correlations, not necessarily causes.</li></ul>
-<!-- l. 103 --><p class="nopar"><span class="ec-lmbx-10x-x-109">The method in brief</span>
-</p><!-- l. 105 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Making a soft sensor interpretable.</span>
-</p><!-- l. 108 --><p class="indent">
+<!-- l. 136 --><p class="nopar"><span class="ec-lmbx-10x-x-109">The method in brief</span>
+</p><!-- l. 138 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Making a soft sensor interpretable.</span>
+</p><!-- l. 141 --><p class="indent">
 </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
    1. </dt><dd class="enumerate-enumitem">Prefer models that are interpretable by construction: linear models on
      physical features, additive models, semi-mechanistic models.
@@ -298,7 +417,7 @@ answers to three practical questions, displayed next to the estimate:
      </dd><dt class="enumerate-enumitem">
    5. </dt><dd class="enumerate-enumitem">Show  the  interval  and  the  applicability-domain  flag  with  every
      estimate.</dd></dl>
-<!-- l. 123 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Sample prompts for an AI assistant</span>
+<!-- l. 156 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Sample prompts for an AI assistant</span>
 </p>
 <ul class="itemize1">
 <li class="itemize"><span class="ec-lmri-10x-x-109">“Here are the coefficients of our PLS soft sensor with their input
@@ -309,9 +428,9 @@ answers to three practical questions, displayed next to the estimate:
 <li class="itemize"><span class="ec-lmri-10x-x-109">“Write  a  short  explanation  for  operators  of  why  the  soft  sensor
      estimate rose over the last four hours, given these input contributions
      [paste]. Use plain process language.”</span></li></ul>
-<!-- l. 134 --><p class="nopar">
+<!-- l. 167 --><p class="nopar">
 </p>
-<h3 class="sectionHead" id="sec-10-6"><span class="titlemark">10.6   </span> <a id="x12-13100010.6"></a>Summary</h3>
+<h3 class="sectionHead" id="sec-10-6"><span class="titlemark">10.6   </span> <a id="x12-13200010.6"></a>Summary</h3>
 <ul class="itemize1">
 <li class="itemize">Interpretability  is  a  design  requirement:  operators,  engineers  and
      reviewers need different explanations.
@@ -329,11 +448,11 @@ answers to three practical questions, displayed next to the estimate:
      </li>
 <li class="itemize">Operators need to know why the estimate changed, whether it can be
      trusted now, and what a change would do.</li></ul>
-<!-- l. 149 --><p class="nopar">
+<!-- l. 182 --><p class="nopar">
 </p>
-<h3 class="likesectionHead"><a id="x12-132000"></a>Review questions</h3>
-<p><a id="Q1-12-226"></a>
-</p><!-- l. 153 --><p class="nopar">
+<h3 class="likesectionHead"><a id="x12-133000"></a>Review questions</h3>
+<p><a id="Q1-12-234"></a>
+</p><!-- l. 186 --><p class="nopar">
 </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
    1. </dt><dd class="enumerate-enumitem">Why are the contributions of a linear model exact, while SHAP values
      of a random forest are not unique?
@@ -351,11 +470,11 @@ answers to three practical questions, displayed next to the estimate:
      </dd><dt class="enumerate-enumitem">
    5. </dt><dd class="enumerate-enumitem">What information should accompany a soft sensor estimate on the
      operator display?</dd></dl>
-<!-- l. 166 --><p class="nopar">
+<!-- l. 199 --><p class="nopar">
 </p>
-<h3 class="likesectionHead"><a id="x12-133000"></a>Exercises</h3>
-<p><a id="Q1-12-228"></a>
-</p><!-- l. 170 --><p class="nopar">
+<h3 class="likesectionHead"><a id="x12-134000"></a>Exercises</h3>
+<p><a id="Q1-12-236"></a>
+</p><!-- l. 203 --><p class="nopar">
 </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
    1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Contributions  in  operation. </span>Compute  the  contributions  of  the
      column  soft  sensor  during  the  thermocouple  drift  in  the  operation
@@ -365,21 +484,25 @@ answers to three practical questions, displayed next to the estimate:
      pressure-compensated bottom temperature and check that its shape
      function is monotone over the whole range.
      </dd><dt class="enumerate-enumitem">
-   3. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">SHAP. </span>If the <span class="ec-lmtt-10x-x-109">shap </span>package is available, compute SHAP values for
-     the random forest of table <a href="#x12-128002r1">10.1</a> and compare them with the linear
-     contributions of PLS on the same samples.
+   3. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Shapley values. </span>Compute <span class="ec-lmtt-10x-x-109">pss.explain.shapley_values </span>for twenty
+     estimates of the random forest of table <a href="#x12-128002r1">10.1</a>, once with the training
+     data and once with a recent normal week as reference. How do the
+     attributions change, and why?
      </dd><dt class="enumerate-enumitem">
    4. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Sign  check  with  fewer  inputs.  </span>Refit  the  model  with  the
      pressure-compensated temperatures only. Do all signs now agree with
      expectations?</dd></dl>
-<!-- l. 181 --><p class="nopar">
+<!-- l. 214 --><p class="nopar">
 </p>
-<h3 class="likesectionHead"><a id="x12-134000"></a>Further reading</h3>
-<p><a id="Q1-12-230"></a>
-</p><!-- l. 184 --><p class="nopar">[<a id="x12-134001"></a><a href="bibliography.html#cite.0@rudin2019">83</a>] makes the case for interpretable models in high-stakes decisions; [<a id="x12-134002"></a><a href="bibliography.html#cite.0@caruana2015">58</a>] shows
-the value of intelligible additive models. [<a id="x12-134003"></a><a href="bibliography.html#cite.0@lundberg2017">84</a>] introduce SHAP values. [<a id="x12-134004"></a><a href="bibliography.html#cite.0@hastie1986">57</a>]
-describe generalised additive models. [<a id="x12-134005"></a><a href="bibliography.html#cite.0@liu2024kan">53</a>] introduce Kolmogorov–Arnold
-networks and [<a id="x12-134006"></a><a href="bibliography.html#cite.0@fricz2026">54</a>] analyse their interpretability for industrial quality
+<h3 class="likesectionHead"><a id="x12-135000"></a>Further reading</h3>
+<p><a id="Q1-12-238"></a>
+</p><!-- l. 217 --><p class="nopar">[<a id="x12-135001"></a><a href="bibliography.html#cite.0@rudin2019">84</a>] makes the case for interpretable models in high-stakes decisions; [<a id="x12-135002"></a><a href="bibliography.html#cite.0@caruana2015">59</a>] shows
+the value of intelligible additive models. [<a id="x12-135003"></a><a href="bibliography.html#cite.0@lundberg2017">85</a>] introduce SHAP values. [<a id="x12-135004"></a><a href="bibliography.html#cite.0@hastie1986">58</a>]
+describe generalised additive models. [<a id="x12-135005"></a><a href="bibliography.html#cite.0@liu2024kan">54</a>] introduce Kolmogorov–Arnold
+networks and [<a id="x12-135006"></a><a href="bibliography.html#cite.0@fricz2026">55</a>] analyse their interpretability for industrial quality
+                                                                     
+
+                                                                     
 prediction.
                                                                      
 
@@ -389,7 +512,7 @@ prediction.
 <!-- l. 1 --><p class="indent"> <a id="tailmain_webch10.html"></a> </p>
 <nav class='pager'><a class='prev' href='09-validation-and-uncertainty.html'><small>Previous</small>Validation and Uncertainty</a><a class='next' href='11-deployment-from-notebook-to-plant.html'><small>Next</small>Deployment: From Notebook to Plant</a></nav>
 </main>
-<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x12-12200010.1'>10.1 Why interpretability matters for soft sensors</a></li><li><a href='#x12-12300010.2'>10.2 Interpretable by construction</a></li><li><a href='#x12-12800010.3'>10.3 Post-hoc explanations</a></li><li><a href='#x12-12900010.4'>10.4 Checking a model against physics</a></li><li><a href='#x12-13000010.5'>10.5 Explaining the soft sensor to operators</a></li><li><a href='#x12-13100010.6'>10.6 Summary</a></li><li><a href='#x12-132000'>Review questions</a></li><li><a href='#x12-133000'>Exercises</a></li><li><a href='#x12-134000'>Further reading</a></li></ul></nav></aside>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x12-12200010.1'>10.1 Why interpretability matters for soft sensors</a></li><li><a href='#x12-12300010.2'>10.2 Interpretable by construction</a></li><li><a href='#x12-12800010.3'>10.3 Post-hoc explanations</a></li><li><a href='#x12-13000010.4'>10.4 Checking a model against physics</a></li><li><a href='#x12-13100010.5'>10.5 Explaining the soft sensor to operators</a></li><li><a href='#x12-13200010.6'>10.6 Summary</a></li><li><a href='#x12-133000'>Review questions</a></li><li><a href='#x12-134000'>Exercises</a></li><li><a href='#x12-135000'>Further reading</a></li></ul></nav></aside>
 </div>
 <footer class='foot'>© 2026 János Abonyi, Alex Kummer, Pál Péter Hanzelik, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../pysoftsensor-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">pysoftsensor</a> (MIT) · <code>pip install pysoftsensor</code></footer>
 </body>

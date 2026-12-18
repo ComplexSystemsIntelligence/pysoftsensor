@@ -100,7 +100,7 @@ summaries that describe the process state at the sampling time. Process
 knowledge enters as engineered features. Every step must be reproducible in
 operation: whatever is done to the training data must be done in the same
 way, with the same parameters, to the data the deployed soft sensor sees
-(chapter <a href="11-deployment-from-notebook-to-plant.html#x13-13500011">11</a>).
+(chapter <a href="11-deployment-from-notebook-to-plant.html#x13-13600011">11</a>).
 </p>
 <figure class="figure">
 <!-- l. 20 --><p class="noindent"><img alt="Figure 3.1" class="exfig" src="figures/concepts/03-pipeline.png"/> <a id="x5-38001r1"></a>
@@ -125,7 +125,7 @@ violations.
 <h4 class="subsectionHead"><span class="titlemark">3.2.2   </span> <a id="x5-410003.2.2"></a>Spikes: the Hampel identifier</h4>
 <!-- l. 30 --><p class="nopar">Isolated spikes – a flow reading of zero for one sample, a doubled value from
 electrical interference – distort averages and, through them, the model. The
-<span class="ec-lmbx-10x-x-109">Hampel identifier </span>[<a id="x5-41001"></a><a href="bibliography.html#cite.0@pearson2002">32</a>, <a id="x5-41002"></a><a href="bibliography.html#cite.0@hampel1974">37</a>] compares every point with the median of a centred
+<span class="ec-lmbx-10x-x-109">Hampel identifier </span>[<a id="x5-41001"></a><a href="bibliography.html#cite.0@pearson2002">33</a>, <a id="x5-41002"></a><a href="bibliography.html#cite.0@hampel1974">38</a>] compares every point with the median of a centred
 window and flags it when the deviation exceeds a multiple of a robust scale
 estimate:
 </p>
@@ -168,20 +168,20 @@ a little, so a value that does not change at all for hours is suspicious.
 <span class="ec-lmtt-10x-x-109">prep.flatline </span>flags runs of unchanged values longer than a minimum
 duration:
 </p>
-<!-- l. 47 --><pre class="lstinputlisting" id="listing-6"><span class="label"><a id="x5-42002r38"></a></span><span style="color:#000000"><span class="ec-lmtt-9">frozen</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.prep.flatline(dev.process.drop(columns=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">SP_tray6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2</span></span><span style="color:#008662"><span class="ec-lmtt-9">h</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x5-42003r39"></a></span><span style="color:#000000"><span class="ec-lmtt-9">found</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= frozen.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">any</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">axis</span></span><span style="color:#000000"><span class="ec-lmtt-9">=1)</span></span> 
-<span class="label"><a id="x5-42004r40"></a></span><span style="color:#000000"><span class="ec-lmtt-9">runs</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (found != found.shift()).cumsum()[found]</span> 
-</span><span class="label"><a id="x5-42005r41"></a></span><span style="color:#000000"><span class="ec-lmtt-9">episodes</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame({</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">start</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">runs.index.to_series().groupby(runs).first(),</span> 
-</span><span class="label"><a id="x5-42006r42"></a></span><span style="color:#000000">                         </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">end</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">runs.index.to_series().groupby(runs).last()})</span> 
-</span><span class="label"><a id="x5-42007r43"></a></span><span style="color:#000000"><span class="ec-lmtt-9">episodes</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">tag</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [frozen.loc[s:e].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sum</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">idxmax</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s, e</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">zip</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">episodes</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">start</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">episodes.end)]</span> 
-</span><span class="label"><a id="x5-42008r44"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">episodes</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">reset_index</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">drop</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+<!-- l. 47 --><pre class="lstinputlisting" id="listing-6"><span class="label"><a id="x5-42002r41"></a></span><span style="color:#000000"><span class="ec-lmtt-9">frozen</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.prep.flatline(dev.process.drop(columns=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">SP_tray6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2</span></span><span style="color:#008662"><span class="ec-lmtt-9">h</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-42003r42"></a></span><span style="color:#000000"><span class="ec-lmtt-9">found</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= frozen.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">any</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">axis</span></span><span style="color:#000000"><span class="ec-lmtt-9">=1)</span></span> 
+<span class="label"><a id="x5-42004r43"></a></span><span style="color:#000000"><span class="ec-lmtt-9">runs</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (found != found.shift()).cumsum()[found]</span> 
+</span><span class="label"><a id="x5-42005r44"></a></span><span style="color:#000000"><span class="ec-lmtt-9">episodes</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame({</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">start</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">runs.index.to_series().groupby(runs).first(),</span> 
+</span><span class="label"><a id="x5-42006r45"></a></span><span style="color:#000000">                         </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">end</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">runs.index.to_series().groupby(runs).last()})</span> 
+</span><span class="label"><a id="x5-42007r46"></a></span><span style="color:#000000"><span class="ec-lmtt-9">episodes</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">tag</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [frozen.loc[s:e].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sum</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">idxmax</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s, e</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">zip</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">episodes</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">start</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">episodes.end)]</span> 
+</span><span class="label"><a id="x5-42008r47"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">episodes</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">reset_index</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">drop</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
    </pre>
 <!-- l. 47 --><p class="noindent"><span class="ec-lmr-8">Example
                                          </span><span class="ec-lmtt-8">03_preparation/plot_03_preparation</span><span class="ec-lmr-8">:</span>
 <a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/03_preparation/plot_03_preparation.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 47 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
 <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/03_preparation/plot_03_preparation.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
 </p><!-- l. 49 --><p class="indent">   Both episodes found in the development period are the planted
-communication losses of the pressure transmitter (chapter <a href="c-the-running-cases.html#x27-303000C">C</a>). Note that
+communication losses of the pressure transmitter (chapter <a href="c-the-running-cases.html#x27-317000C">C</a>). Note that
 set points are excluded from the check: a set point is <span class="ec-lmri-10x-x-109">supposed </span>to stay
 constant.
 </p><!-- l. 51 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Gaps </span>– periods with missing values in all tags – come from historian or
@@ -309,7 +309,7 @@ not silently deleted: a result that coincides with a step in the bottom
 temperature is genuine, one that does not is suspect. In this book we remove
 the flagged results in development, accepting the loss of a few genuine
 samples, and treat isolated large residuals as gross errors in operation
-(chapter <a href="12-monitoring-a-soft-sensor-in.html#x14-14700012">12</a>).
+(chapter <a href="12-monitoring-a-soft-sensor-in.html#x14-15500012">12</a>).
 </p>
 <h3 class="sectionHead" id="sec-3-6"><span class="titlemark">3.6   </span> <a id="x5-460003.6"></a>Steady states and operating regimes</h3>
 <!-- l. 93 --><p class="nopar">
@@ -318,12 +318,12 @@ samples, and treat isolated large residuals as gross errors in operation
 <!-- l. 95 --><p class="nopar">Some soft sensors – in particular steady-state first-principles models and some
 calibration procedures – should be trained or updated only when the process is at
 steady state. A simple and widely used detector compares the slope and the
-spread of a signal in a moving window with thresholds; the method of [<a id="x5-47001"></a><a href="bibliography.html#cite.0@cao1995">38</a>] refines
+spread of a signal in a moving window with thresholds; the method of [<a id="x5-47001"></a><a href="bibliography.html#cite.0@cao1995">39</a>] refines
 this with filtered variance ratios. <span class="ec-lmtt-10x-x-109">prep.steady_state </span>implements the
 slope-and-spread version:
 </p>
-<!-- l. 97 --><pre class="lstinputlisting" id="listing-7"><span class="label"><a id="x5-47003r86"></a></span><span style="color:#000000"><span class="ec-lmtt-9">st</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.prep.steady_state(dev.process.T_bottom.resample(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">10</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">mean</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2</span></span><span style="color:#008662"><span class="ec-lmtt-9">h</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
-<span class="label"><a id="x5-47004r87"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">share</span></span><span style="color:#008662"> <span class="ec-lmtt-9">of steady 10-minute intervals: {st.mean():.0%}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+<!-- l. 97 --><pre class="lstinputlisting" id="listing-7"><span class="label"><a id="x5-47003r89"></a></span><span style="color:#000000"><span class="ec-lmtt-9">st</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.prep.steady_state(dev.process.T_bottom.resample(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">10</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">mean</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2</span></span><span style="color:#008662"><span class="ec-lmtt-9">h</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-47004r90"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">share</span></span><span style="color:#008662"> <span class="ec-lmtt-9">of steady 10-minute intervals: {st.mean():.0%}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
    </pre>
 <!-- l. 97 --><p class="noindent"><span class="ec-lmr-8">Example
                                          </span><span class="ec-lmtt-8">03_preparation/plot_03_preparation</span><span class="ec-lmr-8">:</span>
@@ -335,7 +335,7 @@ slope-and-spread version:
 <!-- l. 101 --><p class="nopar">When a process has several operating modes, the relations between variables
 differ between them, and a single global model may fit none of them well. The
 modes may be known from the production plan, or identified from the
-data, for example by clustering with a Gaussian mixture model [<a id="x5-48001"></a><a href="bibliography.html#cite.0@yu2008">39</a>].
+data, for example by clustering with a Gaussian mixture model [<a id="x5-48001"></a><a href="bibliography.html#cite.0@yu2008">40</a>].
 <span class="ec-lmtt-10x-x-109">prep.OperatingRegimes </span>fits such a model to scaled inputs. On the column,
 clustering the hourly temperatures into two groups recovers the summer and
 winter specifications almost perfectly:
@@ -378,7 +378,7 @@ alone:
 <mrow><mi mathvariant="italic">∂P</mi></mrow></mfrac> </mrow><mo fence="true" form="postfix">)</mo></mrow><mo class="MathClass-open" stretchy="false">(</mo><mi>P</mi> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mi>P</mi></mrow><mrow><mn>0</mn></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">.</mo>
 </mrow></math></td><td class="eq-no">(3.3)</td></tr></table>
 <!-- l. 118 --><p class="indent">   The slope is available from thermodynamic data or can be estimated from the
-plant data at constant composition. [<a id="x5-49002"></a><a href="bibliography.html#cite.0@mejdell1991">12</a>] analysed the estimation of distillation
+plant data at constant composition. [<a id="x5-49002"></a><a href="bibliography.html#cite.0@mejdell1991">13</a>] analysed the estimation of distillation
                                                                      
 
                                                                      
@@ -454,6 +454,14 @@ simple.
      sample_time, value) with 30-minute means of historian tags ending at
      the sample time, with a per-tag delay. Make sure no information after
      the sample time is used.”</span></li></ul>
+<div class="box hintbox">
+<!-- l. 159 --><p class="nopar"><span class="ec-lmbx-10x-x-109">In the companion books</span>
+</p><!-- l. 160 --><p class="indent"> <a href="https://complexsystemsintelligence.github.io/data-mining/chapters/03-data-preparation.html"><span class="ec-lmri-10x-x-109">Data preparation</span></a> in the <span class="ec-lmri-10x-x-109">Data Science </span>textbook [<a id="x5-49010"></a><a href="bibliography.html#cite.0@datasciencebook">10</a>] covers cleaning,
+transformation and missing values in general; the data reconciliation book [<a id="x5-49011"></a><a href="bibliography.html#cite.0@datarecbook">9</a>]
+shows how balances detect and correct faulty measurements ( <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/06-when-the-assumptions-fail-gross.html"><span class="ec-lmri-10x-x-109">gross errors,
+non-Gaussian errors and model errors</span></a>).
+</p>
+</div>
 <h3 class="sectionHead" id="sec-3-8"><span class="titlemark">3.8   </span> <a id="x5-500003.8"></a>Summary</h3>
 <ul class="itemize1">
 <li class="itemize">Clean the historian with physical range checks, the Hampel identifier
@@ -466,6 +474,9 @@ simple.
      </li>
 <li class="itemize">Align  each  laboratory  result  with  input  windows  that  end  at  the
      <span class="ec-lmbx-10x-x-109">sampling </span>time shifted by the delays; the window length should match
+                                                                     
+
+                                                                     
      the dynamics of the quality.
      </li>
 <li class="itemize">Screen laboratory results for gross errors and review the flagged ones.
@@ -476,11 +487,11 @@ simple.
 <li class="itemize">Physically motivated features – pressure compensation, the logarithm
      of an impurity composition – can improve a soft sensor more than any
      choice of model.</li></ul>
-<!-- l. 176 --><p class="nopar">
+<!-- l. 180 --><p class="nopar">
 </p>
 <h3 class="likesectionHead"><a id="x5-51000"></a>Review questions</h3>
 <p><a id="Q1-5-86"></a>
-</p><!-- l. 180 --><p class="nopar">
+</p><!-- l. 184 --><p class="nopar">
 </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
    1. </dt><dd class="enumerate-enumitem">Why does the Hampel identifier use the median and the MAD instead
      of the mean and the standard deviation?
@@ -499,11 +510,11 @@ simple.
      </dd><dt class="enumerate-enumitem">
    6. </dt><dd class="enumerate-enumitem">Why does a linear model of ln(C4) fit the column better than a linear
      model of C4?</dd></dl>
-<!-- l. 195 --><p class="nopar">
+<!-- l. 199 --><p class="nopar">
 </p>
 <h3 class="likesectionHead"><a id="x5-52000"></a>Exercises</h3>
 <p><a id="Q1-5-88"></a>
-</p><!-- l. 199 --><p class="nopar">
+</p><!-- l. 203 --><p class="nopar">
 </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
    1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Spikes and averages. </span>Fit the PLS soft sensor of table <a href="#x5-49003r3">3.3</a> on the raw
      (uncleaned) and on the Hampel-cleaned reflux flow as an additional
@@ -526,15 +537,18 @@ simple.
    5. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Regime models. </span>Fit separate PLS models for the summer and winter
      regimes  identified  in  table <a href="#x5-48002r2">3.2</a>  and  compare  them  with  the  global
      model with the log target.</dd></dl>
-<!-- l. 212 --><p class="nopar">
+<!-- l. 216 --><p class="nopar">
 </p>
 <h3 class="likesectionHead"><a id="x5-53000"></a>Further reading</h3>
 <p><a id="Q1-5-90"></a>
-</p><!-- l. 215 --><p class="nopar">[<a id="x5-53001"></a><a href="bibliography.html#cite.0@pearson2002">32</a>] discusses outliers in process data and the Hampel identifier; [<a id="x5-53002"></a><a href="bibliography.html#cite.0@hampel1974">37</a>] introduced
-the influence curve behind robust estimation. [<a id="x5-53003"></a><a href="bibliography.html#cite.0@thornhill2004">31</a>] and [<a id="x5-53004"></a><a href="bibliography.html#cite.0@kadlec2009">3</a>] describe the defects of
-process data. Steady-state detection is treated by [<a id="x5-53005"></a><a href="bibliography.html#cite.0@cao1995">38</a>], multimode modelling by
-[<a id="x5-53006"></a><a href="bibliography.html#cite.0@yu2008">39</a>], and the estimation of distillation compositions from temperatures by [<a id="x5-53007"></a><a href="bibliography.html#cite.0@mejdell1991">12</a>]
-and [<a id="x5-53008"></a><a href="bibliography.html#cite.0@luyben2006">40</a>].
+</p><!-- l. 219 --><p class="nopar">[<a id="x5-53001"></a><a href="bibliography.html#cite.0@pearson2002">33</a>] discusses outliers in process data and the Hampel identifier; [<a id="x5-53002"></a><a href="bibliography.html#cite.0@hampel1974">38</a>] introduced
+the influence curve behind robust estimation. [<a id="x5-53003"></a><a href="bibliography.html#cite.0@thornhill2004">32</a>] and [<a id="x5-53004"></a><a href="bibliography.html#cite.0@kadlec2009">3</a>] describe the defects of
+                                                                     
+
+                                                                     
+process data. Steady-state detection is treated by [<a id="x5-53005"></a><a href="bibliography.html#cite.0@cao1995">39</a>], multimode modelling by
+[<a id="x5-53006"></a><a href="bibliography.html#cite.0@yu2008">40</a>], and the estimation of distillation compositions from temperatures by [<a id="x5-53007"></a><a href="bibliography.html#cite.0@mejdell1991">13</a>]
+and [<a id="x5-53008"></a><a href="bibliography.html#cite.0@luyben2006">41</a>].
                                                                      
 
                                                                      

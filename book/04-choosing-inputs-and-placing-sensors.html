@@ -159,16 +159,16 @@ carrying the same information both score high) or interactions.
      measures linear (or rank) association with the target.
      </li>
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Mutual  information  </span>measures  any  statistical  dependence;  the
-     k-nearest-neighbour estimator of [<a id="x6-57001"></a><a href="bibliography.html#cite.0@kraskov2004">41</a>] is the usual choice for continuous
+     k-nearest-neighbour estimator of [<a id="x6-57001"></a><a href="bibliography.html#cite.0@kraskov2004">42</a>] is the usual choice for continuous
      variables.
      </li>
 <li class="itemize"><span class="ec-lmbx-10x-x-109">VIP scores </span>– variable importance in projection – summarise how
      much each input contributes to the latent variables of a PLS model,
-     weighted by the output variance they explain [<a id="x6-57002"></a><a href="bibliography.html#cite.0@wold2001">19</a>, <a id="x6-57003"></a><a href="bibliography.html#cite.0@mehmood2012">42</a>]; inputs with VIP
+     weighted by the output variance they explain [<a id="x6-57002"></a><a href="bibliography.html#cite.0@wold2001">20</a>, <a id="x6-57003"></a><a href="bibliography.html#cite.0@mehmood2012">43</a>]; inputs with VIP
      above one are usually considered important.
      </li>
 <li class="itemize"><span class="ec-lmbx-10x-x-109">Lasso  coefficients </span>–  the  absolute  standardised  coefficients  of  an
-     L1-penalised regression [<a id="x6-57004"></a><a href="bibliography.html#cite.0@tibshirani1996">43</a>] – are zero for inputs the penalty removes;
+     L1-penalised regression [<a id="x6-57004"></a><a href="bibliography.html#cite.0@tibshirani1996">44</a>] – are zero for inputs the penalty removes;
      with collinear inputs the Lasso tends to keep one of a correlated group
      and drop the others.</li></ul>
 <div class="table">
@@ -255,7 +255,7 @@ the column, a single pressure-compensated temperature – or the three
 compensated temperatures together, which add robustness against a fault of any
 one of them – is the defensible choice. Selection stability across time,
 bootstrap samples or operating regimes is a cheap and underused diagnostic
-[<a id="x6-59002"></a><a href="bibliography.html#cite.0@mehmood2012">42</a>].
+[<a id="x6-59002"></a><a href="bibliography.html#cite.0@mehmood2012">43</a>].
 </p>
 <h3 class="sectionHead" id="sec-4-5"><span class="titlemark">4.5   </span> <a id="x6-600004.5"></a>Placing sensors</h3>
 <!-- l. 78 --><p class="nopar">Sometimes the question is not which existing measurements to use, but where to
@@ -263,7 +263,7 @@ install new ones – in the design of a new plant, in a revamp, or when a soft s
 project shows that the existing instrumentation is insufficient. The classical
 formulation of the <span class="ec-lmbx-10x-x-109">sensor placement </span>problem is to choose, among candidate
 locations, the set that gives the most accurate estimate of the variables of
-interest at an acceptable cost [<a id="x6-60001"></a><a href="bibliography.html#cite.0@bagajewicz1997">44</a>].
+interest at an acceptable cost [<a id="x6-60001"></a><a href="bibliography.html#cite.0@bagajewicz1997">45</a>].
 </p><!-- l. 80 --><p class="indent">   Under a joint Gaussian model of the candidate measurements and the
 target, the variance of the best linear estimate of the target from a set
 <!-- l. 80 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>S</mi></mrow></math> of
@@ -309,7 +309,7 @@ process model – a simulator run under representative disturbances. Two
 refinements matter in practice. First, the best placement depends on the
 operating regime: a sensor that is informative in one mode may be useless in
 another, so the placement should be optimised over the regimes jointly, as a
-multi-objective problem [<a id="x6-60004"></a><a href="bibliography.html#cite.0@dorgo2019">45</a>]. Second, when the measurements are later reconciled
+multi-objective problem [<a id="x6-60004"></a><a href="bibliography.html#cite.0@dorgo2019">46</a>]. Second, when the measurements are later reconciled
 with balance equations (chapter <a href="08-data-reconciliation-and-data-fusion.html#x10-980008">8</a>), redundancy itself becomes valuable: a second
 sensor that adds little to the estimate may be what makes a gross error
 detectable.
@@ -347,6 +347,14 @@ detectable.
 </li>
 <li class="itemize"><span class="ec-lmri-10x-x-109">“Our forward selection picks different inputs in different years. Suggest
      ways to make the selection more stable and explain the trade-offs.”</span></li></ul>
+<div class="box hintbox">
+<!-- l. 126 --><p class="nopar"><span class="ec-lmbx-10x-x-109">In the companion books</span>
+</p><!-- l. 127 --><p class="indent"> <a href="https://complexsystemsintelligence.github.io/data-mining/chapters/04-exploratory-analysis.html"><span class="ec-lmri-10x-x-109">Exploratory data analysis and dimensionality reduction</span></a> in the <span class="ec-lmri-10x-x-109">Data Science</span>
+textbook [<a id="x6-60011"></a><a href="bibliography.html#cite.0@datasciencebook">10</a>] introduces PCA and correlation analysis;  <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/09-designing-measurement-networks.html"><span class="ec-lmri-10x-x-109">Designing measurement
+networks</span></a> in the data reconciliation book [<a id="x6-60012"></a><a href="bibliography.html#cite.0@datarecbook">9</a>] develops sensor placement for
+observability and redundancy.
+</p>
+</div>
 <h3 class="sectionHead" id="sec-4-6"><span class="titlemark">4.6   </span> <a id="x6-610004.6"></a>Summary</h3>
 <ul class="itemize1">
 <li class="itemize">Every input is a maintenance obligation; select a small set that is
@@ -362,15 +370,18 @@ detectable.
      </li>
 <li class="itemize">Selections beyond the first few inputs are often unstable; prefer inputs
      that are selected consistently and have a physical explanation.
+                                                                     
+
+                                                                     
      </li>
 <li class="itemize">Sensor placement chooses new measurement locations by minimising
      the estimation variance of the target, greedily and across operating
      regimes.</li></ul>
-<!-- l. 141 --><p class="nopar">
+<!-- l. 145 --><p class="nopar">
 </p>
 <h3 class="likesectionHead"><a id="x6-62000"></a>Review questions</h3>
 <p><a id="Q1-6-104"></a>
-</p><!-- l. 145 --><p class="nopar">
+</p><!-- l. 149 --><p class="nopar">
 </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
    1. </dt><dd class="enumerate-enumitem">Why can adding an informative but unreliable input make a soft sensor
      worse in operation?
@@ -386,13 +397,16 @@ detectable.
      </dd><dt class="enumerate-enumitem">
    6. </dt><dd class="enumerate-enumitem">Why is redundancy useful in sensor placement even when it does not
      improve the estimate?</dd></dl>
-<!-- l. 160 --><p class="nopar">
+<!-- l. 164 --><p class="nopar">
 </p>
 <h3 class="likesectionHead"><a id="x6-63000"></a>Exercises</h3>
 <p><a id="Q1-6-106"></a>
-</p><!-- l. 164 --><p class="nopar">
+</p><!-- l. 168 --><p class="nopar">
 </p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
    1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Controller output. </span>Fit two soft sensors on the first two months
+                                                                     
+
+                                                                     
      of  the  column:  one  on  the  compensated  temperatures,  one  on  the
      compensated  bottom  temperature  and  <span class="ec-lmtt-10x-x-109">Q_reb</span>.  Compare  them  on
      months three and four and after the cleaning shutdown. Explain the
@@ -402,9 +416,6 @@ detectable.
      forward-chaining  validation  and  compare  its  result  with  forward
      selection.
      </dd><dt class="enumerate-enumitem">
-                                                                     
-
-                                                                     
    3. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Bootstrap stability. </span>Draw 50 block-bootstrap samples (blocks of
      10 consecutive laboratory results) and count how often each input is
      selected among the first three.
@@ -412,14 +423,14 @@ detectable.
    4. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Placement under regimes. </span>Run the greedy placement separately
      for the summer and winter regimes and with the covariance of the
      whole year. Do the orders differ?</dd></dl>
-<!-- l. 175 --><p class="nopar">
+<!-- l. 179 --><p class="nopar">
 </p>
 <h3 class="likesectionHead"><a id="x6-64000"></a>Further reading</h3>
 <p><a id="Q1-6-108"></a>
-</p><!-- l. 178 --><p class="nopar">[<a id="x6-64001"></a><a href="bibliography.html#cite.0@mehmood2012">42</a>] review variable selection in PLS regression; [<a id="x6-64002"></a><a href="bibliography.html#cite.0@kraskov2004">41</a>] describe the estimation of
-mutual information; [<a id="x6-64003"></a><a href="bibliography.html#cite.0@tibshirani1996">43</a>] introduced the Lasso. [<a id="x6-64004"></a><a href="bibliography.html#cite.0@souza2016">13</a>] review input selection for soft
-sensors. The design of sensor networks is treated by [<a id="x6-64005"></a><a href="bibliography.html#cite.0@bagajewicz1997">44</a>]; regime-dependent,
-multi-objective placement for data reconciliation by [<a id="x6-64006"></a><a href="bibliography.html#cite.0@dorgo2019">45</a>].
+</p><!-- l. 182 --><p class="nopar">[<a id="x6-64001"></a><a href="bibliography.html#cite.0@mehmood2012">43</a>] review variable selection in PLS regression; [<a id="x6-64002"></a><a href="bibliography.html#cite.0@kraskov2004">42</a>] describe the estimation of
+mutual information; [<a id="x6-64003"></a><a href="bibliography.html#cite.0@tibshirani1996">44</a>] introduced the Lasso. [<a id="x6-64004"></a><a href="bibliography.html#cite.0@souza2016">14</a>] review input selection for soft
+sensors. The design of sensor networks is treated by [<a id="x6-64005"></a><a href="bibliography.html#cite.0@bagajewicz1997">45</a>]; regime-dependent,
+multi-objective placement for data reconciliation by [<a id="x6-64006"></a><a href="bibliography.html#cite.0@dorgo2019">46</a>].
                                                                      
 
                                                                      
