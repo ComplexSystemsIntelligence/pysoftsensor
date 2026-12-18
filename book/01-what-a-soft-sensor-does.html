@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>1 What a Soft Sensor Does · Soft Sensors in Python</title>
+<meta name="description" content="Open-access book on soft sensors (inferential sensors, virtual analysers) in Python with the pysoftsensor toolbox: process and laboratory data, input selection, data-driven, hybrid and recursively estimated models, validation and continuous validation, deployment at the edge, monitoring, adaptation, MLOps, energy monitoring and industrial cases, with runnable examples." />
+<meta name="author" content="János Abonyi, Alex Kummer, Pál Péter Hanzelik" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/01-what-a-soft-sensor-does.html" />
+<meta property="og:title" content="1 What a Soft Sensor Does · Soft Sensors in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/01-what-a-soft-sensor-does.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/cover.png" />
+<meta property="og:description" content="Open-access book on soft sensors (inferential sensors, virtual analysers) in Python with the pysoftsensor toolbox: process and laboratory data, input selection, data-driven, hybrid and recursively estimated models, validation and continuous validation, deployment at the edge, monitoring, adaptation, MLOps, energy monitoring and industrial cases, with runnable examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Soft Sensors in Python</b><small>A lifecycle methodology with the pysoftsensor toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../pysoftsensor-book.pdf'>PDF</a><a href='../pysoftsensor-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li class='current'><a href='01-what-a-soft-sensor-does.html'><span class='num'>1</span>What a Soft Sensor Does</a></li><li><a href='02-the-nature-of-industrial-process.html'><span class='num'>2</span>The Nature of Industrial Process Data</a></li><li><a href='03-preparing-data-cleaning-alignment-and.html'><span class='num'>3</span>Preparing Data: Cleaning, Alignment and Delays</a></li><li><a href='04-choosing-inputs-and-placing-sensors.html'><span class='num'>4</span>Choosing Inputs and Placing Sensors</a></li><li><a href='05-data-driven-model-families.html'><span class='num'>5</span>Data-Driven Model Families</a></li><li><a href='06-hybrid-and-semi-mechanistic-models.html'><span class='num'>6</span>Hybrid and Semi-Mechanistic Models</a></li><li><a href='07-recursive-and-constrained-estimation.html'><span class='num'>7</span>Recursive and Constrained Estimation</a></li><li><a href='08-data-reconciliation-and-data-fusion.html'><span class='num'>8</span>Data Reconciliation and Data Fusion</a></li><li><a href='09-validation-and-uncertainty.html'><span class='num'>9</span>Validation and Uncertainty</a></li><li><a href='10-interpretable-soft-sensors.html'><span class='num'>10</span>Interpretable Soft Sensors</a></li><li><a href='11-deployment-from-notebook-to-plant.html'><span class='num'>11</span>Deployment: From Notebook to Plant</a></li><li><a href='12-monitoring-a-soft-sensor-in.html'><span class='num'>12</span>Monitoring a Soft Sensor in Operation</a></li><li><a href='13-continuous-validation-of-analysers-and.html'><span class='num'>13</span>Continuous Validation of Analysers and Soft Sensors</a></li><li><a href='14-adaptation-and-maintenance.html'><span class='num'>14</span>Adaptation and Maintenance</a></li><li><a href='15-mlops-for-soft-sensors.html'><span class='num'>15</span>MLOps for Soft Sensors</a></li><li><a href='16-case-study-the-pannon-column.html'><span class='num'>16</span>Case Study: The Pannon Column from Start to Finish</a></li><li><a href='17-case-study-melt-index-in.html'><span class='num'>17</span>Case Study: Melt Index in Grade Transitions</a></li><li><a href='18-case-study-spectroscopic-soft-sensors.html'><span class='num'>18</span>Case Study: Spectroscopic Soft Sensors</a></li><li><a href='19-energy-monitoring-with-soft-sensors.html'><span class='num'>19</span>Energy Monitoring with Soft Sensors</a></li><li><a href='20-soft-sensors-beyond-process-plants.html'><span class='num'>20</span>Soft Sensors beyond Process Plants</a></li><li><a href='21-soft-sensors-in-industrial-practice.html'><span class='num'>21</span>Soft Sensors in Industrial Practice</a></li><li><a href='22-outlook.html'><span class='num'>22</span>Outlook</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API Reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The Example Gallery</a></li><li><a href='c-the-running-cases.html'><span class='num'>C</span>The Running Cases</a></li><li><a href='d-mathematical-summary.html'><span class='num'>D</span>Mathematical Summary</a></li><li><a href='e-glossary.html'><span class='num'>E</span>Glossary</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 1</span><br/><a id="x3-80001"></a>What a Soft Sensor Does</h2>
+<div class="box roadmap">
+<!-- l. 7 --><p class="indent">   Every process plant has variables that matter most and are measured worst:
+product compositions, polymer properties, concentrations of impurities. This
+chapter explains why the gap between the fast, cheap measurements of the
+control system and the slow, expensive measurements of quality exists, what a
+soft sensor does to close it, and which roles soft sensors play in practice. It
+introduces the lifecycle view that organises the book, the three simulated
+plants that run through the chapters, and builds a first – deliberately
+naive – soft sensor, whose weaknesses set the agenda for the rest of the
+book.
+</p><!-- l. 9 --><p class="indent"> <span class="ec-lmbx-10x-x-109">By the end of the chapter, the reader </span>will be able to explain the
+measurement gap and the roles of soft sensors; distinguish first-principles,
+data-driven and hybrid soft sensors; describe the stages of the soft sensor
+lifecycle; load and explore the running cases with <span class="ec-lmtt-10x-x-109">pysoftsensor</span>; and recognise
+why a good fit on historical data is not yet a good soft sensor.
+</p>
+</div>
+<!-- l. 13 --><p class="noindent"></p>
+<table class="tabular" id="TBL-4"><colgroup id="TBL-4-1g"><col id="TBL-4-1"/><col id="TBL-4-2"/></colgroup><tr id="TBL-4-1-"><td class="td01" id="TBL-4-1-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
+stage</span> </p></td><td class="td10" id="TBL-4-1-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">Purpose:
+  deciding
+  whether
+  a
+  soft
+  sensor
+  is
+  the
+  right
+  answer</span> </p></td>
+</tr><tr id="TBL-4-2-"><td class="td01" id="TBL-4-2-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Good
+practice
+asks</span> </p></td><td class="td10" id="TBL-4-2-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">A
+  defined
+  measurement
+  task
+  with
+  a
+  named
+  user,
+  a
+  required
+  accuracy
+  and
+  a
+  known
+  value.</span> </p></td>
+</tr><tr id="TBL-4-3-"><td class="td01" id="TBL-4-3-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-4-3-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">What
+  should
+  be
+  estimated,
+  for
+  whom,
+  how
+  often
+  and
+  how
+  well?</span> </p></td>
+</tr><tr id="TBL-4-4-"><td class="td01" id="TBL-4-4-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-4-4-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">The
+  quality
+  variable,
+  its
+  current
+  measurements
+  and
+  how
+  they
+  are
+  used.</span> </p></td>
+</tr><tr id="TBL-4-5-"><td class="td01" id="TBL-4-5-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-4-5-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">A
+  purpose
+  statement
+  and
+  a
+  first,
+  honest
+  baseline
+  model.</span> </p></td>
+</tr><tr id="TBL-4-6-"><td class="td01" id="TBL-4-6-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-1-1"><span class="titlemark">1.1   </span> <a id="x3-90001.1"></a>The measurement gap</h3>
+<!-- l. 18 --><p class="noindent">A modern process control system records hundreds or thousands of signals –
+temperatures, pressures, flows, levels, valve positions – every second or every few
+seconds, and stores them in a <span class="ec-lmbx-10x-x-109">process historian </span>for years. These signals are
+cheap, reliable and fast, but they rarely describe directly what the customer pays
+for. The quality of a distillation product is its composition; the quality of a
+polymer is its melt index, density or molecular weight distribution; the quality of
+a fermentation is the titre of the product. Such variables are measured in one of
+two ways (fig. <a href="#x3-9001r1">1.1</a>):
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Laboratory analysis. </span>A sample is taken by an operator, carried to
+     the laboratory, analysed and the result entered into the laboratory
+     information  management  system.  Typical  frequencies  are  a  few
+     samples  per  shift  or  per  day,  and  the  result  is  available  one  to
+     several hours after sampling. Laboratory methods are usually accurate,
+     but  the  sample  may  be  mislabelled,  taken  at  the  wrong  time  or
+     contaminated, and the result arrives too late to act on.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Online analysers. </span>Gas chromatographs, near-infrared and Raman
+     spectrometers,  viscometers  and  other  analysers  measure  quality
+     directly in the process stream, every few minutes. They are expensive
+     to  buy  and  to  maintain,  they  drift  and  need  regular  recalibration
+     against the laboratory, and they are out of service more often than
+     ordinary instruments.</li></ul>
+<figure class="figure">
+<!-- l. 27 --><p class="noindent"><img alt="Figure 1.1" class="exfig" src="figures/concepts/01-measurement-gap.png"/> <a id="x3-9001r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.1. </span></span><span class="content"><span class="ec-lmr-10">The measurement gap. Routine measurements are available every few
+minutes; laboratory results are rare and arrive hours after sampling; the online
+analyser is frequent but fails and drifts. A soft sensor provides a continuous estimate
+with its uncertainty, which the laboratory results check and update.</span> </span></figcaption><!-- tex4ht:label?: x3-9001r1  -->
+</figure>
+<!-- l. 29 --><p class="indent">   Between two quality measurements the operator steers by the routine signals,
+using experience of how they relate to quality. A <span class="ec-lmbx-10x-x-109">soft sensor </span>– also
+called an inferential sensor, virtual sensor or virtual analyser – makes this
+relation explicit: it is a model that estimates a variable that is difficult,
+expensive, rare or slow to measure from variables that are measured
+continuously [<a id="x3-9002"></a><a href="bibliography.html#cite.0@kadlec2009">3</a>, <a id="x3-9003"></a><a href="bibliography.html#cite.0@fortuna2007">10</a>]. The word <span class="ec-lmri-10x-x-109">soft </span>refers to the fact that the sensor is
+software; the word <span class="ec-lmri-10x-x-109">sensor </span>is a commitment. A soft sensor is used like a
+measurement – displayed to operators, archived in the historian, used in
+control loops – and it has to be engineered, validated and maintained like
+one.
+</p><!-- l. 31 --><p class="indent">   The idea is older than the term. [<a id="x3-9004"></a><a href="bibliography.html#cite.0@joseph1978">1</a>] formulated <span class="ec-lmri-10x-x-109">inferential control</span>:
+controlling an unmeasured product quality through an estimator built
+from secondary measurements. [<a id="x3-9005"></a><a href="bibliography.html#cite.0@kresta1994">11</a>] showed how partial least squares
+(PLS) regression could build such estimators from plant data, and [<a id="x3-9006"></a><a href="bibliography.html#cite.0@mejdell1991">12</a>]
+demonstrated that the compositions of a distillation column can be estimated
+from several tray temperatures. [<a id="x3-9007"></a><a href="bibliography.html#cite.0@tham1991">2</a>] used the term <span class="ec-lmri-10x-x-109">soft-sensors </span>for process
+estimation and inferential control, and the books and reviews of the following
+decades [<a href="bibliography.html#cite.0@kadlec2009">3</a>, <a href="bibliography.html#cite.0@fortuna2007">10</a>, <a id="x3-9008"></a><a href="bibliography.html#cite.0@souza2016">13</a>, <a id="x3-9009"></a><a href="bibliography.html#cite.0@jiang2021">14</a>] established the field. A recent survey of machine
+learning in the process industries [<a id="x3-9010"></a><a href="bibliography.html#cite.0@lawrence2024">4</a>] found soft sensing to be the most
+widespread industrial application of statistical and machine learning
+methods.
+</p>
+<h3 class="sectionHead" id="sec-1-2"><span class="titlemark">1.2   </span> <a id="x3-100001.2"></a>What soft sensors are used for</h3>
+<!-- l. 35 --><p class="noindent">[<a href="bibliography.html#cite.0@fortuna2007">10</a>] classifies the uses of soft sensors from the simplest to the most demanding;
+the classification is still useful because the requirements grow with the
+role.
+</p><!-- l. 38 --><p class="indent">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Filling the gaps between laboratory results. </span>The estimate is
+     displayed to operators and archived; decisions remain with people. The
+     soft sensor must be accurate enough to show trends and early enough
+     to be useful. This is the most common role and the entry point of most
+     projects.
+     </dd><dt class="enumerate-enumitem">
+                                                                     
+
+                                                                     
+   2. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Back-up of an online analyser. </span>When the analyser fails or is under
+     maintenance, the soft sensor takes over; when both are available, their
+     disagreement is a diagnostic signal. The soft sensor must work exactly
+     when the process is in a state that the analyser could not handle –
+     which is often an unusual state.
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Replacement of an analyser. </span>An analyser that is too expensive, too
+     slow or impossible to install is replaced by a model validated against
+     the laboratory. The soft sensor becomes the only measurement and
+     must carry a documented accuracy.
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Inferential  control. </span>The  estimate  is  the  controlled  variable  of  a
+     control loop or an input of an advanced (model predictive) controller.
+     Errors of the soft sensor become errors of the product directly, and
+     the dynamics of the estimate affect closed-loop stability. Long-term
+     industrial experience with inferential control shows both the economic
+     benefit and the maintenance burden [<a id="x3-10005"></a><a href="bibliography.html#cite.0@kim2013">15</a>].
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">What-if analysis and sensor validation. </span>The model is used to
+     predict the effect of changes or to check other instruments; a large
+     deviation between a physical sensor and its soft counterpart points to
+     a fault [<a id="x3-10007"></a><a href="bibliography.html#cite.0@dunia1996">16</a>].</dd></dl>
+<!-- l. 51 --><p class="indent">   Two further uses have grown in importance with digitalisation: soft sensors as
+building blocks of <span class="ec-lmbx-10x-x-109">digital twins</span>, where they estimate unmeasured states of a
+process model in real time, and soft sensors outside the process industry –
+activity times in assembly lines [<a id="x3-10008"></a><a href="bibliography.html#cite.0@ruppert2018">17</a>], road quality estimated from vehicle
+vibrations [<a id="x3-10009"></a><a href="bibliography.html#cite.0@nagy2023">18</a>] – where the “laboratory” is an expert’s assessment or a rarely
+available reference measurement (chapter <a href="20-soft-sensors-beyond-process-plants.html#x22-23000020">20</a>).
+</p><!-- l. 53 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-1-3"><span class="titlemark">1.3   </span> <a id="x3-110001.3"></a>Types of soft sensors</h3>
+<!-- l. 55 --><p class="noindent">Soft sensors are usually classified by the knowledge they are built from.
+</p><!-- l. 57 --><p class="indent"> <span class="ec-lmbx-10x-x-109">First-principles (model-driven) soft sensors </span>use mass, energy and
+momentum balances, thermodynamics and kinetics. The classical form is a <span class="ec-lmri-10x-x-109">state
+observer </span>– a Luenberger observer or a Kalman filter – that runs a dynamic
+process model in parallel with the plant and corrects its states with the
+                                                                     
+
+                                                                     
+available measurements. First-principles models extrapolate well and their
+parameters have physical meaning, but they are expensive to build, they
+need parameters that are themselves uncertain (kinetic constants, heat
+transfer coefficients, catalyst activity), and they are often developed for
+design rather than for the everyday, imperfect operation of the plant
+[<a id="x3-11001"></a><a href="bibliography.html#cite.0@kadlec2009">3</a>].
+</p><!-- l. 59 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Data-driven soft sensors </span>learn the relation between inputs and the
+target from historical data. Linear latent-variable methods – principal
+component regression and partial least squares – dominate industrial
+practice because process data are strongly collinear [<a id="x3-11002"></a><a href="bibliography.html#cite.0@kresta1994">11</a>, <a id="x3-11003"></a><a href="bibliography.html#cite.0@wold2001">19</a>]; nonlinear
+regression methods (neural networks, kernel methods, Gaussian processes, tree
+ensembles) and local learning methods are used where the relations are
+markedly nonlinear or the process has several operating regimes [<a id="x3-11004"></a><a href="bibliography.html#cite.0@souza2016">13</a>, <a id="x3-11005"></a><a href="bibliography.html#cite.0@sun2021">20</a>].
+Data-driven models are fast to build but know only the conditions they have
+seen.
+</p><!-- l. 61 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Hybrid (grey-box, semi-mechanistic) soft sensors </span>combine the two: a
+simplified physical structure carries what is known with certainty – conservation
+laws, the form of a kinetic expression, the mixing behaviour of a reactor –
+and data-driven components estimate what is not known [<a id="x3-11006"></a><a href="bibliography.html#cite.0@psichogios1992">21</a>, <a id="x3-11007"></a><a href="bibliography.html#cite.0@thompson1994">22</a>, <a id="x3-11008"></a><a href="bibliography.html#cite.0@vonstosch2014">23</a>]. A
+semi-mechanistic soft sensor for the melt index of an industrial polymerisation
+reactor [<a id="x3-11009"></a><a href="bibliography.html#cite.0@feil2004">24</a>] is an early example from our own work; chapter <a href="06-hybrid-and-semi-mechanistic-models.html#x8-780006">6</a> develops the
+approach in detail.
+</p><!-- l. 63 --><p class="indent">   A second classification concerns time. <span class="ec-lmbx-10x-x-109">Static </span>soft sensors map the current (or
+averaged) inputs to the current target; <span class="ec-lmbx-10x-x-109">dynamic </span>soft sensors use past inputs as
+well, because the target responds to the inputs with delays and time constants.
+Whether a static model suffices depends on the ratio of the process dynamics to
+the sampling interval of the target: with laboratory samples every eight hours
+and a process time constant of half an hour, a static model on suitably averaged
+inputs is often enough; with an analyser every few minutes, dynamics
+matter.
+</p><!-- l. 65 --><p class="noindent">
+</p>
+<h3 class="sectionHead" id="sec-1-4"><span class="titlemark">1.4   </span> <a id="x3-120001.4"></a>The lifecycle of a soft sensor</h3>
+<!-- l. 67 --><p class="noindent">Most of the literature on soft sensors is about the model. Most of the effort in
+industrial practice is not. A survey of soft sensor development in the process
+                                                                     
+
+                                                                     
+industry [<a id="x3-12001"></a><a href="bibliography.html#cite.0@kadlec2009">3</a>] found that the characteristic problems of process data – missing
+values, outliers, drift, collinearity, different sampling rates and delays – and the
+maintenance of models consume far more time than the choice of the regression
+method. The machine learning community has reached the same conclusion for
+ML systems in general: the “hidden technical debt” of data dependencies,
+configuration and monitoring dwarfs the model code [<a id="x3-12002"></a><a href="bibliography.html#cite.0@sculley2015">25</a>], and <span class="ec-lmbx-10x-x-109">MLOps </span>–
+machine learning operations – has emerged as the discipline that manages it
+[<a id="x3-12003"></a><a href="bibliography.html#cite.0@kreuzberger2023">26</a>].
+</p><!-- l. 69 --><p class="indent">   This book follows the lifecycle shown in fig. <a href="#x3-12005r2">1.2</a>, an adaptation of the
+CRISP-ML(Q) process model [<a id="x3-12004"></a><a href="bibliography.html#cite.0@studer2021">7</a>] to soft sensors. CRISP-ML(Q) extends the
+classic CRISP-DM data mining process with quality assurance at every stage and
+with the monitoring and maintenance of the deployed model. Three features
+distinguish the soft sensor version:
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">The laboratory is part of the loop. </span>Laboratory results are not
+     only training data; in operation they are the reference against which
+     the sensor is monitored and adapted – rare, delayed and occasionally
+     wrong.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">A release check separates development from operation. </span>A soft
+     sensor is released only with a completed <span class="ec-lmri-10x-x-109">soft sensor card </span>– a data sheet
+     stating its purpose, inputs, valid range, accuracy, monitoring rules and
+     responsible owner (chapter <a href="15-mlops-for-soft-sensors.html#x17-17600015">15</a>).
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Adaptation has levels. </span>A small bias is corrected online, a lasting
+     change  triggers  retraining,  and  a  sensor  that  can  no  longer  be
+     maintained is retired with documentation.</li></ul>
+<figure class="figure">
+<!-- l. 80 --><p class="noindent"><img alt="Figure 1.2" class="exfig" src="figures/concepts/01-lifecycle.png"/> <a id="x3-12005r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.2. </span></span><span class="content"><span class="ec-lmr-10">The lifecycle of a soft sensor followed in this book. Development
+(Part II) ends with a release check; in operation (Part III), monitoring compares
+the estimate with laboratory results and the applicability domain, and adaptation
+ranges from a bias update to retraining.</span> </span></figcaption><!-- tex4ht:label?: x3-12005r2  -->
+</figure>
+<h3 class="sectionHead" id="sec-1-5"><span class="titlemark">1.5   </span> <a id="x3-130001.5"></a>Three running cases</h3>
+<!-- l. 84 --><p class="noindent">Real plant data come without the one thing a textbook needs: the true
+value of the quality variable between laboratory samples. Without it, we
+can only compare a soft sensor with noisy, rare and delayed laboratory
+results, and we never know whether an apparent error is the model’s or the
+laboratory’s. The book therefore uses three simulated plants generated by
+<span class="ec-lmtt-10x-x-109">pysoftsensor.datasets</span>. Their structure follows published industrial
+applications, and their generators return the hidden truth and a list of planted
+events. chapter <a href="c-the-running-cases.html#x27-303000C">C</a> documents them in full.
+</p>
+<div class="box hintbox">
+<!-- l. 86 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Running case: Pannon Column</span>
+</p><!-- l. 88 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Pannon Column </span>is a debutanizer (fig. <a href="#x3-13003r3">1.3</a>): it separates a light naphtha
+feed into liquefied petroleum gas (overhead) and stabilised gasoline (bottom).
+The quality variable is the butane content of the bottom product, <span class="ec-lmtt-10x-x-109">C4_bottom</span>
+[mol %], which must stay below a specification that is stricter in summer than in
+winter. A temperature controller holds the tray-6 temperature by adjusting the
+reboiler duty. Because the tray temperature also depends on the unmeasured feed
+composition and on the column pressure, holding the temperature does
+not hold the composition – the classic motivation for a soft sensor [<a id="x3-13001"></a><a href="bibliography.html#cite.0@fortuna2007">10</a>,
+<a id="x3-13002"></a><a href="bibliography.html#cite.0@mejdell1991">12</a>].
+</p>
+</div> <figure class="figure">
+<!-- l. 91 --><p class="noindent"><img alt="Figure 1.3" class="exfig" src="figures/concepts/01-column.png"/> <a id="x3-13003r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.3. </span></span><span class="content"><span class="ec-lmr-10">The Pannon Column debutanizer with its measured tags. The tray-6
+temperature controller manipulates the reboiler duty; the butane content of the
+bottom product is measured three times a day in the laboratory and four times an
+hour by a gas chromatograph.</span> </span></figcaption><!-- tex4ht:label?: x3-13003r3  -->
+</figure>
+<!-- l. 93 --><p class="indent">   The data of the column are generated in one call:
+</p>
+<!-- l. 95 --><pre class="lstinputlisting" id="listing-2"><span class="label"><a id="x3-13005r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">column</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.datasets.make_column()</span> 
+</span><span class="label"><a id="x3-13006r24"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">column</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 95 --><p class="noindent"><span class="ec-lmr-8">Example
+                                       </span><span class="ec-lmtt-8">01_introduction/plot_01_introduction</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/01_introduction/plot_01_introduction.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 95 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/01_introduction/plot_01_introduction.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 97 --><p class="indent">   The <span class="ec-lmtt-10x-x-109">ProcessData </span>object holds the historian (<span class="ec-lmtt-10x-x-109">process</span>), the laboratory table
+(<span class="ec-lmtt-10x-x-109">lab</span>), the analyser readings (<span class="ec-lmtt-10x-x-109">analyser</span>), the truth and the planted events. The
+tag list:
+</p>
+<!-- l. 99 --><pre class="lstinputlisting" id="listing-3"><span class="label"><a id="x3-13010r29"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">column</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">tags</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 99 --><p class="noindent"><span class="ec-lmr-8">Example
+                                       </span><span class="ec-lmtt-8">01_introduction/plot_01_introduction</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/01_introduction/plot_01_introduction.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 99 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/01_introduction/plot_01_introduction.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 101 --><p class="indent">   fig. <a href="#x3-13013r4">1.4</a> shows two weeks of operation. The bottom temperature follows
+the butane content in mirror image – a higher butane content lowers
+the boiling point of the bottom mixture – while the controlled tray-6
+temperature hardly moves. The laboratory results scatter around the true
+composition and arrive hours after sampling; the analyser is frequent but has a
+gap.
+</p>
+<figure class="figure">
+<!-- l. 103 --><p class="noindent"><img alt="Figure 1.4" class="exfig" src="figures/01_introduction/plot_01_introduction_1.png"/> <a id="x3-13013r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.4. </span></span><span class="content"><span class="ec-lmr-10">Two weeks of the Pannon Column. Top: the true butane content
+(grey),  the  laboratory  results  at  their  sampling  times  (orange)  and  the  gas
+chromatograph  (purple).  Bottom:  the  bottom  and  tray-6  temperatures;  the
+controller  keeps  the  tray-6  temperature  near  its  set  point  while  the  bottom
+temperature mirrors the composition.</span> </span></figcaption><!-- tex4ht:label?: x3-13013r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/01_introduction/plot_01_introduction.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/01_introduction/plot_01_introduction.html" target="_blank" rel="noopener">Example <code>plot_01_introduction.py</code> in the gallery</a></p></figure>
+<div class="box hintbox">
+<!-- l. 105 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Running case: Pannon Polymer</span>
+</p><!-- l. 107 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Pannon Polymer </span>is a gas-phase polyethylene reactor producing four grades.
+The quality variable is the melt index (MI), measured in the laboratory
+every two to four hours. The MI of the polymer <span class="ec-lmri-10x-x-109">produced </span>depends on the
+hydrogen/ethylene ratio, the comonomer ratio and the temperature through a
+kinetic relation; the MI of the product <span class="ec-lmri-10x-x-109">leaving </span>the reactor is a residence-time
+weighted mixture of everything produced in the last hours. This structure,
+described by [<a id="x3-13014"></a><a href="bibliography.html#cite.0@mcauley1991">27</a>] for an industrial reactor, makes the case ideal for hybrid models
+(chapter <a href="06-hybrid-and-semi-mechanistic-models.html#x8-780006">6</a>, chapter <a href="17-case-study-melt-index-in.html#x19-20000017">17</a>).
+</p>
+</div> <div class="box hintbox">
+<!-- l. 110 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Running case: Pannon Spectra</span>
+</p><!-- l. 112 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Pannon Spectra </span>contains 480 near-infrared-like spectra of a blending step
+together with process variables. The spectra are distorted by baseline shifts,
+scatter, temperature effects and an instrument change half-way through the
+record – the typical problems of spectroscopic soft sensors in process analytical
+technology (chapter <a href="08-data-reconciliation-and-data-fusion.html#x10-980008">8</a>, chapter <a href="18-case-study-spectroscopic-soft-sensors.html#x20-21100018">18</a>).
+</p>
+</div>
+<h3 class="sectionHead" id="sec-1-6"><span class="titlemark">1.6   </span> <a id="x3-140001.6"></a>A first soft sensor – and why it is not enough</h3>
+<!-- l. 117 --><p class="noindent">How far does the obvious approach take us? We take the first four months of the
+column as development data, match every laboratory result with the 30-minute
+average of the four temperatures and the pressure before its sampling time, and
+fit a PLS model:
+</p>
+<!-- l. 119 --><pre class="lstinputlisting" id="listing-4"><span class="label"><a id="x3-14002r50"></a></span><span style="color:#000000"><span class="ec-lmtt-9">dev</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ops = column.split(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2026-05-01</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x3-14003r51"></a></span><span style="color:#000000"><span class="ec-lmtt-9">inputs</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_tray6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_tray12</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_bottom</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P_top</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x3-14004r52"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.prep.align_lab(dev.process, dev.lab, window=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">30</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">inputs=inputs)</span> 
+</span><span class="label"><a id="x3-14005r53"></a></span><span style="color:#000000"><span class="ec-lmtt-9">model</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.models.PLSRegressor().fit(table[inputs], table.y)</span> 
+</span><span class="label"><a id="x3-14006r54"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">len</span></span><span style="color:#008662"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">table</span></span><span style="color:#008662"><span class="ec-lmtt-9">)</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">laboratory samples, {model.n_components_} latent variables"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<!-- l. 119 --><p class="noindent"><span class="ec-lmr-8">Example
+                                       </span><span class="ec-lmtt-8">01_introduction/plot_01_introduction</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/01_introduction/plot_01_introduction.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 119 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">⋅</mo></math>
+<a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/01_introduction/plot_01_introduction.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><!-- l. 121 --><p class="indent">   The usual way of judging such a model is random K-fold cross-validation.
+Time-ordered validation instead trains on the past and tests on the future.
+Operation, finally, is the only test that counts; because the simulator knows the
+true composition, we can measure the error of the estimate over the following
+four months, month by month (table <a href="#x3-14009r1">1.1</a>).
+</p>
+<div class="table">
+<!-- l. 123 --><p class="indent"> </p><figure class="float">
+<a id="x3-14009r1"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 1.1. </span></span><span class="content"><span class="ec-lmr-10">The same PLS soft sensor judged in different ways: random 5-fold and
+forward-chaining (time-ordered) cross-validation on the development data (against
+laboratory results), and the error against the true composition in each month of
+operation. RMSE and bias in mol %.</span> </span></figcaption><!-- tex4ht:label?: x3-14009r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-5"><colgroup id="TBL-5-1g"><col id="TBL-5-1"/><col id="TBL-5-2"/><col id="TBL-5-3"/><col id="TBL-5-4"/></colgroup><tr id="TBL-5-1-"><td class="td11" id="TBL-5-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-5-1-2" style="text-align:right; white-space:nowrap;"> RMSE  </td><td class="td11" id="TBL-5-1-3" style="text-align:right; white-space:nowrap;">   bias  </td><td class="td11" id="TBL-5-1-4" style="text-align:right; white-space:nowrap;">    R2  </td>
+</tr><tr id="TBL-5-2-"><td class="td11" id="TBL-5-2-1" style="text-align:left; white-space:nowrap;"> random K-fold (lab)          </td><td class="td11" id="TBL-5-2-2" style="text-align:right; white-space:nowrap;">  0.288  </td><td class="td11" id="TBL-5-2-3" style="text-align:right; white-space:nowrap;"> -0.001  </td><td class="td11" id="TBL-5-2-4" style="text-align:right; white-space:nowrap;">  0.704  </td>
+</tr><tr id="TBL-5-3-"><td class="td11" id="TBL-5-3-1" style="text-align:left; white-space:nowrap;"> time-ordered (lab)             </td><td class="td11" id="TBL-5-3-2" style="text-align:right; white-space:nowrap;">  0.375  </td><td class="td11" id="TBL-5-3-3" style="text-align:right; white-space:nowrap;"> -0.054  </td><td class="td11" id="TBL-5-3-4" style="text-align:right; white-space:nowrap;">  0.526  </td>
+</tr><tr id="TBL-5-4-"><td class="td11" id="TBL-5-4-1" style="text-align:left; white-space:nowrap;"> operation, month 1 (truth)  </td><td class="td11" id="TBL-5-4-2" style="text-align:right; white-space:nowrap;">  0.085  </td><td class="td11" id="TBL-5-4-3" style="text-align:right; white-space:nowrap;">  -0.03  </td><td class="td11" id="TBL-5-4-4" style="text-align:right; white-space:nowrap;">   0.88  </td>
+</tr><tr id="TBL-5-5-"><td class="td11" id="TBL-5-5-1" style="text-align:left; white-space:nowrap;"> operation, month 2 (truth)  </td><td class="td11" id="TBL-5-5-2" style="text-align:right; white-space:nowrap;">  0.049  </td><td class="td11" id="TBL-5-5-3" style="text-align:right; white-space:nowrap;">  -0.03  </td><td class="td11" id="TBL-5-5-4" style="text-align:right; white-space:nowrap;">  0.857  </td>
+</tr><tr id="TBL-5-6-"><td class="td11" id="TBL-5-6-1" style="text-align:left; white-space:nowrap;"> operation, month 3 (truth)  </td><td class="td11" id="TBL-5-6-2" style="text-align:right; white-space:nowrap;">  0.213  </td><td class="td11" id="TBL-5-6-3" style="text-align:right; white-space:nowrap;"> -0.132  </td><td class="td11" id="TBL-5-6-4" style="text-align:right; white-space:nowrap;">  0.886  </td>
+</tr><tr id="TBL-5-7-"><td class="td11" id="TBL-5-7-1" style="text-align:left; white-space:nowrap;"> operation, month 4 (truth)  </td><td class="td11" id="TBL-5-7-2" style="text-align:right; white-space:nowrap;">  0.266  </td><td class="td11" id="TBL-5-7-3" style="text-align:right; white-space:nowrap;">  -0.21  </td><td class="td11" id="TBL-5-7-4" style="text-align:right; white-space:nowrap;"> -0.112  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 125 --><p class="indent">   The numbers describe the same model; they differ because they answer
+different questions.
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Random cross-validation is optimistic. </span>It mixes past and future
+     and lets neighbouring, strongly correlated samples appear in both the
+     training and the test set. Time-ordered validation gives a larger error
+     on the same data – the honest answer to the question “how well does
+     a model trained on the past predict the future?”.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">The laboratory blurs the picture. </span>Both cross-validation errors
+     are measured against laboratory results, which carry their own noise
+     and, in this record, a few gross errors (mislabelled or contaminated
+     samples). Part of the apparent error is the laboratory’s.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Operation  drifts. </span>Against  the  truth,  the  error  starts  small,  but
+     the bias grows month by month from -0.03 to -0.21 mol %: the feed
+     changes,  the  reboiler  fouls,  a  thermocouple  drifts.  Nothing  in  the
+     development data warned of this, and nothing in the model can correct
+     it.</li></ul>
+<!-- l. 136 --><p class="indent">   The rest of the book is about closing these gaps – by better data preparation
+(chapter <a href="03-preparing-data-cleaning-alignment-and.html#x5-370003">3</a>), physically meaningful inputs and model structures (chapter <a href="04-choosing-inputs-and-placing-sensors.html#x6-540004">4</a>,
+chapter <a href="05-data-driven-model-families.html#x7-650005">5</a>, chapter <a href="06-hybrid-and-semi-mechanistic-models.html#x8-780006">6</a>), honest validation and uncertainty (chapter <a href="09-validation-and-uncertainty.html#x11-1090009">9</a>)
+and, above all, by monitoring and adaptation in operation (chapter <a href="12-monitoring-a-soft-sensor-in.html#x14-14700012">12</a>,
+chapter <a href="14-adaptation-and-maintenance.html#x16-16600014">14</a>).
+</p>
+<h3 class="sectionHead" id="sec-1-7"><span class="titlemark">1.7   </span> <a id="x3-150001.7"></a>The pysoftsensor package</h3>
+<!-- l. 140 --><p class="noindent">The companion package mirrors the lifecycle. table <a href="#x3-15001r2">1.2</a> maps its modules to
+the chapters; chapter <a href="a-api-reference.html#x25-264000A">A</a> lists its interface and chapter <a href="b-the-example-gallery.html#x26-279000B">B</a> its example
+scripts.
+                                                                     
+
+                                                                     
+</p><!-- l. 142 --><p class="indent">
+<a id="x3-15001r2"></a>
+</p> <!-- l. 146 --><div class="longtable"> <table class="longtable" id="TBL-6"><colgroup id="TBL-6-1g"><col id="TBL-6-1"/><col id="TBL-6-2"/><col id="TBL-6-3"/></colgroup>
+<tr id="TBL-6-1-"><td class="td01" id="TBL-6-1-1" style="text-align:left;">
+<caption class="longtable">
+<!-- l. 146 --><p class="noindent"><span class="id">Table 1.2: </span><span class="content">Modules
+of
+<span class="ec-lmtt-10x-x-109">pysoftsensor</span>
+and
+the
+chapters
+that
+introduce
+them.</span></p></caption>
+<!-- l. 147 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-6-2-"><td class="td01" colspan="3" id="TBL-6-2-1" style="text-align:left;"></td></tr><tr id="TBL-6-4-"><td class="td01" id="TBL-6-4-1" style="text-align:left;">
+<!-- l. 147 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-6-5-"><td class="td01" id="TBL-6-5-1" style="text-align:left;">
+<div class="minipage"><!-- l. 149 --><p class="noindent">Lifecycle
+stage                          </p></div> </td><td class="td11" id="TBL-6-5-2" style="text-align:left;">
+<div class="minipage"><!-- l. 151 --><p class="noindent">Module                       </p></div> </td><td class="td10" id="TBL-6-5-3" style="text-align:left;">
+<div class="minipage"><!-- l. 153 --><p class="noindent">Chapter                      </p></div></td>
+</tr><tr id="TBL-6-6-"><td class="td01" colspan="3" id="TBL-6-6-1" style="text-align:left;"></td></tr><tr id="TBL-6-8-"><td class="td01" id="TBL-6-8-1" style="text-align:left;">
+<!-- l. 155 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-6-9-"><td class="td01" id="TBL-6-9-1" style="text-align:left;">
+<!-- l. 156 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-6-10-"><td class="td01" id="TBL-6-10-1" style="text-align:left;"> </td><td class="td11" id="TBL-6-10-2" style="text-align:left;"> </td><td class="td10" id="TBL-6-10-3" style="text-align:left;"></td></tr>
+<tr id="TBL-6-25-"><td class="td01" id="TBL-6-25-1" style="text-align:left;">
+<!-- l. 169 --><p class="noindent">Simulated
+plants,
+benchmark
+loaders                         </p></td><td class="td11" id="TBL-6-25-2" style="text-align:left;">
+<!-- l. 169 --><p class="noindent"><span class="ec-lmtt-10x-x-109">datasets</span> </p></td><td class="td10" id="TBL-6-25-3" style="text-align:left;">
+<!-- l. 169 --><p class="noindent">1,
+  2,
+  App.
+  B                               </p></td>
+</tr><tr id="TBL-6-26-"><td class="td01" id="TBL-6-26-1" style="text-align:left;">
+<!-- l. 170 --><p class="noindent">Cleaning,
+alignment,
+delays,
+regimes,
+spectra                         </p></td><td class="td11" id="TBL-6-26-2" style="text-align:left;">
+<!-- l. 170 --><p class="noindent"><span class="ec-lmtt-10x-x-109">prep</span> </p></td><td class="td10" id="TBL-6-26-3" style="text-align:left;">
+<!-- l. 170 --><p class="noindent">3,
+  16                              </p></td>
+</tr><tr id="TBL-6-27-"><td class="td01" id="TBL-6-27-1" style="text-align:left;">
+<!-- l. 171 --><p class="noindent">Input
+ranking,
+selection,
+sensor
+placement                     </p></td><td class="td11" id="TBL-6-27-2" style="text-align:left;">
+<!-- l. 171 --><p class="noindent"><span class="ec-lmtt-10x-x-109">select</span> </p></td><td class="td10" id="TBL-6-27-3" style="text-align:left;">
+<!-- l. 171 --><p class="noindent">4                               </p></td>
+</tr><tr id="TBL-6-28-"><td class="td01" id="TBL-6-28-1" style="text-align:left;">
+<!-- l. 172 --><p class="noindent">PLS,
+LW-PLS,
+just-in-time,
+hybrid
+and
+additive
+models                         </p></td><td class="td11" id="TBL-6-28-2" style="text-align:left;">
+<!-- l. 172 --><p class="noindent"><span class="ec-lmtt-10x-x-109">models</span> </p></td><td class="td10" id="TBL-6-28-3" style="text-align:left;">
+<!-- l. 172 --><p class="noindent">5,
+  6                               </p></td>
+</tr><tr id="TBL-6-29-"><td class="td01" id="TBL-6-29-1" style="text-align:left;">
+<!-- l. 173 --><p class="noindent">Data
+reconciliation,
+gross
+error
+detection                       </p></td><td class="td11" id="TBL-6-29-2" style="text-align:left;">
+<!-- l. 173 --><p class="noindent"><span class="ec-lmtt-10x-x-109">reconcile</span> </p></td><td class="td10" id="TBL-6-29-3" style="text-align:left;">
+<!-- l. 173 --><p class="noindent">7                               </p></td>
+</tr><tr id="TBL-6-30-"><td class="td01" id="TBL-6-30-1" style="text-align:left;">
+<!-- l. 174 --><p class="noindent">Time-ordered
+splits,
+metrics,
+conformal
+intervals,
+analyser
+checks                          </p></td><td class="td11" id="TBL-6-30-2" style="text-align:left;">
+<!-- l. 174 --><p class="noindent"><span class="ec-lmtt-10x-x-109">validate</span> </p></td><td class="td10" id="TBL-6-30-3" style="text-align:left;">
+<!-- l. 174 --><p class="noindent">8                               </p></td>
+</tr><tr id="TBL-6-31-"><td class="td01" id="TBL-6-31-1" style="text-align:left;">
+<!-- l. 175 --><p class="noindent">Contributions,
+importance,
+partial
+dependence                   </p></td><td class="td11" id="TBL-6-31-2" style="text-align:left;">
+<!-- l. 175 --><p class="noindent"><span class="ec-lmtt-10x-x-109">explain</span> </p></td><td class="td10" id="TBL-6-31-3" style="text-align:left;">
+<!-- l. 175 --><p class="noindent">9                               </p></td>
+</tr><tr id="TBL-6-32-"><td class="td01" id="TBL-6-32-1" style="text-align:left;">
+<!-- l. 176 --><p class="noindent">The
+soft
+sensor
+object,
+replay
+of
+operation                      </p></td><td class="td11" id="TBL-6-32-2" style="text-align:left;">
+<!-- l. 176 --><p class="noindent"><span class="ec-lmtt-10x-x-109">SoftSensor</span>,
+  <span class="ec-lmtt-10x-x-109">simulate_operation</span> </p></td><td class="td10" id="TBL-6-32-3" style="text-align:left;">
+<!-- l. 176 --><p class="noindent">10–14                         </p></td>
+</tr><tr id="TBL-6-33-"><td class="td01" id="TBL-6-33-1" style="text-align:left;">
+<!-- l. 177 --><p class="noindent">Saving,
+edge
+runner,
+REST
+service,
+ONNX                         </p></td><td class="td11" id="TBL-6-33-2" style="text-align:left;">
+<!-- l. 177 --><p class="noindent"><span class="ec-lmtt-10x-x-109">deploy</span> </p></td><td class="td10" id="TBL-6-33-3" style="text-align:left;">
+<!-- l. 177 --><p class="noindent">10                              </p></td>
+</tr><tr id="TBL-6-34-"><td class="td01" id="TBL-6-34-1" style="text-align:left;">
+<!-- l. 178 --><p class="noindent">Applicability
+domain,
+control
+charts,
+drift
+tests                            </p></td><td class="td11" id="TBL-6-34-2" style="text-align:left;">
+<!-- l. 178 --><p class="noindent"><span class="ec-lmtt-10x-x-109">monitor</span> </p></td><td class="td10" id="TBL-6-34-3" style="text-align:left;">
+<!-- l. 178 --><p class="noindent">11                              </p></td>
+</tr><tr id="TBL-6-35-"><td class="td01" id="TBL-6-35-1" style="text-align:left;">
+<!-- l. 179 --><p class="noindent">Bias
+update,
+RLS,
+moving
+window,
+retraining
+rules                            </p></td><td class="td11" id="TBL-6-35-2" style="text-align:left;">
+<!-- l. 179 --><p class="noindent"><span class="ec-lmtt-10x-x-109">adapt</span> </p></td><td class="td10" id="TBL-6-35-3" style="text-align:left;">
+<!-- l. 179 --><p class="noindent">12                              </p></td>
+</tr><tr id="TBL-6-36-"><td class="td01" id="TBL-6-36-1" style="text-align:left;">
+<!-- l. 180 --><p class="noindent">Soft
+sensor
+card,
+model
+registry                         </p></td><td class="td11" id="TBL-6-36-2" style="text-align:left;">
+<!-- l. 180 --><p class="noindent"><span class="ec-lmtt-10x-x-109">lifecycle</span> </p></td><td class="td10" id="TBL-6-36-3" style="text-align:left;">
+<!-- l. 180 --><p class="noindent">13                              </p></td>
+</tr><tr id="TBL-6-39-"><td class="td01" id="TBL-6-39-1" style="text-align:left;">
+<!-- l. 181 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-6-40-"><td class="td01" id="TBL-6-40-1" style="text-align:left;">
+<!-- l. 181 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-6-41-"><td class="td01" id="TBL-6-41-1" style="text-align:left;">
+<!-- l. 181 --><p class="noindent"> </p></td>
+</tr>
+<tr id="TBL-6-20-"><td class="td01" colspan="3" id="TBL-6-20-1" style="text-align:left;"></td></tr><tr id="TBL-6-22-"><td class="td01" id="TBL-6-22-1" style="text-align:left;">
+<!-- l. 167 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-6-23-"><td class="td01" id="TBL-6-23-1" style="text-align:left;">
+<!-- l. 168 --><p class="noindent"> </p></td>
+</tr><tr id="TBL-6-24-"><td class="td01" id="TBL-6-24-1" style="text-align:left;">
+<!-- l. 168 --><p class="noindent"> </p></td>
+</tr>
+</table></div>
+<!-- l. 183 --><p class="nopar"><span class="ec-lmbx-10x-x-109">The method in brief</span>
+</p><!-- l. 185 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Building and running a soft sensor with pysoftsensor.</span>
+</p><!-- l. 188 --><p class="indent">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem">Load the historian and the laboratory table into a <span class="ec-lmtt-10x-x-109">ProcessData </span>object
+     (or use a simulator).
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">Prepare the data: clean, estimate delays, align every laboratory result
+     with the input history before its sampling time (<span class="ec-lmtt-10x-x-109">prep.align_lab</span>).
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem">Choose inputs and a model; validate in time order and calibrate the
+     prediction interval.
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem">Wrap everything in a <span class="ec-lmtt-10x-x-109">SoftSensor </span>– inputs, window, delays, features,
+     model, interval, applicability domain – and fit it.
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem">Replay operation with <span class="ec-lmtt-10x-x-109">simulate_operation </span>(estimate, monitoring,
+     adaptation), and release the sensor with its card.</dd></dl>
+<!-- l. 203 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Sample prompts for an AI assistant</span>
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmri-10x-x-109">“I am building a soft sensor for [quality variable] in a [unit]. List the
+     questions I should answer about the purpose, required accuracy and
+     available data before choosing a model. Mark the points where you are
+     unsure, and do not cite sources you cannot name precisely.”</span>
+</li>
+<li class="itemize"><span class="ec-lmri-10x-x-109">“Here is the tag list of our historian export [paste]. Which tags are
+     likely to carry information about [target], and which are controller
+     outputs or set points that could mislead a data-driven model? Explain
+     your reasoning for each.”</span></li></ul>
+<!-- l. 214 --><p class="nopar">
+</p>
+<h3 class="sectionHead" id="sec-1-8"><span class="titlemark">1.8   </span> <a id="x3-160001.8"></a>Summary</h3>
+<ul class="itemize1">
+<li class="itemize">Quality  variables  are  measured  rarely,  late  or  expensively;  routine
+     process measurements are frequent and cheap. A soft sensor estimates
+     the former from the latter.
+     </li>
+<li class="itemize">Roles   range   from   filling   the   gaps   between   laboratory   results
+     through analyser back-up and replacement to inferential control; the
+     requirements grow with the role.
+     </li>
+<li class="itemize">Soft sensors are first-principles, data-driven or hybrid, and static or
+     dynamic.
+     </li>
+<li class="itemize">The  effort  of  a  soft  sensor  project  lies  mostly  outside  the  model:
+     data preparation, validation, monitoring and maintenance. The book
+     follows a lifecycle adapted from CRISP-ML(Q).
+     </li>
+<li class="itemize">Three  simulated  plants  with  known  truth  –  a  debutanizer,  a
+     polyethylene reactor and a spectroscopic blending step – run through
+     the book.
+     </li>
+<li class="itemize">Random  cross-validation  overstates  the  accuracy  of  a  soft  sensor;
+                                                                     
+
+                                                                     
+     time-ordered validation and, ultimately, operation tell the truth.</li></ul>
+<!-- l. 231 --><p class="nopar">
+</p>
+<h3 class="likesectionHead"><a id="x3-17000"></a>Review questions</h3>
+<p><a id="Q1-3-28"></a>
+</p><!-- l. 235 --><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem">Why are product quality variables usually measured less frequently
+     than temperatures or flows?
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">Name the five roles of soft sensors described by Fortuna et al. How do
+     the requirements change from the first to the fourth?
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem">What  are  the  strengths  and  weaknesses  of  first-principles  and  of
+     data-driven soft sensors?
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem">Why  does  holding  the  tray-6  temperature  of  the  Pannon  Column
+     constant not hold the bottom composition constant?
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem">What does the laboratory contribute to a soft sensor in development,
+     and what in operation?
+     </dd><dt class="enumerate-enumitem">
+   6. </dt><dd class="enumerate-enumitem">Why does random K-fold cross-validation give an optimistic estimate
+     of a soft sensor’s error?</dd></dl>
+<!-- l. 250 --><p class="nopar">
+</p>
+<h3 class="likesectionHead"><a id="x3-18000"></a>Exercises</h3>
+<p><a id="Q1-3-30"></a>
+</p><!-- l. 254 --><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Explore  the  column.  </span>Plot  the  full  eight  months  of  <span class="ec-lmtt-10x-x-109">C4_bottom</span>
+     (truth), the laboratory results and the analyser readings, and shade
+                                                                     
+
+                                                                     
+     the planted events (<span class="ec-lmtt-10x-x-109">column.events</span>, <span class="ec-lmtt-10x-x-109">pss.plotting.shade_events</span>).
+     Which events can you recognise in the data without the list?
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Laboratory  versus  truth.  </span>Compute  the  difference  between  the
+     laboratory results and the true composition at the sampling times
+     (<span class="ec-lmtt-10x-x-109">column.lab.value </span><!-- l. 258 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math><span class="ec-lmtt-10x-x-109"> column.lab.true</span>).
+     Estimate the laboratory’s repeatability. Which results are gross errors?
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Inputs  of  the  first  sensor. </span>Repeat  the  experiment  of  table <a href="#x3-14009r1">1.1</a>
+     with all twelve historian tags as inputs. Does random cross-validation
+     improve? Does the operation error? Explain the difference.
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">The  polymer  case.  </span>Load  <span class="ec-lmtt-10x-x-109">pss.datasets.make_polymer() </span>and
+     plot  the  melt  index  (truth  and  laboratory)  together  with  the
+     hydrogen/ethylene ratio over three grade transitions. Why does the
+     melt index lag behind the recipe?</dd></dl>
+<!-- l. 265 --><p class="nopar">
+</p>
+<h3 class="likesectionHead"><a id="x3-19000"></a>Further reading</h3>
+<p><a id="Q1-3-32"></a>
+</p><!-- l. 268 --><p class="nopar">The monograph of [<a id="x3-19001"></a><a href="bibliography.html#cite.0@fortuna2007">10</a>] remains the classic introduction to soft sensor design with
+industrial case studies; the review of [<a id="x3-19002"></a><a href="bibliography.html#cite.0@kadlec2009">3</a>] characterises process data and the
+problems of development and maintenance, and [<a id="x3-19003"></a><a href="bibliography.html#cite.0@kadlec2011">5</a>] surveys adaptation. [<a id="x3-19004"></a><a href="bibliography.html#cite.0@souza2016">13</a>] and
+[<a id="x3-19005"></a><a href="bibliography.html#cite.0@jiang2021">14</a>] review methods; [<a id="x3-19006"></a><a href="bibliography.html#cite.0@sun2021">20</a>] surveys deep learning soft sensors; [<a id="x3-19007"></a><a href="bibliography.html#cite.0@lawrence2024">4</a>] gives a practical
+perspective on machine learning for industrial sensing and control. For the
+history of the idea, see [<a id="x3-19008"></a><a href="bibliography.html#cite.0@joseph1978">1</a>], [<a id="x3-19009"></a><a href="bibliography.html#cite.0@tham1991">2</a>] and [<a id="x3-19010"></a><a href="bibliography.html#cite.0@mejdell1991">12</a>]. [<a id="x3-19011"></a><a href="bibliography.html#cite.0@studer2021">7</a>] describes the CRISP-ML(Q) process
+model and [<a id="x3-19012"></a><a href="bibliography.html#cite.0@kreuzberger2023">26</a>] the MLOps discipline. Recent books include the method-oriented
+monograph of [<a id="x3-19013"></a><a href="bibliography.html#cite.0@karimi2026">28</a>] and the practitioner series of [<a id="x3-19014"></a><a href="bibliography.html#cite.0@kumar2022">29</a>] on machine learning for
+process systems.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch1.html"></a> </p>
+<nav class='pager'><a class='prev' href='preface.html'><small>Previous</small>Preface</a><a class='next' href='02-the-nature-of-industrial-process.html'><small>Next</small>The Nature of Industrial Process Data</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x3-90001.1'>1.1 The measurement gap</a></li><li><a href='#x3-100001.2'>1.2 What soft sensors are used for</a></li><li><a href='#x3-110001.3'>1.3 Types of soft sensors</a></li><li><a href='#x3-120001.4'>1.4 The lifecycle of a soft sensor</a></li><li><a href='#x3-130001.5'>1.5 Three running cases</a></li><li><a href='#x3-140001.6'>1.6 A first soft sensor – and why it is not enough</a></li><li><a href='#x3-150001.7'>1.7 The pysoftsensor package</a></li><li><a href='#x3-160001.8'>1.8 Summary</a></li><li><a href='#x3-17000'>Review questions</a></li><li><a href='#x3-18000'>Exercises</a></li><li><a href='#x3-19000'>Further reading</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Alex Kummer, Pál Péter Hanzelik, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../pysoftsensor-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">pysoftsensor</a> (MIT) · <code>pip install pysoftsensor</code></footer>
+</body>
+</html>

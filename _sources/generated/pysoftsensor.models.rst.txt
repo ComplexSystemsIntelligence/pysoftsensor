@@ -1,0 +1,16 @@
+﻿pysoftsensor.models
+===================
+
+.. automodule:: pysoftsensor.models
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      HybridRegressor
+      JITRegressor
+      LWPLS
+      PLSRegressor
+      SplineGAM
+   

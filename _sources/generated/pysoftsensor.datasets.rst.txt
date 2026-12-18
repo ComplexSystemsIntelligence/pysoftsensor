@@ -1,0 +1,33 @@
+﻿pysoftsensor.datasets
+=====================
+
+.. automodule:: pysoftsensor.datasets
+
+   
+   .. rubric:: Module Attributes
+
+   .. autosummary::
+   
+      POLYMER_GRADES
+      MACHINE_STATES
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      load_debutanizer
+      load_sru
+      make_assembly_line
+      make_blending
+      make_column
+      make_furnace
+      make_machine_states
+      make_polymer
+      make_spectra
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      ProcessData
+   

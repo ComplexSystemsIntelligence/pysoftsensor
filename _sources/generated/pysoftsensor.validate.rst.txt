@@ -1,0 +1,31 @@
+﻿pysoftsensor.validate
+=====================
+
+.. automodule:: pysoftsensor.validate
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      analyser_check
+      cross_val_predictions
+      cross_validate
+      harris_index
+      imr_chart
+      metrics
+      oversampled_cv
+      reproducibility_limit
+      rolling_harris_index
+      validation_triangle
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      AnalyserReport
+      BlockedTimeSplit
+      ModelBoard
+      RollingConformal
+      SplitConformal
+   

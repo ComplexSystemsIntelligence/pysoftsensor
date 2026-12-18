@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>pysoftsensor &#8212; pysoftsensor</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=e5434e95" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="_static/documentation_options.js?v=8d563738"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/new-tab.js?v=4c3773f5"></script>
+    <script async="async" data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="icon" href="_static/favicon.png"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Installation" href="installation.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.0" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="#">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">pysoftsensor</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="quickstart.html">
+    Quick start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guide.html">
+    The soft sensor lifecycle
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api.html">
+    API reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="book.html">
+    The book
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/">
+    The book
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/pysoftsensor" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="quickstart.html">
+    Quick start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="guide.html">
+    The soft sensor lifecycle
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="api.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/pysoftsensor" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none"></div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="pysoftsensor">
+<h1>pysoftsensor<a class="headerlink" href="#pysoftsensor" title="Link to this heading">#</a></h1>
+<p><strong>Soft sensor development and operation in Python</strong> – from the historian export and the
+laboratory table to a monitored, self-maintaining estimator running next to the process.</p>
+<p>A <em>soft sensor</em> (inferential sensor, virtual analyser) estimates a quality variable that is
+measured rarely, late or expensively – a product composition, a melt index, a concentration –
+from routine process measurements.  Building one is easy; keeping it right for years is not.
+<code class="docutils literal notranslate"><span class="pre">pysoftsensor</span></code> therefore covers the whole lifecycle:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 78.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Stage</p></th>
+<th class="head"><p>Module</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Data preparation</p></td>
+<td><p><a class="reference internal" href="generated/pysoftsensor.prep.html#module-pysoftsensor.prep" title="pysoftsensor.prep"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pysoftsensor.prep</span></code></a> – laboratory alignment with sampling and transport delays,
+delay estimation, spikes, frozen values, steady states, operating regimes, spectral
+pre-processing, residence-time mixing</p></td>
+</tr>
+<tr class="row-odd"><td><p>Inputs</p></td>
+<td><p><a class="reference internal" href="generated/pysoftsensor.select.html#module-pysoftsensor.select" title="pysoftsensor.select"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pysoftsensor.select</span></code></a> – filter ranking (correlation, mutual information, VIP, Lasso),
+wrapper selection, greedy sensor placement</p></td>
+</tr>
+<tr class="row-even"><td><p>Models</p></td>
+<td><p><a class="reference internal" href="generated/pysoftsensor.models.html#module-pysoftsensor.models" title="pysoftsensor.models"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pysoftsensor.models</span></code></a> – PLS with cross-validated size, locally weighted PLS,
+just-in-time learning, hybrid (first-principles + data) models, spline additive models</p></td>
+</tr>
+<tr class="row-odd"><td><p>Estimation</p></td>
+<td><p><a class="reference internal" href="generated/pysoftsensor.estimation.html#module-pysoftsensor.estimation" title="pysoftsensor.estimation"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pysoftsensor.estimation</span></code></a> – recursive least squares with forgetting, projection
+onto bounds and balances, random-walk and extended Kalman filters</p></td>
+</tr>
+<tr class="row-even"><td><p>Balances</p></td>
+<td><p><a class="reference internal" href="generated/pysoftsensor.reconcile.html#module-pysoftsensor.reconcile" title="pysoftsensor.reconcile"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pysoftsensor.reconcile</span></code></a> – data reconciliation, global and measurement tests,
+serial elimination of gross errors, data fusion</p></td>
+</tr>
+<tr class="row-odd"><td><p>Validation</p></td>
+<td><p><a class="reference internal" href="generated/pysoftsensor.validate.html#module-pysoftsensor.validate" title="pysoftsensor.validate"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pysoftsensor.validate</span></code></a> – time-ordered splits with gaps, industrial metrics, split
+and rolling conformal intervals, SPC-based evaluation of online analysers, I/MR charts
+of QC samples, the validation triangle, the modified Harris index</p></td>
+</tr>
+<tr class="row-even"><td><p>Explanation</p></td>
+<td><p><a class="reference internal" href="generated/pysoftsensor.explain.html#module-pysoftsensor.explain" title="pysoftsensor.explain"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pysoftsensor.explain</span></code></a> – linear contributions, permutation importance,
+partial dependence</p></td>
+</tr>
+<tr class="row-odd"><td><p>Operation</p></td>
+<td><p><a class="reference internal" href="generated/pysoftsensor.SoftSensor.html#pysoftsensor.SoftSensor" title="pysoftsensor.SoftSensor"><code class="xref py py-class docutils literal notranslate"><span class="pre">SoftSensor</span></code></a>, <a class="reference internal" href="generated/pysoftsensor.simulate_operation.html#pysoftsensor.simulate_operation" title="pysoftsensor.simulate_operation"><code class="xref py py-func docutils literal notranslate"><span class="pre">simulate_operation()</span></code></a>,
+<a class="reference internal" href="generated/pysoftsensor.deploy.html#module-pysoftsensor.deploy" title="pysoftsensor.deploy"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pysoftsensor.deploy</span></code></a> – one object for development, replay, edge and REST</p></td>
+</tr>
+<tr class="row-even"><td><p>Monitoring</p></td>
+<td><p><a class="reference internal" href="generated/pysoftsensor.monitor.html#module-pysoftsensor.monitor" title="pysoftsensor.monitor"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pysoftsensor.monitor</span></code></a> – applicability domain (T², SPE), Shewhart, EWMA and
+CUSUM charts, PSI and KS drift tests</p></td>
+</tr>
+<tr class="row-odd"><td><p>Maintenance</p></td>
+<td><p><a class="reference internal" href="generated/pysoftsensor.adapt.html#module-pysoftsensor.adapt" title="pysoftsensor.adapt"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pysoftsensor.adapt</span></code></a> – bias update, recursive least squares, moving windows,
+retraining rules</p></td>
+</tr>
+<tr class="row-even"><td><p>Records</p></td>
+<td><p><a class="reference internal" href="generated/pysoftsensor.lifecycle.html#module-pysoftsensor.lifecycle" title="pysoftsensor.lifecycle"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pysoftsensor.lifecycle</span></code></a> – the soft sensor card and a file-based model registry</p></td>
+</tr>
+<tr class="row-odd"><td><p>Data</p></td>
+<td><p><a class="reference internal" href="generated/pysoftsensor.datasets.html#module-pysoftsensor.datasets" title="pysoftsensor.datasets"><code class="xref py py-mod docutils literal notranslate"><span class="pre">pysoftsensor.datasets</span></code></a> – simulated plants with known truth and planted faults
+(column, polymer reactor, spectra, furnace, blending tank, assembly line); loaders of the
+classic debutanizer and SRU benchmarks</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Every model is a scikit-learn estimator; the package depends only on NumPy, pandas, SciPy,
+scikit-learn, matplotlib and joblib.</p>
+<p>The methodology behind the package is explained in the companion open book
+<a class="reference internal" href="book.html"><span class="doc">Soft Sensors in Python: A lifecycle methodology with pysoftsensor</span></a>
+(Abonyi, Kummer, Hanzelik; University of Pannonia, 2026), whose every figure and number is
+computed by the scripts of the <a class="reference internal" href="auto_examples/index.html"><span class="doc">example gallery</span></a>.</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quick start</a></li>
+<li class="toctree-l1"><a class="reference internal" href="guide.html">The soft sensor lifecycle</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#data-historian-and-laboratory">1. Data: historian and laboratory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#inputs">2. Inputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#models">3. Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#balances">4. Balances</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#validation-and-uncertainty">5. Validation and uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#the-softsensor-object">6. The SoftSensor object</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#operation-monitoring-adaptation">7. Operation, monitoring, adaptation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="guide.html#deployment-and-records">8. Deployment and records</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="auto_examples/index.html">Example gallery</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#what-a-soft-sensor-does">What a Soft Sensor Does</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#the-nature-of-industrial-process-data">The Nature of Industrial Process Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#preparing-data-cleaning-alignment-and-delays">Preparing Data: Cleaning, Alignment and Delays</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#choosing-inputs-and-placing-sensors">Choosing Inputs and Placing Sensors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#data-driven-model-families">Data-Driven Model Families</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#hybrid-and-semi-mechanistic-models">Hybrid and Semi-Mechanistic Models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#recursive-and-constrained-estimation">Recursive and Constrained Estimation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#data-reconciliation-and-data-fusion">Data Reconciliation and Data Fusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#validation-and-uncertainty">Validation and Uncertainty</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#continuous-validation">Continuous Validation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#interpretable-soft-sensors">Interpretable Soft Sensors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#deployment-from-notebook-to-plant">Deployment: From Notebook to Plant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#monitoring-a-soft-sensor-in-operation">Monitoring a Soft Sensor in Operation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#adaptation-and-maintenance">Adaptation and Maintenance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#mlops-for-soft-sensors">MLOps for Soft Sensors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#case-study-the-pannon-column-from-start-to-finish">Case Study: The Pannon Column from Start to Finish</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#case-study-melt-index-in-grade-transitions">Case Study: Melt Index in Grade Transitions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#case-study-spectroscopic-soft-sensors">Case Study: Spectroscopic Soft Sensors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#energy-monitoring-with-soft-sensors">Energy Monitoring with Soft Sensors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#soft-sensors-beyond-process-plants">Soft Sensors beyond Process Plants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#soft-sensors-in-industrial-practice">Soft Sensors in Industrial Practice</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#outlook">Outlook</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/index.html#the-running-cases">The Running Cases</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#soft-sensor-object">Soft sensor object</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#modules">Modules</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="book.html">The book</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="book.html#contents">Contents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="book.html#interactive-apps">Interactive apps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="citing.html">Citing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#id1">1.0.0 – 2026-12-17</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="right-next"
+       href="installation.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Installation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="_sources/index.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, János Abonyi, Alex Kummer, Pál Péter Hanzelik.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

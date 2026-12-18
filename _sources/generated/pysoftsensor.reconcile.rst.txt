@@ -1,0 +1,20 @@
+﻿pysoftsensor.reconcile
+======================
+
+.. automodule:: pysoftsensor.reconcile
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      reconcile
+      unit_balance_matrix
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      DataReconciler
+      ReconciliationResult
+   

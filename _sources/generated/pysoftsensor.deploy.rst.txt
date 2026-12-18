@@ -1,0 +1,21 @@
+﻿pysoftsensor.deploy
+===================
+
+.. automodule:: pysoftsensor.deploy
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      load
+      make_api
+      save
+      to_onnx
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      OnlineRunner
+   

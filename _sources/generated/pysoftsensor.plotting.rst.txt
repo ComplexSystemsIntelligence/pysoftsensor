@@ -1,0 +1,23 @@
+﻿pysoftsensor.plotting
+=====================
+
+.. automodule:: pysoftsensor.plotting
+
+   
+   .. rubric:: Module Attributes
+
+   .. autosummary::
+   
+      PALETTE
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      plot_chart
+      plot_estimate
+      plot_parity
+      set_style
+      shade_events
+      show_table
+   

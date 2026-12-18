@@ -1,0 +1,33 @@
+﻿pysoftsensor.OperationResult
+============================
+
+.. currentmodule:: pysoftsensor
+
+.. autoclass:: OperationResult
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~OperationResult.__init__
+      ~OperationResult.score
+      ~OperationResult.summary
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~OperationResult.sensor
+      ~OperationResult.timeline
+      ~OperationResult.labs
+      ~OperationResult.retrains
+   
+   

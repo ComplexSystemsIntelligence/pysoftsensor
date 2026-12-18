@@ -1,0 +1,15 @@
+﻿pysoftsensor.explain
+====================
+
+.. automodule:: pysoftsensor.explain
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      dependence
+      importance
+      linear_contributions
+      shapley_values
+   

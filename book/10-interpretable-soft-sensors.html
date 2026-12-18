@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>10 Interpretable Soft Sensors · Soft Sensors in Python</title>
+<meta name="description" content="Open-access book on soft sensors (inferential sensors, virtual analysers) in Python with the pysoftsensor toolbox: process and laboratory data, input selection, data-driven, hybrid and recursively estimated models, validation and continuous validation, deployment at the edge, monitoring, adaptation, MLOps, energy monitoring and industrial cases, with runnable examples." />
+<meta name="author" content="János Abonyi, Alex Kummer, Pál Péter Hanzelik" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/10-interpretable-soft-sensors.html" />
+<meta property="og:title" content="10 Interpretable Soft Sensors · Soft Sensors in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/10-interpretable-soft-sensors.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/cover.png" />
+<meta property="og:description" content="Open-access book on soft sensors (inferential sensors, virtual analysers) in Python with the pysoftsensor toolbox: process and laboratory data, input selection, data-driven, hybrid and recursively estimated models, validation and continuous validation, deployment at the edge, monitoring, adaptation, MLOps, energy monitoring and industrial cases, with runnable examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Soft Sensors in Python</b><small>A lifecycle methodology with the pysoftsensor toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../pysoftsensor-book.pdf'>PDF</a><a href='../pysoftsensor-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-what-a-soft-sensor-does.html'><span class='num'>1</span>What a Soft Sensor Does</a></li><li><a href='02-the-nature-of-industrial-process.html'><span class='num'>2</span>The Nature of Industrial Process Data</a></li><li><a href='03-preparing-data-cleaning-alignment-and.html'><span class='num'>3</span>Preparing Data: Cleaning, Alignment and Delays</a></li><li><a href='04-choosing-inputs-and-placing-sensors.html'><span class='num'>4</span>Choosing Inputs and Placing Sensors</a></li><li><a href='05-data-driven-model-families.html'><span class='num'>5</span>Data-Driven Model Families</a></li><li><a href='06-hybrid-and-semi-mechanistic-models.html'><span class='num'>6</span>Hybrid and Semi-Mechanistic Models</a></li><li><a href='07-recursive-and-constrained-estimation.html'><span class='num'>7</span>Recursive and Constrained Estimation</a></li><li><a href='08-data-reconciliation-and-data-fusion.html'><span class='num'>8</span>Data Reconciliation and Data Fusion</a></li><li><a href='09-validation-and-uncertainty.html'><span class='num'>9</span>Validation and Uncertainty</a></li><li class='current'><a href='10-interpretable-soft-sensors.html'><span class='num'>10</span>Interpretable Soft Sensors</a></li><li><a href='11-deployment-from-notebook-to-plant.html'><span class='num'>11</span>Deployment: From Notebook to Plant</a></li><li><a href='12-monitoring-a-soft-sensor-in.html'><span class='num'>12</span>Monitoring a Soft Sensor in Operation</a></li><li><a href='13-continuous-validation-of-analysers-and.html'><span class='num'>13</span>Continuous Validation of Analysers and Soft Sensors</a></li><li><a href='14-adaptation-and-maintenance.html'><span class='num'>14</span>Adaptation and Maintenance</a></li><li><a href='15-mlops-for-soft-sensors.html'><span class='num'>15</span>MLOps for Soft Sensors</a></li><li><a href='16-case-study-the-pannon-column.html'><span class='num'>16</span>Case Study: The Pannon Column from Start to Finish</a></li><li><a href='17-case-study-melt-index-in.html'><span class='num'>17</span>Case Study: Melt Index in Grade Transitions</a></li><li><a href='18-case-study-spectroscopic-soft-sensors.html'><span class='num'>18</span>Case Study: Spectroscopic Soft Sensors</a></li><li><a href='19-energy-monitoring-with-soft-sensors.html'><span class='num'>19</span>Energy Monitoring with Soft Sensors</a></li><li><a href='20-soft-sensors-beyond-process-plants.html'><span class='num'>20</span>Soft Sensors beyond Process Plants</a></li><li><a href='21-soft-sensors-in-industrial-practice.html'><span class='num'>21</span>Soft Sensors in Industrial Practice</a></li><li><a href='22-outlook.html'><span class='num'>22</span>Outlook</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API Reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The Example Gallery</a></li><li><a href='c-the-running-cases.html'><span class='num'>C</span>The Running Cases</a></li><li><a href='d-mathematical-summary.html'><span class='num'>D</span>Mathematical Summary</a></li><li><a href='e-glossary.html'><span class='num'>E</span>Glossary</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead"><span class="titlemark">Chapter 10</span><br/><a id="x12-12100010"></a>Interpretable Soft Sensors</h2>
+<div class="box roadmap">
+<!-- l. 7 --><p class="indent">   An operator who sees a soft sensor jump will ask why; an engineer who
+inherits it will ask what it depends on; an auditor will ask whether it behaves as
+the physics says. This chapter treats interpretability as a design requirement of
+soft sensors. It distinguishes models that are interpretable by construction from
+post-hoc explanations of black boxes, shows how to decompose an estimate into
+input contributions, how to read importance and dependence plots and where
+they mislead, and how to check a model against physical expectations before
+release.
+</p><!-- l. 9 --><p class="indent"> <span class="ec-lmbx-10x-x-109">By the end of the chapter, the reader </span>will be able to compute and
+display the input contributions of a linear soft sensor; read the shape functions of
+an additive model; use permutation importance and partial dependence with
+awareness of correlated inputs; check the signs and monotonicity of a
+model against process knowledge; and present a soft sensor’s behaviour to
+operators.
+</p>
+</div>
+<!-- l. 13 --><p class="nopar"></p>
+<table class="tabular" id="TBL-55"><colgroup id="TBL-55-1g"><col id="TBL-55-1"/><col id="TBL-55-2"/></colgroup><tr id="TBL-55-1-"><td class="td01" id="TBL-55-1-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
+stage</span> </p></td><td class="td10" id="TBL-55-1-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">Evaluation:
+  trust</span> </p></td>
+</tr><tr id="TBL-55-2-"><td class="td01" id="TBL-55-2-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Good
+practice
+asks</span> </p></td><td class="td10" id="TBL-55-2-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">Explanations
+  that
+  engineers
+  and
+  operators
+  can
+  check
+  against
+  process
+  knowledge.</span> </p></td>
+</tr><tr id="TBL-55-3-"><td class="td01" id="TBL-55-3-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-55-3-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">Does
+  the
+  model
+  use
+  the
+  inputs
+  for
+  the
+  right
+  reasons?</span> </p></td>
+</tr><tr id="TBL-55-4-"><td class="td01" id="TBL-55-4-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-55-4-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">A
+  validated
+  model
+  and
+  its
+  training
+  data.</span> </p></td>
+</tr><tr id="TBL-55-5-"><td class="td01" id="TBL-55-5-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-55-5-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">Coefficient
+  and
+  importance
+  checks,
+  explanations
+  of
+  individual
+  estimates.</span> </p></td>
+</tr><tr id="TBL-55-6-"><td class="td01" id="TBL-55-6-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-10-1"><span class="titlemark">10.1   </span> <a id="x12-12200010.1"></a>Why interpretability matters for soft sensors</h3>
+<!-- l. 18 --><p class="nopar">A soft sensor that operators do not trust is switched off, whatever its validation
+error. Trust grows when the estimate moves for reasons people recognise – “the
+bottom temperature dropped, so there is more butane in the gasoline” – and
+when the sensor’s mistakes can be traced to a cause. Three groups need
+                                                                     
+
+                                                                     
+explanations: <span class="ec-lmbx-10x-x-109">operators</span>, who need to know what drives the estimate <span class="ec-lmri-10x-x-109">now</span>;
+<span class="ec-lmbx-10x-x-109">engineers</span>, who need to know what the model depends on and whether that will
+hold after the next change; and <span class="ec-lmbx-10x-x-109">reviewers </span>– process safety, quality assurance,
+regulators – who need evidence that the model respects the physics and fails
+safely.
+</p><!-- l. 20 --><p class="indent">   [<a id="x12-122001"></a><a href="bibliography.html#cite.0@rudin2019">83</a>] argues that for high-stakes decisions one should use models that are
+interpretable by design instead of explaining black boxes after the fact, because
+post-hoc explanations are approximations that can be wrong exactly where it
+matters. For soft sensors the argument is strong: chapter <a href="05-data-driven-model-families.html#x7-650005">5</a> showed that
+transparent models on physically chosen inputs are also the most robust, so
+interpretability often costs nothing.
+</p><!-- l. 22 --><p class="nopar">
+</p>
+<h3 class="sectionHead" id="sec-10-2"><span class="titlemark">10.2   </span> <a id="x12-12300010.2"></a>Interpretable by construction</h3>
+<!-- l. 24 --><p class="nopar">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">10.2.1   </span> <a id="x12-12400010.2.1"></a>Linear models and contributions</h4>
+<!-- l. 26 --><p class="nopar">The estimate of a linear model is a sum of input contributions. With coefficients
+<!-- l. 26 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mrow><mi>b</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math> and a reference
+point <!-- l. 26 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo accent="true">¯</mo></mover></mrow></math>
+(the training mean, or a recent normal state),
+</p>
+<table class="equation"><tr><td>
+<!-- l. 28 --><p class="indent">
+</p><!-- l. 28 --><math class="equation" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow>
+<mstyle class="label" id="x12-124001r1"></mstyle><!-- endlabel --><mi>ŷ</mi> <mo class="MathClass-bin" stretchy="false">−</mo><mi>ŷ</mi><mo class="MathClass-open" stretchy="false">(</mo><mover accent="true"><mrow><mstyle mathvariant="bold"><mi>x</mi></mstyle></mrow><mo accent="true">¯</mo></mover><mo class="MathClass-close" stretchy="false">)</mo> <mo class="MathClass-rel" stretchy="false">=</mo><munder class="msub"><mrow><mo> ∑</mo>
+</mrow><mrow><mi>j</mi></mrow></munder><msub><mrow><mi>b</mi></mrow><mrow><mi>j</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><mo class="MathClass-open" stretchy="false">(</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub> <mo class="MathClass-bin" stretchy="false">−</mo><msub><mrow><mover accent="true"><mrow><mi>x</mi></mrow><mo accent="true">¯</mo></mover></mrow><mrow><mi>j</mi></mrow></msub><mo class="MathClass-close" stretchy="false">)</mo><mo class="MathClass-punc" stretchy="false">,</mo>
+</mrow></math></td><td class="eq-no">(10.1)</td></tr></table>
+<!-- l. 33 --><p class="indent">   and each term says how much input
+<!-- l. 33 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>j</mi></mrow></math>
+moves the estimate away from the reference. Contributions are exact – not
+approximations – and they are in the units of the target. For a model of
+<!-- l. 33 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtext class="qopname">ln</mtext><mo> ⁡<!-- FUNCTION APPLICATION --> </mo><!-- nolimits --><mi>y</mi></mrow></math>, the
+contributions are relative changes. <span class="ec-lmtt-10x-x-109">pss.explain.linear_contributions</span>
+computes them for PLS and other linear models. fig. <a href="#x12-124002r1">10.1</a> decomposes the
+estimate of the column soft sensor over three days in which the butane content
+rose: the bottom temperature carries most of the change, with a smaller,
+consistent contribution from the tray-12 temperature.
+</p>
+<figure class="figure">
+<!-- l. 35 --><p class="noindent"><img alt="Figure 10.1" class="exfig" src="figures/11_interpretability/plot_11_interpretability_1.png"/> <a id="x12-124002r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.1. </span></span><span class="content"><span class="ec-lmr-10">Input contributions to the column soft sensor (PLS on ln C4) over
+three days, relative to the training mean. The estimate (black) is the sum of the
+contributions; the rise of the butane content is attributed mainly to the bottom
+temperature.</span> </span></figcaption><!-- tex4ht:label?: x12-124002r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/11_interpretability/plot_11_interpretability.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/11_interpretability/plot_11_interpretability.html" target="_blank" rel="noopener">Example <code>plot_11_interpretability.py</code> in the gallery</a></p></figure>
+<h4 class="subsectionHead"><span class="titlemark">10.2.2   </span> <a id="x12-12500010.2.2"></a>Latent variables</h4>
+<!-- l. 39 --><p class="nopar">PLS adds a second level of interpretation: the <span class="ec-lmbx-10x-x-109">loadings </span>show which inputs move
+together in each latent variable, and the <span class="ec-lmbx-10x-x-109">VIP scores </span>(section <a href="04-choosing-inputs-and-placing-sensors.html#x6-570004.3">4.3</a>) summarise
+each input’s importance. The same latent space supports monitoring
+(chapter <a href="12-monitoring-a-soft-sensor-in.html#x14-14700012">12</a>): an estimate based on inputs far from the latent space of the
+training data is flagged before it is trusted.
+</p><!-- l. 41 --><p class="nopar">
+</p>
+<h4 class="subsectionHead"><span class="titlemark">10.2.3   </span> <a id="x12-12600010.2.3"></a>Additive models</h4>
+<!-- l. 43 --><p class="nopar">A generalised additive model is a sum of univariate shape functions (section <a href="05-data-driven-model-families.html#x7-710005.6">5.6</a>).
+Each can be plotted and compared with expectations – is the effect monotone,
+does it saturate, is the slope plausible? fig. <a href="#x12-126001r2">10.2</a> shows the shape functions of an
+additive model of the column. The bottom temperature has a strong, almost
+linear negative effect on ln C4, as the boiling-point relation predicts; the other
+effects are small.
+</p>
+<figure class="figure">
+<!-- l. 45 --><p class="noindent"><img alt="Figure 10.2" class="exfig" src="figures/11_interpretability/plot_11_interpretability_2.png"/> <a id="x12-126001r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.2. </span></span><span class="content"><span class="ec-lmr-10">Shape functions of an additive soft sensor of the column (spline GAM
+on ln C4, development period). The bottom temperature has the expected strong
+negative, nearly linear effect; the effects of the other inputs, which are correlated
+with it, are small and less certain.</span> </span></figcaption><!-- tex4ht:label?: x12-126001r2  -->
+</figure>
+<h4 class="subsectionHead"><span class="titlemark">10.2.4   </span> <a id="x12-12700010.2.4"></a>Semi-mechanistic models</h4>
+<!-- l. 49 --><p class="nopar">The most interpretable soft sensors are those whose parameters are physical
+constants, like the kinetic constants of the melt index model of chapter <a href="06-hybrid-and-semi-mechanistic-models.html#x8-780006">6</a>. A
+reviewer can compare them with independent knowledge, and a change in them –
+a catalyst batch, a fouling heat exchanger – has a physical meaning.
+Kolmogorov–Arnold networks aim at a similar goal from the machine learning
+side: their learned univariate edge functions can be inspected and replaced by
+symbolic formulas; [<a id="x12-127001"></a><a href="bibliography.html#cite.0@fricz2026">54</a>] analysed this interpretability on an industrial soft
+sensor.
+</p><!-- l. 51 --><p class="nopar">
+</p>
+<h3 class="sectionHead" id="sec-10-3"><span class="titlemark">10.3   </span> <a id="x12-12800010.3"></a>Post-hoc explanations</h3>
+<!-- l. 53 --><p class="nopar">When a model is not interpretable by construction – a random forest, a neural
+network – post-hoc methods explain its behaviour:
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Permutation importance</span>: the increase of the validation error when
+     one input is randomly shuffled.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Partial dependence</span>: the average estimate as one input varies over
+     a grid, with the others fixed at their observed values.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">SHAP  values </span>[<a id="x12-128001"></a><a href="bibliography.html#cite.0@lundberg2017">84</a>]:  additive  attributions  of  each  estimate  to  the
+     inputs, based on Shapley values from cooperative game theory.</li></ul>
+<!-- l. 64 --><p class="indent">   All three have the same weakness on process data: <span class="ec-lmbx-10x-x-109">correlated inputs</span>.
+Shuffling one of two strongly correlated temperatures creates combinations that
+never occur in the process; partial dependence averages over such impossible
+combinations; and SHAP values split the credit between correlated inputs in
+                                                                     
+
+                                                                     
+ways that depend on the method’s assumptions. table <a href="#x12-128002r1">10.1</a> shows the effect: the
+permutation importances of a random forest and of PLS on the same data rank
+the correlated temperatures differently.
+</p>
+<div class="table">
+<!-- l. 66 --><p class="indent"> </p><figure class="float">
+<a id="x12-128002r1"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 10.1. </span></span><span class="content"><span class="ec-lmr-10">Permutation importance (increase of RMSE in ln C4 when the input
+is shuffled, last third of the development data) for PLS and a random forest trained
+on the first two thirds. The two models distribute the importance differently among
+the correlated temperatures.</span> </span></figcaption><!-- tex4ht:label?: x12-128002r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-56"><colgroup id="TBL-56-1g"><col id="TBL-56-1"/><col id="TBL-56-2"/><col id="TBL-56-3"/></colgroup><tr id="TBL-56-1-"><td class="td11" id="TBL-56-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-56-1-2" style="text-align:right; white-space:nowrap;">  PLS  </td><td class="td11" id="TBL-56-1-3" style="text-align:right; white-space:nowrap;"> random forest  </td>
+</tr><tr id="TBL-56-2-"><td class="td11" id="TBL-56-2-1" style="text-align:left; white-space:nowrap;"> T_bottom  </td><td class="td11" id="TBL-56-2-2" style="text-align:right; white-space:nowrap;"> 0.162  </td><td class="td11" id="TBL-56-2-3" style="text-align:right; white-space:nowrap;">        0.012  </td>
+</tr><tr id="TBL-56-3-"><td class="td11" id="TBL-56-3-1" style="text-align:left; white-space:nowrap;"> P_top       </td><td class="td11" id="TBL-56-3-2" style="text-align:right; white-space:nowrap;"> 0.115  </td><td class="td11" id="TBL-56-3-3" style="text-align:right; white-space:nowrap;">        0.007  </td>
+</tr><tr id="TBL-56-4-"><td class="td11" id="TBL-56-4-1" style="text-align:left; white-space:nowrap;"> T_tray12   </td><td class="td11" id="TBL-56-4-2" style="text-align:right; white-space:nowrap;"> 0.101  </td><td class="td11" id="TBL-56-4-3" style="text-align:right; white-space:nowrap;">        0.002  </td>
+</tr><tr id="TBL-56-5-"><td class="td11" id="TBL-56-5-1" style="text-align:left; white-space:nowrap;"> T_tray6    </td><td class="td11" id="TBL-56-5-2" style="text-align:right; white-space:nowrap;"> 0.009  </td><td class="td11" id="TBL-56-5-3" style="text-align:right; white-space:nowrap;">           -0  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 68 --><p class="indent">   Post-hoc explanations are useful for <span class="ec-lmbx-10x-x-109">debugging </span>– finding that a model relies
+on a tag it should not – and for <span class="ec-lmbx-10x-x-109">communication</span>, if their assumptions
+are stated. They are not a substitute for a model whose structure is
+understood.
+</p>
+<h3 class="sectionHead" id="sec-10-4"><span class="titlemark">10.4   </span> <a id="x12-12900010.4"></a>Checking a model against physics</h3>
+<!-- l. 72 --><p class="nopar">Before release, a soft sensor should pass a short <span class="ec-lmbx-10x-x-109">plausibility check </span>against
+process knowledge:
+</p><!-- l. 75 --><p class="indent">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Signs. </span>For each input, the expected direction of its effect (from physics
+     or experience) and the model’s direction. A wrong sign usually means
+     collinearity, a confounded relation or a leaked variable.
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Monotonicity.  </span>Partial  dependence  or  shape  functions  should  be
+     monotone where the physics is.
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Magnitudes. </span>Sensitivities should be of plausible size – a 1 <!-- l. 81 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">∘</mo></math>C
+     change of a tray temperature should not change the composition by a
+     factor of ten.
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Extremes. </span>Estimates at the edges of and slightly beyond the training
+     range  should  remain  physically  possible  (positive  compositions,
+     bounded fractions).</dd></dl>
+<div class="table">
+<!-- l. 86 --><p class="indent"> </p><figure class="float">
+<a id="x12-129005r2"></a>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 10.2. </span></span><span class="content"><span class="ec-lmr-10">Sign check of the column soft sensor (PLS on ln C4): expected sign
+of the effect of each input on the butane content at constant other inputs, the sign
+of the model coefficient, and the sensitivity in ln C4 per unit change of the input.</span> </span></figcaption><!-- tex4ht:label?: x12-129005r2  -->
+<div class="tabular">
+<table class="tabular" id="TBL-57"><colgroup id="TBL-57-1g"><col id="TBL-57-1"/><col id="TBL-57-2"/><col id="TBL-57-3"/><col id="TBL-57-4"/></colgroup><tr id="TBL-57-1-"><td class="td11" id="TBL-57-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-57-1-2" style="text-align:left; white-space:nowrap;"> expected                                                                                         </td><td class="td11" id="TBL-57-1-3" style="text-align:left; white-space:nowrap;"> model                                                                                            </td><td class="td11" id="TBL-57-1-4" style="text-align:right; white-space:nowrap;"> sensitivity [ln C4 per unit]  </td>
+</tr><tr id="TBL-57-2-"><td class="td11" id="TBL-57-2-1" style="text-align:left; white-space:nowrap;"> T_tray6    </td><td class="td11" id="TBL-57-2-2" style="text-align:left; white-space:nowrap;"> <!-- l. 5 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math> </td><td class="td11" id="TBL-57-2-3" style="text-align:left; white-space:nowrap;"> +                                                                                                  </td><td class="td11" id="TBL-57-2-4" style="text-align:right; white-space:nowrap;">                   0.022  </td>
+</tr><tr id="TBL-57-3-"><td class="td11" id="TBL-57-3-1" style="text-align:left; white-space:nowrap;"> T_tray12   </td><td class="td11" id="TBL-57-3-2" style="text-align:left; white-space:nowrap;"> <!-- l. 6 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math> </td><td class="td11" id="TBL-57-3-3" style="text-align:left; white-space:nowrap;"> <!-- l. 6 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math> </td><td class="td11" id="TBL-57-3-4" style="text-align:right; white-space:nowrap;">                  -0.096  </td>
+</tr><tr id="TBL-57-4-"><td class="td11" id="TBL-57-4-1" style="text-align:left; white-space:nowrap;"> T_bottom  </td><td class="td11" id="TBL-57-4-2" style="text-align:left; white-space:nowrap;"> <!-- l. 7 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math> </td><td class="td11" id="TBL-57-4-3" style="text-align:left; white-space:nowrap;"> <!-- l. 7 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math> </td><td class="td11" id="TBL-57-4-4" style="text-align:right; white-space:nowrap;">                   -0.12  </td>
+</tr><tr id="TBL-57-5-"><td class="td11" id="TBL-57-5-1" style="text-align:left; white-space:nowrap;"> P_top       </td><td class="td11" id="TBL-57-5-2" style="text-align:left; white-space:nowrap;"> +                                                                                                  </td><td class="td11" id="TBL-57-5-3" style="text-align:left; white-space:nowrap;"> +                                                                                                  </td><td class="td11" id="TBL-57-5-4" style="text-align:right; white-space:nowrap;">                   0.647  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 88 --><p class="indent">   For the column, higher temperatures at fixed pressure mean less butane, and
+higher pressure at fixed temperatures means more butane (the same temperature
+corresponds to a lighter mixture at higher pressure). Individual coefficients of a
+multivariate model can nevertheless show unexpected signs when inputs are
+strongly correlated: the model may combine two temperatures into a
+difference. A wrong sign is therefore a reason to look closer – at the latent
+variables, at the shape functions, at a model with fewer inputs – not
+automatically an error. The checks and their outcome belong in the soft sensor
+card.
+</p>
+<h3 class="sectionHead" id="sec-10-5"><span class="titlemark">10.5   </span> <a id="x12-13000010.5"></a>Explaining the soft sensor to operators</h3>
+<!-- l. 92 --><p class="nopar">For operators the most useful explanation is usually not a plot of coefficients but
+answers to three practical questions, displayed next to the estimate:
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Why did the estimate change? </span>The two or three largest contributions
+     over the last hours, in process terms (“bottom temperature <!-- l. 96 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">−</mo></math>1.2
+     <!-- l. 96 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mo class="MathClass-bin" stretchy="false">∘</mo></math>C”).
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Can   I   trust   it   now?   </span>The   prediction   interval   and   the
+     applicability-domain  flag  (chapter <a href="12-monitoring-a-soft-sensor-in.html#x14-14700012">12</a>);  a  clear  visual  distinction
+     between a normal estimate and one outside the validated range.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">What happens if I change something? </span>A what-if calculation for
+     the main manipulated variables, with the warning that a data-driven
+     model describes correlations, not necessarily causes.</li></ul>
+<!-- l. 103 --><p class="nopar"><span class="ec-lmbx-10x-x-109">The method in brief</span>
+</p><!-- l. 105 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Making a soft sensor interpretable.</span>
+</p><!-- l. 108 --><p class="indent">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem">Prefer models that are interpretable by construction: linear models on
+     physical features, additive models, semi-mechanistic models.
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">Decompose  estimates  into  input  contributions;  display  the  main
+     contributions to operators.
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem">Use  permutation  importance,  partial  dependence  and  SHAP  for
+     debugging, with the correlation of inputs in mind.
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem">Run a plausibility check – signs, monotonicity, magnitudes, extremes
+     – and document it in the card.
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem">Show  the  interval  and  the  applicability-domain  flag  with  every
+     estimate.</dd></dl>
+<!-- l. 123 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Sample prompts for an AI assistant</span>
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmri-10x-x-109">“Here are the coefficients of our PLS soft sensor with their input
+     descriptions [paste]. Which signs agree with the process physics, which
+     are suspicious, and why could a correlated input have an unexpected
+     sign?”</span>
+</li>
+<li class="itemize"><span class="ec-lmri-10x-x-109">“Write  a  short  explanation  for  operators  of  why  the  soft  sensor
+     estimate rose over the last four hours, given these input contributions
+     [paste]. Use plain process language.”</span></li></ul>
+<!-- l. 134 --><p class="nopar">
+</p>
+<h3 class="sectionHead" id="sec-10-6"><span class="titlemark">10.6   </span> <a id="x12-13100010.6"></a>Summary</h3>
+<ul class="itemize1">
+<li class="itemize">Interpretability  is  a  design  requirement:  operators,  engineers  and
+     reviewers need different explanations.
+     </li>
+<li class="itemize">Linear models give exact input contributions; PLS adds loadings and
+     VIP; additive models show shape functions; semi-mechanistic models
+     have physical parameters.
+     </li>
+<li class="itemize">Permutation importance, partial dependence and SHAP explain black
+     boxes but are distorted by correlated inputs; use them for debugging
+     and with stated assumptions.
+     </li>
+<li class="itemize">A plausibility check of signs, monotonicity, magnitudes and extremes
+     belongs to every release.
+     </li>
+<li class="itemize">Operators need to know why the estimate changed, whether it can be
+     trusted now, and what a change would do.</li></ul>
+<!-- l. 149 --><p class="nopar">
+</p>
+<h3 class="likesectionHead"><a id="x12-132000"></a>Review questions</h3>
+<p><a id="Q1-12-226"></a>
+</p><!-- l. 153 --><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem">Why are the contributions of a linear model exact, while SHAP values
+     of a random forest are not unique?
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">What does a contribution mean when the model predicts the logarithm
+     of the target?
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem">Why can permutation importance mislead when inputs are correlated?
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem">Give two reasons why a coefficient of a multivariate model can have
+     an unexpected sign.
+                                                                     
+
+                                                                     
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem">What information should accompany a soft sensor estimate on the
+     operator display?</dd></dl>
+<!-- l. 166 --><p class="nopar">
+</p>
+<h3 class="likesectionHead"><a id="x12-133000"></a>Exercises</h3>
+<p><a id="Q1-12-228"></a>
+</p><!-- l. 170 --><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Contributions  in  operation. </span>Compute  the  contributions  of  the
+     column  soft  sensor  during  the  thermocouple  drift  in  the  operation
+     period. Which input do they blame?
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Monotone additive model. </span>Fit the additive model with only the
+     pressure-compensated bottom temperature and check that its shape
+     function is monotone over the whole range.
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">SHAP. </span>If the <span class="ec-lmtt-10x-x-109">shap </span>package is available, compute SHAP values for
+     the random forest of table <a href="#x12-128002r1">10.1</a> and compare them with the linear
+     contributions of PLS on the same samples.
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Sign  check  with  fewer  inputs.  </span>Refit  the  model  with  the
+     pressure-compensated temperatures only. Do all signs now agree with
+     expectations?</dd></dl>
+<!-- l. 181 --><p class="nopar">
+</p>
+<h3 class="likesectionHead"><a id="x12-134000"></a>Further reading</h3>
+<p><a id="Q1-12-230"></a>
+</p><!-- l. 184 --><p class="nopar">[<a id="x12-134001"></a><a href="bibliography.html#cite.0@rudin2019">83</a>] makes the case for interpretable models in high-stakes decisions; [<a id="x12-134002"></a><a href="bibliography.html#cite.0@caruana2015">58</a>] shows
+the value of intelligible additive models. [<a id="x12-134003"></a><a href="bibliography.html#cite.0@lundberg2017">84</a>] introduce SHAP values. [<a id="x12-134004"></a><a href="bibliography.html#cite.0@hastie1986">57</a>]
+describe generalised additive models. [<a id="x12-134005"></a><a href="bibliography.html#cite.0@liu2024kan">53</a>] introduce Kolmogorov–Arnold
+networks and [<a id="x12-134006"></a><a href="bibliography.html#cite.0@fricz2026">54</a>] analyse their interpretability for industrial quality
+prediction.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch10.html"></a> </p>
+<nav class='pager'><a class='prev' href='09-validation-and-uncertainty.html'><small>Previous</small>Validation and Uncertainty</a><a class='next' href='11-deployment-from-notebook-to-plant.html'><small>Next</small>Deployment: From Notebook to Plant</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x12-12200010.1'>10.1 Why interpretability matters for soft sensors</a></li><li><a href='#x12-12300010.2'>10.2 Interpretable by construction</a></li><li><a href='#x12-12800010.3'>10.3 Post-hoc explanations</a></li><li><a href='#x12-12900010.4'>10.4 Checking a model against physics</a></li><li><a href='#x12-13000010.5'>10.5 Explaining the soft sensor to operators</a></li><li><a href='#x12-13100010.6'>10.6 Summary</a></li><li><a href='#x12-132000'>Review questions</a></li><li><a href='#x12-133000'>Exercises</a></li><li><a href='#x12-134000'>Further reading</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Alex Kummer, Pál Péter Hanzelik, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../pysoftsensor-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">pysoftsensor</a> (MIT) · <code>pip install pysoftsensor</code></footer>
+</body>
+</html>

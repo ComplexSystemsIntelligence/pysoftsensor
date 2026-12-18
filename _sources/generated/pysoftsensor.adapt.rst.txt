@@ -1,0 +1,15 @@
+﻿pysoftsensor.adapt
+==================
+
+.. automodule:: pysoftsensor.adapt
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      BiasCorrector
+      MovingWindowRegressor
+      RLSRegressor
+      RetrainPolicy
+   

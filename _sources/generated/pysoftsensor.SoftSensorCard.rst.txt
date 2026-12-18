@@ -1,0 +1,53 @@
+﻿pysoftsensor.SoftSensorCard
+===========================
+
+.. currentmodule:: pysoftsensor
+
+.. autoclass:: SoftSensorCard
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~SoftSensorCard.__init__
+      ~SoftSensorCard.check
+      ~SoftSensorCard.load
+      ~SoftSensorCard.to_dict
+      ~SoftSensorCard.to_json
+      ~SoftSensorCard.to_markdown
+      ~SoftSensorCard.to_yaml
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~SoftSensorCard.approved_by
+      ~SoftSensorCard.model
+      ~SoftSensorCard.n_train
+      ~SoftSensorCard.owner
+      ~SoftSensorCard.purpose
+      ~SoftSensorCard.training_period
+      ~SoftSensorCard.unit
+      ~SoftSensorCard.version
+      ~SoftSensorCard.window
+      ~SoftSensorCard.name
+      ~SoftSensorCard.target
+      ~SoftSensorCard.inputs
+      ~SoftSensorCard.delays
+      ~SoftSensorCard.validation
+      ~SoftSensorCard.interval
+      ~SoftSensorCard.valid_ranges
+      ~SoftSensorCard.applicability_domain
+      ~SoftSensorCard.monitoring
+      ~SoftSensorCard.limitations
+      ~SoftSensorCard.created
+   
+   

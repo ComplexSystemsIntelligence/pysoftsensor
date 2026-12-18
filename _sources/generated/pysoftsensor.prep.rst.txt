@@ -1,0 +1,36 @@
+﻿pysoftsensor.prep
+=================
+
+.. automodule:: pysoftsensor.prep
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      align_lab
+      band_powers
+      borderline_smote
+      clean_spikes
+      estimate_delay
+      flatline
+      hampel
+      lab_outliers
+      mixing_filter
+      pressure_compensate
+      quality_report
+      range_check
+      segment_timeseries
+      smote
+      steady_state
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      LagFeatures
+      MSC
+      OperatingRegimes
+      SNV
+      SavGol
+   

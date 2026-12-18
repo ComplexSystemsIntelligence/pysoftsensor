@@ -1,0 +1,32 @@
+﻿pysoftsensor.ModelRegistry
+==========================
+
+.. currentmodule:: pysoftsensor
+
+.. autoclass:: ModelRegistry
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~ModelRegistry.__init__
+      ~ModelRegistry.list
+      ~ModelRegistry.load
+      ~ModelRegistry.promote
+      ~ModelRegistry.register
+   
+   
+
+   
+   
+   .. rubric:: Attributes
+
+   .. autosummary::
+   
+      ~ModelRegistry.STAGES
+   
+   

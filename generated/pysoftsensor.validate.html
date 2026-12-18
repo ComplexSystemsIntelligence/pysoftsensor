@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>pysoftsensor.validate &#8212; pysoftsensor</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e5434e95" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=8d563738"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'generated/pysoftsensor.validate';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/new-tab.js?v=4c3773f5"></script>
+    <script async="async" data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="pysoftsensor.explain" href="pysoftsensor.explain.html" />
+    <link rel="prev" title="pysoftsensor.reconcile" href="pysoftsensor.reconcile.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">pysoftsensor</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quick start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide.html">
+    The soft sensor lifecycle
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../api.html">
+    API reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/">
+    The book
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/pysoftsensor" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quick start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide.html">
+    The soft sensor lifecycle
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../api.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/pysoftsensor" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.SoftSensor.html">pysoftsensor.SoftSensor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.simulate_operation.html">pysoftsensor.simulate_operation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.OperationResult.html">pysoftsensor.OperationResult</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.SoftSensorCard.html">pysoftsensor.SoftSensorCard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.ModelRegistry.html">pysoftsensor.ModelRegistry</a></li>
+</ul>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.datasets.html">pysoftsensor.datasets</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.prep.html">pysoftsensor.prep</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.select.html">pysoftsensor.select</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.models.html">pysoftsensor.models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.estimation.html">pysoftsensor.estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.reconcile.html">pysoftsensor.reconcile</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">pysoftsensor.validate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.explain.html">pysoftsensor.explain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.monitor.html">pysoftsensor.monitor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.adapt.html">pysoftsensor.adapt</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.lifecycle.html">pysoftsensor.lifecycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.deploy.html">pysoftsensor.deploy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.plotting.html">pysoftsensor.plotting</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">pysoftsensor.validate</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-pysoftsensor.validate">
+<span id="pysoftsensor-validate"></span><h1>pysoftsensor.validate<a class="headerlink" href="#module-pysoftsensor.validate" title="Link to this heading">#</a></h1>
+<p>Validation of soft sensors: time-aware splitting, industrial metrics, prediction intervals
+and the evaluation of online analysers against laboratory results.</p>
+<p>Random K-fold cross-validation is optimistic for process data: neighbouring samples are
+correlated and slow drifts make the future different from the past.  The splitters here keep
+time order and leave a gap between training and test data.  The metrics go beyond RMSE: bias,
+the share of estimates within the laboratory tolerance and the agreement in the direction of
+changes are what operators notice first.</p>
+<p class="rubric">Functions</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pysoftsensor.validate.analyser_check" title="pysoftsensor.validate.analyser_check"><code class="xref py py-obj docutils literal notranslate"><span class="pre">analyser_check</span></code></a>(analyser, lab[, tolerance, ...])</p></td>
+<td><p>Statistical process control of an online analyser against laboratory results.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pysoftsensor.validate.cross_val_predictions" title="pysoftsensor.validate.cross_val_predictions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cross_val_predictions</span></code></a>(estimator, X, y[, cv])</p></td>
+<td><p>Out-of-sample predictions of every split pooled into one vector (NaN where a sample was never in a test set, e.g. the first block of forward chaining).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pysoftsensor.validate.cross_validate" title="pysoftsensor.validate.cross_validate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cross_validate</span></code></a>(estimator, X, y[, cv, tol])</p></td>
+<td><p>Fit and score <code class="docutils literal notranslate"><span class="pre">estimator</span></code> on every split; returns one row of <a class="reference internal" href="#pysoftsensor.validate.metrics" title="pysoftsensor.validate.metrics"><code class="xref py py-func docutils literal notranslate"><span class="pre">metrics()</span></code></a> per fold.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pysoftsensor.validate.harris_index" title="pysoftsensor.validate.harris_index"><code class="xref py py-obj docutils literal notranslate"><span class="pre">harris_index</span></code></a>(residuals[, order])</p></td>
+<td><p>Modified Harris index of a residual sequence (Abonyi, Farsang, Kulcsár 2014).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pysoftsensor.validate.imr_chart" title="pysoftsensor.validate.imr_chart"><code class="xref py py-obj docutils literal notranslate"><span class="pre">imr_chart</span></code></a>(values[, ref, L])</p></td>
+<td><p>Individuals and moving-range chart as in ASTM D6299 (quality-control samples).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pysoftsensor.validate.metrics" title="pysoftsensor.validate.metrics"><code class="xref py py-obj docutils literal notranslate"><span class="pre">metrics</span></code></a>(y, yhat[, tol])</p></td>
+<td><p>Industrial accuracy indicators of a soft sensor.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pysoftsensor.validate.oversampled_cv" title="pysoftsensor.validate.oversampled_cv"><code class="xref py py-obj docutils literal notranslate"><span class="pre">oversampled_cv</span></code></a>(estimator, X, y[, sampler, ...])</p></td>
+<td><p>Stratified cross-validation of a classifier trained on oversampled data.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pysoftsensor.validate.reproducibility_limit" title="pysoftsensor.validate.reproducibility_limit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">reproducibility_limit</span></code></a>(s_R)</p></td>
+<td><p>Reproducibility limit R = 2.8 · s_R (ISO 5725-6): two results obtained in different laboratories differ by more than R with a probability of about 5 %.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pysoftsensor.validate.rolling_harris_index" title="pysoftsensor.validate.rolling_harris_index"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rolling_harris_index</span></code></a>(residuals[, window, ...])</p></td>
+<td><p>Modified Harris index on a moving window of the residual sequence.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pysoftsensor.validate.validation_triangle" title="pysoftsensor.validate.validation_triangle"><code class="xref py py-obj docutils literal notranslate"><span class="pre">validation_triangle</span></code></a>(analyser, sensor, lab[, ...])</p></td>
+<td><p>Pairwise comparison of an online analyser, a soft sensor and the laboratory.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Classes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pysoftsensor.validate.AnalyserReport" title="pysoftsensor.validate.AnalyserReport"><code class="xref py py-obj docutils literal notranslate"><span class="pre">AnalyserReport</span></code></a>(pairs, bias, sd, t_stat, ...)</p></td>
+<td><p>Comparison of an online analyser with laboratory results.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pysoftsensor.validate.BlockedTimeSplit" title="pysoftsensor.validate.BlockedTimeSplit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BlockedTimeSplit</span></code></a>([n_splits, gap, mode, ...])</p></td>
+<td><p>Time-ordered splitter with a gap.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pysoftsensor.validate.ModelBoard" title="pysoftsensor.validate.ModelBoard"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ModelBoard</span></code></a>([n_request, window])</p></td>
+<td><p>Ranking of deployed soft sensor models by their agreement with the reference method.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pysoftsensor.validate.RollingConformal" title="pysoftsensor.validate.RollingConformal"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RollingConformal</span></code></a>([alpha, window, initial])</p></td>
+<td><p>Prediction intervals from the most recent <code class="docutils literal notranslate"><span class="pre">window</span></code> laboratory residuals.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pysoftsensor.validate.SplitConformal" title="pysoftsensor.validate.SplitConformal"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SplitConformal</span></code></a>([estimator, alpha, ...])</p></td>
+<td><p>Split conformal prediction intervals for any regressor.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="pysoftsensor.validate.AnalyserReport">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pysoftsensor.validate.</span></span><span class="sig-name descname"><span class="pre">AnalyserReport</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pairs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bias</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sd</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t_stat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p_value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limits</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alarms</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/validate.html#AnalyserReport"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.validate.AnalyserReport" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Comparison of an online analyser with laboratory results.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pysoftsensor.validate.BlockedTimeSplit">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pysoftsensor.validate.</span></span><span class="sig-name descname"><span class="pre">BlockedTimeSplit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_splits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'forward'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_train</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/validate.html#BlockedTimeSplit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.validate.BlockedTimeSplit" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Time-ordered splitter with a gap.</p>
+<p><code class="docutils literal notranslate"><span class="pre">mode='forward'</span></code>: expanding training window, the next block is the test set (forward
+chaining).  <code class="docutils literal notranslate"><span class="pre">mode='blocked'</span></code>: K contiguous blocks; each serves once as the test set, the
+others (minus <code class="docutils literal notranslate"><span class="pre">gap</span></code> samples on both sides) as training data – uses all data for testing
+but trains partly on the future, so it suits stationary periods only.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pysoftsensor.validate.ModelBoard">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pysoftsensor.validate.</span></span><span class="sig-name descname"><span class="pre">ModelBoard</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_request</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">50</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/validate.html#ModelBoard"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.validate.ModelBoard" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Ranking of deployed soft sensor models by their agreement with the reference method.</p>
+<p>Every model is judged against the reproducibility limit <code class="docutils literal notranslate"><span class="pre">R</span></code> of the reference measurement
+of its target (after Hanzelik et al., 2022): an estimate whose deviation from a new
+reference result exceeds <code class="docutils literal notranslate"><span class="pre">R</span></code> is an <em>indication</em>.  The board ranks the models by the
+share of indications among recent reference results (the overshoot), worst first, and
+raises a validation request for a model when its count of indications since its last
+validation reaches <code class="docutils literal notranslate"><span class="pre">n_request</span></code>.</p>
+<p>Use <a class="reference internal" href="#pysoftsensor.validate.ModelBoard.add" title="pysoftsensor.validate.ModelBoard.add"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add()</span></code></a> for every new reference result, <code class="xref py py-meth docutils literal notranslate"><span class="pre">ranking()</span></code> for the board and
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">validated()</span></code> after a model has been checked or recalibrated.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pysoftsensor.validate.ModelBoard.add">
+<span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">estimate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reference</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/validate.html#ModelBoard.add"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.validate.ModelBoard.add" title="Link to this definition">#</a></dt>
+<dd><p>Record one comparison; returns True if it raises a validation request.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pysoftsensor.validate.RollingConformal">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pysoftsensor.validate.</span></span><span class="sig-name descname"><span class="pre">RollingConformal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/validate.html#RollingConformal"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.validate.RollingConformal" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>Prediction intervals from the most recent <code class="docutils literal notranslate"><span class="pre">window</span></code> laboratory residuals.</p>
+<p>Online, every new laboratory result adds a residual; the interval half-width is the
+(1 − alpha) quantile of the last <code class="docutils literal notranslate"><span class="pre">window</span></code> absolute residuals, so it widens automatically
+when the process drifts away from the model.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pysoftsensor.validate.SplitConformal">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pysoftsensor.validate.</span></span><span class="sig-name descname"><span class="pre">SplitConformal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">estimator</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">calib_fraction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">refit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/validate.html#SplitConformal"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.validate.SplitConformal" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.base.RegressorMixin.html#sklearn.base.RegressorMixin" title="(in scikit-learn v1.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RegressorMixin</span></code></a>, <a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.base.BaseEstimator.html#sklearn.base.BaseEstimator" title="(in scikit-learn v1.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseEstimator</span></code></a></p>
+<p>Split conformal prediction intervals for any regressor.</p>
+<p>The model is fitted on the first <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">−</span> <span class="pre">calib_fraction</span></code> of the (time-ordered) data, the
+absolute residuals of the last part give the empirical quantile q, and the interval is
+<code class="docutils literal notranslate"><span class="pre">ŷ</span> <span class="pre">±</span> <span class="pre">q</span></code>.  Under exchangeability the coverage is at least <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">−</span> <span class="pre">alpha</span></code> (Vovk et al.,
+2005); under drift it is not, which is what <a class="reference internal" href="#pysoftsensor.validate.RollingConformal" title="pysoftsensor.validate.RollingConformal"><code class="xref py py-class docutils literal notranslate"><span class="pre">RollingConformal</span></code></a> addresses.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="pysoftsensor.validate.SplitConformal.set_score_request">
+<span class="sig-name descname"><span class="pre">set_score_request</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample_weight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'$UNCHANGED$'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#pysoftsensor.validate.SplitConformal.set_score_request" title="Link to this definition">#</a></dt>
+<dd><p>Configure whether metadata should be requested to be passed to the <code class="docutils literal notranslate"><span class="pre">score</span></code> method.</p>
+<p>Note that this method is only relevant when this estimator is used as a
+sub-estimator within a <a class="reference external" href="https://scikit-learn.org/stable/glossary.html#term-meta-estimator" title="(in scikit-learn v1.10)"><span class="xref std std-term">meta-estimator</span></a> and metadata routing is enabled
+with <code class="docutils literal notranslate"><span class="pre">enable_metadata_routing=True</span></code> (see <a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.set_config.html#sklearn.set_config" title="(in scikit-learn v1.10)"><code class="xref py py-func docutils literal notranslate"><span class="pre">sklearn.set_config()</span></code></a>).
+Please check the <a class="reference external" href="https://scikit-learn.org/stable/metadata_routing.html#metadata-routing" title="(in scikit-learn v1.10)"><span class="xref std std-ref">User Guide</span></a> on how the routing
+mechanism works.</p>
+<p>The options for each parameter are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">True</span></code>: metadata is requested, and passed to <code class="docutils literal notranslate"><span class="pre">score</span></code> if provided. The request is ignored if metadata is not provided.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">False</span></code>: metadata is not requested and the meta-estimator will not pass it to <code class="docutils literal notranslate"><span class="pre">score</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">None</span></code>: metadata is not requested, and the meta-estimator will raise an error if the user provides it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">str</span></code>: metadata should be passed to the meta-estimator with this given alias instead of the original name.</p></li>
+</ul>
+<p>The default (<code class="docutils literal notranslate"><span class="pre">sklearn.utils.metadata_routing.UNCHANGED</span></code>) retains the
+existing request. This allows you to change the request for some
+parameters and not others.</p>
+<div class="versionadded">
+<p><span class="versionmodified added">Added in version 1.3.</span></p>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>sample_weight</strong><span class="classifier">str, True, False, or None, default=sklearn.utils.metadata_routing.UNCHANGED</span></dt><dd><p>Metadata routing for <code class="docutils literal notranslate"><span class="pre">sample_weight</span></code> parameter in <code class="docutils literal notranslate"><span class="pre">score</span></code>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>self</strong><span class="classifier">object</span></dt><dd><p>The updated object.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pysoftsensor.validate.analyser_check">
+<span class="sig-prename descclassname"><span class="pre">pysoftsensor.validate.</span></span><span class="sig-name descname"><span class="pre">analyser_check</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">analyser</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lab</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'20min'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_ref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">40</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ewma_lambda</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">L</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/validate.html#analyser_check"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.validate.analyser_check" title="Link to this definition">#</a></dt>
+<dd><p>Statistical process control of an online analyser against laboratory results.</p>
+<p>Each laboratory sample is paired with the analyser reading closest to its sample time
+(within <code class="docutils literal notranslate"><span class="pre">tolerance</span></code>).  The difference d = analyser − lab is monitored with an individuals
+chart and an EWMA chart whose limits are estimated from the first <code class="docutils literal notranslate"><span class="pre">n_ref</span></code> pairs; a t-test
+checks the bias over the reference period.  This is the approach of Kulcsár and Abonyi
+(2013) for the performance evaluation of on-line analysers.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pysoftsensor.validate.cross_val_predictions">
+<span class="sig-prename descclassname"><span class="pre">pysoftsensor.validate.</span></span><span class="sig-name descname"><span class="pre">cross_val_predictions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">estimator</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/validate.html#cross_val_predictions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.validate.cross_val_predictions" title="Link to this definition">#</a></dt>
+<dd><p>Out-of-sample predictions of every split pooled into one vector (NaN where a sample was
+never in a test set, e.g. the first block of forward chaining).</p>
+<p>Pooled metrics are more stable than the average of per-fold metrics: a short test block
+with little variation can give a meaningless per-fold R².</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pysoftsensor.validate.cross_validate">
+<span class="sig-prename descclassname"><span class="pre">pysoftsensor.validate.</span></span><span class="sig-name descname"><span class="pre">cross_validate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">estimator</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/validate.html#cross_validate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.validate.cross_validate" title="Link to this definition">#</a></dt>
+<dd><p>Fit and score <code class="docutils literal notranslate"><span class="pre">estimator</span></code> on every split; returns one row of <a class="reference internal" href="#pysoftsensor.validate.metrics" title="pysoftsensor.validate.metrics"><code class="xref py py-func docutils literal notranslate"><span class="pre">metrics()</span></code></a> per fold.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pysoftsensor.validate.harris_index">
+<span class="sig-prename descclassname"><span class="pre">pysoftsensor.validate.</span></span><span class="sig-name descname"><span class="pre">harris_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">residuals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/validate.html#harris_index"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.validate.harris_index" title="Link to this definition">#</a></dt>
+<dd><p>Modified Harris index of a residual sequence (Abonyi, Farsang, Kulcsár 2014).</p>
+<p>The residuals <code class="docutils literal notranslate"><span class="pre">I_t</span></code> between a reference (primary test method or analyser) and a soft
+sensor or analyser are predicted by an autoregressive model of order <code class="docutils literal notranslate"><span class="pre">order</span></code>,
+<code class="docutils literal notranslate"><span class="pre">F_{t+1}</span> <span class="pre">=</span> <span class="pre">f(I_t,</span> <span class="pre">…,</span> <span class="pre">I_{t−M})</span></code>, fitted by least squares.  With <code class="docutils literal notranslate"><span class="pre">e_t</span> <span class="pre">=</span> <span class="pre">I_t</span> <span class="pre">−</span> <span class="pre">F_t</span></code> the
+one-step prediction error,</p>
+<blockquote>
+<div><p>η = 1 − σ²_e / σ²_I .</p>
+</div></blockquote>
+<p>η ≈ 0: the residuals are unpredictable noise – the measurement system is as good as its
+noise allows.  η → 1: most of the residual variance is systematic (bias, drift,
+autocorrelated error) and could be removed by maintenance or adaptation.  The index adapts
+the minimum-variance benchmark of control performance assessment (Harris et al. 1999) to
+the monitoring of analysers and soft sensors.</p>
+<p>Returns η, the variances, the AR coefficients and the predictions.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pysoftsensor.validate.imr_chart">
+<span class="sig-prename descclassname"><span class="pre">pysoftsensor.validate.</span></span><span class="sig-name descname"><span class="pre">imr_chart</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">values</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">L</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/validate.html#imr_chart"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.validate.imr_chart" title="Link to this definition">#</a></dt>
+<dd><p>Individuals and moving-range chart as in ASTM D6299 (quality-control samples).</p>
+<p><code class="docutils literal notranslate"><span class="pre">ref</span></code> gives the samples that set the limits (default: all).  σ is estimated as
+MR̄/1.128; the MR chart limit is 3.267·MR̄.  Returns the value, moving range, limits and
+the flags <code class="docutils literal notranslate"><span class="pre">I_out</span></code> and <code class="docutils literal notranslate"><span class="pre">MR_out</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pysoftsensor.validate.metrics">
+<span class="sig-prename descclassname"><span class="pre">pysoftsensor.validate.</span></span><span class="sig-name descname"><span class="pre">metrics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">yhat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/validate.html#metrics"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.validate.metrics" title="Link to this definition">#</a></dt>
+<dd><p>Industrial accuracy indicators of a soft sensor.</p>
+<p>Returns RMSE, MAE, bias (mean of yhat − y), R², the correlation, the largest absolute
+error, the share of estimates within <code class="docutils literal notranslate"><span class="pre">±tol</span></code> (when given) and the <em>trend agreement</em>:
+the share of consecutive changes whose direction the estimate gets right.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pysoftsensor.validate.oversampled_cv">
+<span class="sig-prename descclassname"><span class="pre">pysoftsensor.validate.</span></span><span class="sig-name descname"><span class="pre">oversampled_cv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">estimator</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sampler</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_splits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scheme</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'inside'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/validate.html#oversampled_cv"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.validate.oversampled_cv" title="Link to this definition">#</a></dt>
+<dd><p>Stratified cross-validation of a classifier trained on oversampled data.</p>
+<p><code class="docutils literal notranslate"><span class="pre">scheme=&quot;inside&quot;</span></code> (correct): the minority classes are oversampled <em>within each training
+fold</em> and the model is scored on the untouched real samples of the test fold.
+<code class="docutils literal notranslate"><span class="pre">scheme=&quot;before&quot;</span></code> (a common pitfall, shown for comparison): the whole data set is
+oversampled first and then split, so synthetic samples – interpolated between real
+samples that may sit in the test fold – appear in both training and test folds; scores
+are reported on all test samples and on the real ones only.
+<code class="docutils literal notranslate"><span class="pre">scheme=&quot;none&quot;</span></code>: no oversampling.</p>
+<p><code class="docutils literal notranslate"><span class="pre">sampler(X,</span> <span class="pre">y)</span></code> must return <code class="docutils literal notranslate"><span class="pre">X_res,</span> <span class="pre">y_res,</span> <span class="pre">synthetic</span></code> (e.g.
+<a class="reference internal" href="pysoftsensor.prep.html#pysoftsensor.prep.borderline_smote" title="pysoftsensor.prep.borderline_smote"><code class="xref py py-func docutils literal notranslate"><span class="pre">pysoftsensor.prep.borderline_smote()</span></code></a>).  Returns a dict with the macro average
+precision and recall, the confusion matrix (real test samples) and the class labels.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pysoftsensor.validate.reproducibility_limit">
+<span class="sig-prename descclassname"><span class="pre">pysoftsensor.validate.</span></span><span class="sig-name descname"><span class="pre">reproducibility_limit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s_R</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/validate.html#reproducibility_limit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.validate.reproducibility_limit" title="Link to this definition">#</a></dt>
+<dd><p>Reproducibility limit R = 2.8 · s_R (ISO 5725-6): two results obtained in different
+laboratories differ by more than R with a probability of about 5 %.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pysoftsensor.validate.rolling_harris_index">
+<span class="sig-prename descclassname"><span class="pre">pysoftsensor.validate.</span></span><span class="sig-name descname"><span class="pre">rolling_harris_index</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">residuals</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">60</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/validate.html#rolling_harris_index"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.validate.rolling_harris_index" title="Link to this definition">#</a></dt>
+<dd><p>Modified Harris index on a moving window of the residual sequence.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pysoftsensor.validate.validation_triangle">
+<span class="sig-prename descclassname"><span class="pre">pysoftsensor.validate.</span></span><span class="sig-name descname"><span class="pre">validation_triangle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">analyser</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sensor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lab</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">freq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'1D'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tolerance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'15min'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ref</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/validate.html#validation_triangle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.validate.validation_triangle" title="Link to this definition">#</a></dt>
+<dd><p>Pairwise comparison of an online analyser, a soft sensor and the laboratory.</p>
+<p>The three measure the same quality.  Analyser and soft sensor are compared continuously
+(period means of their difference, <code class="docutils literal notranslate"><span class="pre">freq</span></code>); each laboratory result is compared with both
+at its sampling time.  A difference is flagged when it leaves its reference behaviour by more
+than <code class="docutils literal notranslate"><span class="pre">k</span></code> robust standard deviations; the reference is the period <code class="docutils literal notranslate"><span class="pre">ref</span></code> (a slice of
+timestamps, e.g. <code class="docutils literal notranslate"><span class="pre">slice(&quot;2026-05-01&quot;,</span> <span class="pre">&quot;2026-05-31&quot;)</span></code>) or, by default, the whole record.  When two of the three agree and the third
+disagrees with both, the third is named the suspect – the simultaneous and indirect
+validation of analysers and soft sensors proposed by Abonyi et al. (2014).</p>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="pysoftsensor.reconcile.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">pysoftsensor.reconcile</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="pysoftsensor.explain.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">pysoftsensor.explain</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.validate.AnalyserReport"><code class="docutils literal notranslate"><span class="pre">AnalyserReport</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.validate.BlockedTimeSplit"><code class="docutils literal notranslate"><span class="pre">BlockedTimeSplit</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.validate.ModelBoard"><code class="docutils literal notranslate"><span class="pre">ModelBoard</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.validate.ModelBoard.add"><code class="docutils literal notranslate"><span class="pre">ModelBoard.add()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.validate.RollingConformal"><code class="docutils literal notranslate"><span class="pre">RollingConformal</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.validate.SplitConformal"><code class="docutils literal notranslate"><span class="pre">SplitConformal</span></code></a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.validate.SplitConformal.set_score_request"><code class="docutils literal notranslate"><span class="pre">SplitConformal.set_score_request()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.validate.analyser_check"><code class="docutils literal notranslate"><span class="pre">analyser_check()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.validate.cross_val_predictions"><code class="docutils literal notranslate"><span class="pre">cross_val_predictions()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.validate.cross_validate"><code class="docutils literal notranslate"><span class="pre">cross_validate()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.validate.harris_index"><code class="docutils literal notranslate"><span class="pre">harris_index()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.validate.imr_chart"><code class="docutils literal notranslate"><span class="pre">imr_chart()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.validate.metrics"><code class="docutils literal notranslate"><span class="pre">metrics()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.validate.oversampled_cv"><code class="docutils literal notranslate"><span class="pre">oversampled_cv()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.validate.reproducibility_limit"><code class="docutils literal notranslate"><span class="pre">reproducibility_limit()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.validate.rolling_harris_index"><code class="docutils literal notranslate"><span class="pre">rolling_harris_index()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.validate.validation_triangle"><code class="docutils literal notranslate"><span class="pre">validation_triangle()</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/generated/pysoftsensor.validate.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, János Abonyi, Alex Kummer, Pál Péter Hanzelik.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

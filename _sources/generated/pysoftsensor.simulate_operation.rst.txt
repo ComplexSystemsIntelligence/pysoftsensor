@@ -1,0 +1,6 @@
+﻿pysoftsensor.simulate\_operation
+================================
+
+.. currentmodule:: pysoftsensor
+
+.. autofunction:: simulate_operation

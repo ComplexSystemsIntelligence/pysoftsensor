@@ -1,0 +1,22 @@
+﻿pysoftsensor.monitor
+====================
+
+.. automodule:: pysoftsensor.monitor
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      drift_table
+      psi
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      ApplicabilityDomain
+      CUSUM
+      EWMA
+      Shewhart
+   

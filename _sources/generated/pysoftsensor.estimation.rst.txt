@@ -1,0 +1,22 @@
+﻿pysoftsensor.estimation
+=======================
+
+.. automodule:: pysoftsensor.estimation
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      blending_regression
+      project
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      ConstrainedRLS
+      ExtendedKalmanFilter
+      MovingWindowLS
+      RandomWalkKalman
+   

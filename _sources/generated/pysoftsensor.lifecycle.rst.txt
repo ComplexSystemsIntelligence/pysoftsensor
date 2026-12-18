@@ -1,0 +1,13 @@
+﻿pysoftsensor.lifecycle
+======================
+
+.. automodule:: pysoftsensor.lifecycle
+
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      ModelRegistry
+      SoftSensorCard
+   

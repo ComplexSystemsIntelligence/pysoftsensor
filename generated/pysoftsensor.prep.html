@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>pysoftsensor.prep &#8212; pysoftsensor</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e5434e95" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../_static/documentation_options.js?v=8d563738"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'generated/pysoftsensor.prep';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/new-tab.js?v=4c3773f5"></script>
+    <script async="async" data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="pysoftsensor.select" href="pysoftsensor.select.html" />
+    <link rel="prev" title="pysoftsensor.datasets" href="pysoftsensor.datasets.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.0.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">pysoftsensor</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quick start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide.html">
+    The soft sensor lifecycle
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../api.html">
+    API reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/">
+    The book
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/pysoftsensor" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../quickstart.html">
+    Quick start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guide.html">
+    The soft sensor lifecycle
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../api.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/pysoftsensor" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.SoftSensor.html">pysoftsensor.SoftSensor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.simulate_operation.html">pysoftsensor.simulate_operation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.OperationResult.html">pysoftsensor.OperationResult</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.SoftSensorCard.html">pysoftsensor.SoftSensorCard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.ModelRegistry.html">pysoftsensor.ModelRegistry</a></li>
+</ul>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.datasets.html">pysoftsensor.datasets</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">pysoftsensor.prep</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.select.html">pysoftsensor.select</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.models.html">pysoftsensor.models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.estimation.html">pysoftsensor.estimation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.reconcile.html">pysoftsensor.reconcile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.validate.html">pysoftsensor.validate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.explain.html">pysoftsensor.explain</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.monitor.html">pysoftsensor.monitor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.adapt.html">pysoftsensor.adapt</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.lifecycle.html">pysoftsensor.lifecycle</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.deploy.html">pysoftsensor.deploy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pysoftsensor.plotting.html">pysoftsensor.plotting</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../api.html" class="nav-link">API reference</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">pysoftsensor.prep</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-pysoftsensor.prep">
+<span id="pysoftsensor-prep"></span><h1>pysoftsensor.prep<a class="headerlink" href="#module-pysoftsensor.prep" title="Link to this heading">#</a></h1>
+<p>Data preparation for soft sensors.</p>
+<p>The steps that decide most of a soft sensor’s quality happen before any model is fitted:
+matching infrequent, delayed laboratory results with the right slice of the process history,
+estimating transport delays, removing spikes and frozen values, recognising steady states and
+operating regimes.  The functions here work on time-indexed <a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">pandas.DataFrame</span></code></a> objects
+(the historian) and on laboratory tables with <code class="docutils literal notranslate"><span class="pre">sample_time</span></code>, <code class="docutils literal notranslate"><span class="pre">result_time</span></code> and <code class="docutils literal notranslate"><span class="pre">value</span></code>.</p>
+<p class="rubric">Functions</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pysoftsensor.prep.align_lab" title="pysoftsensor.prep.align_lab"><code class="xref py py-obj docutils literal notranslate"><span class="pre">align_lab</span></code></a>(process, lab[, window, stat, ...])</p></td>
+<td><p>Build the soft sensor training table: one row per laboratory sample.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pysoftsensor.prep.band_powers" title="pysoftsensor.prep.band_powers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">band_powers</span></code></a>(signal, fs, bands[, nperseg])</p></td>
+<td><p>Average power spectral density of a signal in frequency bands (Welch's method).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pysoftsensor.prep.borderline_smote" title="pysoftsensor.prep.borderline_smote"><code class="xref py py-obj docutils literal notranslate"><span class="pre">borderline_smote</span></code></a>(X, y[, k, m, target, ...])</p></td>
+<td><p>Borderline-SMOTE (Han, Wang and Mao, 2005; variant 1).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pysoftsensor.prep.clean_spikes" title="pysoftsensor.prep.clean_spikes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">clean_spikes</span></code></a>(df[, window, n_sigmas, columns])</p></td>
+<td><p>Apply <a class="reference internal" href="#pysoftsensor.prep.hampel" title="pysoftsensor.prep.hampel"><code class="xref py py-func docutils literal notranslate"><span class="pre">hampel()</span></code></a> column by column; returns the cleaned frame and the outlier mask.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pysoftsensor.prep.estimate_delay" title="pysoftsensor.prep.estimate_delay"><code class="xref py py-obj docutils literal notranslate"><span class="pre">estimate_delay</span></code></a>(x, y[, max_lag, step])</p></td>
+<td><p>Estimate the dead time from <code class="docutils literal notranslate"><span class="pre">x</span></code> to <code class="docutils literal notranslate"><span class="pre">y</span></code> by cross-correlation of the differenced signals.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pysoftsensor.prep.flatline" title="pysoftsensor.prep.flatline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">flatline</span></code></a>(df[, min_duration, tol])</p></td>
+<td><p>Flag frozen (flat-lined) values: runs where the signal changes by at most <code class="docutils literal notranslate"><span class="pre">tol</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pysoftsensor.prep.hampel" title="pysoftsensor.prep.hampel"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hampel</span></code></a>(s[, window, n_sigmas])</p></td>
+<td><p>Hampel identifier: flag points far from the rolling median.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pysoftsensor.prep.lab_outliers" title="pysoftsensor.prep.lab_outliers"><code class="xref py py-obj docutils literal notranslate"><span class="pre">lab_outliers</span></code></a>(lab[, value_col, window, n_sigmas])</p></td>
+<td><p>Flag suspicious laboratory results with a Hampel identifier on the lab sequence.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pysoftsensor.prep.mixing_filter" title="pysoftsensor.prep.mixing_filter"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mixing_filter</span></code></a>(u, tau[, initial])</p></td>
+<td><p>First-order (perfectly mixed tank) filter with a possibly time-varying time constant.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pysoftsensor.prep.pressure_compensate" title="pysoftsensor.prep.pressure_compensate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pressure_compensate</span></code></a>(T, P, slope, P0)</p></td>
+<td><p>Pressure-compensated temperature <code class="docutils literal notranslate"><span class="pre">T</span> <span class="pre">−</span> <span class="pre">slope·(P</span> <span class="pre">−</span> <span class="pre">P0)</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pysoftsensor.prep.quality_report" title="pysoftsensor.prep.quality_report"><code class="xref py py-obj docutils literal notranslate"><span class="pre">quality_report</span></code></a>(df[, window, n_sigmas, flat])</p></td>
+<td><p>Share of missing, spiky and frozen samples per tag – a first look at a historian export.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pysoftsensor.prep.range_check" title="pysoftsensor.prep.range_check"><code class="xref py py-obj docutils literal notranslate"><span class="pre">range_check</span></code></a>(df, limits)</p></td>
+<td><p>Flag values outside physically plausible limits, <code class="docutils literal notranslate"><span class="pre">{tag:</span> <span class="pre">(low,</span> <span class="pre">high)}</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pysoftsensor.prep.segment_timeseries" title="pysoftsensor.prep.segment_timeseries"><code class="xref py py-obj docutils literal notranslate"><span class="pre">segment_timeseries</span></code></a>(X[, n_segments, ...])</p></td>
+<td><p>Bottom-up segmentation of a multivariate time series into homogeneous periods.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pysoftsensor.prep.smote" title="pysoftsensor.prep.smote"><code class="xref py py-obj docutils literal notranslate"><span class="pre">smote</span></code></a>(X, y[, k, target, random_state])</p></td>
+<td><p>Synthetic Minority Oversampling Technique (Chawla et al., 2002).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pysoftsensor.prep.steady_state" title="pysoftsensor.prep.steady_state"><code class="xref py py-obj docutils literal notranslate"><span class="pre">steady_state</span></code></a>(s[, window, slope_tol, std_tol])</p></td>
+<td><p>Steady-state indicator from a rolling linear slope and rolling standard deviation.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Classes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pysoftsensor.prep.LagFeatures" title="pysoftsensor.prep.LagFeatures"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LagFeatures</span></code></a>([lags, dropna])</p></td>
+<td><p>Add lagged copies of the inputs (rows must be equidistant and in time order).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pysoftsensor.prep.MSC" title="pysoftsensor.prep.MSC"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MSC</span></code></a>()</p></td>
+<td><p>Multiplicative scatter correction against the mean spectrum of the training set.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pysoftsensor.prep.OperatingRegimes" title="pysoftsensor.prep.OperatingRegimes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">OperatingRegimes</span></code></a>([n_regimes, random_state, ...])</p></td>
+<td><p>Identify operating regimes with a Gaussian mixture model on scaled inputs.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#pysoftsensor.prep.SNV" title="pysoftsensor.prep.SNV"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SNV</span></code></a>()</p></td>
+<td><p>Standard normal variate: centre and scale every spectrum by its own mean and std.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#pysoftsensor.prep.SavGol" title="pysoftsensor.prep.SavGol"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SavGol</span></code></a>([window, polyorder, deriv])</p></td>
+<td><p>Savitzky–Golay smoothing or derivative along the wavelength axis (Savitzky &amp; Golay, 1964).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="pysoftsensor.prep.LagFeatures">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pysoftsensor.prep.</span></span><span class="sig-name descname"><span class="pre">LagFeatures</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lags</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0,</span> <span class="pre">1,</span> <span class="pre">2)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropna</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/prep.html#LagFeatures"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.prep.LagFeatures" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.base.BaseEstimator.html#sklearn.base.BaseEstimator" title="(in scikit-learn v1.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseEstimator</span></code></a>, <a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.base.TransformerMixin.html#sklearn.base.TransformerMixin" title="(in scikit-learn v1.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransformerMixin</span></code></a></p>
+<p>Add lagged copies of the inputs (rows must be equidistant and in time order).</p>
+<p><code class="docutils literal notranslate"><span class="pre">lags=(0,</span> <span class="pre">1,</span> <span class="pre">2,</span> <span class="pre">4)</span></code> keeps the current value and appends values 1, 2 and 4 steps back –
+the input structure of a finite-impulse-response (FIR) or dynamic PLS model.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pysoftsensor.prep.MSC">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pysoftsensor.prep.</span></span><span class="sig-name descname"><span class="pre">MSC</span></span><a class="reference internal" href="../_modules/pysoftsensor/prep.html#MSC"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.prep.MSC" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.base.BaseEstimator.html#sklearn.base.BaseEstimator" title="(in scikit-learn v1.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseEstimator</span></code></a>, <a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.base.TransformerMixin.html#sklearn.base.TransformerMixin" title="(in scikit-learn v1.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransformerMixin</span></code></a></p>
+<p>Multiplicative scatter correction against the mean spectrum of the training set.</p>
+<p>Each spectrum x is regressed on the reference r, x ≈ a + b·r, and corrected to (x − a)/b
+(Geladi, MacDougall &amp; Martens, 1985).</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pysoftsensor.prep.OperatingRegimes">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pysoftsensor.prep.</span></span><span class="sig-name descname"><span class="pre">OperatingRegimes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_regimes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">covariance_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'full'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/prep.html#OperatingRegimes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.prep.OperatingRegimes" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.base.BaseEstimator.html#sklearn.base.BaseEstimator" title="(in scikit-learn v1.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseEstimator</span></code></a>, <a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.base.TransformerMixin.html#sklearn.base.TransformerMixin" title="(in scikit-learn v1.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransformerMixin</span></code></a></p>
+<p>Identify operating regimes with a Gaussian mixture model on scaled inputs.</p>
+<p><code class="docutils literal notranslate"><span class="pre">fit</span></code> learns <code class="docutils literal notranslate"><span class="pre">n_regimes</span></code> clusters; <code class="docutils literal notranslate"><span class="pre">predict</span></code> returns the regime label, <code class="docutils literal notranslate"><span class="pre">transform</span></code>
+the membership probabilities.  Labels are ordered by the mean of the first input so that
+they are reproducible between runs.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pysoftsensor.prep.SNV">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pysoftsensor.prep.</span></span><span class="sig-name descname"><span class="pre">SNV</span></span><a class="reference internal" href="../_modules/pysoftsensor/prep.html#SNV"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.prep.SNV" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.base.BaseEstimator.html#sklearn.base.BaseEstimator" title="(in scikit-learn v1.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseEstimator</span></code></a>, <a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.base.TransformerMixin.html#sklearn.base.TransformerMixin" title="(in scikit-learn v1.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransformerMixin</span></code></a></p>
+<p>Standard normal variate: centre and scale every spectrum by its own mean and std.</p>
+<p>Removes additive baseline offsets and multiplicative scatter differences between samples
+(Barnes, Dhanoa &amp; Lister, 1989).</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="pysoftsensor.prep.SavGol">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">pysoftsensor.prep.</span></span><span class="sig-name descname"><span class="pre">SavGol</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">11</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">polyorder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deriv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/prep.html#SavGol"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.prep.SavGol" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.base.BaseEstimator.html#sklearn.base.BaseEstimator" title="(in scikit-learn v1.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseEstimator</span></code></a>, <a class="reference external" href="https://scikit-learn.org/stable/modules/generated/sklearn.base.TransformerMixin.html#sklearn.base.TransformerMixin" title="(in scikit-learn v1.10)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TransformerMixin</span></code></a></p>
+<p>Savitzky–Golay smoothing or derivative along the wavelength axis (Savitzky &amp; Golay, 1964).</p>
+<p><code class="docutils literal notranslate"><span class="pre">deriv=1</span></code> removes constant baselines, <code class="docutils literal notranslate"><span class="pre">deriv=2</span></code> also linear ones; the window length and
+polynomial order set the trade-off between noise suppression and band distortion.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pysoftsensor.prep.align_lab">
+<span class="sig-prename descclassname"><span class="pre">pysoftsensor.prep.</span></span><span class="sig-name descname"><span class="pre">align_lab</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">process</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lab</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'30min'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stat</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'mean'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delays</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'sample_time'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'value'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('sample_time',</span> <span class="pre">'result_time')</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/prep.html#align_lab"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.prep.align_lab" title="Link to this definition">#</a></dt>
+<dd><p>Build the soft sensor training table: one row per laboratory sample.</p>
+<p>For every laboratory sample taken at time <em>t</em>, each input tag is summarised over the window
+<code class="docutils literal notranslate"><span class="pre">(t</span> <span class="pre">−</span> <span class="pre">d</span> <span class="pre">−</span> <span class="pre">window,</span> <span class="pre">t</span> <span class="pre">−</span> <span class="pre">d]</span></code> where <em>d</em> is the tag’s transport delay (<code class="docutils literal notranslate"><span class="pre">delays</span></code>, default 0).
+Using the process history <em>before</em> the sample time is essential: the model must not see
+information that would not exist when it runs online.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>process</strong><span class="classifier">DataFrame</span></dt><dd><p>Historian data (time index).</p>
+</dd>
+<dt><strong>lab</strong><span class="classifier">DataFrame</span></dt><dd><p>Laboratory results with <code class="docutils literal notranslate"><span class="pre">time_col</span></code> and <code class="docutils literal notranslate"><span class="pre">value_col</span></code>.</p>
+</dd>
+<dt><strong>window</strong><span class="classifier">str</span></dt><dd><p>Length of the averaging window.</p>
+</dd>
+<dt><strong>stat</strong><span class="classifier">{‘mean’, ‘median’, ‘last’}</span></dt><dd><p>Window statistic.</p>
+</dd>
+<dt><strong>delays</strong><span class="classifier">dict, optional</span></dt><dd><p><code class="docutils literal notranslate"><span class="pre">{tag:</span> <span class="pre">'20min',</span> <span class="pre">...}</span></code> transport delay per tag.</p>
+</dd>
+<dt><strong>inputs</strong><span class="classifier">list, optional</span></dt><dd><p>Tags to use (default: all numeric columns).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>DataFrame</dt><dd><p>Inputs, the target column <code class="docutils literal notranslate"><span class="pre">y</span></code> and the kept time columns; rows with missing inputs
+are dropped.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pysoftsensor.prep.band_powers">
+<span class="sig-prename descclassname"><span class="pre">pysoftsensor.prep.</span></span><span class="sig-name descname"><span class="pre">band_powers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">signal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bands</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nperseg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/prep.html#band_powers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.prep.band_powers" title="Link to this definition">#</a></dt>
+<dd><p>Average power spectral density of a signal in frequency bands (Welch’s method).</p>
+<p><code class="docutils literal notranslate"><span class="pre">signal</span></code> is a 1-D window or a 2-D array of windows (one per row); <code class="docutils literal notranslate"><span class="pre">bands</span></code> a list of
+<code class="docutils literal notranslate"><span class="pre">(f_low,</span> <span class="pre">f_high)</span></code> pairs in Hz.  Returns one row of band powers per window.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pysoftsensor.prep.borderline_smote">
+<span class="sig-prename descclassname"><span class="pre">pysoftsensor.prep.</span></span><span class="sig-name descname"><span class="pre">borderline_smote</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">m</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_groups</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/prep.html#borderline_smote"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.prep.borderline_smote" title="Link to this definition">#</a></dt>
+<dd><p>Borderline-SMOTE (Han, Wang and Mao, 2005; variant 1).</p>
+<p>For each minority sample, its <code class="docutils literal notranslate"><span class="pre">m</span></code> nearest neighbours in the <em>whole</em> data set decide its
+group: NOISE if all of them belong to other classes, DANGER (borderline) if at least half
+do, SAFE otherwise.  Synthetic samples are generated only from DANGER samples, towards
+their <code class="docutils literal notranslate"><span class="pre">k</span></code> nearest neighbours of the same class – where the class boundary is and where
+a classifier needs more examples – and never from samples that look like mislabelled
+noise.  Classes without DANGER samples fall back to ordinary SMOTE.</p>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">X_res,</span> <span class="pre">y_res,</span> <span class="pre">synthetic</span></code> and, with <code class="docutils literal notranslate"><span class="pre">return_groups</span></code>, a Series of the group of
+every original sample (<code class="docutils literal notranslate"><span class="pre">&quot;safe&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;danger&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;noise&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;majority&quot;</span></code>).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pysoftsensor.prep.clean_spikes">
+<span class="sig-prename descclassname"><span class="pre">pysoftsensor.prep.</span></span><span class="sig-name descname"><span class="pre">clean_spikes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'1h'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_sigmas</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">columns</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/prep.html#clean_spikes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.prep.clean_spikes" title="Link to this definition">#</a></dt>
+<dd><p>Apply <a class="reference internal" href="#pysoftsensor.prep.hampel" title="pysoftsensor.prep.hampel"><code class="xref py py-func docutils literal notranslate"><span class="pre">hampel()</span></code></a> column by column; returns the cleaned frame and the outlier mask.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pysoftsensor.prep.estimate_delay">
+<span class="sig-prename descclassname"><span class="pre">pysoftsensor.prep.</span></span><span class="sig-name descname"><span class="pre">estimate_delay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_lag</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'3h'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/prep.html#estimate_delay"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.prep.estimate_delay" title="Link to this definition">#</a></dt>
+<dd><p>Estimate the dead time from <code class="docutils literal notranslate"><span class="pre">x</span></code> to <code class="docutils literal notranslate"><span class="pre">y</span></code> by cross-correlation of the differenced signals.</p>
+<p>Both series are resampled to a common grid (<code class="docutils literal notranslate"><span class="pre">step</span></code>, default: the sampling interval of
+<code class="docutils literal notranslate"><span class="pre">x</span></code>) and differenced, so slow trends do not dominate the correlation.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>lag</strong><span class="classifier">Timedelta</span></dt><dd><p>The lag with the largest absolute correlation (<code class="docutils literal notranslate"><span class="pre">y</span></code> follows <code class="docutils literal notranslate"><span class="pre">x</span></code> by <code class="docutils literal notranslate"><span class="pre">lag</span></code>).</p>
+</dd>
+<dt><strong>curve</strong><span class="classifier">Series</span></dt><dd><p>Correlation as a function of the lag (in minutes).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pysoftsensor.prep.flatline">
+<span class="sig-prename descclassname"><span class="pre">pysoftsensor.prep.</span></span><span class="sig-name descname"><span class="pre">flatline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_duration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'2h'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/prep.html#flatline"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.prep.flatline" title="Link to this definition">#</a></dt>
+<dd><p>Flag frozen (flat-lined) values: runs where the signal changes by at most <code class="docutils literal notranslate"><span class="pre">tol</span></code>.</p>
+<p>Real sensors are noisy; a value that does not change at all for hours usually means a
+communication loss, historian compression set too coarse, or a dead transmitter.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pysoftsensor.prep.hampel">
+<span class="sig-prename descclassname"><span class="pre">pysoftsensor.prep.</span></span><span class="sig-name descname"><span class="pre">hampel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'1h'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_sigmas</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/prep.html#hampel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.prep.hampel" title="Link to this definition">#</a></dt>
+<dd><p>Hampel identifier: flag points far from the rolling median.</p>
+<p>A point is an outlier when it deviates from the centred rolling median by more than
+<code class="docutils literal notranslate"><span class="pre">n_sigmas</span></code> times the scaled median absolute deviation (1.4826 · MAD, a robust estimate
+of the standard deviation for Gaussian noise).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>filtered</strong><span class="classifier">Series</span></dt><dd><p>The series with outliers replaced by the rolling median.</p>
+</dd>
+<dt><strong>mask</strong><span class="classifier">Series of bool</span></dt><dd><p>True where a point was flagged.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pysoftsensor.prep.lab_outliers">
+<span class="sig-prename descclassname"><span class="pre">pysoftsensor.prep.</span></span><span class="sig-name descname"><span class="pre">lab_outliers</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lab</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'value'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_sigmas</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/prep.html#lab_outliers"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.prep.lab_outliers" title="Link to this definition">#</a></dt>
+<dd><p>Flag suspicious laboratory results with a Hampel identifier on the lab sequence.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pysoftsensor.prep.mixing_filter">
+<span class="sig-prename descclassname"><span class="pre">pysoftsensor.prep.</span></span><span class="sig-name descname"><span class="pre">mixing_filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">u</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tau</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/prep.html#mixing_filter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.prep.mixing_filter" title="Link to this definition">#</a></dt>
+<dd><p>First-order (perfectly mixed tank) filter with a possibly time-varying time constant.</p>
+<p>y_k = y_{k−1} + Δt/τ_k · (u_k − y_{k−1}), with Δt and τ in hours.  Applied to the logarithm
+of an instantaneous polymer property, with τ = bed mass / production rate, it gives the
+property of the product leaving a fluidised-bed reactor (McAuley &amp; MacGregor, 1991) – the
+mechanistic core of a hybrid soft sensor.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pysoftsensor.prep.pressure_compensate">
+<span class="sig-prename descclassname"><span class="pre">pysoftsensor.prep.</span></span><span class="sig-name descname"><span class="pre">pressure_compensate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">T</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">P</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slope</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">P0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/prep.html#pressure_compensate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.prep.pressure_compensate" title="Link to this definition">#</a></dt>
+<dd><p>Pressure-compensated temperature <code class="docutils literal notranslate"><span class="pre">T</span> <span class="pre">−</span> <span class="pre">slope·(P</span> <span class="pre">−</span> <span class="pre">P0)</span></code>.</p>
+<p>In distillation, a tray temperature reflects composition <em>at a given pressure</em>.  Removing
+the pressure effect with the slope of the boiling-point curve gives a feature that tracks
+composition alone – a classic example of a physically motivated input.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pysoftsensor.prep.quality_report">
+<span class="sig-prename descclassname"><span class="pre">pysoftsensor.prep.</span></span><span class="sig-name descname"><span class="pre">quality_report</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'1h'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_sigmas</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flat</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'2h'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/prep.html#quality_report"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.prep.quality_report" title="Link to this definition">#</a></dt>
+<dd><p>Share of missing, spiky and frozen samples per tag – a first look at a historian export.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pysoftsensor.prep.range_check">
+<span class="sig-prename descclassname"><span class="pre">pysoftsensor.prep.</span></span><span class="sig-name descname"><span class="pre">range_check</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limits</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/prep.html#range_check"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.prep.range_check" title="Link to this definition">#</a></dt>
+<dd><p>Flag values outside physically plausible limits, <code class="docutils literal notranslate"><span class="pre">{tag:</span> <span class="pre">(low,</span> <span class="pre">high)}</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pysoftsensor.prep.segment_timeseries">
+<span class="sig-prename descclassname"><span class="pre">pysoftsensor.prep.</span></span><span class="sig-name descname"><span class="pre">segment_timeseries</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_segments</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">24</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cost</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'mean'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/prep.html#segment_timeseries"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.prep.segment_timeseries" title="Link to this definition">#</a></dt>
+<dd><p>Bottom-up segmentation of a multivariate time series into homogeneous periods.</p>
+<p>Starts from segments of <code class="docutils literal notranslate"><span class="pre">min_length</span></code> samples and repeatedly merges the pair of
+neighbouring segments whose merger increases the total cost least, until <code class="docutils literal notranslate"><span class="pre">n_segments</span></code>
+remain.  <code class="docutils literal notranslate"><span class="pre">cost='mean'</span></code>: within-segment sum of squared deviations from the segment mean of
+the standardised variables (piecewise-constant fit); <code class="docutils literal notranslate"><span class="pre">cost='linear'</span></code>: residual sum of
+squares of a linear regression of the first column on the others within the segment
+(piecewise-linear <em>models</em>, suited to selecting data for energy-targeting models).</p>
+<p>Returns an integer array of segment labels (0, 1, …) aligned with the rows of <code class="docutils literal notranslate"><span class="pre">X</span></code>.
+The idea follows the time-series segmentation used for energy targeting by Abonyi et al.
+(2014), here with a simple and fast bottom-up search instead of fuzzy clustering.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pysoftsensor.prep.smote">
+<span class="sig-prename descclassname"><span class="pre">pysoftsensor.prep.</span></span><span class="sig-name descname"><span class="pre">smote</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">random_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/prep.html#smote"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.prep.smote" title="Link to this definition">#</a></dt>
+<dd><p>Synthetic Minority Oversampling Technique (Chawla et al., 2002).</p>
+<p>Every minority class is filled up to <code class="docutils literal notranslate"><span class="pre">target</span></code> samples (default: the size of the largest
+class).  A synthetic sample lies on the segment between a randomly chosen sample of the
+class and one of its <code class="docutils literal notranslate"><span class="pre">k</span></code> nearest neighbours <em>within the class</em>:
+x_new = x_i + gap · (x_nn − x_i), gap ~ U(0, 1).</p>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">X_res,</span> <span class="pre">y_res,</span> <span class="pre">synthetic</span></code> (a boolean array marking the new samples).  Features
+should be on comparable scales, since neighbours are found by Euclidean distance.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="pysoftsensor.prep.steady_state">
+<span class="sig-prename descclassname"><span class="pre">pysoftsensor.prep.</span></span><span class="sig-name descname"><span class="pre">steady_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'2h'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slope_tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">std_tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/pysoftsensor/prep.html#steady_state"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#pysoftsensor.prep.steady_state" title="Link to this definition">#</a></dt>
+<dd><p>Steady-state indicator from a rolling linear slope and rolling standard deviation.</p>
+<p>A window is steady when the absolute least-squares slope (units per hour) and the residual
+spread stay below the tolerances.  Default tolerances are the 25th percentile of the
+respective statistics over the record, i.e. the calmest quarter of the data.</p>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="pysoftsensor.datasets.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">pysoftsensor.datasets</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="pysoftsensor.select.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">pysoftsensor.select</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.prep.LagFeatures"><code class="docutils literal notranslate"><span class="pre">LagFeatures</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.prep.MSC"><code class="docutils literal notranslate"><span class="pre">MSC</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.prep.OperatingRegimes"><code class="docutils literal notranslate"><span class="pre">OperatingRegimes</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.prep.SNV"><code class="docutils literal notranslate"><span class="pre">SNV</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.prep.SavGol"><code class="docutils literal notranslate"><span class="pre">SavGol</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.prep.align_lab"><code class="docutils literal notranslate"><span class="pre">align_lab()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.prep.band_powers"><code class="docutils literal notranslate"><span class="pre">band_powers()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.prep.borderline_smote"><code class="docutils literal notranslate"><span class="pre">borderline_smote()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.prep.clean_spikes"><code class="docutils literal notranslate"><span class="pre">clean_spikes()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.prep.estimate_delay"><code class="docutils literal notranslate"><span class="pre">estimate_delay()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.prep.flatline"><code class="docutils literal notranslate"><span class="pre">flatline()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.prep.hampel"><code class="docutils literal notranslate"><span class="pre">hampel()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.prep.lab_outliers"><code class="docutils literal notranslate"><span class="pre">lab_outliers()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.prep.mixing_filter"><code class="docutils literal notranslate"><span class="pre">mixing_filter()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.prep.pressure_compensate"><code class="docutils literal notranslate"><span class="pre">pressure_compensate()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.prep.quality_report"><code class="docutils literal notranslate"><span class="pre">quality_report()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.prep.range_check"><code class="docutils literal notranslate"><span class="pre">range_check()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.prep.segment_timeseries"><code class="docutils literal notranslate"><span class="pre">segment_timeseries()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.prep.smote"><code class="docutils literal notranslate"><span class="pre">smote()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pysoftsensor.prep.steady_state"><code class="docutils literal notranslate"><span class="pre">steady_state()</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/generated/pysoftsensor.prep.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, János Abonyi, Alex Kummer, Pál Péter Hanzelik.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

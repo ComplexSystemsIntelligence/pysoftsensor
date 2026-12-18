@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>E Glossary · Soft Sensors in Python</title>
+<meta name="description" content="Open-access book on soft sensors (inferential sensors, virtual analysers) in Python with the pysoftsensor toolbox: process and laboratory data, input selection, data-driven, hybrid and recursively estimated models, validation and continuous validation, deployment at the edge, monitoring, adaptation, MLOps, energy monitoring and industrial cases, with runnable examples." />
+<meta name="author" content="János Abonyi, Alex Kummer, Pál Péter Hanzelik" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/e-glossary.html" />
+<meta property="og:title" content="E Glossary · Soft Sensors in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/e-glossary.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/cover.png" />
+<meta property="og:description" content="Open-access book on soft sensors (inferential sensors, virtual analysers) in Python with the pysoftsensor toolbox: process and laboratory data, input selection, data-driven, hybrid and recursively estimated models, validation and continuous validation, deployment at the edge, monitoring, adaptation, MLOps, energy monitoring and industrial cases, with runnable examples." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Soft Sensors in Python</b><small>A lifecycle methodology with the pysoftsensor toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../pysoftsensor-book.pdf'>PDF</a><a href='../pysoftsensor-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-what-a-soft-sensor-does.html'><span class='num'>1</span>What a Soft Sensor Does</a></li><li><a href='02-the-nature-of-industrial-process.html'><span class='num'>2</span>The Nature of Industrial Process Data</a></li><li><a href='03-preparing-data-cleaning-alignment-and.html'><span class='num'>3</span>Preparing Data: Cleaning, Alignment and Delays</a></li><li><a href='04-choosing-inputs-and-placing-sensors.html'><span class='num'>4</span>Choosing Inputs and Placing Sensors</a></li><li><a href='05-data-driven-model-families.html'><span class='num'>5</span>Data-Driven Model Families</a></li><li><a href='06-hybrid-and-semi-mechanistic-models.html'><span class='num'>6</span>Hybrid and Semi-Mechanistic Models</a></li><li><a href='07-recursive-and-constrained-estimation.html'><span class='num'>7</span>Recursive and Constrained Estimation</a></li><li><a href='08-data-reconciliation-and-data-fusion.html'><span class='num'>8</span>Data Reconciliation and Data Fusion</a></li><li><a href='09-validation-and-uncertainty.html'><span class='num'>9</span>Validation and Uncertainty</a></li><li><a href='10-interpretable-soft-sensors.html'><span class='num'>10</span>Interpretable Soft Sensors</a></li><li><a href='11-deployment-from-notebook-to-plant.html'><span class='num'>11</span>Deployment: From Notebook to Plant</a></li><li><a href='12-monitoring-a-soft-sensor-in.html'><span class='num'>12</span>Monitoring a Soft Sensor in Operation</a></li><li><a href='13-continuous-validation-of-analysers-and.html'><span class='num'>13</span>Continuous Validation of Analysers and Soft Sensors</a></li><li><a href='14-adaptation-and-maintenance.html'><span class='num'>14</span>Adaptation and Maintenance</a></li><li><a href='15-mlops-for-soft-sensors.html'><span class='num'>15</span>MLOps for Soft Sensors</a></li><li><a href='16-case-study-the-pannon-column.html'><span class='num'>16</span>Case Study: The Pannon Column from Start to Finish</a></li><li><a href='17-case-study-melt-index-in.html'><span class='num'>17</span>Case Study: Melt Index in Grade Transitions</a></li><li><a href='18-case-study-spectroscopic-soft-sensors.html'><span class='num'>18</span>Case Study: Spectroscopic Soft Sensors</a></li><li><a href='19-energy-monitoring-with-soft-sensors.html'><span class='num'>19</span>Energy Monitoring with Soft Sensors</a></li><li><a href='20-soft-sensors-beyond-process-plants.html'><span class='num'>20</span>Soft Sensors beyond Process Plants</a></li><li><a href='21-soft-sensors-in-industrial-practice.html'><span class='num'>21</span>Soft Sensors in Industrial Practice</a></li><li><a href='22-outlook.html'><span class='num'>22</span>Outlook</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API Reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The Example Gallery</a></li><li><a href='c-the-running-cases.html'><span class='num'>C</span>The Running Cases</a></li><li><a href='d-mathematical-summary.html'><span class='num'>D</span>Mathematical Summary</a></li><li class='current'><a href='e-glossary.html'><span class='num'>E</span>Glossary</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="appendixHead"><span class="titlemark">Appendix E</span><br/><a id="x29-321000E"></a>Glossary</h2>
+<!-- l. 3 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Acceptance criteria. </span>The accuracy and behaviour a soft sensor must achieve to
+be useful, fixed before modelling from its role (section <a href="15-mlops-for-soft-sensors.html#x17-17800015.2">15.2</a>).
+</p><!-- l. 5 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Adaptation. </span>Updating a soft sensor in operation – bias update, recursive or
+moving-window re-estimation, retraining – to follow process changes
+(chapter <a href="14-adaptation-and-maintenance.html#x16-16600014">14</a>).
+</p><!-- l. 7 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Advanced process control (APC). </span>Control above the basic regulatory
+loops, typically model predictive control, often using soft sensors as controlled
+variables.
+</p><!-- l. 9 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Applicability domain. </span>The region of input space in which a
+soft sensor was trained and validated, described here by Hotelling’s
+T<!-- l. 9 --><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mn>2</mn></math> and
+the SPE of a PCA model (section <a href="12-monitoring-a-soft-sensor-in.html#x14-14900012.2">12.2</a>).
+</p><!-- l. 11 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Bias update. </span>Adding a filtered offset, updated with every laboratory result,
+to the model’s estimate (eq. (<a href="14-adaptation-and-maintenance.html#x16-168002r1">14.1</a>)).
+</p><!-- l. 13 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Calibration transfer. </span>Mapping a spectroscopic calibration from one
+instrument or condition to another with transfer samples (section <a href="18-case-study-spectroscopic-soft-sensors.html#x20-21600018.5">18.5</a>).
+</p><!-- l. 15 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Conformal prediction. </span>Distribution-free construction of prediction intervals
+from calibration residuals (section <a href="09-validation-and-uncertainty.html#x11-1140009.5">9.5</a>).
+</p><!-- l. 17 --><p class="indent"> <span class="ec-lmbx-10x-x-109">CRISP-ML(Q). </span>A machine learning process model with six phases and
+quality assurance in each (section <a href="15-mlops-for-soft-sensors.html#x17-17800015.2">15.2</a>).
+</p><!-- l. 19 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Data reconciliation. </span>Adjusting redundant measurements so that they
+satisfy balance equations, with statistical tests for gross errors (chapter <a href="08-data-reconciliation-and-data-fusion.html#x10-980008">8</a>).
+</p><!-- l. 21 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Drift. </span>A slow change of the process, the instruments or the relation between
+inputs and target.
+</p><!-- l. 23 --><p class="indent"> <span class="ec-lmbx-10x-x-109">EWMA chart. </span>Control chart of an exponentially weighted moving average,
+sensitive to small persistent shifts (section <a href="12-monitoring-a-soft-sensor-in.html#x14-15100012.4">12.4</a>).
+</p><!-- l. 25 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Forward chaining. </span>Validation in which every model is tested on data later
+than its training data (section <a href="09-validation-and-uncertainty.html#x11-1110009.2">9.2</a>).
+</p><!-- l. 27 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Gross error. </span>A measurement or laboratory result with an error far larger
+than its normal noise.
+</p><!-- l. 29 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Hybrid model. </span>A model combining first-principles structure with
+data-driven parameters or corrections (chapter <a href="06-hybrid-and-semi-mechanistic-models.html#x8-780006">6</a>).
+                                                                     
+
+                                                                     
+</p><!-- l. 31 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Inferential sensor. </span>Industrial term for a soft sensor, especially one used in
+control.
+</p><!-- l. 33 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Just-in-time model. </span>A local model built for each query from the most
+similar historical samples (section <a href="05-data-driven-model-families.html#x7-700005.5">5.5</a>).
+</p><!-- l. 35 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Laboratory alignment. </span>Pairing each laboratory result with the process
+data at its sampling time, over a window and with delays (section <a href="03-preparing-data-cleaning-alignment-and.html#x5-440003.4">3.4</a>).
+</p><!-- l. 37 --><p class="indent"> <span class="ec-lmbx-10x-x-109">MLOps. </span>Practices that make machine learning systems reproducible,
+deployable, monitored and maintainable (chapter <a href="15-mlops-for-soft-sensors.html#x17-17600015">15</a>).
+</p><!-- l. 39 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Model registry. </span>Versioned storage of soft sensors with their cards and stages
+(section <a href="15-mlops-for-soft-sensors.html#x17-18000015.4">15.4</a>).
+</p><!-- l. 41 --><p class="indent"> <span class="ec-lmbx-10x-x-109">PAT. </span>Process analytical technology: systems for timely measurement and
+control of quality in (pharmaceutical) manufacturing.
+</p><!-- l. 43 --><p class="indent"> <span class="ec-lmbx-10x-x-109">PLS. </span>Partial least squares regression, the standard linear model for
+correlated inputs (section <a href="05-data-driven-model-families.html#x7-670005.2">5.2</a>).
+</p><!-- l. 45 --><p class="indent"> <span class="ec-lmbx-10x-x-109">PSI. </span>Population stability index, a measure of distribution shift (eq. (<a href="12-monitoring-a-soft-sensor-in.html#x14-150001r2">12.2</a>)).
+</p><!-- l. 47 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Shadow mode. </span>Running a deployed soft sensor online without using its
+output, to verify it before release (section <a href="11-deployment-from-notebook-to-plant.html#x13-14200011.7">11.7</a>).
+</p><!-- l. 49 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Soft sensor. </span>A model that estimates a hard-to-measure variable from
+easy-to-measure ones, together with the data handling, validation, deployment,
+monitoring and maintenance that make it usable (chapter <a href="01-what-a-soft-sensor-does.html#x3-80001">1</a>).
+</p><!-- l. 51 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Soft sensor card. </span>The data sheet of a soft sensor version: purpose, owner,
+inputs, model, validation, interval, valid ranges, monitoring, limitations, approval
+(section <a href="15-mlops-for-soft-sensors.html#x17-17900015.3">15.3</a>).
+</p><!-- l. 53 --><p class="indent"> <span class="ec-lmbx-10x-x-109">SPE. </span>Squared prediction error of a PCA model, measuring the distance of an
+input vector from the model plane (eq. (<a href="12-monitoring-a-soft-sensor-in.html#x14-149002r1">12.1</a>)).
+</p><!-- l. 55 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Training–serving skew. </span>Difference between the feature computations used
+in training and in operation (section <a href="11-deployment-from-notebook-to-plant.html#x13-13900011.4">11.4</a>).
+</p><!-- l. 57 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Virtual sensor. </span>A soft sensor, especially outside the process industries
+(chapter <a href="20-soft-sensors-beyond-process-plants.html#x22-23000020">20</a>).
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 54 -->
+<!-- l. 54 --><p class="indent"> <a id="tailmain_webap5.html"></a> </p>
+<nav class='pager'><a class='prev' href='d-mathematical-summary.html'><small>Previous</small>Mathematical Summary</a><a class='next' href='bibliography.html'><small>Next</small>Bibliography</a></nav>
+</main>
+<aside class="right"></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Alex Kummer, Pál Péter Hanzelik, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../pysoftsensor-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">pysoftsensor</a> (MIT) · <code>pip install pysoftsensor</code></footer>
+</body>
+</html>

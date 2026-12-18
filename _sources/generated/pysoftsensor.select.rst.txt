@@ -1,0 +1,16 @@
+﻿pysoftsensor.select
+===================
+
+.. automodule:: pysoftsensor.select
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      forward_selection
+      greedy_sensor_placement
+      ols_ranking
+      rank_inputs
+      vip
+   

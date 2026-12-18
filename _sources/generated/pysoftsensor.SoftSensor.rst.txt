@@ -1,0 +1,28 @@
+﻿pysoftsensor.SoftSensor
+=======================
+
+.. currentmodule:: pysoftsensor
+
+.. autoclass:: SoftSensor
+
+   
+   .. automethod:: __init__
+
+   
+   .. rubric:: Methods
+
+   .. autosummary::
+   
+      ~SoftSensor.__init__
+      ~SoftSensor.card
+      ~SoftSensor.dataset
+      ~SoftSensor.features_frame
+      ~SoftSensor.fit
+      ~SoftSensor.predict
+      ~SoftSensor.predict_table
+   
+   
+
+   
+   
+   
