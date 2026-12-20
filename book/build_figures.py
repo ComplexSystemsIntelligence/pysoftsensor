@@ -18,7 +18,6 @@ import matplotlib
 
 matplotlib.use("Agg")
 matplotlib.rcParams["pdf.fonttype"] = 42  # embed TrueType, not Type 3
-matplotlib.rcParams["pdf.use14corefonts"] = True  # Helvetica, not one embedded DejaVu subset per figure
 import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]

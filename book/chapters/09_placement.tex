@@ -131,7 +131,8 @@ Finally, the laboratory is itself a sensor whose placement in \emph{time} can be
 \item Define the target and list candidate locations with their noise and cost.
 \item Obtain the covariance of candidates and target: from the historian for existing measurements, from a process model with its control system for new ones; one matrix per operating regime.
 \item Run greedy placement on the conditional variance \cref{eq-placement}; record the variance after each step.
-\item Repeat with the regimes combined (mean or worst case) and with tolerance to the loss of a sensor; compare the designs.\n\item Where cost, accuracy and fault tolerance compete, compute the Pareto front and choose on it.
+\item Repeat with the regimes combined (mean or worst case) and with tolerance to the loss of a sensor; compare the designs.
+\item Where cost, accuracy and fault tolerance compete, compute the Pareto front and choose on it.
 \item Add redundancy where gross errors must be detectable or a sensor's failure would leave the target unestimated.
 \item Stop when the remaining variance meets the requirement, or when the next sensor's gain no longer justifies its cost.
 \end{enumerate}
@@ -151,7 +152,8 @@ Finally, the laboratory is itself a sensor whose placement in \emph{time} can be
 \item The conditional variance rewards covariance with the target and penalises redundancy among the chosen sensors and noise.
 \item Greedy placement is simple, gives a useful installation order and comes close to the optimum for objectives with diminishing returns.
 \item Individually best sensors are rarely the best set: on the column, a pressure that explains nothing alone completes the bottom temperature.
-\item Designs should be checked over operating regimes and against the loss of a sensor; fault tolerance often costs little.\n\item When cost, accuracy and fault tolerance compete, the Pareto front shows the trade-off; small problems are enumerated, large ones searched by multi-objective metaheuristics.
+\item Designs should be checked over operating regimes and against the loss of a sensor; fault tolerance often costs little.
+\item When cost, accuracy and fault tolerance compete, the Pareto front shows the trade-off; small problems are enumerated, large ones searched by multi-objective metaheuristics.
 \item Redundancy also makes gross errors detectable; the covariance must come from the historian for existing and from a process model for new measurements.
 \end{itemize}
 
