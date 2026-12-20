@@ -264,3 +264,19 @@ def test_placement_regimes_and_failures():
     assert 0 < two.explained.iloc[-1] < 1
     v = pss.select.conditional_variance(cov, "t", ["a", "b"])
     assert v < cov.loc["t", "t"]
+
+
+def test_pareto_sensor_placement():
+    import numpy as np
+    import pandas as pd
+
+    import pysoftsensor as pss
+
+    rng = np.random.default_rng(0)
+    z = rng.normal(size=(500, 3))
+    X = pd.DataFrame({"a": z[:, 0], "a2": z[:, 0] + 0.1 * rng.normal(size=500), "b": z[:, 1],
+                      "t": z[:, 0] + z[:, 1]})
+    sets = pss.select.pareto_sensor_placement(X.cov(), "t", noise=0.01, cost={"a": 1, "a2": 1, "b": 3})
+    assert len(sets) == 7 and sets.pareto.any()
+    best = sets[sets.sensors == "a, b"].iloc[0]
+    assert best.unexplained < 0.05 and best.pareto

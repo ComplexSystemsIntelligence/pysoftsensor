@@ -18,7 +18,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 __all__ = ["vip", "rank_inputs", "ols_ranking", "forward_selection", "stability_selection",
-           "conditional_variance", "greedy_sensor_placement"]
+           "conditional_variance", "greedy_sensor_placement", "pareto_sensor_placement"]
 
 
 def vip(pls: PLSRegression, feature_names=None) -> pd.Series:
@@ -240,3 +240,54 @@ def stability_selection(X: pd.DataFrame, y, n_resamples: int = 100, alpha: float
         coef = Lasso(alpha=alpha, max_iter=20000).fit(Z.iloc[idx], y[idx]).coef_
         counts += np.abs(coef) > 1e-10
     return pd.Series(counts / n_resamples, index=X.columns, name="frequency").sort_values(ascending=False)
+
+
+def pareto_sensor_placement(cov, target: str, noise: dict | float = 0.0, cost: dict | float = 1.0,
+                            candidates=None, max_sensors: int | None = None,
+                            tolerate_failures: int = 1, max_sets: int = 200_000) -> pd.DataFrame:
+    """All sensor sets of a small candidate list with three objectives, and their Pareto front.
+
+    Every set is scored by its cost, the share of the target variance it leaves unexplained, and
+    the share left unexplained after the worst loss of ``tolerate_failures`` sensors. With several
+    regimes (``cov`` a dict) the unexplained shares are the worst over the regimes. The column
+    ``pareto`` marks the sets that no other set beats in all three objectives at once. The search is
+    exhaustive and therefore limited to small candidate lists (``2**n`` sets); for large problems
+    the multi-objective metaheuristics of the ``datareconciliation.placement`` module (NSGA-II, MOGA,
+    simulated annealing) search the same kind of front.
+    """
+    from itertools import combinations
+
+    covs = cov if isinstance(cov, dict) else {"all": cov}
+    first = next(iter(covs.values()))
+    names = [c for c in (candidates or first.columns) if c != target]
+    kmax = len(names) if max_sensors is None else min(max_sensors, len(names))
+    n_sets = sum(int(np.prod(range(len(names) - k + 1, len(names) + 1)) / np.prod(range(1, k + 1)))
+                 for k in range(1, kmax + 1))
+    if n_sets > max_sets:
+        raise ValueError(f"{n_sets} sets exceed max_sets={max_sets}; reduce the candidates or use a metaheuristic")
+    price = (lambda c: cost.get(c, 1.0)) if isinstance(cost, dict) else (lambda c: float(cost))
+
+    def unexplained(S):
+        if not S:
+            return 1.0
+        return max(conditional_variance(C, target, S, noise) / float(C.loc[target, target]) for C in covs.values())
+
+    rows = []
+    for k in range(1, kmax + 1):
+        for S in combinations(names, k):
+            S = list(S)
+            u = unexplained(S)
+            if tolerate_failures and k > tolerate_failures:
+                uf = max(unexplained(list(T)) for T in combinations(S, k - tolerate_failures))
+            else:
+                uf = 1.0
+            rows.append({"sensors": ", ".join(S), "n": k, "cost": float(sum(price(c) for c in S)),
+                         "unexplained": u, "unexplained_after_failure": uf})
+    df = pd.DataFrame(rows)
+    F = df[["cost", "unexplained", "unexplained_after_failure"]].round(12).to_numpy()
+    keep = np.ones(len(F), bool)
+    for i in range(len(F)):
+        dom = np.all(F <= F[i], axis=1) & np.any(F < F[i], axis=1)
+        keep[i] = not dom.any()
+    df["pareto"] = keep
+    return df.sort_values(["pareto", "cost", "unexplained"], ascending=[False, True, True]).reset_index(drop=True)

@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- `select.pareto_sensor_placement`: all sensor sets of a small candidate list scored by cost, the
+  unexplained share of the target variance (worst regime) and the share after the worst sensor
+  loss, with the three-objective Pareto front.
+- Book, chapter 9: a section on the Pareto front of cost, accuracy and fault tolerance
+  (Example 9.5), and the link to the multi-objective sensor placement of the data reconciliation
+  book (QR structure, information-matrix criteria, detection power, NSGA-II).
+
 ## 1.0.0 – 2026-12-20
 
 First public release, together with the companion open book *Soft Sensors in Python: A

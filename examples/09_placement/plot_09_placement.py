@@ -187,3 +187,41 @@ failures = pd.DataFrame(
 # [/snippet:failures]
 print(failures.round(4))
 pss.plotting.show_table(failures.round(4), "09_placement/tbl-placement-failures")
+
+
+# %%
+# Example 9.5 -- cost, accuracy and fault tolerance together
+# Every set of the eleven candidates (2047 sets) is scored by three objectives over both
+# regimes: its cost, the share of the variance of ln C4 it leaves unexplained, and the
+# share left after the worst loss of one sensor. The costs are assumptions of the example.
+# [snippet:pareto]
+COST = {c: 1.0 if c.startswith("T") else (2.0 if c.startswith(("P", "L")) else 3.0)
+        for c in TAGS}  # thermocouple 1, pressure and level 2, flow and duty 3
+sets = pss.select.pareto_sensor_placement(covs, "lnC4", NOISE, COST, max_sensors=6)
+front = sets[sets.pareto]
+print(f"sets evaluated: {len(sets)}, on the Pareto front: {len(front)}")
+cheap95 = front[front.unexplained <= 0.05].sort_values("cost").iloc[0]
+robust80 = front[front.unexplained_after_failure <= 0.20].sort_values("cost").iloc[0]
+for name, r in [("cheapest with >= 95 % explained", cheap95),
+                ("cheapest with >= 80 % after any single loss", robust80)]:
+    print(f"{name}: {r.sensors} (cost {r.cost:.0f}); explained "
+          f"{1 - r.unexplained:.3f}, after worst loss {1 - r.unexplained_after_failure:.3f}")
+# [/snippet:pareto]
+greedy3 = pss.select.greedy_sensor_placement(covs, "lnC4", 3, NOISE, criterion="max").sensor
+g = sets[[set(x.split(", ")) == set(greedy3) for x in sets.sensors]].iloc[0]
+print(f"worst-case greedy design {', '.join(greedy3)}: cost {g.cost:.0f}, "
+      f"after worst loss {1 - g.unexplained_after_failure:.3f}, on front: {bool(g.pareto)}")
+fig, ax = plt.subplots(figsize=(6.4, 3.0))
+sc = ax.scatter(sets.cost, 1 - sets.unexplained, c=1 - sets.unexplained_after_failure,
+                cmap="viridis", vmin=0, vmax=1, s=8, alpha=0.5)
+ax.scatter(front.cost, 1 - front.unexplained, facecolor="none", edgecolor="#D55E00",
+           s=34, lw=1.0, label="Pareto front (three objectives)")
+for r, lab in [(cheap95, "A"), (robust80, "B")]:
+    ax.annotate(lab, (r.cost, 1 - r.unexplained), xytext=(4, -10),
+                textcoords="offset points", fontsize=9, fontweight="bold")
+ax.set_xlabel("cost of the sensors")
+ax.set_ylabel("share of variance explained\n(worse regime)")
+ax.set_ylim(0, 1.02)
+fig.colorbar(sc, ax=ax, label="explained after worst loss")
+ax.legend(fontsize=7, loc="lower right")
+plt.tight_layout()
