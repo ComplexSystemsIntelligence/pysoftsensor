@@ -8,6 +8,9 @@ scikit-learn, matplotlib and joblib.
 
    pip install pysoftsensor
 
+The package is on PyPI (https://pypi.org/project/pysoftsensor/); every release is archived
+on Zenodo under the DOI `10.5281/zenodo.25444307 <https://doi.org/10.5281/zenodo.25444307>`_.
+
 Optional extras
 ---------------
 

@@ -27,6 +27,9 @@ judged against it.
    run = pss.simulate_operation(sensor, ops.process, ops.lab, adapt="bias")
    print(run.summary(ops.truth.C4_bottom, ops.truth.running))
 
+Install it from PyPI with ``pip install pysoftsensor``; cite it with the DOI
+`10.5281/zenodo.25444307 <https://doi.org/10.5281/zenodo.25444307>`_ (see :doc:`citing`).
+
 The package collects two decades of soft sensor research at the University of Pannonia --
 semi-mechanistic melt index estimation, constrained input estimation, the continuous
 validation of analysers and soft sensors, energy targeting, the edge--cloud framework of

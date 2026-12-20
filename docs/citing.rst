@@ -3,6 +3,12 @@ Citing
 
 If you use ``pysoftsensor`` in your work, please cite the book and the package:
 
+   J. Abonyi, T. Kulcsár, P. P. Hanzelik, A. Kummer, *pysoftsensor: soft sensor development and
+   operation in Python*, version 1.0.0, 2026. https://doi.org/10.5281/zenodo.25444307
+
+``CITATION.cff`` in the repository holds the same information in machine-readable form.
+The archived releases (with the PDF of the book) are on Zenodo under the same DOI.
+
 .. code-block:: bibtex
 
    @book{abonyi2026softsensors,
@@ -11,6 +17,7 @@ If you use ``pysoftsensor`` in your work, please cite the book and the package:
      publisher = {University of Pannonia},
      address   = {Veszpr{\'e}m},
      year      = {2026},
+     doi       = {10.5281/zenodo.25444307},
      url       = {https://complexsystemsintelligence.github.io/pysoftsensor/book/}
    }
 
@@ -18,7 +25,9 @@ If you use ``pysoftsensor`` in your work, please cite the book and the package:
      author  = {Abonyi, J{\'a}nos and Kulcs{\'a}r, Tibor and Hanzelik, P{\'a}l P{\'e}ter and Kummer, Alex},
      title   = {pysoftsensor: soft sensor development and operation in Python},
      year    = {2026},
-     url     = {https://github.com/ComplexSystemsIntelligence/pysoftsensor}
+     version = {1.0.0},
+     doi     = {10.5281/zenodo.25444307},
+     url     = {https://doi.org/10.5281/zenodo.25444307}
    }
 
 and the original publications of the methods you use; the docstrings name them.

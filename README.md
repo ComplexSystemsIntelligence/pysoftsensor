@@ -8,6 +8,8 @@ laboratory table to a monitored, self-maintaining estimator running next to the 
 [![tests](https://github.com/ComplexSystemsIntelligence/pysoftsensor/actions/workflows/ci.yml/badge.svg)](https://github.com/ComplexSystemsIntelligence/pysoftsensor/actions/workflows/ci.yml)
 [![docs](https://img.shields.io/badge/docs-online-285780)](https://complexsystemsintelligence.github.io/pysoftsensor/)
 [![book](https://img.shields.io/badge/book-Soft%20Sensors%20in%20Python-D55E00)](https://complexsystemsintelligence.github.io/pysoftsensor/book/)
+[![PyPI](https://img.shields.io/pypi/v/pysoftsensor)](https://pypi.org/project/pysoftsensor/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25444307.svg)](https://doi.org/10.5281/zenodo.25444307)
 [![license](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
 A *soft sensor* (inferential sensor, virtual analyser) estimates a quality variable that is
@@ -35,7 +37,7 @@ scikit-learn, matplotlib and joblib.
 ## Installation
 
 ```bash
-pip install pysoftsensor            # or: pip install "git+https://github.com/ComplexSystemsIntelligence/pysoftsensor"
+pip install pysoftsensor
 ```
 
 ## Quick start

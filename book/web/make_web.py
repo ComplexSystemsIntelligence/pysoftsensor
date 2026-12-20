@@ -128,7 +128,7 @@ FOOTER = ("<footer class='foot'>© 2026 János Abonyi, Tibor Kulcsár, Pál Pét
           "web edition of the book, generated from the same LaTeX source as the "
           "<a href='../pysoftsensor-book.pdf'>PDF</a> · software: "
           f"<a href='https://github.com/{REPO}'>pysoftsensor</a> (MIT) · "
-          "<code>pip install pysoftsensor</code></footer>")
+          "<code>pip install pysoftsensor</code> · DOI <a href='https://doi.org/10.5281/zenodo.25444307'>10.5281/zenodo.25444307</a></footer>")
 
 
 BASE = "https://complexsystemsintelligence.github.io/pysoftsensor/book/"
@@ -145,16 +145,19 @@ SCHOLAR_META = f"""<meta name="citation_title" content="{TITLE}: {SUBTITLE}" />
 <meta name="citation_author_orcid" content="0000-0001-8593-1493" />
 <meta name="citation_author" content="Kulcsár, Tibor" />
 <meta name="citation_author_institution" content="University of Pannonia, Veszprém, Hungary" />
-<meta name="citation_author_orcid" content="0000-0002-6550-5101" />
 <meta name="citation_author" content="Hanzelik, Pál Péter" />
-<meta name="citation_author" content="Kummer, Alex" />
 <meta name="citation_author_orcid" content="0000-0002-4518-2915" />
+<meta name="citation_author" content="Kummer, Alex" />
+<meta name="citation_author_institution" content="University of Pannonia, Veszprém, Hungary" />
+<meta name="citation_author_orcid" content="0000-0002-6550-5101" />
 <meta name="citation_publication_date" content="2026/12/18" />
 <meta name="citation_publisher" content="University of Pannonia, Complex Systems Intelligence" />
 <meta name="citation_language" content="en" />
 <meta name="citation_pdf_url" content="https://complexsystemsintelligence.github.io/pysoftsensor/pysoftsensor-book.pdf" />
 <meta name="citation_abstract_html_url" content="{BASE}" />
 <meta name="citation_keywords" content="soft sensor; inferential sensor; virtual sensor; process analytics; MLOps; data-driven modelling; energy monitoring; Python" />
+<meta name="citation_doi" content="10.5281/zenodo.25444307" />
+<meta name="DC.identifier" content="https://doi.org/10.5281/zenodo.25444307" />
 <meta name="DC.rights" content="CC BY 4.0" />
 <script type="application/ld+json">
 {{"@context": "https://schema.org", "@type": "Book", "name": "{TITLE}", "alternativeHeadline": "{SUBTITLE}",
@@ -167,7 +170,7 @@ SCHOLAR_META = f"""<meta name="citation_title" content="{TITLE}: {SUBTITLE}" />
    "affiliation": {{"@type": "CollegeOrUniversity", "name": "University of Pannonia"}}}}],
  "datePublished": "2026-12-18", "inLanguage": "en", "bookFormat": "https://schema.org/EBook", "numberOfPages": 288,
  "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/",
- "url": "{BASE}",
+ "url": "{BASE}", "identifier": "https://doi.org/10.5281/zenodo.25444307", "sameAs": "https://doi.org/10.5281/zenodo.25444307",
  "publisher": {{"@type": "Organization", "name": "University of Pannonia, Complex Systems Intelligence"}},
  "description": "{DESCRIPTION}",
  "encoding": [{{"@type": "MediaObject", "encodingFormat": "application/pdf", "contentUrl": "https://complexsystemsintelligence.github.io/pysoftsensor/pysoftsensor-book.pdf"}},
