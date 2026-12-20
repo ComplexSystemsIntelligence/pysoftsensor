@@ -54,7 +54,7 @@ The second expression is the source of the trouble. When two inputs carry nearly
 
 \exfig{04_models/plot_04_models_1}{Coefficients of two nearly identical bottom temperatures in 200 bootstrap fits of a linear soft sensor of the simulated column. Least squares (left) gives coefficients of opposite sign that change from resample to resample; ridge regression and PLS share the effect equally between the two sensors and give almost the same coefficients every time.}{fig-collinear}
 
-\exsee The two temperatures correlate with \(r = 0.9999\). The least-squares coefficient of the first varies around \(-0.50\)\,K\(^{-1}\) with a bootstrap standard deviation of 0.15, the second around \(+0.04\) with the same spread; individual fits even give the second sensor the larger weight. Ridge regression gives both sensors \(-0.088 \pm 0.004\), PLS \(-0.050 \pm 0.001\) (\cref{fig:fig-collinear}).
+\exsee The two temperatures correlate with \(r = 0.9999\). The least-squares coefficient of the first varies around \(-0.50\)\,\(\mathrm{K}^{-1}\) with a bootstrap standard deviation of 0.15, the second around \(+0.04\) with the same spread; individual fits even give the second sensor the larger weight. Ridge regression gives both sensors \(-0.088 \pm 0.004\), PLS \(-0.050 \pm 0.001\) (\cref{fig:fig-collinear}).
 
 \exlesson Least squares divides the effect between redundant inputs arbitrarily, and the division changes with every new data set. A model whose coefficients flip with each retraining cannot be checked by an engineer and fails when one sensor drifts. Regularised and latent-variable models spread the effect over correlated inputs and give stable, interpretable coefficients.
 \end{example}
@@ -110,7 +110,7 @@ Here \(\bar x_j(t - \ell\Delta)\) is the window average of input \(j\) \(\ell\) 
 \begin{example}{A dynamic soft sensor for a mixing reactor}{fir}
 \extask In the simulated polyethylene reactor, the melt index (MI) of the product depends on the hydrogen-to-ethylene ratio, the comonomer ratio and the temperature of the last several hours. Does a dynamic model help?
 
-\excompute A static PLS model of ln MI on 30-minute averages of ln(H\(_2\)/C\(_2\)), C\(_4\)/C\(_2\) and the reactor temperature is compared with an FIR model that adds hourly means of the same variables lagged by 1, 2, 3, 4, 6 and 8 hours; both are evaluated by forward-chaining cross-validation against the true MI.
+\excompute A static PLS model of ln MI on 30-minute averages of ln(\(\mathrm{H}_2\)/\(\mathrm{C}_2\)), \(\mathrm{C}_4\)/\(\mathrm{C}_2\) and the reactor temperature is compared with an FIR model that adds hourly means of the same variables lagged by 1, 2, 3, 4, 6 and 8 hours; both are evaluated by forward-chaining cross-validation against the true MI.
 
 \pysnippet{examples/04_models/plot_04_models.py}{fir}
 
