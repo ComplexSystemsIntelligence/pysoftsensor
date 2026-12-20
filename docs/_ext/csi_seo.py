@@ -71,9 +71,13 @@ def load_meta(repo: Path, name: str | None = None) -> dict:
     """Collect the metadata of the toolbox from the files of its repository."""
     cff, project = {}, {}
     if (repo / "CITATION.cff").exists():
-        import yaml
+        src = (repo / "CITATION.cff").read_text(encoding="utf-8")
+        try:
+            import yaml
 
-        cff = yaml.safe_load((repo / "CITATION.cff").read_text(encoding="utf-8")) or {}
+            cff = yaml.safe_load(src) or {}
+        except ImportError:  # PyYAML is not installed: read the fields this module needs
+            cff = _read_cff(src)
     if _toml and (repo / "pyproject.toml").exists():
         project = _toml.loads((repo / "pyproject.toml").read_text(encoding="utf-8")).get("project", {})
     name = name or project.get("name") or repo.name
@@ -109,6 +113,46 @@ def load_meta(repo: Path, name: str | None = None) -> dict:
         "book_subtitle": book_subtitle,
         "has_book": (repo / "book").is_dir(),
     }
+
+
+def _read_cff(src: str) -> dict:
+    """Minimal reader of CITATION.cff (top-level scalars, keywords and authors) without PyYAML."""
+    def val(v):
+        return v.strip().strip('"').strip("'")
+
+    cff: dict = {}
+    lines = src.splitlines()
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        m = re.match(r"^([a-z][a-z-]*):\s*(.*)$", line)
+        if m:
+            key, rest = m.group(1), m.group(2)
+            if rest:
+                cff[key] = val(rest)
+            elif key in ("keywords", "authors"):
+                items, cur = [], None
+                i += 1
+                while i < len(lines) and (lines[i].startswith(" ") or not lines[i].strip()):
+                    t = lines[i].strip()
+                    if t.startswith("- "):
+                        body = t[2:]
+                        if key == "keywords":
+                            items.append(val(body))
+                        else:
+                            cur = {}
+                            items.append(cur)
+                            if ":" in body:
+                                k, v = body.split(":", 1)
+                                cur[k.strip()] = val(v)
+                    elif cur is not None and ":" in t:
+                        k, v = t.split(":", 1)
+                        cur[k.strip()] = val(v)
+                    i += 1
+                cff[key] = items
+                continue
+        i += 1
+    return cff
 
 
 def _person(a: dict) -> dict:
