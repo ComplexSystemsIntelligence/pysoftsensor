@@ -18,12 +18,29 @@ import matplotlib
 
 matplotlib.use("Agg")
 matplotlib.rcParams["pdf.fonttype"] = 42  # embed TrueType, not Type 3
+matplotlib.rcParams["pdf.use14corefonts"] = True  # Helvetica, not one embedded DejaVu subset per figure
 import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "examples"
 OUT = ROOT / "book" / "figures"
 os.environ.setdefault("PSS_BOOK_TABLES", str(ROOT / "book" / "tables"))  # tables of show_table
+
+
+def _rasterize_dense(fig, limit: int = 4000) -> None:
+    """Rasterize data-heavy artists (long lines, large scatters) at 300 dpi; text and axes stay vector."""
+    for ax in fig.axes:
+        for line in ax.get_lines():
+            if len(line.get_xdata()) > limit:
+                line.set_rasterized(True)
+        for coll in ax.collections:
+            try:
+                n = len(coll.get_offsets())
+            except Exception:  # noqa: BLE001
+                n = 0
+            paths = getattr(coll, "get_paths", lambda: [])()
+            if n > limit or sum(len(q.vertices) for q in paths) > limit:
+                coll.set_rasterized(True)
 
 
 def build(script: pathlib.Path) -> list[pathlib.Path]:
@@ -35,7 +52,9 @@ def build(script: pathlib.Path) -> list[pathlib.Path]:
     written = []
     for n, num in enumerate(plt.get_fignums(), start=1):
         target = out_dir / f"{script.stem}_{n}.pdf"
-        plt.figure(num).savefig(target, bbox_inches="tight")
+        fig = plt.figure(num)
+        _rasterize_dense(fig)
+        fig.savefig(target, bbox_inches="tight", dpi=300)
         written.append(target)
     plt.close("all")
     return written

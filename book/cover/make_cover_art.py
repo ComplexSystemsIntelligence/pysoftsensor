@@ -40,7 +40,7 @@ def main(out=HERE / "cover_art.png", W=21.0, H=19.0):
     rng = np.random.default_rng(3)
     order = rng.permutation(len(rows))
     rows = [rows[i] for i in order][:30]
-    fig = plt.figure(figsize=(W / 2.54, H / 2.54), dpi=300)
+    fig = plt.figure(figsize=(W / 2.54, H / 2.54), dpi=150)
     ax = fig.add_axes([0, 0, 1, 1])
     fig.patch.set_alpha(0.0)
     ax.set_facecolor("none")
