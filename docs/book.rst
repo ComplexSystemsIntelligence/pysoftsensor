@@ -18,25 +18,24 @@ show the same results. The book is published under the CC BY 4.0 license: read t
 Contents
 --------
 
-**Part I – Foundations.** 1 What a soft sensor does · 2 The nature of industrial process data
+**Part I – Foundations.** 1 Soft sensors: closing the measurement gap · 2 The pysoftsensor
+toolbox and the lifecycle
 
-**Part II – Development.** 3 Preparing data · 4 Choosing inputs and placing sensors ·
-5 Data-driven model families · 6 Hybrid and semi-mechanistic models ·
-7 Recursive and constrained estimation · 8 Data reconciliation and data fusion ·
-9 Validation and uncertainty · 10 Interpretable soft sensors
+**Part II – Building a soft sensor.** 3 Data for soft sensors · 4 Data-driven models ·
+5 Hybrid and semi-mechanistic models · 6 Recursive and constrained estimation ·
+7 Selecting inputs · 8 Data reconciliation and data fusion · 9 Where to measure: sensor placement
 
-**Part III – Operation.** 11 Deployment: from notebook to plant (with the edge–cloud
-framework) · 12 Monitoring · 13 Continuous validation of analysers and soft sensors ·
-14 Adaptation and maintenance · 15 MLOps for soft sensors
+**Part III – Trust.** 10 Validation and uncertainty · 11 Interpretable soft sensors
 
-**Part IV – Case studies.** 16 The Pannon Column · 17 Melt index in grade transitions ·
-18 Spectroscopic soft sensors · 19 Energy monitoring with soft sensors ·
-20 Soft sensors beyond process plants
+**Part IV – Operation.** 12 Deployment and industrial integration · 13 Monitoring and
+continuous validation · 14 Adaptation and maintenance · 15 MLOps and industrial practice
 
-**Part V – Practice and outlook.** 21 Soft sensors in industrial practice · 22 Outlook
+**Part V – Applications and outlook.** 16 Product quality in the process industries ·
+17 Spectroscopic soft sensors · 18 Energy monitoring · 19 Manufacturing and beyond ·
+20 Outlook: where soft sensing is going
 
-Appendices: API reference, the example gallery, the running cases, a mathematical summary
-and a glossary.
+Appendices: API reference, the example gallery, the simulated data sets and benchmarks, a
+mathematical summary and a glossary.
 
 Interactive apps
 ----------------

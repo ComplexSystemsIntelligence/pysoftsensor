@@ -38,29 +38,48 @@ The distinction drawn in the caption is the whole art of energy targeting. The f
 
 A furnace that runs three campaigns has three relationships between conditions and demand, separated by transitions. Time-series segmentation divides the record into homogeneous segments; clustering the segment profiles groups them into regimes. Bottom-up segmentation starts from many short segments and repeatedly merges the neighbouring pair whose merger increases the approximation cost least \cite{keogh2001}; fuzzy clustering-based segmentation is an alternative that also handles gradual transitions \cite{abonyi2005gg}. In our refinery study, segmentation was the tool that selected the data of each operating region for the targeting models \cite{abonyi2014energy}.
 
+\begin{example}{Finding the campaigns}{segment}
+\extask Recover the three product campaigns of the simulated furnace from one year of hourly data.
+
+\excompute Bottom-up segmentation into segments of at least one day, followed by clustering of the segment profiles.
+
 \pysnippet{examples/18_energy/plot_18_energy.py}{segment}
 
 \exfig{18_energy/plot_18_energy_1}{Feed rate and coil outlet temperature of the simulated furnace over one year, coloured by the operating regime found by segmentation and clustering; thin lines mark the segment boundaries.}{fig-furnace-regimes}
 
-Sixty segments of at least one day, grouped into three clusters, assign 97\,\% of the hours to the correct campaign (\cref{fig:fig-furnace-regimes}); the errors fall on the transitions.
+\exsee Sixty segments of at least one day, grouped into three clusters, assign 97\,\% of the hours to the correct campaign (\cref{fig:fig-furnace-regimes}); the errors fall on the transitions.
+
+\exlesson Segmentation recovers the operating regimes from the data alone, and the segments are the units from which best-practice periods can be selected.
+\end{example}
 
 \section{A best-practice energy target}\label{sec-targeting}
 
 A regression of the fired duty on feed rate, density, coil outlet temperature and ambient temperature, fitted to all data, describes \emph{average} operation -- with an average amount of fouling and poor excess-air control built in. Its deviation is zero on average by construction, and a loss that persists for months becomes part of the baseline. Segmentation offers a better reference: in each regime, the segments with the lowest duty for their conditions are the plant's \textbf{best demonstrated practice}. Fitting the target to these segments alone gives a model of how the furnace runs when it runs well.
 
+\begin{example}{Average or best practice?}{target}
+\extask Compare an energy target fitted to all data with targets fitted to the best-practice segments of each regime.
+
+\excompute Regressions of the fired duty on feed rate, density, coil outlet temperature and ambient temperature; errors against the true duty of a clean furnace at design excess air.
+
 \pysnippet{examples/18_energy/plot_18_energy.py}{target}
 
 \extab{18_energy/tbl-targets}{Three energy targets of the simulated furnace compared with the true duty of a clean furnace at design excess air: mean bias, RMS error, and the correlation of the daily deviation with the true excess duty.}{tbl-targets}
 
-The best-practice targets use 27\,\% of the hours and lower the bias against the true clean-furnace duty from 4.9 to 1.7--2.1 GJ/h (\cref{tab:tbl-targets}). The remaining bias is honest: even the best segments carry some fouling, and best demonstrated practice is not design performance. The local models of the three regimes do not beat a single best-practice model here, because the simulated furnace obeys the same heat balance in every campaign; in our refinery units, whose regimes differed in their physics, local models were needed \cite{abonyi2014energy}. The decisive step is the selection of the data, not the number of models.
+\exsee The best-practice targets use 27\,\% of the hours and lower the bias against the true clean-furnace duty from 4.9 to 1.7--2.1 GJ/h (\cref{tab:tbl-targets}). \exlesson The remaining bias is honest: even the best segments carry some fouling, and best demonstrated practice is not design performance. The local models of the three regimes do not beat a single best-practice model here, because the simulated furnace obeys the same heat balance in every campaign; in our refinery units, whose regimes differed in their physics, local models were needed \cite{abonyi2014energy}. The decisive step is the selection of the data, not the number of models.
+\end{example}
 
 \exfig{18_energy/plot_18_energy_2}{Daily fired duty of the furnace and its best-practice energy target (top), and the deviation from the target with the true excess duty of the simulation (bottom). The deviation grows with fouling, collapses after the cleaning in August and shows the excess-air episodes and the burner fault (shaded).}{fig-energy-target}
 
-The deviation follows the planted losses (\cref{fig:fig-energy-target}): it grows from about zero in January to 8 GJ/h in July as the preheat train fouls, collapses after the cleaning in August, and shows the excess-air periods and the burner fault as peaks. Its daily correlation with the true excess duty is 0.82.
+The deviation of the best-practice target follows the planted losses (\cref{fig:fig-energy-target}): it grows from about zero in January to 8 GJ/h in July as the preheat train fouls, collapses after the cleaning in August, and shows the excess-air periods and the burner fault as peaks. Its daily correlation with the true excess duty is 0.82.
 
 \section{Monitoring the deviation}\label{sec-energy-monitoring}
 
 Two charts serve energy monitoring well. The \textbf{cumulative sum of the deviation} -- the classic tool of monitoring and targeting -- converts the deviation into lost energy: its slope is the current excess consumption, and a change of slope marks a change of performance. The \textbf{EWMA chart} of the daily deviation, with limits estimated on the best-practice days, turns the same information into alarms \cite{kulcsar2014escape}.
+
+\begin{example}{Lost energy and alarms}{cusum}
+\extask How much fuel does the furnace waste over the year, and when?
+
+\excompute The cumulative sum of the daily deviation from the best-practice target, and an EWMA chart with limits from the best-practice days.
 
 \pysnippet{examples/18_energy/plot_18_energy.py}{cusum}
 
@@ -68,11 +87,17 @@ Two charts serve energy monitoring well. The \textbf{cumulative sum of the devia
 
 \extab{18_energy/tbl-monthly}{Monthly mean deviation from the best-practice target, true excess duty, excess fuel and number of days with an EWMA alarm.}{tbl-monthly}
 
-Over the year, the furnace burns about 24 TJ more fuel than its best-practice target, more than half of it in May--July (\cref{fig:fig-energy-cusum}, \cref{tab:tbl-monthly}). The EWMA chart is a strict judge: limits set on the best days flag every day on which the furnace runs measurably worse than its best, which is most of the year. The alarms almost disappear only in September, after the cleaning. This is the right behaviour for an energy indicator, whose purpose is to show the size of the gap and its trend; the decision to clean the preheat train is economic and compares the cost of the cleaning with the slope of the cumulative curve.
+\exsee Over the year, the furnace burns about 24 TJ more fuel than its best-practice target, more than half of it in May--July (\cref{fig:fig-energy-cusum}, \cref{tab:tbl-monthly}). \exlesson The EWMA chart is a strict judge: limits set on the best days flag every day on which the furnace runs measurably worse than its best, which is most of the year. The alarms almost disappear only in September, after the cleaning. This is the right behaviour for an energy indicator, whose purpose is to show the size of the gap and its trend; the decision to clean the preheat train is economic and compares the cost of the cleaning with the slope of the cumulative curve.
+\end{example}
 
 \section{Root cause analysis}\label{sec-energy-root-cause}
 
 A deviation says how much energy is lost, not why. The variables that were deliberately kept out of the target -- furnace inlet temperature, excess oxygen, stack temperature -- are the candidate causes, together with the inputs of the target, whose relation to the demand might be misrepresented. Ranking them by how much of the deviation they explain is a feature selection problem (\cref{sec-input-selection}). Our study on the units of a refinery compared orthogonal least squares, which adds the variables one at a time by their error reduction ratio, with the importance measures of random forests \cite{kulcsar2014cet}.
+
+\begin{example}{Why is the furnace losing energy?}{rootcause}
+\extask Rank the candidate causes of the deviation from the energy target.
+
+\excompute Orthogonal least squares and the permutation importance of a random forest on the daily deviation, over the year and on a window around the burner fault.
 
 \pysnippet{examples/18_energy/plot_18_energy.py}{rootcause}
 
@@ -80,7 +105,8 @@ A deviation says how much energy is lost, not why. The variables that were delib
 
 \exfig{18_energy/plot_18_energy_4}{Daily deviation from the energy target against the furnace inlet temperature (left) and the excess oxygen (right). The deviation falls linearly with the inlet temperature, the signature of preheat-train fouling; excess oxygen above 3.5 vol\,\% adds a separate cluster of losses.}{fig-energy-causes}
 
-Both methods put the furnace inlet temperature first, with three quarters of the variance of the deviation, and excess oxygen second (\cref{tab:tbl-rootcause}, \cref{fig:fig-energy-causes}). The burner fault, nine days in a year, barely registers in the yearly ranking; on a window of forty days around it, the stack temperature explains 35\,\% of the deviation, almost as much as the inlet temperature. Root cause analysis must therefore be run on the period of the deviation it should explain, not only on the whole record -- one more reason to segment the data.
+\exsee Both methods put the furnace inlet temperature first, with three quarters of the variance of the deviation, and excess oxygen second (\cref{tab:tbl-rootcause}, \cref{fig:fig-energy-causes}). The burner fault, nine days in a year, barely registers in the yearly ranking; on a window of forty days around it, the stack temperature explains 35\,\% of the deviation, almost as much as the inlet temperature. \exlesson Root cause analysis must be run on the period of the deviation it should explain, not only on the whole record -- one more reason to segment the data.
+\end{example}
 
 \section{Beyond the furnace}\label{sec-energy-beyond}
 

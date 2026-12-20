@@ -66,9 +66,9 @@ def shapley_values(model, X: pd.DataFrame, background: pd.DataFrame, max_backgro
     The value of a coalition S of inputs is the average estimate when the inputs in S take
     their values from the row being explained and the others from the background data,
     v(S) = E_b[f(x_S, b_{-S})].  The Shapley value of input j averages its marginal
-    contribution v(S ∪ {j}) − v(S) over all orderings of the inputs:
+    contribution v(S ∪ {j}) − v(S) over all orderings of the inputs::
 
-        φ_j = Σ_{S ⊆ N∖{j}} |S|! (p − |S| − 1)! / p! · [v(S ∪ {j}) − v(S)].
+        φ_j = Σ_{S ⊆ N∖{j}} |S|! (p − |S| − 1)! / p! · [v(S ∪ {j}) − v(S)]
 
     The values sum to f(x) − E_b[f(b)] (the *base value*, returned in the column ``base``).
     With ``p ≤ exact_max`` inputs all 2^p coalitions are evaluated; otherwise the sum is

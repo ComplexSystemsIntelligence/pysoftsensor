@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 – 2026-12-17
+## 1.0.0 – 2026-12-20
 
 First public release, together with the companion open book *Soft Sensors in Python: A
 lifecycle methodology with pysoftsensor* (sources in `book/`, every computed figure produced by
@@ -16,12 +16,14 @@ the example gallery).
   time-series segmentation, SMOTE and Borderline-SMOTE, spectral band powers.
 - `explain`: Shapley values (exact for few inputs, sampled otherwise).
 - `select`: correlation, mutual information, VIP and Lasso ranking, orthogonal least squares
-  ranking, forward selection, greedy sensor placement.
+  ranking, forward selection, stability selection, the conditional variance of a target given a
+  set of sensors, and greedy sensor placement over operating regimes and with tolerance to
+  sensor failures.
 - `estimation`: recursive least squares with forgetting and projection onto bounds, equality
   and inequality constraints, moving-window least squares, random-walk Kalman filter, extended
   Kalman filter, regression form of a blending tank.
 - `models`: PLS with cross-validated size, LW-PLS, just-in-time learning, hybrid models,
-  spline additive models.
+  spline additive models, and `logged` for models of the logarithm of the target.
 - `reconcile`: linear data reconciliation, global and measurement tests, serial elimination.
 - `validate`: time-ordered splits, industrial metrics, split and rolling conformal intervals,
   SPC evaluation of online analysers, I/MR charts (ASTM D6299), the validation triangle of

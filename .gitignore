@@ -26,3 +26,4 @@ book/cover/*.png
 book/concepts/*.aux
 book/concepts/*.log
 book/concepts/*.pdf
+docs/api/generated/

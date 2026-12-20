@@ -62,15 +62,27 @@ The \textbf{acceptance criteria}, fixed before modelling, follow from these role
 
 \label{sec-column-acceptance}\textbf{Operation against the acceptance criteria.} The sensor goes into operation on 1 May with the bias update. \cref{tab:tbl-column-acceptance} judges each month against the acceptance criteria, using the true composition that only a simulator knows; in a plant the laboratory would stand in for it, with its own error added.
 
+\begin{example}{A monthly acceptance review}{acceptance}
+\extask Judge each month of operation of the released column sensor against the acceptance criteria of the charter.
+
+\excompute Monthly RMSE and bias against the true composition, coverage of the 90\,\% interval by the laboratory results, and the share of estimates outside the applicability domain.
+
 \extab{16_quality/tbl-column-acceptance}{Monthly performance of the released column soft sensor (bias update) against the acceptance criteria: RMSE < 0.10 mol \% and |bias| < 0.05 mol \% against the true composition, at least 85 \% of the laboratory results inside the 90 \% interval; and the share of estimates outside the applicability domain.}{tbl-column-acceptance}
 
-The sensor meets its RMSE and bias criteria until August, when the drifting bottom thermocouple -- an input fault, not a model fault -- breaks it (\cref{sec-masking}). The coverage criterion is the harder one: in July, after the end of the summer specification moved the column to a new operating point, the errors grew faster than the rolling conformal interval adapted, and too many laboratory results fell outside it. Coverage is a property of the interval method and of the residuals it learns from, and it needs its own review; a month that fails on coverage alone calls for a wider interval, not a new model.
+\exsee The sensor meets its RMSE and bias criteria until August, when the drifting bottom thermocouple -- an input fault, not a model fault -- breaks it (\cref{sec-masking}). The coverage criterion is the harder one: in July, after the end of the summer specification moved the column to a new operating point, the errors grew faster than the rolling conformal interval adapted, and too many laboratory results fell outside it. \exlesson Coverage is a property of the interval method and of the residuals it learns from, and it needs its own review; a month that fails on coverage alone calls for a wider interval, not a new model.
+\end{example}
 
 \label{sec-column-events}\textbf{Did the monitoring see the events?} The simulator planted seven events in the operation period. \cref{tab:tbl-column-events} lists, for each, how the two monitoring signals of the soft sensor reacted: the share of estimates outside the applicability domain during the event -- to be compared with the quarter of all estimates that are outside anyway, because the column moves to operating points not seen in development -- and the first alarm of the EWMA chart of the laboratory residuals.
 
+\begin{example}{Did the monitoring see the events?}{events}
+\extask For each of the seven planted events of the operation period, how did the monitoring of the soft sensor react?
+
+\excompute The share of estimates outside the applicability domain during the event, and the hours until the first EWMA alarm on the laboratory residuals.
+
 \extab{16_quality/tbl-column-events}{Planted events of the operation period and the reaction of the soft sensor's monitoring: share of the estimates outside the applicability domain during the event (all running time: about 25 \%), and hours from the start of the event until the first EWMA alarm on the laboratory residuals (within the event or the week after; a dash: no alarm).}{tbl-column-events}
 
-The table repays a careful reading. The data gap, the shutdown and the frozen pressure put most estimates outside the domain, and the new crude and the thermocouple drift clearly more than usual -- the domain sees what happens to the inputs. The residual chart responds to the thermocouple drift within about a day, because the bias update cannot quite keep up with it; most slower changes are absorbed by the bias update before they become alarms. Events that do not touch the soft sensor's inputs or its reference -- the analyser's calibration drift and outage -- are invisible to its monitoring, as they should be. The alarms listed against them belong to other causes: the one a month after the start of the analyser drift to the change of operating point at the end of the summer specification in mid-July, the one shortly after the analyser outage to the end of the thermocouple fault. The analyser's problems are visible from another angle.
+\exsee The data gap, the shutdown and the frozen pressure put most estimates outside the domain, and the new crude and the thermocouple drift clearly more than usual -- the domain sees what happens to the inputs. The residual chart responds to the thermocouple drift within about a day, because the bias update cannot quite keep up with it; most slower changes are absorbed by the bias update before they become alarms. Events that do not touch the soft sensor's inputs or its reference -- the analyser's calibration drift and outage -- are invisible to its monitoring, as they should be. The alarms listed against them belong to other causes: the one a month after the start of the analyser drift to the change of operating point at the end of the summer specification in mid-July, the one shortly after the analyser outage to the end of the thermocouple fault. \exlesson Monitoring should be judged by the events it detects; the analyser's problems are visible from another angle.
+\end{example}
 
 \label{sec-column-triangle}\textbf{Soft sensor, analyser and laboratory.} The chromatograph, the soft sensor and the laboratory measure the same quantity in three independent ways. Comparing them pairwise is a powerful diagnostic: when two agree and the third does not, the third is the suspect. \cref{fig:fig-column-triangle} shows the daily difference between the chromatograph and the soft sensor, and between the laboratory and the soft sensor.
 
@@ -104,18 +116,30 @@ The conventional practice is to wait for laboratory confirmation -- often two co
 
 \label{sec-polymer-validation}\textbf{Validation across grades.} A melt index sensor that is accurate on average but biased for one grade is useless for that grade. Two tests matter beyond forward chaining: the error \textbf{by grade}, and \textbf{leave-one-grade-out} validation, which trains without a grade and tests on it -- the situation of a new grade introduced after the sensor was built.
 
+\begin{example}{Validation by grade}{grades}
+\extask Is the melt index sensor equally good for every grade, and for a grade it has never seen?
+
+\excompute Relative errors of the forward-chaining predictions by grade, and of leave-one-grade-out predictions.
+
 \extab{16_quality/tbl-polymer-grades}{Validation of the melt index soft sensor by grade: relative RMSE (in the log scale, $\approx$ relative error) of the forward-chaining predictions of the development period, and of leave-one-grade-out predictions (trained on the other three grades).}{tbl-polymer-grades}
 
-The relative error is between about 5 and 11 \% -- the laboratory's repeatability of 4 \% plus the errors of the transitions, which are larger for the grades reached by long transitions. Leaving a grade out does not increase it; for grades C and D it is even smaller, because the leave-out models are trained on more data than the early folds of forward chaining. The hydrogen exponent and the temperature coefficient learnt on the other grades carry over, because they are properties of the catalyst, not of the grade (\cref{tab:tbl-kinetic}). For the extreme grades A and D, leaving them out means extrapolating, and a data-driven model without the logarithmic structure would do much worse (\cref{sec-hybrid-comparison}).
+\exsee The relative error is between about 5 and 11\,\% -- the laboratory's repeatability of 4 \% plus the errors of the transitions, which are larger for the grades reached by long transitions. Leaving a grade out does not increase it; for grades C and D it is even smaller, because the leave-out models are trained on more data than the early folds of forward chaining. \exlesson The hydrogen exponent and the temperature coefficient learnt on the other grades carry over, because they are properties of the catalyst, not of the grade (\cref{tab:tbl-kinetic}). For the extreme grades A and D, leaving them out means extrapolating, and a data-driven model without the logarithmic structure would do much worse (\cref{sec-hybrid-comparison}).
+\end{example}
 
 
 \section{The melt index sensor in operation}\label{sec-polymer-in-operation}
 
 \label{sec-polymer-operation}\textbf{Operation: a new catalyst batch.} Shortly after the development period a new catalyst batch is loaded, with a higher activity and a higher kinetic constant -- a step in the level of the melt index at the same recipe. With the bias update the sensor follows within a few laboratory results (\cref{tab:tbl-polymer-operation}).
 
+\begin{example}{A new catalyst batch}{catalyst}
+\extask How does the melt index sensor cope with a new catalyst batch that shifts the level of the melt index?
+
+\excompute Ten weeks of operation without and with the bias update; error against the true melt index and coverage of the 90\,\% interval.
+
 \extab{16_quality/tbl-polymer-operation}{Ten weeks of operation of the melt index soft sensor after the development period, including a new catalyst batch, without and with the bias update; error against the true MI and empirical coverage of the 90 \% interval.}{tbl-polymer-operation}
 
-The interval covers the true melt index more often than its nominal 90 \%. It is calibrated on residuals against the laboratory, which contain the laboratory's error; against the true value -- which the laboratory itself estimates -- it is conservative. For a decision about the product this is the right side to err on.
+\exsee The interval covers the true melt index more often than its nominal 90\,\%. It is calibrated on residuals against the laboratory, which contain the laboratory's error; against the true value -- which the laboratory itself estimates -- it is conservative. \exlesson For a decision about the product this is the right side to err on.
+\end{example}
 
 \label{sec-polymer-switching}\textbf{When is the product on specification?}
 

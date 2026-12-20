@@ -1,75 +1,87 @@
-pysoftsensor
-============
+pysoftsensor: soft sensor development and operation in Python
+=============================================================
 
-**Soft sensor development and operation in Python** – from the historian export and the
-laboratory table to a monitored, self-maintaining estimator running next to the process.
+.. image:: _static/banner.png
+   :alt: pysoftsensor
+   :class: fc-banner
 
-A *soft sensor* (inferential sensor, virtual analyser) estimates a quality variable that is
-measured rarely, late or expensively – a product composition, a melt index, a concentration –
-from routine process measurements.  Building one is easy; keeping it right for years is not.
-``pysoftsensor`` therefore covers the whole lifecycle:
+**pysoftsensor** covers the lifecycle of a soft sensor -- an estimator of a quality that is
+measured rarely, late or not at all, from routine process measurements. It aligns laboratory
+results with the historian, selects inputs and places sensors, builds data-driven, hybrid
+and recursive models, reconciles and fuses measurements, validates with honest,
+time-ordered tests and conformal intervals, explains the estimates, and brings the sensor
+into operation with one object for development and the plant, monitoring of the
+applicability domain and the residuals, continuous validation against the laboratory and
+analysers, adaptation, soft sensor cards and a model registry. Every model is a
+scikit-learn estimator, and seven simulated plants return the truth, so every method can be
+judged against it.
 
-.. list-table::
-   :widths: 22 78
-   :header-rows: 1
+.. code-block:: python
 
-   * - Stage
-     - Module
-   * - Data preparation
-     - :mod:`pysoftsensor.prep` – laboratory alignment with sampling and transport delays,
-       delay estimation, spikes, frozen values, steady states, operating regimes, spectral
-       pre-processing, residence-time mixing
-   * - Inputs
-     - :mod:`pysoftsensor.select` – filter ranking (correlation, mutual information, VIP, Lasso),
-       wrapper selection, greedy sensor placement
-   * - Models
-     - :mod:`pysoftsensor.models` – PLS with cross-validated size, locally weighted PLS,
-       just-in-time learning, hybrid (first-principles + data) models, spline additive models
-   * - Estimation
-     - :mod:`pysoftsensor.estimation` – recursive least squares with forgetting, projection
-       onto bounds and balances, random-walk and extended Kalman filters
-   * - Balances
-     - :mod:`pysoftsensor.reconcile` – data reconciliation, global and measurement tests,
-       serial elimination of gross errors, data fusion
-   * - Validation
-     - :mod:`pysoftsensor.validate` – time-ordered splits with gaps, industrial metrics, split
-       and rolling conformal intervals, SPC-based evaluation of online analysers, I/MR charts
-       of QC samples, the validation triangle, the modified Harris index
-   * - Explanation
-     - :mod:`pysoftsensor.explain` – linear contributions, permutation importance,
-       partial dependence
-   * - Operation
-     - :class:`~pysoftsensor.SoftSensor`, :func:`~pysoftsensor.simulate_operation`,
-       :mod:`pysoftsensor.deploy` – one object for development, replay, edge and REST
-   * - Monitoring
-     - :mod:`pysoftsensor.monitor` – applicability domain (T², SPE), Shewhart, EWMA and
-       CUSUM charts, PSI and KS drift tests
-   * - Maintenance
-     - :mod:`pysoftsensor.adapt` – bias update, recursive least squares, moving windows,
-       retraining rules
-   * - Records
-     - :mod:`pysoftsensor.lifecycle` – the soft sensor card and a file-based model registry
-   * - Data
-     - :mod:`pysoftsensor.datasets` – simulated plants with known truth and planted faults
-       (column, polymer reactor, spectra, furnace, blending tank, assembly line); loaders of the
-       classic debutanizer and SRU benchmarks
+   import pysoftsensor as pss
 
-Every model is a scikit-learn estimator; the package depends only on NumPy, pandas, SciPy,
-scikit-learn, matplotlib and joblib.
+   data = pss.datasets.make_column()                  # simulated debutanizer, known truth
+   dev, ops = data.split("2026-05-01")
+   sensor = pss.SoftSensor(pss.models.logged(pss.models.PLSRegressor()),
+                           ["T_tray6", "T_tray12", "T_bottom", "P_top"]).fit(dev.process, dev.lab)
+   run = pss.simulate_operation(sensor, ops.process, ops.lab, adapt="bias")
+   print(run.summary(ops.truth.C4_bottom, ops.truth.running))
 
-The methodology behind the package is explained in the companion open book
-:doc:`Soft Sensors in Python: A lifecycle methodology with pysoftsensor <book>`
-(Abonyi, Kummer, Hanzelik; University of Pannonia, 2026), whose every figure and number is
-computed by the scripts of the :doc:`example gallery <auto_examples/index>`.
+The package collects two decades of soft sensor research at the University of Pannonia --
+semi-mechanistic melt index estimation, constrained input estimation, the continuous
+validation of analysers and soft sensors, energy targeting, the edge--cloud framework of
+Pál Péter Hanzelik, activity-time and machine-state sensors -- and places it among the
+methods of the wider literature. The :doc:`example gallery <auto_examples/index>`
+reproduces every figure and number of the :doc:`companion book <book>`.
 
 .. toctree::
-   :maxdepth: 2
+   :maxdepth: 1
+   :hidden:
 
    installation
    quickstart
    guide
    auto_examples/index
-   api
+   api/index
    book
    citing
    changelog
+
+.. grid:: 1 2 2 3
+   :gutter: 2
+
+   .. grid-item-card:: Installation
+      :link: installation
+      :link-type: doc
+
+      ``pip install pysoftsensor``
+
+   .. grid-item-card:: Quick start
+      :link: quickstart
+      :link-type: doc
+
+      A first soft sensor for the simulated column, replayed through four months of operation.
+
+   .. grid-item-card:: Example gallery
+      :link: auto_examples/index
+      :link-type: doc
+
+      21 runnable examples, one per chapter of the book, each with a Colab notebook.
+
+   .. grid-item-card:: API reference
+      :link: api/index
+      :link-type: doc
+
+      Fourteen modules, from data preparation to lifecycle records.
+
+   .. grid-item-card:: The book
+      :link: book
+      :link-type: doc
+
+      *Soft Sensors in Python* (CC BY 4.0): web, PDF and EPUB.
+
+   .. grid-item-card:: Citing
+      :link: citing
+      :link-type: doc
+
+      The toolbox, the book and the original publications.

@@ -31,7 +31,7 @@ exclude_patterns = ["_build", "_gallery_src", "Thumbs.db", ".DS_Store"]
 source_suffix = {".rst": "restructuredtext", ".md": "markdown"}
 
 autosummary_generate = True
-autodoc_default_options = {"members": True, "inherited-members": False, "show-inheritance": False}
+autodoc_default_options = {"members": True, "inherited-members": False, "show-inheritance": True}
 autodoc_typehints = "none"
 numpydoc_show_class_members = False
 numpydoc_class_members_toctree = False
@@ -81,6 +81,8 @@ sphinx_gallery_conf = {
     "image_scrapers": ("matplotlib",),
     "capture_repr": ("_repr_html_", "__repr__"),
     "reference_url": {"pysoftsensor": None},
+    "backreferences_dir": os.path.join("api", "generated"),
+    "default_thumb_file": os.path.join(os.path.dirname(__file__), "_static", "logo.png"),
     "doc_module": ("pysoftsensor",),
     "inspect_global_variables": False,
     "promote_jupyter_magic": True,
@@ -103,7 +105,6 @@ html_theme_options = {
     "logo": {"text": "pysoftsensor"},
     # common links of the ComplexSystemsIntelligence open-textbook series
     "external_links": [
-        {"name": "The book", "url": "https://complexsystemsintelligence.github.io/pysoftsensor/book/"},
         {"name": "All textbooks", "url": "https://complexsystemsintelligence.github.io/#textbooks"},
     ],
     "navbar_end": ["theme-switcher", "navbar-icon-links"],
