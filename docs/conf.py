@@ -116,3 +116,10 @@ html_theme_options = {
 }
 html_context = {"github_user": "ComplexSystemsIntelligence", "github_repo": "pysoftsensor",
                 "github_version": "main", "doc_path": "docs"}
+
+# --- search and AI-assistant metadata (docs/_ext/csi_seo.py) -----------------
+import os as _os  # noqa: E402
+import sys as _sys  # noqa: E402
+
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "_ext"))
+extensions = list(extensions) + ["csi_seo"]

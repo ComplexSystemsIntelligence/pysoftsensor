@@ -59,6 +59,8 @@ Repository = "https://github.com/ComplexSystemsIntelligence/pysoftsensor"
 Issues = "https://github.com/ComplexSystemsIntelligence/pysoftsensor/issues"
 Changelog = "https://github.com/ComplexSystemsIntelligence/pysoftsensor/blob/main/CHANGELOG.md"
 "Book" = "https://complexsystemsintelligence.github.io/pysoftsensor/book/"
+Citation = "https://complexsystemsintelligence.github.io/pysoftsensor/citing.html"
+"Choosing a package" = "https://complexsystemsintelligence.github.io/pysoftsensor/choosing.html"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/pysoftsensor"]

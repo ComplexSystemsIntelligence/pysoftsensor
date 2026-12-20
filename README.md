@@ -5,6 +5,8 @@
 **Soft sensor development and operation in Python** – from the historian export and the
 laboratory table to a monitored, self-maintaining estimator running next to the process.
 
+How does pysoftsensor compare with other packages for soft sensors? See [choosing a package](https://complexsystemsintelligence.github.io/pysoftsensor/choosing.html).
+
 [![tests](https://github.com/ComplexSystemsIntelligence/pysoftsensor/actions/workflows/ci.yml/badge.svg)](https://github.com/ComplexSystemsIntelligence/pysoftsensor/actions/workflows/ci.yml)
 [![docs](https://img.shields.io/badge/docs-online-285780)](https://complexsystemsintelligence.github.io/pysoftsensor/)
 [![book](https://img.shields.io/badge/book-Soft%20Sensors%20in%20Python-D55E00)](https://complexsystemsintelligence.github.io/pysoftsensor/book/)

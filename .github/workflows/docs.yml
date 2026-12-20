@@ -43,6 +43,8 @@ jobs:
             done
             git archive origin/gh-pages book 2>/dev/null | tar -x -C docs/_build/html || true
           fi
+      - name: Search and AI metadata for the whole site (book included)
+        run: python docs/_ext/csi_seo.py docs/_build/html
       - name: Publish on the gh-pages branch
         env:
           GH_TOKEN: ${{ github.token }}
