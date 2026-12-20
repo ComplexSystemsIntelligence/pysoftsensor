@@ -1,0 +1,305 @@
+\chapter{Data for Soft Sensors: From the Historian and the Laboratory to a Training Table}\label{sec-process-data}
+
+\begin{roadmap}
+
+Machine learning textbooks start from a table of independent samples with a label in the last column. A process plant delivers nothing of the kind. It delivers a historian full of autocorrelated, compressed signals sampled every few seconds, a laboratory table with a few hundred results recorded hours after their samples were taken, control loops that hide disturbances, and operating modes that change the relations between variables. The quality of a soft sensor is decided in the step that turns these records into a training table -- one row per laboratory result, with the summary of the process state that produced it. This chapter first describes where process data come from and what makes them difficult, so that the methods of the following chapters can be chosen for the data we actually have; it then builds the training table step by step: cleaning the historian, estimating delays, aligning the laboratory results, screening them for gross errors, recognising steady states and operating regimes, and constructing inputs from process knowledge.
+
+\textbf{By the end of the chapter, the reader} will be able to describe the data sources of a plant; explain sampling, compression and the three time stamps of a laboratory result; recognise the effects of feedback control, delays, collinearity and operating modes on data-driven models; apply range checks, the Hampel identifier and frozen-value detection; estimate a delay and explain why feedback can mislead the estimate; align laboratory results correctly; detect laboratory gross errors; and construct physically motivated features.
+
+\end{roadmap}
+
+\taskcard{Data understanding and preparation}{Knowledge of how every data source is produced and timestamped; reproducible cleaning and alignment.}{What do the historian, the laboratory and the analyser really record, and which process state does each laboratory result describe?}{Historian export, laboratory table, analyser readings, event log.}{A clean, aligned training table with delays, regimes and features, and a record of every step.}
+
+\section{Where the data come from}\label{sec-data-sources}
+
+The information systems of a plant are organised in levels, from the physical process up to enterprise planning, as described by the ISA-95 standard (IEC 62264, \cite{iec62264}) (\cref{fig:fig-architecture}). For a soft sensor three stores matter. The \textbf{process historian} stores the signals of the control system -- measured values, set points, controller outputs, valve positions -- often thousands of tags at intervals of seconds to minutes, for many years; it is the source of the inputs. The \textbf{laboratory information management system} (LIMS) stores the laboratory results with their sample identifiers, analysis methods and time stamps; it is the source of the target. \textbf{Event records} -- alarm and event logs, shift logs, maintenance orders, production plans -- give the context: why the process behaved as it did, when an instrument was replaced, when a new grade started.
+
+\exfig{concepts/02-architecture}{Data sources of a soft sensor along the ISA-95 levels. Inputs come from the historian, targets and checks from the laboratory information system, context from event records; the estimate returns to the control system, the advanced controller and the operators.}{fig-architecture}
+
+A soft sensor closes a loop through these levels: it reads the historian and the laboratory system and writes its estimate back, where it is displayed, archived and possibly used by an advanced controller (\cref{sec-implementation}). This placement has consequences that a purely data-scientific view easily misses. The soft sensor must use only information that exists at the time of the estimate; it must run with the reliability expected of a measurement; and its output becomes part of the data it will later be retrained on. Process data analytics as a discipline, and the monitoring methods built on such data, are reviewed by \cite{qin2014} and \cite{ge2013}; the characteristic problems of process data from the soft sensor developer's point of view were described by \cite{kadlec2009}.
+
+\section{How the historian and the laboratory record time}\label{sec-sampling}
+
+Historians rarely store every sample. To save space they \textbf{compress} the signals: a new value is stored only when it deviates from the line through the previously stored values by more than a dead band -- the swinging-door algorithm and its relatives -- and the values in between are reconstructed by interpolation when the data are exported. Compression is harmless for trends, but it removes noise, creates artificial straight segments and changes the apparent dynamics of the signals; \cite{thornhill2004} showed that it can distort data-driven analyses such as correlation and spectral analysis. Before exporting data for a soft sensor project it is worth checking the compression settings of the relevant tags, and exporting averages over intervals rather than interpolated snapshots.
+
+The laboratory has its own way of recording time, and it causes more damage than compression. A laboratory result carries at least three time stamps: the \textbf{sampling time}, when the sample was taken from the process; the \textbf{analysis time}; and the \textbf{result time}, when the result became available in the LIMS. Only the sampling time tells which process state the sample represents; only the result time tells when the result could have been used. If a model is trained on the process data at the result time, it learns the relation between the quality and a process state that occurred hours later. If the sampling time recorded in the LIMS is the \emph{planned} rather than the actual time, the alignment is off by the delay of the operator's round. And in operation, a result can be used for monitoring or adaptation only after its result time; simulations of adaptive soft sensors that use results at their sampling time are too optimistic.
+
+\begin{example}{The three time stamps of a laboratory result}{lab-times}
+\extask How late are the laboratory results of the simulated debutanizer, and how much labelled information does its eight-month record contain?
+
+\excompute We compute the delay between sampling and result time for every result and count the results and the historian time stamps.
+
+\pysnippet{examples/03_data/plot_03_data.py}{labtimes}
+
+\extab{03_data/tbl-lab-times}{The first laboratory results of the simulated Pannon Column. The result becomes available one and a half to four hours after the sample was taken; the true composition at the sampling time is known only in the simulation.}{tbl-lab-times}
+
+\exsee The results arrive 1.5 to 4.0 hours after their samples, 2.8 hours in the median (\cref{tab:tbl-lab-times}). The historian holds 69\,120 time stamps of twelve tags, but there are only 684 laboratory results.
+
+\exlesson A historian export looks like big data; for a supervised model it is small data. Every model learns from the few hundred laboratory results, and neighbouring results are not even independent, because the process changes slowly. A useful rule is to count operating conditions rather than samples: how many distinct feed qualities, throughputs, grades and seasons does the record contain? A model can interpolate between them; it should not be expected to extrapolate beyond them. This is why prior knowledge, encoded in the choice of inputs and model structure, matters so much more for soft sensors than for data-rich applications.
+\end{example}
+
+\code{pysoftsensor} keeps the time stamps apart: \code{prep.align\_lab} builds the training data from the process history before the \emph{sampling} time, and \code{simulate\_operation} uses a laboratory result only after its \emph{result} time.
+
+\section{What makes process data difficult}\label{sec-difficult-data}
+
+Four properties of process data shape every later method: dynamics and delays, feedback control, collinearity and non-stationarity.
+
+\textbf{Dynamics and delays.} Process variables respond to changes with a \emph{dead time} -- the transport delay through pipes and vessels -- and with \emph{time constants}, set by the inertia of the hold-ups. In the column, a change of the reboiler duty reaches the bottom composition after about fifteen minutes and then settles with a time constant of about forty minutes, while the laboratory sample describes the composition at one instant. A soft sensor that uses the instantaneous input values ignores this; one that averages the inputs over a window ending at the sampling time, or shifts each input by its delay, respects it (\cref{sec-delays,sec-alignment}).
+
+\textbf{Feedback control hides disturbances.} Most interesting process variables are controlled. A controller holds its controlled variable at the set point by moving a manipulated variable, so disturbances appear not in the controlled variable but in the manipulated one and in variables outside the loop.
+
+\begin{example}{Feedback control hides the disturbance}{feedback}
+\extask Where does a disturbance of the debutanizer feed show up in the data?
+
+\excompute We plot three weeks of the controlled tray-6 temperature with its set point, the manipulated reboiler duty and the true bottom composition.
+
+\exfig{03_data/plot_03_data_1}{Feedback control in the simulated Pannon Column over three weeks. The controlled tray-6 temperature (top) follows its set point (dashed) closely; the disturbances are visible in the manipulated reboiler duty (middle) and in the bottom composition (bottom), which the controller does not hold constant.}{fig-control}
+
+\exsee The tray-6 temperature stays close to its set point, while the reboiler duty moves to compensate the feed changes and the bottom composition varies by a factor of two (\cref{fig:fig-control}).
+
+\exlesson A controlled variable carries little information about the target \emph{because} it is controlled: its variation is mostly noise around the set point. And the correlation structure of closed-loop data reflects the controller as much as the process: the relation between the reboiler duty and the composition in the historian is shaped by how the controller reacts to disturbances, and it changes when the controller is retuned. Controller outputs and set points are therefore risky inputs (\cref{sec-input-selection}).
+\end{example}
+
+\textbf{Collinearity.} Process variables are strongly correlated: temperatures along a column, flows linked by mass balances, pressures linked by hydraulics. Ordinary least squares on such inputs gives unstable coefficients with large variances; latent-variable methods such as PLS, which project the inputs onto a few directions, were developed exactly for this situation \cite{wold2001,kresta1994} (\cref{sec-pls}).
+
+\begin{example}{How correlated are the tags?}{collinearity}
+\extask Measure the correlation between the tags of the column and the target.
+
+\excompute We compute the correlation matrix of the hourly means of all tags and of the true composition in the development period.
+
+\exfig{03_data/plot_03_data_2}{Correlation matrix of the tags of the simulated Pannon Column (development period, hourly means of running data). Temperatures and flows form correlated blocks; the target correlates most strongly, and negatively, with the bottom and tray-12 temperatures.}{fig-correlation}
+
+\exsee The temperatures form one strongly correlated block, the flows another (\cref{fig:fig-correlation}). The target correlates most strongly with the bottom and tray-12 temperatures, negatively: more butane in the bottom lowers its boiling point.
+
+\exlesson Many inputs carry the same information. A model must either select among them (\cref{sec-input-selection}) or combine them into a few latent directions (\cref{sec-models}).
+\end{example}
+
+\label{sec-nonstationarity}\textbf{Operating modes and non-stationarity.} A process rarely operates in one state for long. \emph{Operating modes} -- product grades, seasonal specifications, throughput levels, feed sources -- change the relations between variables. Between modes there are \emph{transitions}, which are rare, short and often the most important periods for quality. Within a mode, slow \emph{drifts} -- catalyst deactivation, fouling, instrument ageing -- change the process continuously \cite{kadlec2009,kadlec2011}.
+
+\begin{example}{The operating point moves over the year}{pca-time}
+\extask Does the column stay in the region of its first four months?
+
+\excompute A principal component analysis of the temperatures and the pressure is fitted to the first four months, and the hourly data of all eight months are projected onto its first two components.
+
+\exfig{03_data/plot_03_data_3}{Scores of the first two principal components of the temperatures and the pressure of the simulated column (hourly means) over eight months, coloured by month. The summer specification and the later feed change move the operating point into regions the first months never visited.}{fig-pca-time}
+
+\exsee The first component separates the stricter summer specification; after the feed change the operating point drifts along the second component into a region the training months never visited (\cref{fig:fig-pca-time}).
+
+\exlesson Non-stationarity is the main reason why soft sensors degrade, and better modelling alone cannot remove it: a model can only represent the conditions it has seen. The answers are physically meaningful inputs that carry the effect of the change (\cref{sec-features}), model structures that extrapolate sensibly (\cref{sec-hybrid}), monitoring of whether the current inputs lie inside the training region (\cref{sec-monitoring}), and adaptation (\cref{sec-adaptation}).
+\end{example}
+
+\section{A preparation pipeline}\label{sec-prep-pipeline}\label{sec-data-preparation}
+
+The rest of the chapter builds the training table (\cref{fig:fig-prep-pipeline}). Two branches -- the historian and the laboratory -- are cleaned separately and joined in the alignment step, which produces one row per laboratory result, with the input summaries that describe the process state at its sampling time. Process knowledge enters as engineered features. Every step must be reproducible in operation: whatever is done to the training data must be done in the same way, with the same parameters, to the data the deployed sensor sees, which is why the \code{SoftSensor} object keeps the window, the delays and the features with the model (\cref{sec-toolbox}).
+
+\exfig{concepts/03-pipeline}{The data preparation pipeline of a soft sensor. The historian and the laboratory branches are cleaned separately; the alignment step joins them into the training table. Process knowledge contributes engineered features.}{fig-prep-pipeline}
+
+\section{Cleaning the historian}\label{sec-cleaning}
+
+Industrial data contain characteristic defects \cite{kadlec2009,pearson2002}: missing values from communication losses, historian outages or instruments out of service; outliers and spikes from electrical interference, instrument faults or transcription errors; frozen values when a transmitter or a communication link stops updating and the historian repeats the last value for hours; and slow drifts of sensor calibration. A first quality report of the column historian shows them (\cref{tab:tbl-quality}).
+
+\extab{03_data/tbl-quality}{Quality report of the simulated Pannon Column historian (first four months): share of missing values, spikes (Hampel identifier, 4$\sigma$, 1-hour window) and frozen values (unchanged for at least 2 hours), and the range of each tag.}{tbl-quality}
+
+\textbf{Physical limits.} The first and cheapest check is a \emph{range check} against physically plausible limits: a flow cannot be negative, a column top temperature cannot exceed the boiling point of the heaviest component, a level lies between 0 and 100\,\%. Limits come from instrument ranges and process knowledge, not from the data -- limits derived from the data would declare every unusual but real event an error. \code{prep.range\_check} returns the mask of violations.
+
+\textbf{Spikes.} Isolated spikes -- a flow reading of zero for one sample, a doubled value from interference -- distort averages and, through them, the model. The \emph{Hampel identifier} \cite{hampel1974,pearson2002} compares every point with the median of a centred window and flags it when the deviation exceeds a multiple of a robust estimate of the scale:
+
+\begin{equation}
+\lvert x_k - \operatorname{med}_k \rvert > n_\sigma \cdot 1.4826 \cdot \operatorname{MAD}_k ,
+\label{eq-hampel}
+\end{equation}
+
+where \(\operatorname{med}_k\) is the window median and \(\operatorname{MAD}_k\) the median absolute deviation from it; the factor 1.4826 makes the MAD a consistent estimate of the standard deviation for Gaussian noise. Medians are insensitive to the outliers they are meant to find. This is why the Hampel identifier works where a mean~$\pm$~3$\sigma$ rule fails: a large spike inflates the standard deviation and hides itself. Flagged points are replaced by the window median.
+
+\begin{example}{Cleaning spikes with the Hampel identifier}{hampel}
+\extask Remove the spikes from three days of the reflux flow of the column.
+
+\excompute A Hampel identifier with a one-hour window and a threshold of four robust standard deviations.
+
+\pysnippet{examples/03_data/plot_03_data.py}{hampel}
+
+\exfig{03_data/plot_03_data_4}{The Hampel identifier on three days of the reflux flow of the simulated column (window 1 h, threshold 4$\sigma$). Spikes (red) are replaced by the running median; the ordinary variations of the signal are untouched.}{fig-hampel}
+
+\exsee Seven of 864 samples are flagged; they are the isolated spikes, while the genuine variations of the flow pass unchanged (\cref{fig:fig-hampel}).
+
+\exlesson The window and the threshold set a trade-off: a short window and a low threshold also remove fast genuine changes, a long window and a high threshold leave smaller spikes in. For soft sensors, whose inputs are averaged over a window anyway, a conservative setting -- a window comparable to the averaging window, a threshold of 4--5$\sigma$ -- is appropriate.
+\end{example}
+
+\textbf{Frozen values and gaps.} Real measurements always fluctuate a little, so a value that does not change at all for hours is suspicious.
+
+\begin{example}{Finding frozen values}{frozen}
+\extask Find the periods in which a tag of the column stopped updating.
+
+\excompute \code{prep.flatline} flags runs of unchanged values longer than two hours; consecutive flags are joined into episodes. Set points are excluded, because they are \emph{supposed} to stay constant.
+
+\pysnippet{examples/03_data/plot_03_data.py}{frozen}
+
+\exsee Two episodes of eight to nine hours are found, both in the pressure transmitter. They are the communication losses planted in the simulation (\cref{sec-running-cases-appendix}).
+
+\exlesson A frozen value looks perfectly plausible in a range check; only its lack of variation betrays it. In operation the same test protects the soft sensor from estimating with a dead input.
+\end{example}
+
+\emph{Gaps} -- periods with missing values in all tags -- come from historian or network outages. Short gaps can be bridged by interpolation, but only up to a length that the process dynamics allow: interpolating across an hour of a signal with a time constant of minutes invents data. In the alignment step a laboratory result is simply dropped when its input window contains no valid data.
+
+\section{Estimating delays}\label{sec-delays}
+
+A change in a process input reaches the quality variable with a dead time and a time constant. If the soft sensor uses the input at the sampling time, it relates the quality to a process state that had not yet had its effect. The classic estimate of a dead time is the lag that maximises the \textbf{cross-correlation} between the input and the output. Because slow trends dominate the correlation of raw process signals, it is computed on the differenced signals.
+
+\begin{example}{Estimating a delay, and how feedback misleads}{delay}
+\extask How long does a change of the reboiler duty take to reach the bottom composition?
+
+\excompute The cross-correlation of the differenced reboiler duty with the differenced bottom temperature, and with the gas chromatograph reading, for lags up to two and three hours.
+
+\pysnippet{examples/03_data/plot_03_data.py}{delay}
+
+\exfig{03_data/plot_03_data_5}{Cross-correlation of the differenced reboiler duty with the differenced bottom temperature (left) and with the gas chromatograph reading (right) of the simulated column. In the closed loop, the bottom temperature correlates with the duty instantaneously because the controller reacts to temperature; the analyser, outside the loop, reveals the delay of the composition response plus its own analysis time.}{fig-delay}
+
+\exsee Between the duty and the bottom temperature the largest correlation is at lag zero; between the duty and the analyser it is at 45 minutes (\cref{fig:fig-delay}).
+
+\exlesson The zero lag is not a delay but feedback: the controller moves the duty in response to temperature changes, so the correlation reflects the controller, not the causal path. The analyser, which is outside the loop, shows the delay of the composition response together with its own sampling and analysis time. Delay estimates from closed-loop data should be cross-checked with step tests, with residence times computed from the flowsheet and with the operators' experience. In the column, the tray and bottom temperatures respond to the composition almost immediately -- they are thermodynamic consequences of it -- so these inputs need no delay; flows and duties would.
+\end{example}
+
+\section{Aligning laboratory results}\label{sec-alignment}
+
+The alignment step builds the training table. For a laboratory result with sampling time \(t_s\) and an input \(x_j\) with delay \(d_j\), the value of the input in the training row is its average over the window \((t_s - d_j - w,\ t_s - d_j]\) (\cref{fig:fig-alignment}):
+
+\begin{equation}
+\bar x_j(t_s) = \frac{1}{\lvert W_j \rvert} \sum_{t \in W_j} x_j(t), \qquad
+W_j = \{\, t : t_s - d_j - w < t \le t_s - d_j \,\}.
+\label{eq-alignment}
+\end{equation}
+
+\exfig{concepts/03-alignment}{Aligning a laboratory result with the process history. Each input is averaged over a window of length $w$ ending at the sampling time shifted back by the input's delay. A window at the result time -- when the value appears in the LIMS -- relates the quality to a process state hours later.}{fig-alignment}
+
+Three choices define the alignment: the \emph{window length} \(w\), the \emph{statistic} (mean, median, last value) and the \emph{delays}. The window should be long enough to average out noise and short enough not to blur the changes the soft sensor must follow; a natural scale is the time constant of the quality response.
+
+\begin{example}{How long should the window be?}{window}
+\extask Choose the averaging window of the column sensor, and measure what the wrong time stamp costs.
+
+\excompute For windows from five minutes to eight hours, the laboratory results are aligned, a PLS model is evaluated by time-ordered cross-validation, and its error is measured against the true composition at the sampling times. The same is repeated with windows that end, wrongly, at the result time.
+
+\pysnippet{examples/03_data/plot_03_data.py}{align}
+
+\exfig{03_data/plot_03_data_6}{Effect of the averaging window on the error of a PLS soft sensor of the simulated column (time-ordered cross-validation, error against the true composition at the sampling times), with windows ending at the sampling time and, wrongly, at the result time. Windows of half an hour to an hour -- comparable to the time constant of the composition -- are best.}{fig-window}
+
+\exsee Windows of 30 minutes to an hour give the smallest error (0.14 mol\,\%); shorter windows keep noise, windows of four hours and more average over different compositions and the error nearly doubles (\cref{fig:fig-window}). Aligning at the result time costs 40\,\% more error with windows of 5 to 15 minutes; with longer windows the cost is small, because the composition of this column changes slowly compared with the laboratory delay.
+
+\exlesson The window is a model parameter with a physical meaning and should be chosen from the dynamics and checked on data. The wrong time stamp is a hidden error whose size depends on the process: modest for a slowly changing column, severe in grade transitions, where the composition changes within the laboratory delay.
+\end{example}
+
+\applink{lab-alignment}{Aligning laboratory results: window, delay and the wrong time stamp}
+
+\section{Laboratory gross errors}\label{sec-lab-errors}
+
+Laboratory results are the reference of a soft sensor, but they are not free of error. Besides the random analysis error (the repeatability), a small share of results are \textbf{gross errors}: a sample taken from the wrong point, a mislabelled bottle, a dilution error. A gross error in the training data pulls the model; in operation it triggers false alarms and wrong adaptation. Gross errors can be detected by comparison with the neighbouring results (a Hampel identifier on the sequence of laboratory values), by comparison with an independent measurement (the online analyser) and, once a first model exists, by its residual.
+
+\begin{example}{Screening the laboratory results}{lab-outliers}
+\extask Find the gross errors among the laboratory results of the development period.
+
+\excompute A Hampel identifier on the sequence of results (window of nine results) with thresholds from three to six robust standard deviations; the simulator tells which results are real gross errors.
+
+\pysnippet{examples/03_data/plot_03_data.py}{labout}
+
+\extab{03_data/tbl-lab-outliers}{Detecting laboratory gross errors in the development period of the simulated column with a Hampel identifier on the sequence of results (window of nine results).}{tbl-lab-outliers}
+
+\exsee With a threshold of five, all eight gross errors are found, together with nine genuine results (\cref{tab:tbl-lab-outliers}). Lower thresholds flag more genuine results; at six, one gross error escapes.
+
+\exlesson Three samples a day are too few to follow every change of the process, so a screen on the sequence also flags genuine rapid changes. Flagged results should be \emph{reviewed}, not silently deleted: a result that coincides with a step in the bottom temperature is genuine, one that does not is suspect. In this book we remove the flagged results in development, accepting the loss of a few genuine samples, and treat isolated large residuals as gross errors in operation (\cref{sec-monitoring}).
+\end{example}
+
+\section{Steady states and operating regimes}\label{sec-steady-regimes}
+
+Some soft sensors -- steady-state first-principles models and some calibration procedures in particular -- should be trained or updated only when the process is at steady state. A simple and widely used detector compares the slope and the spread of a signal in a moving window with thresholds; the method of \cite{cao1995} refines this with filtered variance ratios. When a process has several operating modes, the relations between variables differ between them, and a single global model may fit none of them well. The modes may be known from the production plan, or identified from the data, for example by clustering with a Gaussian mixture model \cite{yu2008}.
+
+\begin{example}{Steady states and operating regimes of the column}{regimes}
+\extask How often is the column at steady state, and can its two seasonal specifications be recovered from the temperatures alone?
+
+\excompute \code{prep.steady\_state} tests the slope and the spread of the bottom temperature in two-hour windows; \code{prep.OperatingRegimes} fits a two-component Gaussian mixture to the scaled hourly temperatures.
+
+\pysnippet{examples/03_data/plot_03_data.py}{regimes}
+
+\extab{03_data/tbl-regimes}{Operating regimes identified by a Gaussian mixture model on the hourly tray and bottom temperatures of the simulated column (rows) against the true specification (columns), development period.}{tbl-regimes}
+
+\exsee Only 15\,\% of the ten-minute intervals pass as steady: the column is almost always moving. The mixture model recovers the summer and winter specifications almost perfectly; 32 of 2880 hours are assigned to the wrong one (\cref{tab:tbl-regimes}).
+
+\exlesson A soft sensor trained only on steady-state data would throw away most of the record. Whether regime-specific models are worth their cost depends on the relation: if the same physics holds in all regimes -- as in the column, where the temperature--composition relation does not depend on the specification -- a global model with good features is better; if the physics changes -- a different catalyst, a different product -- local models are needed (\cref{sec-local-models}).
+\end{example}
+
+\section{Features from process knowledge}\label{sec-features}
+
+The most effective preparation step is often not a filter but a transformation that encodes what is known about the process. Two examples from distillation illustrate the idea.
+
+\textbf{Pressure-compensated temperatures.} A tray temperature reflects composition \emph{at a given pressure}; the boiling point of a mixture rises with pressure, so a pressure change moves the temperature without any change of composition. Subtracting the pressure effect, using the slope of the boiling point curve, gives a feature that tracks composition alone:
+
+\begin{equation}
+T^{\mathrm{pc}} = T - \left(\frac{\partial T_b}{\partial P}\right)(P - P_0).
+\label{eq-pct}
+\end{equation}
+
+The slope is available from thermodynamic data or can be estimated from plant data at constant composition. The estimation of distillation compositions from several tray temperatures was analysed by \cite{mejdell1991}, and pressure compensation is standard practice in the inferential control of columns \cite{luyben2006}.
+
+\textbf{Logarithmic composition.} The impurity compositions of near-pure products span orders of magnitude, and tray temperatures respond to them approximately linearly in the logarithm of the composition. A linear model of \(\ln x\) instead of \(x\) therefore matches the physics; it also guarantees positive estimates.
+
+\begin{example}{Features from process knowledge}{features}
+\extask Compare a PLS sensor built on all available tags, on the temperatures and the pressure, and on pressure-compensated temperatures, each with the composition and with its logarithm as target.
+
+\excompute The compensated temperatures use slopes of 3.1--3.4\,K/bar around 10.5\,bar; the logarithmic target is fitted with a transformed-target regressor that returns the estimate in mol\,\%. All variants are evaluated by time-ordered cross-validation against the true composition.
+
+\pysnippet{examples/03_data/plot_03_data.py}{features}
+
+\extab{03_data/tbl-features}{Effect of physically motivated features on a PLS soft sensor of the simulated column (time-ordered cross-validation on the development period, error against the true composition at the sampling times). PC: pressure-compensated temperatures; log: PLS on ln(C4) with the estimate transformed back.}{tbl-features}
+
+\exsee Adding every available tag makes the model \emph{worse} than the four temperatures and the pressure: the additional tags bring controller actions and noise rather than information (\cref{tab:tbl-features}). Pressure compensation helps a little. The logarithmic target reduces the error against the truth by a factor of about five, from 0.14 to 0.027 mol\,\%.
+
+\exlesson A linear model of the right variable captures the nonlinearity that no tuning of a linear model of the wrong variable can. Before reaching for a more flexible model, ask in which variables the physics is simple.
+\end{example}
+
+\begin{methodbox}
+\textbf{Building the training table of a soft sensor.} (1) Check physical ranges; flag spikes with a Hampel identifier (window close to the averaging window, threshold 4--5$\sigma$) and replace them by the median; flag frozen values and gaps; exclude set points from these checks. (2) Estimate delays by cross-correlation of differenced signals -- preferably against a measurement outside the control loop -- and check them against residence times and step tests. (3) Align every laboratory result with the window \((t_s - d_j - w,\ t_s - d_j]\) of each input, using the \emph{sampling} time; drop results whose windows lack data. (4) Screen the laboratory results for gross errors and review the flagged ones. (5) Identify operating regimes from the plan or by clustering, and steady states where needed. (6) Construct features from process knowledge: compensations, ratios, balances, transformations of the target.
+\end{methodbox}
+
+\begin{promptbox}
+\begin{itemize}
+\item \emph{``Our soft sensor estimates [target] in a [unit]. Inputs are [list]. Which physically motivated transformations or combined features would you consider (e.g. pressure compensation, ratios, balances, logarithms)? Explain the physics behind each and say how confident you are.''}
+\item \emph{``Write Python code with pandas that aligns laboratory results (columns sample\_time, value) with 30-minute means of historian tags ending at the sample time, with a per-tag delay. Make sure that no information after the sample time is used.''}
+\end{itemize}
+\end{promptbox}
+
+The general methods of data preparation -- cleaning, transformation, missing values -- are introduced in the \dsbook{03-data-preparation}{Data preparation} chapter of the \emph{Data Science} textbook \cite{datasciencebook}, and the storage and analysis of plant data in its \dsbook{15-process-analytics}{Industrial process analytics} chapter. How balances detect and correct faulty measurements is the subject of the data reconciliation book \cite{datarecbook}, in particular its chapters on \drbook{02-measurements-errors-and-the-assumptions}{measurement errors} and on \drbook{06-when-the-assumptions-fail-gross}{gross errors}. Classic open benchmark data sets of soft sensing are listed in \cref{sec-running-cases-appendix}.
+
+\section{Summary}\label{sec-process-data-summary}
+
+\begin{itemize}
+\item Inputs come from the historian, targets from the laboratory system, context from event records. A historian export is big in time stamps and small in labelled, independent information.
+\item Historian compression distorts signals; export averages and check the compression settings.
+\item A laboratory result has a sampling time and a result time: train on the process state at the sampling time; use the result in operation only after the result time.
+\item Delays and time constants call for windows and shifts; feedback control hides disturbances in manipulated variables and shapes the correlations of the data; process variables are collinear; operating modes, transitions and drifts make process data non-stationary.
+\item Clean the historian with range checks, the Hampel identifier and frozen-value tests; estimate delays against measurements outside the control loop; align laboratory results with windows ending at the sampling time; screen laboratory gross errors and review them.
+\item Physically motivated features can improve a soft sensor more than any choice of model.
+\end{itemize}
+
+\nextchapter{With a training table in hand, \cref{sec-models} turns to the models that map the inputs to the estimate, from linear regression and PLS to nonlinear, dynamic and local models.}
+
+\section*{Review questions}
+\addcontentsline{toc}{section}{Review questions}
+
+\begin{enumerate}
+\item How can historian compression distort a data-driven analysis?
+\item What goes wrong if a model is trained on process data at the result time of the laboratory results?
+\item Why is a controlled variable often a poor input of a soft sensor, and why is a controller output a risky one?
+\item Why does the Hampel identifier use the median and the MAD instead of the mean and the standard deviation?
+\item Why can the cross-correlation between a controller output and a controlled variable be misleading for delay estimation?
+\item Write down the alignment window for a laboratory result sampled at 14:00 and an input with a 20-minute delay and a 30-minute averaging window.
+\item Why should flagged laboratory results be reviewed rather than deleted automatically?
+\end{enumerate}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{enumerate}
+\item \textbf{Effective sample size.} Compute the autocorrelation of the true bottom composition at the laboratory sampling times. What lag separates nearly independent samples?
+\item \textbf{Controller retuning.} Fit a soft sensor that uses \code{Q\_reb} as an input on the first two months and test it on months three and four. Explain what would happen if the tray-6 temperature controller were retuned.
+\item \textbf{Spikes and averages.} Add the raw and the Hampel-cleaned reflux flow as an input of the sensor of \cref{ex:features}. Does cleaning matter when the inputs are averaged over 30 minutes?
+\item \textbf{Delay of a flow input.} Add the feed flow with delays of 0, 15, 30 and 60 minutes to the inputs. Which delay gives the smallest error, and why might none of them help?
+\item \textbf{Regime models.} Fit separate PLS models for the two regimes of \cref{tab:tbl-regimes} and compare them with the global model with the logarithmic target.
+\end{enumerate}

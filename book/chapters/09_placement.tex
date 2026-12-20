@@ -1,0 +1,163 @@
+\chapter{Where to Measure: Sensor Placement}\label{sec-placement}
+
+\begin{roadmap}
+
+The previous chapters took the measurements as given and asked how to use them. Sometimes the measurements themselves can still be chosen: in the design of a new plant, in a revamp, when an analyser is to be installed, or when a soft sensor project reveals that the existing instruments do not carry enough information about the quality. This chapter treats the choice of measurement locations as an estimation problem. It starts with a question everybody can picture -- where to hang a few thermometers to know the average temperature of a corridor -- to introduce the criterion: the variance of the best estimate of the target given the chosen measurements. It then explains the greedy algorithm and why it works well, applies it to the simulated debutanizer column, and extends it to the two complications of real plants: several operating regimes, and sensors that fail. A discussion of redundancy, which links placement with the data reconciliation of \cref{sec-reconciliation}, and of where the covariance comes from closes the chapter.
+
+\textbf{By the end of the chapter, the reader} will be able to formulate sensor placement as the minimisation of a conditional variance; compute this variance from a covariance matrix and the measurement noise; run greedy placement and explain its strengths and limits; recognise why the individually best sensors are rarely the best set; design placements that cover several operating regimes and tolerate the loss of a sensor; and explain when redundancy is worth paying for.
+
+\end{roadmap}
+
+\taskcard{Design: instrumentation}{Measurement locations chosen for estimability, robustness and cost, with the residual uncertainty documented.}{Where should new sensors go so that the target can be estimated reliably in all expected conditions?}{Covariance of candidate measurements and target (historian or process model), sensor noise and cost, operating regimes.}{An ordered list of sensors with the remaining uncertainty after each, checked over regimes and sensor failures.}
+
+\section{Measuring to estimate}\label{sec-placement-problem}
+
+Instrumentation is usually designed for control and safety: each loop needs its measurement, each hazard its trip. Measurements for estimation follow a different logic. A soft sensor does not need a measurement \emph{of} the target -- that is what it replaces -- but measurements that together carry as much information \emph{about} the target as possible. Whether a location is informative depends on what else is measured: a second thermocouple next to the first adds almost nothing, while a pressure transmitter, which explains why the temperature moves without a change of composition, can add a lot.
+
+The classical formulation of the \textbf{sensor placement} problem is to choose, among candidate locations, the set that gives the most accurate estimate of the variables of interest at an acceptable cost \cite{bagajewicz1997}. In process systems engineering the problem has been studied mostly for observability and redundancy in networks of flows -- whether each flow can be computed from the measured ones, and whether gross errors can be detected -- which the data reconciliation book develops in its chapter \drbook{09-designing-measurement-networks}{Designing measurement networks} \cite{datarecbook}. For soft sensors, the natural criterion is statistical: how uncertain does the estimate of the quality remain once the chosen sensors are installed?
+
+\section{The variance criterion}\label{sec-placement-criterion}
+
+Suppose the candidate measurements \(\mathbf z\) and the target \(t\) vary jointly around their means with covariance \(\boldsymbol\Sigma\), and every sensor adds independent noise of variance \(r_s\). If the sensors in a set \(S\) are installed, the best linear estimate of the target from their readings has the error variance
+
+\begin{equation}
+\sigma^2_{t\mid S} = \sigma^2_t - \boldsymbol{\Sigma}_{tS}\,(\boldsymbol{\Sigma}_{SS} + \mathbf{R}_S)^{-1}\boldsymbol{\Sigma}_{St},
+\label{eq-placement}
+\end{equation}
+
+where \(\sigma^2_t\) is the variance of the target, \(\boldsymbol\Sigma_{SS}\) the covariance of the chosen measurements, \(\boldsymbol\Sigma_{tS}\) their covariance with the target, and \(\mathbf R_S\) the diagonal matrix of their noise variances. The formula is the conditional variance of a Gaussian vector; for non-Gaussian variables it is still the error variance of the best \emph{linear} estimate, which is what a PLS soft sensor provides. The share \(1 - \sigma^2_{t\mid S}/\sigma^2_t\) is the fraction of the target's variance that the sensors explain. Reading \cref{eq-placement} term by term shows what makes a good set: large covariance with the target (the numerator), small covariance among the chosen sensors (redundant sensors make \(\boldsymbol\Sigma_{SS}\) nearly singular and add little), and small noise. \code{select.conditional\_variance} evaluates the formula for any set.
+
+Minimising \cref{eq-placement} over all sets of \(k\) sensors is a combinatorial problem: with 50 candidates and 5 sensors there are more than two million sets. The \textbf{greedy} algorithm adds, at each step, the candidate that lowers the variance most (\cref{fig:fig-greedy}). It is not guaranteed to find the best set, but it comes close: for objectives with diminishing returns -- \emph{submodular} set functions, where a sensor adds less the more sensors are already present -- greedy selection achieves at least 63\,\% (\(1 - 1/e\)) of the optimal improvement \cite{nemhauser1978}. Variance reduction is not exactly submodular, but it is close enough for similar guarantees to hold approximately \cite{das2008}, and \cite{krause2008} showed that greedy placement works well for Gaussian-process models of spatial fields.
+
+\exfig{concepts/09-greedy}{Greedy sensor placement. Starting from an empty set, the candidate that lowers the (worst-case) variance of the target most is added, until the budget is spent or the required accuracy is reached. Scenarios -- operating regimes, the loss of a sensor -- enter through the variance that is minimised.}{fig-greedy}
+
+\begin{example}{Thermometers in a corridor}{corridor}
+\extask The temperature along a 10\,m corridor varies around 20\,°C: neighbouring points are similar, points more than a few metres apart nearly independent. Where should one to five thermometers hang to estimate the \emph{average} temperature of the corridor?
+
+\excompute The temperature is modelled as a random field with a standard deviation of 1\,K and an exponential correlation with a length of 2\,m; the average over the corridor is a linear function of the field, so its covariances with the candidate points follow directly. Candidates are every 0.5\,m; each thermometer has 0.1\,K noise. The greedy design is compared with evenly spaced thermometers (simulated data).
+
+\pysnippet{examples/09_placement/plot_09_placement.py}{corridor}
+
+\exfig{09_placement/plot_09_placement_1}{Placing thermometers to estimate the average temperature of a 10\,m corridor (simulated temperature field, correlation length 2\,m). Left: five realisations of the field and the first four greedy positions, numbered in the order chosen. Right: share of the variance of the average explained by greedy and by evenly spaced thermometers.}{fig-corridor}
+
+\exsee The first thermometer goes to the middle (5.0\,m) and explains 41\,\% of the variance of the average. The second and third go to 2.0 and 8.0\,m, raising the share to 60 and 79\,\%; the fourth and fifth fill the gaps at 3.5 and 6.5\,m (83 and 88\,\%). Evenly spaced thermometers do slightly better for two, four and five sensors (65, 85 and 90\,\%) (\cref{fig:fig-corridor}).
+
+\exlesson Each new thermometer goes where the existing ones know least, which is why the design spreads out. Because the greedy algorithm never moves a sensor it has placed, its first choice (the middle) constrains the later ones; a design that is optimal for two sensors need not contain the design optimal for one. The loss is small, and for real plants, where candidate locations are irregular and sensors are added over the years, the greedy order -- what to install first, what next -- is itself valuable.
+\end{example}
+
+\section{Placing sensors on the column}\label{sec-placement-column}
+
+On a process unit the candidates are not points of a field but measurements of different kinds, and the covariance must be estimated. For existing measurements it can be computed from historian data; for new locations it must come from a process model, run under representative disturbances (\cref{sec-placement-covariance}).
+
+\begin{example}{Which measurements does the column need?}{placement}
+\extask Suppose the eleven measurements of the column were candidates for a new installation. In which order should they be installed to estimate ln C4, and how does the greedy design compare with simply taking the individually best sensors?
+
+\excompute The covariance of the hourly means of the eleven tags and of ln C4 is estimated from the running periods of the development data; noise standard deviations are 0.1\,K for temperatures, 0.02\,bar for the pressure and 0.3 units for the other tags. \code{select.greedy\_sensor\_placement} chooses five sensors; for comparison, the sensors are ranked by the variance each explains alone.
+
+\pysnippet{examples/09_placement/plot_09_placement.py}{column}
+
+\extab{09_placement/tbl-placement}{Sensor placement for ln C4 on the simulated column (covariance of hourly means, development period). Greedy placement compared with the individually best sensors: share of the variance of ln C4 explained by the first one to five sensors of each design.}{tbl-placement}
+
+\exsee Both designs start with the bottom temperature, which alone explains 92.7\,\% of the variance. The greedy design adds the top pressure second and reaches 99.7\,\%; the individually best second sensor is the tray-12 temperature, which reaches only 94.0\,\%, and even five individually best sensors (96.2\,\%) do not reach two greedy ones (\cref{tab:tbl-placement}).
+
+\exlesson The pressure explains almost nothing on its own, but it explains why the bottom temperature moves without a change of composition -- the same physics as the pressure compensation of \cref{ex:features}. Ranking sensors one by one picks redundant temperatures; the conditional criterion picks complementary measurements. This is the placement counterpart of the redundancy trap of filter methods (\cref{ex:ranking}).
+\end{example}
+
+\section{One design for several operating regimes}\label{sec-placement-regimes}
+
+The covariance of a process is not one matrix: it changes with the operating regime. A sensor that is informative in one product grade may be useless in another, and a design optimised on the dominant regime may leave the others poorly covered. The remedy is to optimise over the regimes jointly, for example by minimising the worst relative variance over all regimes or a weighted average of them. \cite{dorgo2019} formulated regime-dependent placement for data reconciliation as a multi-objective problem whose Pareto front shows the trade-off between regimes. \code{greedy\_sensor\_placement} accepts a dictionary of covariance matrices, one per regime, and minimises their mean or their maximum.
+
+\begin{example}{Winter and summer}{placement-regimes}
+\extask Does the column need a different design for its winter and summer specifications?
+
+\excompute Separate covariances are estimated for the two specifications; for one to three sensors, the worst-case design (\code{criterion="max"}) is computed and compared with the designs that are optimal for each regime alone.
+
+\pysnippet{examples/09_placement/plot_09_placement.py}{regimes}
+
+\extab{09_placement/tbl-placement-regimes}{Placement over two operating regimes of the simulated column: the worst-case design for one to three sensors, the share of the variance of ln C4 it explains in each regime, and where the optimum of a single regime differs from it.}{tbl-placement-regimes}
+
+\exsee For one and two sensors the regimes agree: the bottom temperature, then the top pressure. But one sensor explains 69\,\% of the variance in winter and only 56\,\% in summer, while two explain 97 and 98\,\%. Only the third sensor differs: the summer optimum would take the tray-12 temperature instead of the reboiler duty, and the difference is below 0.1\,\% (\cref{tab:tbl-placement-regimes}).
+
+\exlesson In this column the same physics holds in both regimes, so one design serves both -- but a single sensor would have been markedly worse in summer, which a winter-only study would not have revealed. Where regimes differ physically -- different catalysts, feeds or products -- the designs diverge, and the joint criterion makes the compromise explicit.
+\end{example}
+
+\section{When a sensor fails}\label{sec-placement-failures}
+
+Sensors fail, drift and are taken out for maintenance. A design that relies on one dominant sensor estimates nothing while that sensor is out. A fault-tolerant design scores every candidate set by its worst case after the loss of any one sensor (\code{tolerate\_failures=1}). It deliberately buys redundancy: a second sensor that can take over the role of the most important one.
+
+\begin{example}{A design that survives the loss of a sensor}{placement-failures}
+\extask Choose three sensors for the column (winter covariance) so that the estimate stays usable if any one of them fails.
+
+\excompute Greedy placement with and without \code{tolerate\_failures=1}; for each design, the share of the variance explained with all sensors working and after the worst single loss.
+
+\pysnippet{examples/09_placement/plot_09_placement.py}{failures}
+
+\extab{09_placement/tbl-placement-failures}{Fault-tolerant sensor placement on the simulated column (winter covariance, three sensors): share of the variance of ln C4 explained with all sensors working and after the loss of the most critical sensor.}{tbl-placement-failures}
+
+\exsee Both designs explain 97.4\,\% with all sensors working. If the bottom temperature fails, the plain greedy design (bottom temperature, pressure, reboiler duty) explains only 5.7\,\%; the fault-tolerant design (bottom temperature, tray-12 temperature, pressure) still explains 78\,\% after its worst loss, that of the pressure (\cref{tab:tbl-placement-failures}).
+
+\exlesson Fault tolerance costs nothing here when all sensors work and saves the estimate when one fails. The fault-tolerant design contains two temperatures that can stand in for each other -- the redundancy that \cref{sec-selection-test} recommended for the choice of inputs, now derived from the design criterion.
+\end{example}
+
+\section{Redundancy, observability and the source of the covariance}\label{sec-placement-covariance}
+
+Fault tolerance is one reason for redundancy; gross error detection is another. When measurements are reconciled with balance equations (\cref{sec-reconciliation}), a measurement that adds little to the estimate may be what makes an error in another measurement detectable and locatable: a flow that is measured and can also be computed from a balance is \emph{redundant}, and only redundant measurements can be checked. Placement for reconciliation therefore considers observability (can each variable of interest be determined?), redundancy (can each be checked?) and the precision of the reconciled estimates together \cite{bagajewicz1997,dorgo2019,datarecbook}. The variance criterion of this chapter covers precision; the other two are structural properties of the balance equations.
+
+Every placement study rests on the covariance in \cref{eq-placement}, and its source decides how far the result can be trusted. For existing measurements, historian data give it directly, as in \cref{ex:placement}, but only for the conditions the plant has visited and under its current control strategy: closed-loop data reflect the controllers (\cref{ex:feedback}), and a new controller changes the covariance. For new locations -- a tray that has no thermocouple, an analyser that does not exist yet -- the covariance must come from a \emph{process model}: a dynamic simulator, or a steady-state model run over the expected disturbances and set-point changes, with the control system included. The simulator of the debutanizer used in this book is exactly such a tool. Linearised models give the covariance analytically from the gains of the process; the classic choice of the temperature-control tray of a distillation column by the sensitivity of tray temperatures to the manipulated variables is an instance of this reasoning \cite{luyben2006}.
+
+Finally, the laboratory is itself a sensor whose placement in \emph{time} can be designed: how often samples are taken, and when. A soft sensor that is adapted with laboratory results (\cref{sec-adaptation}) needs them often enough to track drifts; sampling more often around grade changes, when the soft sensor is least reliable, is often more valuable than sampling more often everywhere.
+
+\begin{methodbox}
+\textbf{Placing sensors for a soft sensor.}
+\begin{enumerate}
+\item Define the target and list candidate locations with their noise and cost.
+\item Obtain the covariance of candidates and target: from the historian for existing measurements, from a process model with its control system for new ones; one matrix per operating regime.
+\item Run greedy placement on the conditional variance \cref{eq-placement}; record the variance after each step.
+\item Repeat with the regimes combined (mean or worst case) and with tolerance to the loss of a sensor; compare the designs.
+\item Add redundancy where gross errors must be detectable or a sensor's failure would leave the target unestimated.
+\item Stop when the remaining variance meets the requirement, or when the next sensor's gain no longer justifies its cost.
+\end{enumerate}
+\end{methodbox}
+
+\begin{promptbox}
+\begin{itemize}
+\item \emph{``We want to add up to three temperature measurements to a [unit] to estimate [quality]. Which locations would you consider from process knowledge, and how could we obtain the covariance needed for a variance-based placement study before installing anything?''}
+\item \emph{``Write Python code that performs greedy sensor placement minimising the worst-case conditional variance of a target over several covariance matrices.''}
+\end{itemize}
+\end{promptbox}
+
+\section{Summary}\label{sec-placement-summary}
+
+\begin{itemize}
+\item Measurements for estimation should carry information \emph{about} the target together; the criterion is the variance of the best estimate given the chosen sensors.
+\item The conditional variance rewards covariance with the target and penalises redundancy among the chosen sensors and noise.
+\item Greedy placement is simple, gives a useful installation order and comes close to the optimum for objectives with diminishing returns.
+\item Individually best sensors are rarely the best set: on the column, a pressure that explains nothing alone completes the bottom temperature.
+\item Designs should be checked over operating regimes and against the loss of a sensor; fault tolerance often costs little.
+\item Redundancy also makes gross errors detectable; the covariance must come from the historian for existing and from a process model for new measurements.
+\end{itemize}
+
+\nextchapter{With models, inputs, reconciled data and the right measurements in place, Part III turns to the question of trust. \Cref{sec-validation} shows how to test a soft sensor honestly and how to quantify the uncertainty of its estimates.}
+
+\section*{Review questions}
+\addcontentsline{toc}{section}{Review questions}
+
+\begin{enumerate}
+\item Interpret each term of \cref{eq-placement}. Why does a second sensor that is highly correlated with the first add little?
+\item Why does the greedy algorithm usually perform well, and when can it be beaten?
+\item Why did the top pressure enter the column design second although it explains almost nothing alone?
+\item How can a placement design account for several operating regimes?
+\item What does a fault-tolerant design buy, and what does it cost?
+\item Why must the covariance for new sensor locations come from a process model, and why must that model include the control system?
+\end{enumerate}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{enumerate}
+\item \textbf{Exhaustive search.} For the corridor of \cref{ex:corridor}, find the best two and three positions by exhaustive search and compare with the greedy and evenly spaced designs.
+\item \textbf{Correlation length.} Repeat \cref{ex:corridor} with correlation lengths of 0.5 and 8\,m. How do the positions and the explained shares change, and why?
+\item \textbf{Noisy sensors.} Increase the noise of the pressure transmitter in \cref{ex:placement} until the greedy design no longer chooses it second.
+\item \textbf{Cost.} Give each sensor type a cost (temperature 1, pressure 2, flow 3, analyser 20) and modify the greedy step to maximise variance reduction per unit cost. How does the design change?
+\item \textbf{Two failures.} Design four sensors for the column that tolerate the loss of any two. What is the price?
+\end{enumerate}

@@ -81,8 +81,10 @@ def page_list() -> list[dict]:
     """Pages in reading order with their new file names and titles."""
     n_ch = len(list(STAGE.glob("main_webch*.html")))
     n_ap = len(list(STAGE.glob("main_webap*.html")))
-    order = ["main_webli1.html"] + [f"main_webch{i}.html" for i in range(1, n_ch + 1)] + \
-        [f"main_webap{i}.html" for i in range(1, n_ap + 1)] + ["main_webli2.html"]
+    n_li = len(list(STAGE.glob("main_webli*.html")))
+    front = [f"main_webli{i}.html" for i in range(1, n_li)]      # unnumbered front matter
+    order = front + [f"main_webch{i}.html" for i in range(1, n_ch + 1)] + \
+        [f"main_webap{i}.html" for i in range(1, n_ap + 1)] + [f"main_webli{n_li}.html"]
     pages = []
     for old in order:
         soup = BeautifulSoup((STAGE / old).read_text(encoding="utf-8"), "lxml")
@@ -120,7 +122,7 @@ def header_html() -> str:
         "<a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>")
 
 
-FOOTER = ("<footer class='foot'>© 2026 János Abonyi, Alex Kummer, Pál Péter Hanzelik, University of Pannonia · "
+FOOTER = ("<footer class='foot'>© 2026 János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer, University of Pannonia · "
           "licensed under "
           "<a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a> · "
           "web edition of the book, generated from the same LaTeX source as the "
@@ -141,10 +143,11 @@ SCHOLAR_META = f"""<meta name="citation_title" content="{TITLE}: {SUBTITLE}" />
 <meta name="citation_author" content="Abonyi, János" />
 <meta name="citation_author_institution" content="University of Pannonia, Veszprém, Hungary" />
 <meta name="citation_author_orcid" content="0000-0001-8593-1493" />
-<meta name="citation_author" content="Kummer, Alex" />
+<meta name="citation_author" content="Kulcsár, Tibor" />
 <meta name="citation_author_institution" content="University of Pannonia, Veszprém, Hungary" />
 <meta name="citation_author_orcid" content="0000-0002-6550-5101" />
 <meta name="citation_author" content="Hanzelik, Pál Péter" />
+<meta name="citation_author" content="Kummer, Alex" />
 <meta name="citation_author_orcid" content="0000-0002-4518-2915" />
 <meta name="citation_publication_date" content="2026/12/18" />
 <meta name="citation_publisher" content="University of Pannonia, Complex Systems Intelligence" />
@@ -157,9 +160,11 @@ SCHOLAR_META = f"""<meta name="citation_title" content="{TITLE}: {SUBTITLE}" />
 {{"@context": "https://schema.org", "@type": "Book", "name": "{TITLE}", "alternativeHeadline": "{SUBTITLE}",
  "author": [{{"@type": "Person", "name": "János Abonyi", "sameAs": "https://orcid.org/0000-0001-8593-1493",
    "affiliation": {{"@type": "CollegeOrUniversity", "name": "University of Pannonia"}}}},
-   {{"@type": "Person", "name": "Alex Kummer", "sameAs": "https://orcid.org/0000-0002-6550-5101",
+   {{"@type": "Person", "name": "Tibor Kulcsár",
    "affiliation": {{"@type": "CollegeOrUniversity", "name": "University of Pannonia"}}}},
-   {{"@type": "Person", "name": "Pál Péter Hanzelik", "sameAs": "https://orcid.org/0000-0002-4518-2915"}}],
+   {{"@type": "Person", "name": "Pál Péter Hanzelik", "sameAs": "https://orcid.org/0000-0002-4518-2915"}},
+   {{"@type": "Person", "name": "Alex Kummer", "sameAs": "https://orcid.org/0000-0002-6550-5101",
+   "affiliation": {{"@type": "CollegeOrUniversity", "name": "University of Pannonia"}}}}],
  "datePublished": "2026-12-18", "inLanguage": "en", "bookFormat": "https://schema.org/EBook", "numberOfPages": 288,
  "isAccessibleForFree": true, "license": "https://creativecommons.org/licenses/by/4.0/",
  "url": "{BASE}",
@@ -181,7 +186,7 @@ def wrap(title: str, body: str, left: str, right: str, extra_class: str = "", pa
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{html.escape(title)} · {TITLE}</title>
 <meta name="description" content="{html.escape(DESCRIPTION)}" />
-<meta name="author" content="János Abonyi, Alex Kummer, Pál Péter Hanzelik" />
+<meta name="author" content="János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer" />
 <link rel="canonical" href="{canonical}" />
 <meta property="og:title" content="{html.escape(title)} · {TITLE}" />
 <meta property="og:type" content="book" />
@@ -301,7 +306,7 @@ def build_site() -> None:
 <p class="kicker">Open book · version 1.0 · December 2026</p>
 <h1>{TITLE}</h1>
 <p class="sub">{SUBTITLE}</p>
-<p class="author">János Abonyi · Alex Kummer · Pál Péter Hanzelik · University of Pannonia, Veszprém</p>
+<p class="author">János Abonyi · Tibor Kulcsár · Pál Péter Hanzelik · Alex Kummer · University of Pannonia, Veszprém</p>
 <p class="lead">Product quality is measured rarely, late and at high cost; temperatures, pressures and flows every
 second. A soft sensor turns the routine measurements into a continuous estimate of the quality. This book follows a soft
 sensor through its whole life &mdash; process and laboratory data, input selection, data-driven, hybrid and recursively

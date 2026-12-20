@@ -1,0 +1,43 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pe-tikz}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{m/.style={pe/box, minimum width=2.55cm, minimum height=0.95cm, align=center, font=\scriptsize},
+           core/.style={pe/stepfill, minimum width=5.4cm, minimum height=1.25cm, align=center, font=\scriptsize},
+           stage/.style={font=\scriptsize\bfseries, text=peblue, align=center}}
+  % lifecycle stages (top row)
+  \node[stage] at (1.4,6.1) {Data};
+  \node[stage] at (4.3,6.1) {Model and inputs};
+  \node[stage] at (7.2,6.1) {Validation and trust};
+  \node[stage] at (10.1,6.1) {Operation};
+  % modules
+  \node[m] (ds) at (1.4,5.1) {\code{datasets}\\simulated plants};
+  \node[m] (prep) at (1.4,3.8) {\code{prep}\\clean, align, delays};
+  \node[m] (models) at (4.3,5.1) {\code{models}\\PLS, local, hybrid};
+  \node[m] (est) at (4.3,3.8) {\code{estimation}\\RLS, Kalman, EKF};
+  \node[m] (sel) at (4.3,2.5) {\code{select}\\inputs, sensors};
+  \node[m] (rec) at (7.2,5.1) {\code{reconcile}\\balances, fusion};
+  \node[m] (val) at (7.2,3.8) {\code{validate}\\splits, intervals};
+  \node[m] (exp) at (7.2,2.5) {\code{explain}\\contributions, Shapley};
+  \node[m] (dep) at (10.1,5.1) {\code{deploy}\\save, online runner};
+  \node[m] (mon) at (10.1,3.8) {\code{monitor}\\domain, charts};
+  \node[m] (ada) at (10.1,2.5) {\code{adapt}\\bias, RLS, retrain};
+  % core objects
+  \node[core] (ss) at (4.3,0.6) {\code{SoftSensor}\\inputs, window, delays, model, interval, domain};
+  \node[core, minimum width=4.0cm] (life) at (10.9,0.6) {\code{lifecycle}\\soft sensor card,\\model registry};
+  % connections (orthogonal)
+  \draw[pe/flow] (prep.south) |- (ss.west);
+  \draw[pe/flow] (sel.south) -- (ss.north);
+  \draw[pe/flow] (exp.south) |- (ss.east);
+  \draw[pe/flow] (ss.south) -- ++(0,-0.55) -| node[pos=0.25, below, pe/note]{released version} (life.south);
+  \draw[pe/flow] (ada.south) -- (ada.south |- life.north);
+  \draw[pe/thin] (ds) -- (prep);
+  \draw[pe/thin] (models) -- (est);
+  \draw[pe/thin] (est) -- (sel);
+  \draw[pe/thin] (rec) -- (val);
+  \draw[pe/thin] (val) -- (exp);
+  \draw[pe/thin] (dep) -- (mon);
+  \draw[pe/thin] (mon) -- (ada);
+  \node[pe/note, anchor=north west] at (4.45,-0.1) {\code{simulate\_operation}: replays a period of operation};
+\end{tikzpicture}
+\end{document}

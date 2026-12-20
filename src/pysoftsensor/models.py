@@ -24,7 +24,18 @@ from sklearn.model_selection import TimeSeriesSplit, cross_val_score
 from sklearn.preprocessing import SplineTransformer, StandardScaler
 from sklearn.utils.validation import check_is_fitted
 
-__all__ = ["PLSRegressor", "LWPLS", "JITRegressor", "HybridRegressor", "SplineGAM"]
+__all__ = ["PLSRegressor", "LWPLS", "JITRegressor", "HybridRegressor", "SplineGAM", "logged"]
+
+
+def logged(model):
+    """Wrap a regressor so that it is fitted on ln(y) and predicts in the original units.
+
+    For positive targets that span orders of magnitude (impurity compositions, melt index), a
+    model of the logarithm often matches the physics and guarantees positive estimates.
+    """
+    from sklearn.compose import TransformedTargetRegressor
+
+    return TransformedTargetRegressor(model, func=np.log, inverse_func=np.exp)
 
 
 def _names(X):

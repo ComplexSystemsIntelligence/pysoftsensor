@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pe-tikz}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{tag/.style={circle, draw=peblue, fill=white, line width=0.7pt, inner sep=1pt,
+     font=\tiny\bfseries, text=peblue, minimum size=5.6mm}}
+  \draw[peblue, line width=1.2pt] (3.4,0) -- (3.4,3.2) (6.4,0) -- (6.4,3.2) (3.4,0) -- (6.4,0);
+  \fill[pelight] (3.45,0.05) rectangle (6.35,2.6);
+  \node[font=\scriptsize, align=center] at (4.9,1.3) {well-mixed tank\\volume $V$};
+  \foreach \i/\y in {1/6.2, 2/5.5, 3/4.8, 4/4.1, 5/3.4}{
+    \draw[peblue, line width=0.9pt] (0,\y) -- (2.4,\y);
+    \node[tag] at (1.2,\y) {FI};
+    \node[pe/note, anchor=east] at (-0.1,\y) {$q_\i$ measured, $u_\i$ unknown};
+  }
+  \draw[peblue, line width=0.9pt] (2.4,3.4) -- (2.4,6.2);
+  \draw[pe/flow] (2.4,4.8) -- (3.9,4.8) -- (3.9,2.8);
+  \draw[pe/flow] (6.4,0.4) -- (8.6,0.4) node[right, pe/label]{outlet};
+  \node[tag] (at) at (7.5,1.1) {AT}; \draw[muted] (at.south) -- (7.5,0.4);
+  \node[pe/note, anchor=west] at (7.85,1.1) {property $x$ measured};
+\end{tikzpicture}
+\end{document}

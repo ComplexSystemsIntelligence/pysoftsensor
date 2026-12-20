@@ -1,0 +1,24 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pe-tikz}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \hyphenpenalty=10000 \exhyphenpenalty=10000
+  \tikzset{col/.style={pe/stepfill, text width=1.75cm, minimum height=0.85cm, align=center, font=\scriptsize\bfseries},
+           row/.style={pe/box, text width=4.1cm, minimum height=0.85cm, align=flush left, font=\scriptsize},
+           on/.style={circle, fill=peblue, minimum size=3.2mm, inner sep=0},
+           some/.style={circle, draw=peblue, line width=0.8pt, fill=white, minimum size=3.2mm, inner sep=0}}
+  \foreach \i/\t in {1/Data, 2/Model, 3/Validation, 4/Deployment, 5/Operation}{
+    \node[col] at (2.2+2.3*\i,0) {\t};}
+  \node[pe/note, anchor=east] at (3.35,0) {lifecycle stage};
+  \foreach \j/\t in {1/{Foundation models and transfer learning}, 2/{Large language models and agents}, 3/{Physics-informed and interpretable models}, 4/{Open control architectures and the edge}, 5/{Industrialised MLOps and regulation}, 6/{Sampling design and uncertainty under drift}}{
+    \node[row] at (1.9,-1.05*\j) {\t};
+    \draw[grid, line width=0.5pt] (4.05,-1.05*\j) -- (14.85,-1.05*\j);}
+  % strong (filled) and partial (open) influence
+  \foreach \i/\j in {1/1, 2/1, 2/2, 4/2, 5/2, 2/3, 3/3, 4/4, 5/4, 3/5, 4/5, 5/5, 1/6, 3/6, 5/6}{
+    \node[on] at (2.2+2.3*\i,-1.05*\j) {};}
+  \foreach \i/\j in {3/1, 1/2, 3/2, 1/3, 5/3, 2/5, 2/6}{
+    \node[some] at (2.2+2.3*\i,-1.05*\j) {};}
+  \node[on] at (5.0,-7.2) {}; \node[pe/note, anchor=west] at (5.25,-7.2) {main effect};
+  \node[some] at (7.6,-7.2) {}; \node[pe/note, anchor=west] at (7.85,-7.2) {secondary effect};
+\end{tikzpicture}
+\end{document}

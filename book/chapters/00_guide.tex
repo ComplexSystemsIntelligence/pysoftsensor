@@ -1,0 +1,51 @@
+\chapter*{How to Read This Book}\addcontentsline{toc}{chapter}{How to read this book}\markboth{How to read this book}{How to read this book}
+
+The book follows the lifecycle of a soft sensor (\cref{fig:fig-book-structure}). Part~I introduces soft sensors and the toolbox; Part~II builds a soft sensor from data to measurements; Part~III establishes whether it can be trusted; Part~IV keeps it running in a plant; Part~V applies the whole methodology to industrial problems and looks ahead. Operation feeds back into development: new data and changed conditions lead to retraining, and the chapters of Part~II are revisited.
+
+\exfig{concepts/00-structure}{The structure of the book. The five parts follow the lifecycle of a soft sensor, shown in the band below the chapters; the dashed arrow marks the return from operation to development when new data call for retraining.}{fig-book-structure}
+
+The chapters build on each other, and the methods go from simple to complex within each chapter, but the book need not be read from cover to cover. Three paths through it serve different readers.
+
+\textbf{Practitioners and implementers} who want to build and run a soft sensor in a plant can read \cref{sec-soft-sensors,sec-toolbox,sec-process-data,sec-models,sec-input-selection}, then \cref{sec-validation,sec-deployment,sec-monitoring,sec-adaptation,sec-mlops}, and use \cref{sec-quality} as a template for their own project. The examples of these chapters run with \code{pip install pysoftsensor} and can be adapted to plant data by replacing the simulated data sets.
+
+\textbf{Students} of a course on soft sensors or process data analytics can follow Parts~I--III in order; the review questions and exercises at the end of each chapter support self-study, and every example can be run and modified in a Colab notebook.
+
+\textbf{Researchers} will find the state of the art and the open problems in the chapters on hybrid and recursive estimation (\cref{sec-hybrid,sec-recursive}), on validation and uncertainty (\cref{sec-validation}), on interpretability (\cref{sec-interpretability}), and in the outlook (\cref{sec-outlook}), which collects the directions in which the field is moving.
+
+Every example states the task, what is computed, what we see and the lesson; its code is cut from the example script of the chapter, which produces every number and figure of the example. All data are simulated (\cref{sec-running-cases-appendix}), and the true values are known; where an example evaluates a method against the truth, it says so.
+
+\section*{Notation}\addcontentsline{toc}{section}{Notation}
+
+Scalars are set in italic (\(y\)), vectors in bold lower case (\(\mathbf x\)), matrices in bold upper case (\(\mathbf X\)). A hat marks an estimate (\(\hat y\)), a bar a window average (\(\bar x\)). The symbols used in more than one chapter are listed below; symbols that appear only locally are defined where they are used.
+
+\begin{center}
+\small
+\begin{longtable}{@{}p{0.2\linewidth}p{0.74\linewidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+\endhead
+\(y\), \(\hat y\) & target (the hard-to-measure quantity) and its estimate \\
+\(\mathbf x\), \(x_j\) & input vector of a soft sensor; input \(j\) \\
+\(\mathbf X\), \(\mathbf y\) & training input matrix (\(n \times m\), one row per laboratory result) and target vector \\
+\(n\), \(m\) & number of training samples and of inputs \\
+\(t_s\), \(t_r\) & sampling time and result time of a laboratory result \\
+\(d_j\), \(w\) & delay of input \(j\) and length of the averaging window \\
+\(\bar x_j(t_s)\) & average of input \(j\) over its window before the sampling time (\cref{eq-alignment}) \\
+\(\mathbf b\), \(b_0\) & regression coefficients and intercept \\
+\(a\) & number of latent variables of a PLS or PCA model \\
+\(\mathbf t_a\), \(\mathbf w_a\), \(\mathbf p_a\) & scores, weights and loadings of latent variable \(a\) \\
+\(\lambda\) & penalty of ridge or Lasso regression; forgetting factor of recursive estimation; smoothing constant of the EWMA chart (the meaning is stated in each chapter) \\
+\(\boldsymbol\theta\), \(\boldsymbol\varphi\) & parameter vector and regressor vector of a recursively estimated model \\
+\(\mathbf P\) & covariance matrix of a recursive estimate \\
+\(\boldsymbol\Sigma\), \(\mathbf R\) & covariance of process variables; covariance of measurement noise \\
+\(\sigma^2_{t\mid S}\) & variance of the best estimate of a target from the sensors in set \(S\) (\cref{eq-placement}) \\
+\(e\), \(r\) & residual: estimate minus reference (laboratory or analyser) \\
+\(T^2\), SPE & Hotelling's statistic and squared prediction error of the applicability domain \\
+\(\alpha\) & miscoverage level of a prediction interval (\(1-\alpha\) is the nominal coverage) \\
+\(\eta\) & modified Harris index (share of removable error) \\
+RMSE, MAE & root mean square error and mean absolute error \\
+C4, MI & butane content of the column's bottom product (mol\,\%); melt index of polyethylene (g/10\,min) \\
+\bottomrule
+\end{longtable}
+\end{center}

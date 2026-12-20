@@ -1,0 +1,188 @@
+\chapter{Spectroscopic Soft Sensors}\label{sec-case-spectroscopy}
+
+
+
+\begin{roadmap}
+
+A spectrometer measures hundreds of absorbances at once, and none of them is the quantity we want. The step from a spectrum to a concentration is a soft sensor -- the most widespread kind in the pharmaceutical, food and petrochemical industries, under the name of process analytical technology (PAT) or chemometric calibration. This chapter applies the lifecycle of \cref{sec-mlops} to a simulated spectroscopic data set: near-infrared-like spectra of a three-component blend, distorted by scatter, baseline shifts and a temperature-dependent band shift, with a lamp change halfway through. It shows which pre-processing removes which distortion, how process data fused with the spectra improve the sensor, and how to keep a spectroscopic sensor valid when the instrument changes.
+
+\textbf{By the end of the chapter, the reader} will be able to explain the physical distortions of process spectra and the pre-processing methods that address them; build and validate a PLS calibration with pre-processing as part of the model; interpret a regression vector against the spectra of the components; fuse spectra with process measurements; and plan the maintenance of a spectroscopic sensor across instrument changes.
+
+\end{roadmap}
+
+\taskcard{Spectroscopic calibration and fusion}{Robust calibration across instruments and conditions.}{How are spectra turned into a reliable concentration estimate?}{Near-infrared-like spectra, process variables and laboratory references.}{A preprocessed, validated calibration and its fusion with process data.}
+
+
+\section{From spectra to concentrations}\label{sec-spectra-basics}
+
+By the Beer--Lambert law, the absorbance spectrum of a mixture is, ideally, a weighted sum of the spectra of its components, the weights being their concentrations. A calibration inverts this relation: it estimates the concentration of one component from the whole spectrum. Because the spectra of the components overlap and the absorbances at neighbouring wavelengths are almost perfectly correlated, the natural model is PLS regression on all wavelengths \cite{wold2001,geladi1986} -- the same model as for process soft sensors (\cref{sec-models}), applied to a few hundred instead of a few inputs.
+
+Real process spectra deviate from the ideal in ways that have nothing to do with composition:
+
+\begin{itemize}
+\item
+  \textbf{Multiplicative scatter} -- path length, particle size, bubbles -- scales the whole spectrum.
+\item
+  \textbf{Additive baseline} offsets and slopes come from the instrument, the window, stray light.
+\item
+  \textbf{Band shifts} follow the temperature (hydrogen bonding moves the overtone bands).
+\item
+  \textbf{Instrument changes} -- a new lamp, detector or probe -- change the baseline and the response.
+\end{itemize}
+
+The Pannon Spectra case has all four (\cref{sec-running-cases-appendix}): 480 spectra at 300 wavelengths between 1100 and 2500 nm, taken every 45 minutes, each with a laboratory reference (repeatability 0.15 w/w \%) and with the process measurements of the blending step -- temperature, the two feed flows and a density meter. The lamp is replaced after the first half; the first 60 \% of the first half is used for calibration, the rest of the first half for validation, and the second half shows the effect of the lamp change.
+
+\exfig{17_spectra/plot_17_spectra_1}{Simulated spectra, raw (left) and after first-derivative Savitzky–Golay filtering and standard normal variate scaling (right), coloured by the analyte concentration. Scatter and baseline dominate the raw spectra; after pre-processing the differences follow the composition.}{fig-spectra}
+
+\section{Pre-processing as part of the model}\label{sec-preprocessing}
+
+Each pre-processing method addresses one kind of distortion \cite{rinnan2009}:
+
+\begin{itemize}
+\item
+  \textbf{Standard normal variate} (SNV) centres and scales each spectrum by its own mean and standard deviation, removing additive offsets and multiplicative scatter \cite{barnes1989}.
+\item
+  \textbf{Multiplicative scatter correction} (MSC) regresses each spectrum on the mean calibration spectrum and removes the fitted offset and slope \cite{geladi1985}.
+\item
+  \textbf{Savitzky--Golay derivatives} \cite{savitzky1964} remove constant baselines (first derivative) and linear baselines (second derivative), while smoothing the noise; they also sharpen overlapping bands.
+\end{itemize}
+
+Pre-processing is part of the model: in \code{pysoftsensor} the methods are scikit-learn transformers, placed in a pipeline before the PLS regression, so that they are fitted on the calibration data only -- MSC learns its reference spectrum there -- and applied identically to every new spectrum. The number of PLS components is chosen by cross-validation with the one-standard-error rule (\cref{sec-pls}).
+
+\begin{example}{Which pre-processing?}{preprocessing}
+\extask Compare six pre-processing options for a PLS calibration of the analyte, on spectra from the same lamp and after a lamp change.
+
+\excompute Each option is a pipeline with PLS; the number of components is chosen on the calibration set; errors against the true concentration.
+
+\pysnippet{examples/17_spectra/plot_17_spectra.py}{preprocessing}
+
+\extab{17_spectra/tbl-preprocessing}{PLS calibrations of the analyte concentration with different pre-processing: number of components chosen by cross-validation on the calibration set, RMSE against the true concentration on the validation set (same lamp) and after the lamp change, and the mean error after the lamp change [w/w \%].}{tbl-preprocessing}
+
+\exsee The combination of a first derivative and SNV gives the most accurate calibration (RMSE 0.35 on validation, 0.28 after the lamp change, against 0.47 and 0.50 without pre-processing; \cref{tab:tbl-preprocessing}).
+
+\exlesson The lamp change, which adds an offset and a slope to every spectrum, shifts the raw calibration by a small bias but hardly affects the pre-processed ones -- partly because the methods remove offsets and slopes, and partly because the calibration data already contained baseline variation of similar size. A calibration built on spectra from one perfectly stable day would be much more fragile; \textbf{calibration data should contain the nuisance variation that operation will bring}.
+\end{example}
+
+\section{Reading the regression vector}\label{sec-regression-vector}
+
+A spectroscopic calibration can be checked against chemistry. The PLS regression vector -- the weight of each wavelength in the estimate -- should be large where the analyte absorbs and where it differs from the other components.
+
+\exfig{17_spectra/plot_17_spectra_2}{Regression vector of the SG first-derivative + SNV calibration (top) and the derivatives of the pure-component spectra of the simulator (bottom). Some of the large weights sit on the analyte bands (around 1200, 1700 and 2100–2300 nm); the oscillating weights above 2400 nm, where no component absorbs, fit noise.}{fig-regression-vector}
+
+The calibration of the simulated spectra passes the check only in part (\cref{fig:fig-regression-vector}). Its weights follow the analyte's bands, but beyond 2400 nm, where none of the components absorbs and the pre-processed spectra are almost flat, it puts large oscillating weights on what can only be noise. A regression vector with large weights where nothing absorbs is a warning sign: the model has learnt noise, a baseline artefact or a correlated nuisance -- and may not survive the next instrument change. Trimming the wavelength range to the informative region is the usual remedy (Exercise 4).
+
+\section{Fusing spectra and process data}\label{sec-spectra-fusion}
+
+The remaining error of the calibration is more than twice the laboratory's repeatability. Part of it comes from the temperature: the bands shift by 0.6 nm per °C, which the derivative turns into a change of shape that resembles a change of composition. The sample temperature is measured by the process -- so the calibration can use it. Three ways of fusing it with the spectra are common: temperature as an extra input, interaction terms between temperature and the spectra (which let the model correct the band shift locally), and separate calibrations for temperature ranges. A soft sensor from the process data alone -- here the density meter and the temperature -- is the baseline.
+
+\begin{example}{Spectra and temperature}{spectra-fusion}
+\extask Can the measured sample temperature correct the band shift that limits the calibration?
+
+\excompute Four calibrations: the process data alone (density and temperature), the pre-processed spectra, the spectra with the temperature as an extra input, and the spectra with temperature and temperature \(\times\) spectrum interaction terms.
+
+\pysnippet{examples/17_spectra/plot_17_spectra.py}{fusion}
+
+\extab{17_spectra/tbl-fusion}{Data fusion: RMSE [w/w \%] against the true concentration of calibrations using the process data alone, the pre-processed spectra alone, the spectra with temperature as an extra input, and the spectra with temperature and temperature $\times$ spectrum interaction terms (every tenth wavelength).}{tbl-fusion}
+
+\exsee The density meter alone gives 1.3\,w/w\,\%; temperature as a simple extra input changes nothing (0.349 against 0.350); with interaction terms the error falls to 0.24 on validation and 0.21 after the lamp change (\cref{tab:tbl-fusion}).
+
+\exlesson The density meter alone cannot replace the spectrometer: density depends on all components and on the temperature. Temperature as a simple extra input does not help either, because the band shift is not additive. Fused with the spectra through interaction terms, which let the model correct the shift wavelength by wavelength, it removes about a third of the remaining error.
+\end{example}
+
+ The same principle carries over from one spectrum and one process variable to several analytical techniques: in refinery laboratory applications, fusing the data of different measurements, at the level of the data, of extracted features or of the model outputs, improved the accuracy of machine learning estimates of product qualities \cite{hanzelik2025}. Running such fused models routinely is what the edge framework of \cref{sec-edge-framework} was built for. Fusion of this kind is the rule in PAT applications: the spectrum carries the chemistry, the process measurements carry the conditions that distort it.
+
+\section{Maintaining a spectroscopic sensor}\label{sec-spectra-maintenance}
+
+Instrument changes are the typical life events of a spectroscopic soft sensor: lamps age and are replaced, probes foul and are cleaned, spectrometers are serviced or exchanged. Three tools keep a calibration valid:
+
+\begin{itemize}
+\item
+  \textbf{Robust calibration design}: include the expected nuisance variation -- temperatures, baselines, scatter, ideally several instruments -- in the calibration data, and pre-process it away.
+\item
+  \textbf{Calibration transfer}: when a new instrument behaves differently, a few transfer samples measured on both are used to map one to the other (direct and piecewise direct standardisation) or to correct the prediction with a slope and bias; the bias update of \cref{sec-adaptation} is the simplest case.
+\item
+  \textbf{Monitoring}: the applicability domain of \cref{sec-applicability-domain}, computed on the pre-processed spectra, flags spectra unlike the calibration -- air bubbles, a fouled probe, an unexpected component; residual charts against the laboratory confirm accuracy. Standards such as ASTM D6122 describe the statistical validation of multivariate spectroscopic analysers \cite{astmd6122}.
+\end{itemize}
+
+In the pharmaceutical industry, spectroscopic calibrations used for process control or release are validated and maintained under the PAT framework \cite{fda2004}; the soft sensor card and the registry of \cref{sec-mlops} fit its documentation and change-control requirements.
+
+\begin{methodbox}
+
+\textbf{A spectroscopic soft sensor.}
+
+\begin{enumerate}
+\item
+  Design the calibration set to cover the composition range and the expected nuisance variation (temperature, baseline, scatter, instruments); measure laboratory references carefully.
+\item
+  Put the pre-processing (SNV or MSC against scatter, Savitzky--Golay derivatives against baselines) into the model pipeline; choose it and the number of PLS components by cross-validation.
+\item
+  Check the regression vector against the component spectra.
+\item
+  Fuse the spectra with the process measurements that distort them, such as temperature.
+\item
+  Monitor with the applicability domain of the pre-processed spectra and laboratory residual charts; handle instrument changes with transfer samples and bias correction.
+\end{enumerate}
+
+\end{methodbox}
+
+\begin{promptbox}
+
+\begin{itemize}
+\item
+  \emph{``I have NIR spectra of a {[}product{]} with reference values. Write a scikit-learn pipeline that compares SNV, MSC and Savitzky--Golay derivatives before PLS, chooses the number of components by grouped cross-validation over sampling days, and plots the regression vector.''}
+\item
+  \emph{``Our NIR analyser's lamp was replaced and the predictions are biased. Explain slope/bias correction and piecewise direct standardisation, and how many transfer samples each needs.''}
+\end{itemize}
+
+\end{promptbox}
+
+The principal component analysis behind spectral calibration is introduced in the \dsbook{04-exploratory-analysis}{exploratory analysis} chapter of the \emph{Data Science} textbook \cite{datasciencebook}; locally weighted PLS has been applied to pharmaceutical spectra by \cite{kim2011}, and the FDA's PAT guidance \cite{fda2004} frames the validation of such sensors.
+
+\section{Summary}\label{sec-case-spectroscopy-summary}
+
+\begin{itemize}
+\item
+  Spectroscopic calibrations are soft sensors on hundreds of correlated inputs; PLS is their standard model.
+\item
+  Scatter, baselines, band shifts and instrument changes distort process spectra; SNV, MSC and Savitzky--Golay derivatives remove them and belong in the model pipeline.
+\item
+  Calibration data should contain the nuisance variation of operation; then instrument changes such as a lamp replacement do little harm.
+\item
+  The regression vector can be checked against the component spectra.
+\item
+  Fusing process measurements such as temperature with the spectra corrects band shifts.
+\item
+  Monitoring, transfer samples and bias correction keep a spectroscopic sensor valid.
+\end{itemize}
+
+\nextchapter{From quality, measured or inferred, \cref{sec-energy} turns to energy: a soft sensor that estimates how much fuel a well-run plant would need, and finds the causes when it needs more.}
+
+\section*{Review questions}
+\addcontentsline{toc}{section}{Review questions}
+
+\begin{enumerate}
+\item
+  Which distortions of a spectrum do SNV, MSC and a second derivative remove?
+\item
+  Why must pre-processing be fitted on the calibration data only?
+\item
+  What does a regression vector with large weights outside the absorption bands suggest?
+\item
+  Why does the temperature affect a NIR calibration, and how can process data help?
+\item
+  What is calibration transfer, and when is it needed?
+\end{enumerate}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{enumerate}
+\item
+  \textbf{Window width.} Vary the Savitzky--Golay window from 7 to 31 points. How do the number of components and the error change?
+\item
+  \textbf{A fragile calibration.} Calibrate on the 50 spectra with the smallest baseline offsets only. How does this calibration perform after the lamp change, with and without pre-processing?
+\item
+  \textbf{Slope and bias correction.} Use the first ten spectra after the lamp change as transfer samples: fit a slope and bias between predictions and references, and apply it to the rest.
+\item
+  \textbf{Wavelength range.} Trim the spectra to 1150--2400 nm, or select intervals with the VIP scores of \cref{sec-interpretability}. Does the regression vector become smoother, and does the calibration perform as well?
+\end{enumerate}

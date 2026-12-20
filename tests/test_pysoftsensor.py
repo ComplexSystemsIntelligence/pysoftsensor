@@ -239,3 +239,28 @@ def test_model_board():
         b.add("good", i, 0.1, 0.0)
     assert req == [False, False, True]
     assert b.ranking().index[0] == "bad"
+
+
+def test_stability_selection_finds_informative_inputs():
+    rng = np.random.default_rng(0)
+    X = pd.DataFrame(rng.normal(size=(300, 6)), columns=list("abcdef"))
+    y = 2 * X.a - 1.5 * X.b + rng.normal(0, 0.5, 300)
+    freq = pss.select.stability_selection(X, y, n_resamples=40)
+    assert freq["a"] > 0.9 and freq["b"] > 0.9
+    assert freq.index[:2].tolist() == ["a", "b"] or set(freq.index[:2]) == {"a", "b"}
+
+
+def test_placement_regimes_and_failures():
+    rng = np.random.default_rng(0)
+    Z = pd.DataFrame(rng.normal(size=(500, 4)), columns=list("abcd"))
+    Z["d"] = Z.a + 0.1 * rng.normal(size=500)
+    Z["t"] = Z.a + 0.5 * Z.b + 0.1 * rng.normal(size=500)
+    cov = Z.cov()
+    single = pss.select.greedy_sensor_placement(cov, "t", 2)
+    assert single.sensor.iloc[0] in ("a", "d")
+    robust = pss.select.greedy_sensor_placement(cov, "t", 3, tolerate_failures=1)
+    assert {"a", "d"} <= set(robust.sensor)          # redundancy for the dominant effect
+    two = pss.select.greedy_sensor_placement({"r1": cov, "r2": cov}, "t", 2, criterion="max")
+    assert 0 < two.explained.iloc[-1] < 1
+    v = pss.select.conditional_variance(cov, "t", ["a", "b"])
+    assert v < cov.loc["t", "t"]

@@ -1,268 +1,193 @@
-\chapter{What a Soft Sensor Does}\label{sec-soft-sensors}
-
-
+\chapter{Soft Sensors: Closing the Measurement Gap}\label{sec-soft-sensors}
 
 \begin{roadmap}
 
-Every process plant has variables that matter most and are measured worst: product compositions, polymer properties, concentrations of impurities. This chapter explains why the gap between the fast, cheap measurements of the control system and the slow, expensive measurements of quality exists, what a soft sensor does to close it, and which roles soft sensors play in practice. It introduces the lifecycle view that organises the book, the three simulated plants that run through the chapters, and builds a first -- deliberately naive -- soft sensor, whose weaknesses set the agenda for the rest of the book.
+Every production plant has quantities that matter most and are measured worst. The composition of a product, the melt index of a polymer, the concentration of an impurity or the activity of a catalyst decide whether the product can be sold, yet they are measured a few times a day in a laboratory, or by analysers that are expensive and often out of service. Between two such measurements, the people who run the plant steer by temperatures, pressures and flows that the control system records every second. This chapter tells how this \emph{measurement gap} arises, what it costs, and how a soft sensor -- a model that turns the routine measurements into a continuous estimate of the quantity that matters -- closes it. It describes the roles soft sensors play in industry, the types of models they are built on, how they are built into the automation systems of real plants, and the lifecycle that the rest of the book follows. It ends with a first, deliberately naive soft sensor whose shortcomings set the agenda for the following chapters.
 
-\textbf{By the end of the chapter, the reader} will be able to explain the measurement gap and the roles of soft sensors; distinguish first-principles, data-driven and hybrid soft sensors; describe the stages of the soft sensor lifecycle; load and explore the running cases with \code{pysoftsensor}; and recognise why a good fit on historical data is not yet a good soft sensor.
+\textbf{By the end of the chapter, the reader} will be able to explain the measurement gap and its economic consequences; recognise a soft sensor problem; distinguish first-principles, data-driven and hybrid soft sensors and their static and dynamic forms; describe where a soft sensor runs in a plant's automation architecture and which interfaces it uses; describe the stages of the soft sensor lifecycle; and explain why a good fit on historical data is not yet a good soft sensor.
 
 \end{roadmap}
 
 \taskcard{Purpose: deciding whether a soft sensor is the right answer}{A defined measurement task with a named user, a required accuracy and a known value.}{What should be estimated, for whom, how often and how well?}{The quality variable, its current measurements and how they are used.}{A purpose statement and a first, honest baseline model.}
 
+\section{A soft sensor everybody knows}\label{sec-everyday}
 
-\section{The measurement gap}\label{sec-measurement-gap}
+Before we enter a plant, consider a device most readers carry with them: the range display of a car. No instrument measures how many kilometres a car can still drive. The car measures something else -- the fuel level in the tank, with a float sensor that is disturbed by every bend and every bump, and the distance driven -- and a small program combines the two with a model: the remaining range is the fuel left divided by the recent consumption per kilometre. The display is a \emph{soft sensor}. It estimates a quantity that cannot be measured directly from quantities that can, it depends on a model whose assumptions are only approximately true (the consumption of the next hundred kilometres will resemble that of the last hundred), and it has to decide how much of the past to trust.
 
-A modern process control system records hundreds or thousands of signals -- temperatures, pressures, flows, levels, valve positions -- every second or every few seconds, and stores them in a \textbf{process historian} for years. These signals are cheap, reliable and fast, but they rarely describe directly what the customer pays for. The quality of a distillation product is its composition; the quality of a polymer is its melt index, density or molecular weight distribution; the quality of a fermentation is the titre of the product. Such variables are measured in one of two ways (\cref{fig:fig-measurement-gap}):
+\begin{example}{The range display of a car}{range}
+\extask Estimate the remaining range of a car with a 50-litre tank along a 600 km trip on a motorway, through a city and on country roads, from a noisy fuel gauge read once per kilometre.
 
-\begin{itemize}
-\item
-  \textbf{Laboratory analysis.} A sample is taken by an operator, carried to the laboratory, analysed and the result entered into the laboratory information management system. Typical frequencies are a few samples per shift or per day, and the result is available one to several hours after sampling. Laboratory methods are usually accurate, but the sample may be mislabelled, taken at the wrong time or contaminated, and the result arrives too late to act on.
-\item
-  \textbf{Online analysers.} Gas chromatographs, near-infrared and Raman spectrometers, viscometers and other analysers measure quality directly in the process stream, every few minutes. They are expensive to buy and to maintain, they drift and need regular recalibration against the laboratory, and they are out of service more often than ordinary instruments.
-\end{itemize}
+\excompute The consumption is estimated as the slope of a straight line fitted to the gauge readings over the last stretch of road, the current fuel level as the fitted line's value now; the range is their ratio. We compare a short memory (the last 20 km) with a long one (the last 100 km). The data are simulated, so the true range is known.
+
+\pysnippet{examples/01_introduction/plot_01_introduction.py}{range}
+
+\exfig{01_introduction/plot_01_introduction_1}{The range display of a car as a soft sensor (simulated trip). Top: the true fuel in the tank and the noisy gauge readings. Bottom: the true remaining range and two estimates; grey lines mark the change from motorway to city at 200 km and to country roads at 380 km. The short memory follows the road quickly but amplifies the gauge noise; the long memory is calm but lags behind the change at 200 km.}{fig-range}
+
+\exsee With a 20 km memory the estimate swings by hundreds of kilometres, because the fuel used over 20 km is not much larger than the noise of the gauge; its mean absolute error over the trip is 122 km. The 100 km memory gives a smooth and much more accurate estimate (39 km), but after entering the city at 200 km it keeps promising the motorway range for a while.
+
+\exlesson Every soft sensor balances two errors: noise, when it relies on too little data, and lag, when it relies on old data that no longer describe the present. The model -- here a straight line and a ratio -- matters, but so do the memory and the quality of the measurements. All of these return, in an industrial setting, in the chapters of this book.
+\end{example}
+
+Two features of the example deserve attention because they recur in every industrial application. First, the true range was available only because the trip was simulated. In a real car -- and in a real plant -- the quantity we estimate is never known exactly; we judge the soft sensor against occasional, imperfect references, like a full tank at the next fuel station. Second, the best memory depends on the situation: a long memory is right on a long motorway journey and wrong when the driving changes. A soft sensor that is to work for years must be able to detect such changes and adapt to them.
+
+\section{The measurement gap in industry}\label{sec-measurement-gap}
+
+A modern process plant is measured densely. Its control system records hundreds or thousands of signals -- temperatures, pressures, flows, levels, valve positions, motor currents -- every second or every few seconds and keeps them for years in a \textbf{process historian}. These measurements are cheap, reliable and fast, because the instruments that produce them are simple and robust: a thermocouple, a pressure transmitter, an orifice plate. They are the senses of the control system, and they serve it well.
+
+What the customer pays for, however, is rarely a temperature. The value of a distillation product depends on its composition, that of a polymer on its melt index, density or molecular weight distribution, that of a fermentation on the titre of the product. Such \textbf{quality variables} are measured in one of two ways, both of them slow or expensive (\cref{fig:fig-measurement-gap}).
+
+\textbf{Laboratory analysis.} An operator takes a sample, carries it to the laboratory, where it waits for the analyst, is analysed and its result is entered into the laboratory information management system (LIMS). Typical plants sample a few times per shift or per day, and the result arrives one to several hours after the sample was taken. Laboratory methods are usually accurate and are the legal reference for product certificates, but every step adds a chance of error: a sample taken at the wrong time or point, a mislabelled bottle, a contaminated vessel, a mistyped number. The laboratory is the \emph{primary test method}, but it is neither fast nor infallible.
+
+\textbf{Online analysers.} Gas chromatographs, near-infrared and Raman spectrometers, viscometers and other process analysers measure quality directly in the process stream, every few minutes. They close much of the time gap, but they are among the most expensive instruments of a plant to buy, to house and to maintain; they need carrier gases, sample conditioning systems and regular calibration against the laboratory, they drift between calibrations, and they are out of service far more often than a thermocouple. Many plants cannot justify an analyser for every quality variable, and those that have one need a fallback when it fails.
 
 \exfig{concepts/01-measurement-gap}{The measurement gap. Routine measurements are available every few minutes; laboratory results are rare and arrive hours after sampling; the online analyser is frequent but fails and drifts. A soft sensor provides a continuous estimate with its uncertainty, which the laboratory results check and update.}{fig-measurement-gap}
 
-Between two quality measurements the operator steers by the routine signals, using experience of how they relate to quality. A \textbf{soft sensor} -- also called an inferential sensor, virtual sensor or virtual analyser -- makes this relation explicit: it is a model that estimates a variable that is difficult, expensive, rare or slow to measure from variables that are measured continuously \cite{fortuna2007,kadlec2009}. The word \emph{soft} refers to the fact that the sensor is software; the word \emph{sensor} is a commitment. A soft sensor is used like a measurement -- displayed to operators, archived in the historian, used in control loops -- and it has to be engineered, validated and maintained like one.
+Between two quality measurements the operator steers by the routine signals, using experience of how they relate to quality. How much does the gap cost? Its first consequence is simply that the plant does not know its own state. The next example measures how quickly the information carried by a laboratory result ages.
 
-The idea is older than the term. \cite{joseph1978} formulated \emph{inferential control}: controlling an unmeasured product quality through an estimator built from secondary measurements. \cite{kresta1994} showed how partial least squares (PLS) regression could build such estimators from plant data, and \cite{mejdell1991} demonstrated that the compositions of a distillation column can be estimated from several tray temperatures. \cite{tham1991} used the term \emph{soft-sensors} for process estimation and inferential control, and the books and reviews of the following decades \cite{fortuna2007,kadlec2009,souza2016,jiang2021} established the field. A recent survey of machine learning in the process industries \cite{lawrence2024} found soft sensing to be the most widespread industrial application of statistical and machine learning methods.
+\begin{example}{How old is the information about quality?}{information-age}
+\extask In a debutanizer -- a distillation column that removes butane from gasoline -- the butane content of the bottom product is measured three times a day in the laboratory and four times an hour by a gas chromatograph. How wrong is the operator's picture of the current butane content if it rests on the last reported result?
+
+\excompute We use the simulated column of this book (\cref{sec-first-sensor}), whose true composition is known at every minute. For every minute we take the last laboratory result that had been \emph{reported} by then, measure its distance from the true composition, and group the errors by the age of the sample.
+
+\pysnippet{examples/01_introduction/plot_01_introduction.py}{age}
+
+\exfig{01_introduction/plot_01_introduction_3}{The age of the information about quality in the simulated debutanizer: the mean absolute error of the last reported laboratory result as a function of the time since its sample was taken, and the mean error of the last analyser reading. A result that is already four hours old when it arrives grows less informative with every hour that follows.}{fig-information-age}
+
+\exsee A laboratory result is never fresh: it reaches the operator hours after the sample, and its mean absolute error relative to the present composition grows from 0.12 mol\,\% for samples less than four hours old to 0.22 mol\,\% after sixteen hours. The last analyser reading is three times better on average (0.05 mol\,\%), but only while the analyser works and is calibrated.
+
+\exlesson The value of a quality measurement decays with its age. A continuous estimate -- if it is good -- is worth more than an accurate measurement that arrives late.
+\end{example}
+
+What the plant does with poor information is where the money goes. A product with a specification limit -- at most a given butane content in gasoline, at least a given purity of a polymer grade -- is not run at the limit but at a safe distance from it, and the distance grows with the uncertainty about the current quality. The difference between the actual quality and the limit is \textbf{giveaway}: valuable components sold at the price of cheaper ones, energy spent on a separation sharper than required, throughput lost. When the uncertainty is too large, the plant also produces off-specification material, especially in transients such as grade changes, start-ups and disturbances. And a quality variable that is known only every eight hours cannot be controlled automatically at all; it can only be corrected, too late, by hand. The economics of closing the gap are developed in \cref{sec-value}; for now it is enough to see that the measurement gap is not a technicality but a direct cost of production.
+
+\section{What a soft sensor is}\label{sec-what-is}
+
+A \textbf{soft sensor} -- also called an inferential sensor, virtual sensor or virtual analyser -- is a model that estimates a variable that is difficult, expensive, rare or slow to measure from variables that are measured continuously \cite{fortuna2007,kadlec2009}. The word \emph{soft} refers to the fact that the sensor is software; the word \emph{sensor} is a commitment. A soft sensor is used like a measurement -- displayed to operators, archived in the historian, used in control loops -- and it has to be engineered, validated and maintained like one: it needs a data sheet, a known range of validity, a calibration procedure and someone responsible for it.
+
+The idea is older than the name. \cite{joseph1978} formulated \emph{inferential control}, the control of an unmeasured product quality through an estimator built from secondary measurements. \cite{mejdell1991} showed that the product compositions of a distillation column can be estimated from several tray temperatures, and \cite{kresta1994} that partial least squares (PLS) regression builds such estimators from the collinear data of a plant. \cite{tham1991} used the term \emph{soft-sensors} for process estimation and inferential control, and the books and reviews of the following decades established the field \cite{fortuna2007,kadlec2009,kadlec2011,souza2016,jiang2021}. A recent survey of machine learning in the process industries found soft sensing to be the most widespread industrial application of statistical and machine learning methods \cite{lawrence2024}. Recent books treat the methods \cite{karimi2026} and their place among machine learning methods for process systems \cite{kumar2022}.
 
 \section{What soft sensors are used for}\label{sec-roles}
 
-\cite{fortuna2007} classifies the uses of soft sensors from the simplest to the most demanding; the classification is still useful because the requirements grow with the role.
+The requirements a soft sensor must meet depend on what it is used for. \cite{fortuna2007} orders the uses from the simplest to the most demanding, and the order is still useful because each step adds a responsibility.
 
 \begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\item
-  \textbf{Filling the gaps between laboratory results.} The estimate is displayed to operators and archived; decisions remain with people. The soft sensor must be accurate enough to show trends and early enough to be useful. This is the most common role and the entry point of most projects.
-\item
-  \textbf{Back-up of an online analyser.} When the analyser fails or is under maintenance, the soft sensor takes over; when both are available, their disagreement is a diagnostic signal. The soft sensor must work exactly when the process is in a state that the analyser could not handle -- which is often an unusual state.
-\item
-  \textbf{Replacement of an analyser.} An analyser that is too expensive, too slow or impossible to install is replaced by a model validated against the laboratory. The soft sensor becomes the only measurement and must carry a documented accuracy.
-\item
-  \textbf{Inferential control.} The estimate is the controlled variable of a control loop or an input of an advanced (model predictive) controller. Errors of the soft sensor become errors of the product directly, and the dynamics of the estimate affect closed-loop stability. Long-term industrial experience with inferential control shows both the economic benefit and the maintenance burden \cite{kim2013}.
-\item
-  \textbf{What-if analysis and sensor validation.} The model is used to predict the effect of changes or to check other instruments; a large deviation between a physical sensor and its soft counterpart points to a fault \cite{dunia1996}.
+\item \textbf{Filling the gaps between laboratory results.} The estimate is displayed to operators and archived; decisions remain with people. The soft sensor must show trends correctly and early. This is the most common role and the entry point of most projects.
+\item \textbf{Back-up of an online analyser.} When the analyser fails or is calibrated, the soft sensor takes over; when both are available, their disagreement is a diagnostic signal. The soft sensor must work exactly when the process may be in an unusual state -- which is often why the analyser failed.
+\item \textbf{Replacement of an analyser.} An analyser that is too expensive, too slow or impossible to install is replaced by a model validated against the laboratory. The soft sensor becomes the only continuous measurement and must carry a documented accuracy.
+\item \textbf{Inferential control.} The estimate is the controlled variable of a control loop or an input of a model predictive controller. Errors of the soft sensor become errors of the product, and the dynamics of the estimate affect the stability of the loop. Long-term industrial experience shows both the benefit and the maintenance burden of such applications \cite{kim2013}.
+\item \textbf{What-if analysis and sensor validation.} The model predicts the effect of changes or checks other instruments; a large deviation between a physical sensor and its soft counterpart points to a fault \cite{dunia1996}.
 \end{enumerate}
 
-Two further uses have grown in importance with digitalisation: soft sensors as building blocks of \textbf{digital twins}, where they estimate unmeasured states of a process model in real time, and soft sensors outside the process industry -- activity times in assembly lines \cite{ruppert2018}, road quality estimated from vehicle vibrations \cite{nagy2023} -- where the ``laboratory'' is an expert's assessment or a rarely available reference measurement (\cref{sec-beyond}).
+Digitalisation has added further uses. Soft sensors are building blocks of \textbf{digital twins}, where they estimate unmeasured states of a process model in real time. The \textbf{energy target} of a unit -- the energy a well-run unit would need in the current conditions -- is a soft sensor of a quantity no meter can measure (\cref{sec-energy}). And the idea has spread beyond process plants: activity times on assembly lines \cite{ruppert2018}, the operating state of machine tools from a retrofitted vibration sensor \cite{kummer2022smote} and road quality from vehicle vibrations \cite{nagy2023} are estimated in the same way, with an expert's assessment or a rare reference measurement in the role of the laboratory (\cref{sec-beyond}).
 
 \section{Types of soft sensors}\label{sec-types}
 
-Soft sensors are usually classified by the knowledge they are built from.
+Soft sensors are classified first by the knowledge they are built from (\cref{fig:fig-types}).
 
-\textbf{First-principles (model-driven) soft sensors} use mass, energy and momentum balances, thermodynamics and kinetics. The classical form is a \emph{state observer} -- a Luenberger observer or a Kalman filter -- that runs a dynamic process model in parallel with the plant and corrects its states with the available measurements. First-principles models extrapolate well and their parameters have physical meaning, but they are expensive to build, they need parameters that are themselves uncertain (kinetic constants, heat transfer coefficients, catalyst activity), and they are often developed for design rather than for the everyday, imperfect operation of the plant \cite{kadlec2009}.
+\exfig{concepts/01-types}{Three kinds of soft sensors. A first-principles model computes the estimate from balances and kinetics; a data-driven model learns the relation from historical data; a hybrid model combines the two, either serially -- a data-driven model supplies an unknown parameter of a physical model -- or in parallel -- a data-driven model learns the error of the physical model.}{fig-types}
 
-\textbf{Data-driven soft sensors} learn the relation between inputs and the target from historical data. Linear latent-variable methods -- principal component regression and partial least squares -- dominate industrial practice because process data are strongly collinear \cite{wold2001,kresta1994}; nonlinear regression methods (neural networks, kernel methods, Gaussian processes, tree ensembles) and local learning methods are used where the relations are markedly nonlinear or the process has several operating regimes \cite{souza2016,sun2021}. Data-driven models are fast to build but know only the conditions they have seen.
+\textbf{First-principles (model-driven) soft sensors} use mass, energy and momentum balances, thermodynamics and kinetics. The classical form is a \emph{state observer} -- a Luenberger observer or a Kalman filter -- that runs a dynamic process model in parallel with the plant and corrects its states with the available measurements. First-principles models extrapolate well and their parameters have physical meaning, but they are expensive to build, they need parameters that are themselves uncertain -- kinetic constants, heat transfer coefficients, the activity of a catalyst -- and they are often developed for the design of a plant rather than for its everyday, imperfect operation \cite{kadlec2009}.
 
-\textbf{Hybrid (grey-box, semi-mechanistic) soft sensors} combine the two: a simplified physical structure carries what is known with certainty -- conservation laws, the form of a kinetic expression, the mixing behaviour of a reactor -- and data-driven components estimate what is not known \cite{psichogios1992,thompson1994,vonstosch2014}. A semi-mechanistic soft sensor for the melt index of an industrial polymerisation reactor \cite{feil2004} is an early example from our own work; \cref{sec-hybrid} develops the approach in detail.
+\textbf{Data-driven soft sensors} learn the relation between the inputs and the target from historical data. Linear latent-variable methods -- principal component regression and partial least squares -- dominate industrial practice, because the measurements of a plant are strongly correlated with each other \cite{wold2001,kresta1994}. Nonlinear regression methods -- neural networks, kernel methods, Gaussian processes, tree ensembles -- and local learning methods are used where the relations are markedly nonlinear or the process runs in several regimes \cite{souza2016,sun2021}. Data-driven models are quick to build, but they know only the conditions they have seen.
 
-A second classification concerns time. \textbf{Static} soft sensors map the current (or averaged) inputs to the current target; \textbf{dynamic} soft sensors use past inputs as well, because the target responds to the inputs with delays and time constants. Whether a static model suffices depends on the ratio of the process dynamics to the sampling interval of the target: with laboratory samples every eight hours and a process time constant of half an hour, a static model on suitably averaged inputs is often enough; with an analyser every few minutes, dynamics matter.
+\textbf{Hybrid (grey-box, semi-mechanistic) soft sensors} combine the two: a simplified physical structure carries what is known with certainty -- conservation laws, the form of a kinetic expression, the mixing behaviour of a reactor -- and data-driven components estimate what is not known \cite{psichogios1992,thompson1994,vonstosch2014}. Two arrangements are common. In a \emph{serial} hybrid model the data-driven part supplies a parameter that the physical model needs but that cannot be computed from first principles, for example a reaction rate as a function of temperature and composition. In a \emph{parallel} hybrid model the physical model makes the prediction and a data-driven model learns its systematic error. A concrete example from our own work is the melt index of a polyethylene reactor \cite{feil2004}: the polymer leaving the reactor is a mixture of everything produced during the last hours, which a simple mixing (residence-time) model describes exactly, while the melt index of the polymer produced at each moment depends on the gas composition and temperature through a correlation whose coefficients are fitted to data. The physical part brings the dynamics of grade transitions, which a purely data-driven model would have to learn from few examples; the data-driven part brings the catalyst-dependent kinetics, which nobody can write down exactly. \cref{sec-hybrid} develops this sensor in full.
+
+A second classification concerns time. \textbf{Static} soft sensors map the current, or suitably averaged, inputs to the current target; \textbf{dynamic} soft sensors use the input history as well, because the target responds to the inputs with delays and time constants. Whether a static model suffices depends on the ratio of the process dynamics to the sampling interval of the target: with laboratory samples every eight hours and a process time constant of half an hour, a static model on averaged inputs is often enough; with an analyser every few minutes, dynamics matter. A third distinction is the kind of target: most soft sensors estimate a continuous quantity, but a soft sensor can also estimate a class -- the operating state of a machine (\cref{sec-machine-states}) -- or a reference value such as an energy target.
+
+\section{How soft sensors are built into a plant}\label{sec-implementation}
+
+A soft sensor is useful only if its estimate reaches the people and systems that act on it, at the right time and with a known quality. Where it runs, and how it talks to the rest of the plant, is therefore part of its design (\cref{fig:fig-implementation}).
+
+\exfig{concepts/01-implementation}{Where a soft sensor runs. The core process control -- instruments, control system, advanced control, historian and operator screens -- runs the plant. The soft sensor belongs to the monitoring and optimisation side: it reads process data and laboratory results through standard interfaces, runs its model on an edge device or a server, and writes its estimate back as a tag that operators and the advanced controller can use.}{fig-implementation}
+
+The automation of a process plant is traditionally drawn as a pyramid: field instruments at the bottom, the distributed control system (DCS) with its control loops above them, advanced process control and the historian above that, and the business systems at the top. Soft sensors have lived at several levels of this pyramid. The simplest are calculation blocks inside the DCS -- a few lines that combine temperatures and pressures into a compensated temperature or a simple regression. Commercial advanced process control packages contain soft sensor modules that build PLS or neural network models from historian data and serve them to the model predictive controller (\cref{sec-architectures}). Historian platforms offer calculation engines in which models run next to the data.
+
+The NAMUR Open Architecture, the reference architecture that the user association of process automation published in 2020, gives this picture a clearer shape \cite{namur2020}. It separates the \textbf{core process control} -- everything that must run the plant safely and deterministically, even if all other systems fail -- from a \textbf{monitoring and optimisation} domain that receives the data of the plant through a secure second channel and returns results without interfering with the core. A soft sensor used for display, monitoring or analyser back-up belongs naturally to the second domain: it can be developed, updated and replaced with the speed and the tools of information technology, while the control system keeps its certified, slowly changing software. Only when its estimate is used in a control loop does it enter the core, and then with the testing and change management that the core requires.
+
+The interfaces have become standard as well. OPC Unified Architecture (OPC UA), standardised as IEC 62541, gives vendor-independent, secure access to the tags of control systems and historians \cite{iec62541}; message brokers such as MQTT carry data to edge devices and cloud services; and the modular plant concept of the Module Type Package describes the functions and interfaces of process modules so that they can be integrated into an orchestration layer without custom engineering \cite{vdi2658}. In practice this means that a soft sensor written in Python can read the data it needs, publish its estimate and its uncertainty as ordinary tags, and run on an industrial edge computer next to the instruments or on a server in the plant's network. This is the reason why this book is written around an open Python package. The methods it describes are not only to be understood; they can be implemented, tested on the plant's own data and built into its automation systems with the same tools. \cref{sec-deployment} follows this path to the plant in detail, including an edge framework that we developed and run with an industrial partner \cite{hanzelik2022}.
 
 \section{The lifecycle of a soft sensor}\label{sec-lifecycle}
 
-Most of the literature on soft sensors is about the model. Most of the effort in industrial practice is not. A survey of soft sensor development in the process industry \cite{kadlec2009} found that the characteristic problems of process data -- missing values, outliers, drift, collinearity, different sampling rates and delays -- and the maintenance of models consume far more time than the choice of the regression method. The machine learning community has reached the same conclusion for ML systems in general: the ``hidden technical debt'' of data dependencies, configuration and monitoring dwarfs the model code \cite{sculley2015}, and \textbf{MLOps} -- machine learning operations -- has emerged as the discipline that manages it \cite{kreuzberger2023}.
+Most of the literature on soft sensors is about the model. Most of the effort in industrial practice is not. The survey of soft sensor development in the process industry by \cite{kadlec2009} found that the characteristic problems of process data -- missing values, outliers, drift, collinearity, different sampling rates and delays -- and the maintenance of the models consume far more time than the choice of the regression method. The machine learning community reached the same conclusion for machine learning systems in general: the ``hidden technical debt'' of data dependencies, configuration and monitoring dwarfs the model code \cite{sculley2015}, and \textbf{MLOps} -- machine learning operations -- has emerged as the discipline that manages it \cite{kreuzberger2023}.
 
-This book follows the lifecycle shown in \cref{fig:fig-lifecycle}, an adaptation of the CRISP-ML(Q) process model \cite{studer2021} to soft sensors. CRISP-ML(Q) extends the classic CRISP-DM data mining process with quality assurance at every stage and with the monitoring and maintenance of the deployed model. Three features distinguish the soft sensor version:
+This book follows the lifecycle of \cref{fig:fig-lifecycle}, an adaptation of the CRISP-ML(Q) process model \cite{studer2021} to soft sensors. CRISP-ML(Q) extends the classic CRISP-DM process of data mining with quality assurance at every stage and with the monitoring and maintenance of the deployed model. A soft sensor project walks through it as follows.
 
-\begin{itemize}
-\item
-  \textbf{The laboratory is part of the loop.} Laboratory results are not only training data; in operation they are the reference against which the sensor is monitored and adapted -- rare, delayed and occasionally wrong.
-\item
-  \textbf{A release check separates development from operation.} A soft sensor is released only with a completed \emph{soft sensor card} -- a data sheet stating its purpose, inputs, valid range, accuracy, monitoring rules and responsible owner (\cref{sec-mlops}).
-\item
-  \textbf{Adaptation has levels.} A small bias is corrected online, a lasting change triggers retraining, and a sensor that can no longer be maintained is retired with documentation.
-\end{itemize}
+\exfig{concepts/01-lifecycle}{The lifecycle of a soft sensor followed in this book. Development (Parts II and III) ends with a release check; in operation (Part IV), monitoring compares the estimate with laboratory results and with the conditions the model was trained on, and adaptation ranges from a bias update to retraining.}{fig-lifecycle}
 
-\exfig{concepts/01-lifecycle}{The lifecycle of a soft sensor followed in this book. Development (Part II) ends with a release check; in operation (Part III), monitoring compares the estimate with laboratory results and the applicability domain, and adaptation ranges from a bias update to retraining.}{fig-lifecycle}
+\textbf{Purpose.} The project starts with a question, not with data: what is to be estimated, for whom, how often, how accurately, and what is it worth? A soft sensor that fills the gaps between laboratory results for operators needs a different accuracy and reliability than one that closes a control loop. \textbf{Data.} The historian, the laboratory and the analysers are explored, cleaned and aligned in time; every laboratory result is matched with the process state of its sample (\cref{sec-process-data}). \textbf{Model and inputs.} A model family is chosen -- data-driven, first-principles or hybrid, static or dynamic -- and its inputs are selected (\cref{sec-models,sec-hybrid,sec-recursive,sec-input-selection}). \textbf{Validation.} The model is tested on data it has not seen, in time order, against the error of the laboratory itself, and its uncertainty is quantified (\cref{sec-validation}). A \textbf{release check} separates development from operation: a soft sensor is released only with a completed soft sensor card, a data sheet stating its purpose, inputs, valid range, accuracy, monitoring rules and responsible owner. In operation, the sensor is \textbf{deployed} into the automation system (\cref{sec-deployment}), \textbf{monitored} -- its residuals against new laboratory results, its inputs against the conditions it was trained on (\cref{sec-monitoring}) -- and \textbf{adapted}: a small bias is corrected online, a lasting change triggers retraining (\cref{sec-adaptation}), and a sensor that can no longer be maintained is retired with documentation. Three features make this lifecycle specific to soft sensors: the laboratory is part of the loop as a rare, delayed and occasionally wrong reference; development and operation are separated by an explicit release; and adaptation has levels. \cref{sec-mlops} shows how the lifecycle is organised, with its roles and records.
 
-\section{Three running cases}\label{sec-running-cases}
-
-Real plant data come without the one thing a textbook needs: the true value of the quality variable between laboratory samples. Without it, we can only compare a soft sensor with noisy, rare and delayed laboratory results, and we never know whether an apparent error is the model's or the laboratory's. The book therefore uses three simulated plants generated by \code{pysoftsensor.datasets}. Their structure follows published industrial applications, and their generators return the hidden truth and a list of planted events. \cref{sec-running-cases-appendix} documents them in full.
-
-\begin{hintbox}{Running case: Pannon Column}
-
-\textbf{Pannon Column} is a debutanizer (\cref{fig:fig-column}): it separates a light naphtha feed into liquefied petroleum gas (overhead) and stabilised gasoline (bottom). The quality variable is the butane content of the bottom product, \code{C4\_bottom} {[}mol \%{]}, which must stay below a specification that is stricter in summer than in winter. A temperature controller holds the tray-6 temperature by adjusting the reboiler duty. Because the tray temperature also depends on the unmeasured feed composition and on the column pressure, holding the temperature does not hold the composition -- the classic motivation for a soft sensor \cite{mejdell1991,fortuna2007}.
-
-\end{hintbox}
-\exfig{concepts/01-column}{The Pannon Column debutanizer with its measured tags. The tray-6 temperature controller manipulates the reboiler duty; the butane content of the bottom product is measured three times a day in the laboratory and four times an hour by a gas chromatograph.}{fig-column}
-
-The data of the column are generated in one call:
-
-\pysnippet{examples/01_introduction/plot_01_introduction.py}{s1}
-
-The \code{ProcessData} object holds the historian (\code{process}), the laboratory table (\code{lab}), the analyser readings (\code{analyser}), the truth and the planted events. The tag list:
-
-\pysnippet{examples/01_introduction/plot_01_introduction.py}{s2}
-
-\cref{fig:fig-column-two-weeks} shows two weeks of operation. The bottom temperature follows the butane content in mirror image -- a higher butane content lowers the boiling point of the bottom mixture -- while the controlled tray-6 temperature hardly moves. The laboratory results scatter around the true composition and arrive hours after sampling; the analyser is frequent but has a gap.
-
-\exfig{01_introduction/plot_01_introduction_1}{Two weeks of the Pannon Column. Top: the true butane content (grey), the laboratory results at their sampling times (orange) and the gas chromatograph (purple). Bottom: the bottom and tray-6 temperatures; the controller keeps the tray-6 temperature near its set point while the bottom temperature mirrors the composition.}{fig-column-two-weeks}
-
-\begin{hintbox}{Running case: Pannon Polymer}
-
-\textbf{Pannon Polymer} is a gas-phase polyethylene reactor producing four grades. The quality variable is the melt index (MI), measured in the laboratory every two to four hours. The MI of the polymer \emph{produced} depends on the hydrogen/ethylene ratio, the comonomer ratio and the temperature through a kinetic relation; the MI of the product \emph{leaving} the reactor is a residence-time weighted mixture of everything produced in the last hours. This structure, described by \cite{mcauley1991} for an industrial reactor, makes the case ideal for hybrid models (\cref{sec-hybrid}, \cref{sec-case-polymer}).
-
-\end{hintbox}
-\begin{hintbox}{Running case: Pannon Spectra}
-
-\textbf{Pannon Spectra} contains 480 near-infrared-like spectra of a blending step together with process variables. The spectra are distorted by baseline shifts, scatter, temperature effects and an instrument change half-way through the record -- the typical problems of spectroscopic soft sensors in process analytical technology (\cref{sec-reconciliation}, \cref{sec-case-spectroscopy}).
-
-\end{hintbox}
 \section{A first soft sensor -- and why it is not enough}\label{sec-first-sensor}
 
-How far does the obvious approach take us? We take the first four months of the column as development data, match every laboratory result with the 30-minute average of the four temperatures and the pressure before its sampling time, and fit a PLS model:
+How far does the obvious approach take us? To answer the question, and to introduce the kind of data the book works with, we build a first soft sensor for the debutanizer of \cref{ex:information-age}.
 
-\pysnippet{examples/01_introduction/plot_01_introduction.py}{s4}
+The data come from a \textbf{simulated} plant, the Pannon Column, generated by the companion package. All plants called ``Pannon'' in this book are simulations, built to resemble published industrial applications but not copies of any real plant. We use simulations for one reason: a real plant never reveals the true value of its quality variable between laboratory samples, and without it we can never tell whether an apparent error belongs to the model or to the laboratory. The simulators return, besides the data a plant engineer would see -- the historian, the laboratory table, the analyser readings -- the true quality at every time step and a list of the faults and changes planted in the data. Real industrial applications, from our own projects and from the literature, are discussed throughout the book alongside the simulated examples; \cref{sec-running-cases-appendix} documents the simulators.
 
-The usual way of judging such a model is random K-fold cross-validation. Time-ordered validation instead trains on the past and tests on the future. Operation, finally, is the only test that counts; because the simulator knows the true composition, we can measure the error of the estimate over the following four months, month by month (\cref{tab:tbl-first-sensor}).
+\exfig{concepts/01-column}{The Pannon Column debutanizer (simulated) with its measured tags. The tray-6 temperature controller manipulates the reboiler duty; the butane content of the bottom product is measured three times a day in the laboratory and four times an hour by a gas chromatograph.}{fig-column}
 
-\extab{01_introduction/tbl-first-sensor}{The same PLS soft sensor judged in different ways: random 5-fold and forward-chaining (time-ordered) cross-validation on the development data (against laboratory results), and the error against the true composition in each month of operation. RMSE and bias in mol \%.}{tbl-first-sensor}
+The debutanizer separates a light naphtha feed into liquefied petroleum gas, taken off at the top, and stabilised gasoline, taken from the bottom (\cref{fig:fig-column}). The quality variable is the butane content of the bottom product, which must stay below a specification that is stricter in summer than in winter. A temperature controller holds the temperature of tray 6 by adjusting the heat duty of the reboiler. Because the tray temperature also depends on the unmeasured feed composition and on the column pressure, holding the temperature does not hold the composition -- the classic motivation for a soft sensor \cite{mejdell1991,fortuna2007}.
 
-The numbers describe the same model; they differ because they answer different questions.
+\pysnippet{examples/01_introduction/plot_01_introduction.py}{column}
 
-\begin{itemize}
-\item
-  \textbf{Random cross-validation is optimistic.} It mixes past and future and lets neighbouring, strongly correlated samples appear in both the training and the test set. Time-ordered validation gives a larger error on the same data -- the honest answer to the question ``how well does a model trained on the past predict the future?''.
-\item
-  \textbf{The laboratory blurs the picture.} Both cross-validation errors are measured against laboratory results, which carry their own noise and, in this record, a few gross errors (mislabelled or contaminated samples). Part of the apparent error is the laboratory's.
-\item
-  \textbf{Operation drifts.} Against the truth, the error starts small, but the bias grows month by month from -0.03 to -0.21 mol \%: the feed changes, the reboiler fouls, a thermocouple drifts. Nothing in the development data warned of this, and nothing in the model can correct it.
-\end{itemize}
+\exfig{01_introduction/plot_01_introduction_2}{Two weeks of the simulated Pannon Column. Top: the true butane content, the laboratory results at their sampling times and the gas chromatograph readings. Bottom: the bottom and tray-6 temperatures; the controller keeps the tray-6 temperature near its set point while the bottom temperature mirrors the composition.}{fig-column-two-weeks}
 
-The rest of the book is about closing these gaps -- by better data preparation (\cref{sec-data-preparation}), physically meaningful inputs and model structures (\cref{sec-input-selection}, \cref{sec-models}, \cref{sec-hybrid}), honest validation and uncertainty (\cref{sec-validation}) and, above all, by monitoring and adaptation in operation (\cref{sec-monitoring}, \cref{sec-adaptation}).
+\cref{fig:fig-column-two-weeks} shows two weeks of operation. The bottom temperature follows the butane content in mirror image -- a higher butane content lowers the boiling point of the bottom mixture -- while the controlled tray-6 temperature hardly moves. The laboratory results scatter around the true composition; the analyser is frequent but has a gap.
 
-\section{The pysoftsensor package}\label{sec-package-tour}
+\begin{example}{A first soft sensor for the column}{first-sensor}
+\extask Build a soft sensor for the butane content from the four temperatures and the pressure of the column, using the first four months of data, and judge how well it works.
 
-The companion package mirrors the lifecycle. \cref{tab:tbl-modules} maps its modules to the chapters; \cref{sec-api} lists its interface and \cref{sec-examples-appendix} its example scripts.
+\excompute Every laboratory result is matched with the 30-minute average of the inputs before its sampling time, and a PLS model is fitted to the 349 pairs. We judge the model in three ways: by random five-fold cross-validation, the usual way of judging a regression model; by time-ordered cross-validation, which always trains on the past and tests on the future; and by running it, unchanged, over the following four months of operation, where the simulator gives the true composition.
 
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
-  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
-\caption{Modules of \protect\code{pysoftsensor} and the chapters that introduce them.}\label{tab:tbl-modules}\tabularnewline
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Lifecycle stage
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Module
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Chapter
-\end{minipage} \\
-\midrule\noalign{}
-\endfirsthead
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Lifecycle stage
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Module
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Chapter
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-Simulated plants, benchmark loaders & \code{datasets} & 1, 2, App. B \\
-Cleaning, alignment, delays, regimes, spectra & \code{prep} & 3, 16 \\
-Input ranking, selection, sensor placement & \code{select} & 4 \\
-PLS, LW-PLS, just-in-time, hybrid and additive models & \code{models} & 5, 6 \\
-Data reconciliation, gross error detection & \code{reconcile} & 7 \\
-Time-ordered splits, metrics, conformal intervals, analyser checks & \code{validate} & 8 \\
-Contributions, importance, partial dependence & \code{explain} & 9 \\
-The soft sensor object, replay of operation & \code{SoftSensor}, \code{simulate\_operation} & 10--14 \\
-Saving, edge runner, REST service, ONNX & \code{deploy} & 10 \\
-Applicability domain, control charts, drift tests & \code{monitor} & 11 \\
-Bias update, RLS, moving window, retraining rules & \code{adapt} & 12 \\
-Soft sensor card, model registry & \code{lifecycle} & 13 \\
-\end{longtable}
+\pysnippet{examples/01_introduction/plot_01_introduction.py}{first}
 
-\begin{methodbox}
+\extab{01_introduction/tbl-first-sensor}{The same PLS soft sensor judged in three ways: random five-fold and time-ordered cross-validation on the development data (against laboratory results), and the error against the true composition in each month of operation. RMSE and bias in mol\,\%.}{tbl-first-sensor}
 
-\textbf{Building and running a soft sensor with pysoftsensor.}
+\exsee The numbers describe the same model, but they differ because they answer different questions (\cref{tab:tbl-first-sensor}). Random cross-validation reports an RMSE of 0.29 mol\,\%, time-ordered cross-validation 0.38 mol\,\%. In operation, against the truth, the sensor starts much better than both suggest -- 0.09 and 0.05 mol\,\% in the first two months -- because the laboratory error no longer inflates the comparison; but then its bias grows from $-0.03$ to $-0.21$ mol\,\%, and in the fourth month it explains nothing of the variation of the composition.
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\item
-  Load the historian and the laboratory table into a \code{ProcessData} object (or use a simulator).
-\item
-  Prepare the data: clean, estimate delays, align every laboratory result with the input history before its sampling time (\code{prep.align\_lab}).
-\item
-  Choose inputs and a model; validate in time order and calibrate the prediction interval.
-\item
-  Wrap everything in a \code{SoftSensor} -- inputs, window, delays, features, model, interval, applicability domain -- and fit it.
-\item
-  Replay operation with \code{simulate\_operation} (estimate, monitoring, adaptation), and release the sensor with its card.
-\end{enumerate}
+\exlesson Random cross-validation is optimistic, because it mixes past and future and lets neighbouring, strongly correlated samples appear in both training and test sets. Validation against the laboratory is blurred by the laboratory's own error. And no validation on historical data foresees the changes of operation: the feed changes, the reboiler fouls, a thermocouple drifts, and nothing in the model can correct it.
+\end{example}
 
-\end{methodbox}
+The rest of the book is about closing these gaps: careful data preparation (\cref{sec-process-data}), model structures and inputs that carry physical meaning (\cref{sec-models}, \cref{sec-hybrid}, \cref{sec-input-selection}), honest validation and uncertainty (\cref{sec-validation}), and, above all, monitoring and adaptation in operation (\cref{sec-monitoring}, \cref{sec-adaptation}). Before that, \cref{sec-toolbox} introduces the Python package with which all of it is done.
 
 \begin{promptbox}
-
 \begin{itemize}
-\item
-  \emph{``I am building a soft sensor for {[}quality variable{]} in a {[}unit{]}. List the questions I should answer about the purpose, required accuracy and available data before choosing a model. Mark the points where you are unsure, and do not cite sources you cannot name precisely.''}
-\item
-  \emph{``Here is the tag list of our historian export {[}paste{]}. Which tags are likely to carry information about {[}target{]}, and which are controller outputs or set points that could mislead a data-driven model? Explain your reasoning for each.''}
+\item \emph{``I am considering a soft sensor for [quality variable] in a [unit]. List the questions I should answer about the purpose, required accuracy, value and available data before choosing a model. Mark the points where you are unsure, and do not cite sources you cannot name precisely.''}
+\item \emph{``Here is the tag list of our historian export [paste]. Which tags are likely to carry information about [target], and which are controller outputs or set points that could mislead a data-driven model? Explain your reasoning for each.''}
 \end{itemize}
-
 \end{promptbox}
 
 \section{Summary}\label{sec-soft-sensors-summary}
 
 \begin{itemize}
-\item
-  Quality variables are measured rarely, late or expensively; routine process measurements are frequent and cheap. A soft sensor estimates the former from the latter.
-\item
-  Roles range from filling the gaps between laboratory results through analyser back-up and replacement to inferential control; the requirements grow with the role.
-\item
-  Soft sensors are first-principles, data-driven or hybrid, and static or dynamic.
-\item
-  The effort of a soft sensor project lies mostly outside the model: data preparation, validation, monitoring and maintenance. The book follows a lifecycle adapted from CRISP-ML(Q).
-\item
-  Three simulated plants with known truth -- a debutanizer, a polyethylene reactor and a spectroscopic blending step -- run through the book.
-\item
-  Random cross-validation overstates the accuracy of a soft sensor; time-ordered validation and, ultimately, operation tell the truth.
+\item Quality variables are measured rarely, late or expensively; routine process measurements are frequent and cheap. The information carried by a quality measurement ages quickly, and the uncertainty costs giveaway, off-specification product and lost control.
+\item A soft sensor is a model that estimates the quality variable continuously from routine measurements; it is used, and must be engineered, like a measurement.
+\item Soft sensors fill gaps between laboratory results, back up or replace analysers, close control loops and support what-if analysis; the requirements grow with the role.
+\item They are first-principles, data-driven or hybrid, static or dynamic. Hybrid models combine a physical structure with data-driven parts, serially or in parallel.
+\item In a modern plant a soft sensor typically runs in the monitoring and optimisation domain, reads data through standard interfaces such as OPC UA and writes its estimate back as a tag; Python makes such implementations straightforward.
+\item Most of the effort lies outside the model: data, validation, monitoring and maintenance. The book follows a lifecycle adapted from CRISP-ML(Q).
+\item Random cross-validation overstates the accuracy of a soft sensor; time-ordered validation and, ultimately, operation tell the truth.
 \end{itemize}
+
+\nextchapter{\cref{sec-toolbox} introduces the pysoftsensor package: how it is built, how its parts follow the lifecycle, and how a soft sensor written with it reaches the automation system of a plant.}
 
 \section*{Review questions}
 \addcontentsline{toc}{section}{Review questions}
 
 \begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\item
-  Why are product quality variables usually measured less frequently than temperatures or flows?
-\item
-  Name the five roles of soft sensors described by Fortuna et al.~How do the requirements change from the first to the fourth?
-\item
-  What are the strengths and weaknesses of first-principles and of data-driven soft sensors?
-\item
-  Why does holding the tray-6 temperature of the Pannon Column constant not hold the bottom composition constant?
-\item
-  What does the laboratory contribute to a soft sensor in development, and what in operation?
-\item
-  Why does random K-fold cross-validation give an optimistic estimate of a soft sensor's error?
+\item Why are product quality variables usually measured less often than temperatures or flows?
+\item What is giveaway, and why does it grow with the uncertainty about product quality?
+\item Name the five roles of soft sensors described by Fortuna et al. How do the requirements change from the first to the fourth?
+\item What are the strengths and weaknesses of first-principles and of data-driven soft sensors? What does a serial and what does a parallel hybrid model take from each?
+\item Why does the NAMUR Open Architecture separate core process control from monitoring and optimisation, and where does a soft sensor belong?
+\item Why does holding the tray-6 temperature of the column constant not hold the bottom composition constant?
+\item Why does random K-fold cross-validation give an optimistic estimate of a soft sensor's error?
 \end{enumerate}
 
 \section*{Exercises}
 \addcontentsline{toc}{section}{Exercises}
 
 \begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\item
-  \textbf{Explore the column.} Plot the full eight months of \code{C4\_bottom} (truth), the laboratory results and the analyser readings, and shade the planted events (\code{column.events}, \code{pss.plotting.shade\_events}). Which events can you recognise in the data without the list?
-\item
-  \textbf{Laboratory versus truth.} Compute the difference between the laboratory results and the true composition at the sampling times (\code{column.lab.value\ −\ column.lab.true}). Estimate the laboratory's repeatability. Which results are gross errors?
-\item
-  \textbf{Inputs of the first sensor.} Repeat the experiment of \cref{tab:tbl-first-sensor} with all twelve historian tags as inputs. Does random cross-validation improve? Does the operation error? Explain the difference.
-\item
-  \textbf{The polymer case.} Load \code{pss.datasets.make\_polymer()} and plot the melt index (truth and laboratory) together with the hydrogen/ethylene ratio over three grade transitions. Why does the melt index lag behind the recipe?
+\item \textbf{Memory of the range display.} Repeat \cref{ex:range} with memories of 10, 50 and 200 km and plot the mean absolute error against the memory. Where is the optimum, and why does it move if the gauge noise is halved?
+\item \textbf{Explore the column.} Plot the full eight months of the true butane content, the laboratory results and the analyser readings, and shade the planted events (\code{column.events}, \code{pss.plotting.shade\_events}). Which events can you recognise in the data without the list?
+\item \textbf{Laboratory versus truth.} Compute the difference between the laboratory results and the true composition at the sampling times. Estimate the repeatability of the laboratory. Which results are gross errors?
+\item \textbf{Inputs of the first sensor.} Repeat \cref{ex:first-sensor} with all historian tags as inputs. Does random cross-validation improve? Does the error in operation? Explain the difference.
 \end{enumerate}
-
-\section*{Further reading}
-\addcontentsline{toc}{section}{Further reading}
-
-The monograph of \cite{fortuna2007} remains the classic introduction to soft sensor design with industrial case studies; the review of \cite{kadlec2009} characterises process data and the problems of development and maintenance, and \cite{kadlec2011} surveys adaptation. \cite{souza2016} and \cite{jiang2021} review methods; \cite{sun2021} surveys deep learning soft sensors; \cite{lawrence2024} gives a practical perspective on machine learning for industrial sensing and control. For the history of the idea, see \cite{joseph1978}, \cite{tham1991} and \cite{mejdell1991}. \cite{studer2021} describes the CRISP-ML(Q) process model and \cite{kreuzberger2023} the MLOps discipline. Recent books include the method-oriented monograph of \cite{karimi2026} and the practitioner series of \cite{kumar2022} on machine learning for process systems.

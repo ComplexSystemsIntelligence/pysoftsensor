@@ -47,3 +47,52 @@ Two smaller data sets serve the recursive estimation of \cref{sec-recursive}. \c
 \code{make\_assembly\_line} simulates a paced assembly line in the spirit of \cite{ruppert2018}: 1000 products of 24 variants pass six workstations; each variant needs a number of activities of eight types at each station, and the time spent at a station is the operator's relative speed times the sum of the activity times, with noise. The planted changes are: activity \code{a2} 15\,\% slower from the 200th product, activity \code{a5} 20\,\% slower from the 300th, and the operator of station 2 10\,\% slower from the 250th.
 
 \extab{C_cases/tbl-app-activities}{Activity types of the assembly line, their nominal times and the stations where they are performed.}{tbl-app-activities}
+
+\section{Open benchmark data sets}\label{sec-benchmarks}
+
+Besides the simulated plants of this book, a handful of public datasets are widely used to compare soft sensor methods (\cref{tab:tbl-benchmarks}). They are valuable for comparison but limited for methodology: they are short, they have no time stamps or no laboratory delays, and the true value of the target is unknown.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{Public benchmark datasets used in soft sensor research.}\label{tab:tbl-benchmarks}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Size
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dataset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Size
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Debutanizer & butane content of the bottom product from 7 temperatures, flows and a pressure & 2 394 samples & \cite{fortuna2007}; OpenML 23516 \\
+Sulphur recovery unit & H₂S and SO₂ in the tail gas from 5 gas and air flows & 10 081 samples & \cite{fortuna2007}; OpenML 23515 \\
+Tennessee Eastman & simulated chemical plant with 41 measured and 12 manipulated variables, 21 faults & simulator & \cite{downs1993} \\
+IndPenSim & industrial-scale penicillin fermentation simulation, 100 batches with Raman spectra & simulator & \cite{goldrick2019} \\
+\end{longtable}
+
+The two Fortuna datasets can be loaded with \code{pss.datasets.load\_debutanizer()} and \code{pss.datasets.load\_sru()} when an internet connection is available; they are not redistributed with the package.
+
+
+
+
+The data sets are described in \cite{fortuna2007}, \cite{downs1993} and \cite{goldrick2019}.

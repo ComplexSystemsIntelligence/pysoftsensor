@@ -204,7 +204,6 @@
 \newtheoremstyle{fcrem}{8pt}{8pt}{\normalfont}{}{\fcsemi\color{fcink}}{.}{0.5em}{}
 \theoremstyle{fcdef}
 \newtheorem{definition}{Definition}[chapter]
-\newtheorem{example}{Example}[chapter]
 \newtheorem{proposition}{Proposition}[chapter]
 \theoremstyle{fcrem}
 \newtheorem{remark}{Remark}[chapter]
@@ -234,7 +233,7 @@
   rangeendsuffix=],
   includerangemarker=false,
   morekeywords={self,None,True,False},
-  literate={°}{{\textdegree}}1 {±}{{$\pm$}}1 {²}{{$^2$}}1 {·}{{$\cdot$}}1 {×}{{$\times$}}1
+  literate={°}{{\textdegree}}1 {≥}{{$\geq$}}1 {≤}{{$\leq$}}1 {→}{{$\to$}}1 {±}{{$\pm$}}1 {²}{{$^2$}}1 {·}{{$\cdot$}}1 {×}{{$\times$}}1
            {Δ}{{$\Delta$}}1 {η}{{$\eta$}}1 {θ}{{$\theta$}}1 {λ}{{$\lambda$}}1 {σ}{{$\sigma$}}1
            {ᵀ}{{$^{\mathsf T}$}}1 {–}{{--}}1 {€}{{\texteuro}}1 {→}{{$\rightarrow$}}1 {−}{{$-$}}1 {⇒}{{$\Rightarrow$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1
            {∅}{{$\emptyset$}}1 {▶}{{$\blacktriangleright$}}1 {–}{{--}}1 {—}{{---}}1 {×}{{$\times$}}1
@@ -282,7 +281,7 @@
 \NewDocumentCommand{\exfig}{O{\textwidth} m o m m}{%
   \iffcinbox
     \par\medskip{\centering\includegraphics[width=0.97\linewidth]{figures/#2.pdf}\par}
-    \captionsetup{type=figure}\IfNoValueTF{#3}{\caption{#4}}{\caption[{#3}]{#4}}\label{fig:#5}\par
+    \captionsetup{type=figure}\IfNoValueTF{#3}{\caption{#4}}{\caption[{#3}]{#4}}\label{fig:#5}\label{fig:#2}\par
   \else
   \begin{figure}[htbp]\centering
     \includegraphics[width=#1]{figures/#2.pdf}
@@ -335,6 +334,18 @@
 \newtcolorbox{apibox}[1]{fcbase=fcsky!80!fcbrand,
   title={\code{#1}}, fonttitle=\small\bfseries\ttfamily,
   before upper={\tcbtitle\par\vspace{3pt}\emergencystretch=2.5em\hbadness=10000}}
+
+% worked example: numbered per chapter, introduced where the concept is introduced
+% \begin{example}{Title}{label} ... \end{example}; inside, \extask, \excompute, \exsee, \exlesson
+\newtcolorbox[auto counter, number within=chapter, crefname={example}{examples},
+  Crefname={Example}{Examples}]{example}[2]{fcbase=fcblue,
+  title={Example \thetcbcounter\enspace\textcolor{fcink}{#1}}, label={ex:#2}}
+\newcommand{\extask}{\par\smallskip\noindent\textcolor{fcblue!75!black}{\fcbold Task.}\enspace}
+\newcommand{\excompute}{\par\smallskip\noindent\textcolor{fcblue!75!black}{\fcbold What we compute.}\enspace}
+\newcommand{\exsee}{\par\smallskip\noindent\textcolor{fcblue!75!black}{\fcbold What we see.}\enspace}
+\newcommand{\exlesson}{\par\smallskip\noindent\textcolor{fcblue!75!black}{\fcbold Lesson.}\enspace}
+% transition to the next chapter, at the end of the summary
+\newcommand{\nextchapter}[1]{\par\medskip\noindent{\fcbold\color{fcbrand}Next.}\enspace #1\par}
 
 % the method of a chapter in brief (breakable, unlike the summary box)
 \newtcolorbox{methodbox}{fcbase=fcgreen, title={The method in brief}}

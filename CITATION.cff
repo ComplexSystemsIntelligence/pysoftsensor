@@ -12,13 +12,16 @@ authors:
     given-names: János
     affiliation: "University of Pannonia, Veszprém, Hungary"
     orcid: "https://orcid.org/0000-0001-8593-1493"
+  - family-names: Kulcsár
+    given-names: Tibor
+    affiliation: "University of Pannonia, Veszprém, Hungary"
+  - family-names: Hanzelik
+    given-names: Pál Péter
+    orcid: "https://orcid.org/0000-0002-4518-2915"
   - family-names: Kummer
     given-names: Alex
     affiliation: "University of Pannonia, Veszprém, Hungary"
     orcid: "https://orcid.org/0000-0002-6550-5101"
-  - family-names: Hanzelik
-    given-names: Pál Péter
-    orcid: "https://orcid.org/0000-0002-4518-2915"
 keywords:
   - soft sensor
   - inferential sensor
@@ -32,10 +35,12 @@ references:
     authors:
       - family-names: Abonyi
         given-names: János
-      - family-names: Kummer
-        given-names: Alex
+      - family-names: Kulcsár
+        given-names: Tibor
       - family-names: Hanzelik
         given-names: Pál Péter
+      - family-names: Kummer
+        given-names: Alex
     publisher:
       name: "University of Pannonia"
     year: 2026

@@ -69,6 +69,11 @@ def make_preamble() -> str:
         "\\newenvironment{roadmap}{\\par}{\\par}\n"
         "\\newenvironment{apibox}[1]{\\par\\noindent\\textbf{\\code{#1}}\\par}{\\par}\n"
         "\\newenvironment{methodbox}{\\par\\noindent\\textbf{The method in brief}\\par}{\\par}\n"
+        "\\newcounter{fcex}[chapter]\\renewcommand{\\thefcex}{\\thechapter.\\arabic{fcex}}\n"
+        "\\newenvironment{example}[2]{\\par\\refstepcounter{fcex}\\label{ex:#2}\\noindent\\textbf{Example \\thefcex\\enspace #1}\\par}{\\par}\n"
+        "\\newcommand{\\extask}{\\par\\textbf{Task.} }\\newcommand{\\excompute}{\\par\\textbf{What we compute.} }\n"
+        "\\newcommand{\\exsee}{\\par\\textbf{What we see.} }\\newcommand{\\exlesson}{\\par\\textbf{Lesson.} }\n"
+        "\\newcommand{\\nextchapter}[1]{\\par\\textbf{Next.} #1\\par}\n"
         "\\newenvironment{promptbox}{\\par\\noindent\\textbf{Sample prompts for an AI assistant}\\par}{\\par}\n"
         "\\newcommand{\\applink}[2]{\\begin{hintbox}{Try it in the browser}The interactive app \\emph{#2}: \\url{\\fcdocs/apps/#1.html}\\end{hintbox}}\n"
         "\\NewDocumentCommand{\\extab}{m m m}{\\begin{table}[htbp]\\centering\\caption{#2}\\label{tab:#3}"
@@ -92,7 +97,7 @@ def make_main() -> str:
         r"\documentclass[11pt]{book}", r"\input{preamble_epub}",
         rf"\newcommand{{\fcversion}}{{{version}}}", rf"\newcommand{{\fcdate}}{{{date}}}", bibs,
         r"\title{Soft Sensors in Python: A Lifecycle Methodology with the pysoftsensor Toolbox}",
-        r"\author{J\'anos Abonyi \and Alex Kummer \and P\'al P\'eter Hanzelik}", rf"\date{{Version {version}, {date}}}",
+        r"\author{J\'anos Abonyi \and Tibor Kulcs\'ar \and P\'al P\'eter Hanzelik \and Alex Kummer}", rf"\date{{Version {version}, {date}}}",
         r"\begin{document}", (HERE / "front_epub.tex").read_text(), *body,
         r"\printbibliography[heading=bibintoc]", r"\end{document}", ""])
 

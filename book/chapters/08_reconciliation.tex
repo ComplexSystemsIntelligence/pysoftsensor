@@ -6,6 +6,8 @@
 
 A soft sensor is one more estimate among the many a plant produces: flow meters, analysers, laboratory results and other soft sensors all say something about the same process, and they rarely agree. This chapter treats two ways of making them agree. \textbf{Data reconciliation} adjusts measurements so that they satisfy the balance equations they must obey, and uses the size of the adjustments to detect gross errors. \textbf{Data fusion} combines estimates of the same quantity from sources of different speed, accuracy and availability -- a soft sensor and an analyser, spectra and process variables. Both turn redundancy into accuracy and into a way of finding faulty instruments.
 
+Reconciliation is treated here only as far as soft sensors need it; the companion book \emph{Data Reconciliation in Python} \cite{datarecbook} develops it in full. The chapter prepares the next one, on the placement of sensors, where redundancy becomes a design criterion.
+
 \textbf{By the end of the chapter, the reader} will be able to formulate linear data reconciliation as a constrained weighted least-squares problem and solve it; explain how gross errors are detected and how reconciliation supports soft sensors; fuse estimates by inverse-variance weighting and understand why biased sources must be corrected first; and compare low- and mid-level fusion of spectra and process variables.
 
 \end{roadmap}
@@ -15,7 +17,7 @@ A soft sensor is one more estimate among the many a plant produces: flow meters,
 
 \section{Why measurements need reconciling}\label{sec-why-reconcile}
 
-The flows entering a unit must equal the flows leaving it (at steady state, without accumulation); the components must balance, and so must the energy. Measured values never satisfy these equations exactly: every meter has random errors, and some have systematic ones -- a fouled orifice plate, a miscalibrated transmitter, a stuck valve position. \textbf{Data reconciliation} finds the values closest to the measurements, in the sense of their accuracies, that satisfy the balances exactly \cite{kuehn1961,crowe1996,narasimhan2000}. For linear constraints \(\mathbf{A}\mathbf{x} = \mathbf{b}\) and independent measurement errors with variances \(\sigma_i^2\) (\(\boldsymbol\Sigma =
+The flows entering a unit must equal the flows leaving it (at steady state, without accumulation); the components must balance, and so must the energy. Measured values never satisfy these equations exactly: every meter has random errors, and some have systematic ones -- a fouled orifice plate, a miscalibrated transmitter, a stuck valve position. \textbf{Data reconciliation} finds the values closest to the measurements, in the sense of their accuracies, that satisfy the balances exactly \cite{kuehn1961,crowe1996,narasimhan2000}. The method goes back to \cite{kuehn1961}; \cite{crowe1996} reviews its development and \cite{narasimhan2000} is the standard textbook. For linear constraints \(\mathbf{A}\mathbf{x} = \mathbf{b}\) and independent measurement errors with variances \(\sigma_i^2\) (\(\boldsymbol\Sigma =
 \operatorname{diag}(\sigma_i^2)\)) the problem is
 
 \begin{equation}
@@ -33,15 +35,27 @@ with the closed-form solution
 
 Inaccurate measurements are adjusted more than accurate ones. The reconciled values are more precise than the raw ones -- the balances add information -- and the adjustments themselves are a diagnostic signal.
 
-\section{Gross errors in brief}\label{sec-gross-errors}
+\section{Gross errors}\label{sec-gross-errors}
 
-If all errors are random, the constraint residual \(\mathbf{r} = \mathbf{A}\mathbf{x}_m - \mathbf{b}\) has zero mean and covariance \(\mathbf{V} = \mathbf{A}\boldsymbol\Sigma\mathbf{A}^\top\). The \textbf{global test} compares \(\mathbf{r}^\top\mathbf{V}^{-1}\mathbf{r}\) with a \(\chi^2\) distribution, the \textbf{measurement test} names the measurement with the largest standardised adjustment, and \textbf{serial elimination} removes suspects until the global test passes \cite{narasimhan2000}. A five-meter mixer--splitter network with a 4\,\% bias appearing on one meter in the middle of the record shows the mechanics (\cref{fig:fig-reconciliation}): the reconciled value is pulled towards the balances, and the global test rejects most of the time once the bias is present. Whether a gross error can be located, not only detected, depends on the redundancy of the network -- an argument for redundant sensors that do not improve the estimate itself (\cref{sec-placement}).
+If all errors are random, the constraint residual \(\mathbf{r} = \mathbf{A}\mathbf{x}_m - \mathbf{b}\) has zero mean and covariance \(\mathbf{V} = \mathbf{A}\boldsymbol\Sigma\mathbf{A}^\top\). The \textbf{global test} compares \(\mathbf{r}^\top\mathbf{V}^{-1}\mathbf{r}\) with a \(\chi^2\) distribution whose degrees of freedom equal the number of independent balances; the \textbf{measurement test} names the measurement with the largest standardised adjustment; and \textbf{serial elimination} removes suspects until the global test passes \cite{narasimhan2000}. Whether a gross error can be located, not only detected, depends on the redundancy of the network -- an argument for redundant sensors that do not improve the estimate itself, taken up in \cref{sec-placement}.
 
-\exfig{08_reconciliation/plot_08_reconciliation_1}{Data reconciliation of a mixer–splitter network over 200 hours. Top: the measured and reconciled flow of the biased meter F3 and its true value. Bottom: the p-value of the global test; after the bias appears at hour 100 the test rejects most of the time.}{fig-reconciliation}
+\exfig{concepts/08-network}{The simulated mixer--splitter network of \cref{ex:network}. Five meters measure the flows of two balances; the balances make the measurements redundant, so a biased meter can be detected.}{fig-network}
 
-\begin{hintbox}{A companion book on data reconciliation}
-This chapter treats reconciliation only as far as soft sensors need it. The companion open book \emph{Data Reconciliation in Python: Where models meet measurements} \cite{datarecbook} develops the subject with Python code: process models as graphs, \drbook{04-linear-reconciliation}{linear}, \drbook{05-nonlinear-reconciliation}{nonlinear}, \drbook{07-dynamic-reconciliation}{dynamic} and \drbook{08-hierarchical-and-multi-scale-reconciliation}{multi-scale} reconciliation, gross errors and model errors, the design of measurement networks and parameter estimation. Its second half is about soft sensors seen from the balances: data-driven, hybrid and adaptive soft sensors built on reconciled data, monitoring and the applicability domain, and deployment (\url{\drurl/}).
-\end{hintbox}
+\begin{example}{A biased flow meter}{network}
+\extask Five meters measure the flows of a mixer and a splitter (\cref{fig:fig-network}); from hour 100, meter F3 reads 4\,\% too high. Does reconciliation notice, and what does it do to the reconciled values?
+
+\excompute 200 hours of simulated measurements with known meter accuracies are reconciled with \cref{eq-reconciliation-solution}; the global test is run every hour.
+
+\pysnippet{examples/08_reconciliation/plot_08_reconciliation.py}{network}
+
+\exfig{08_reconciliation/plot_08_reconciliation_1}{Data reconciliation of the simulated mixer--splitter network over 200 hours. Top: the measured and reconciled flow of the biased meter F3 and its true value. Bottom: the p-value of the global test; after the bias appears at hour 100 the test rejects most of the time.}{fig-reconciliation}
+
+\exsee Before the bias, the global test rejects in 5\,\% of the hours, as its significance level promises; afterwards in 92\,\%, and the measurement test names F3 as the suspect. The reconciled F3 is pulled towards the balances but stays biased, because the bias is spread over the other meters (\cref{fig:fig-reconciliation}).
+
+\exlesson Reconciliation with a gross error in the data distributes the error instead of removing it. The tests are what make reconciliation useful: they detect the error and name the suspect, after which the meter can be excluded or corrected.
+\end{example}
+
+The companion book develops what this chapter only sketches: \drbook{04-linear-reconciliation}{linear}, \drbook{05-nonlinear-reconciliation}{nonlinear}, \drbook{07-dynamic-reconciliation}{dynamic} and \drbook{08-hierarchical-and-multi-scale-reconciliation}{multi-scale} reconciliation, \drbook{06-when-the-assumptions-fail-gross}{gross errors and model errors}, the design of measurement networks and parameter estimation, and, in its second half, soft sensors seen from the balances -- in particular \drbook{15-reconciliation-before-and-beside-the}{reconciliation before and beside the soft sensor} \cite{datarecbook}.
 
 \section{Reconciliation and soft sensors}\label{sec-reconciliation-soft-sensors}
 
@@ -73,8 +87,6 @@ Data fusion combines information from several sources about the same quantity. T
   \textbf{High-level fusion} combines the outputs of separate models, for example by weighted averaging.
 \end{itemize}
 
-\subsection{Inverse-variance weighting}\label{inverse-variance-weighting}
-
 For two unbiased estimates \(\hat y_1\) and \(\hat y_2\) with independent errors of variances \(\sigma_1^2\) and \(\sigma_2^2\), the minimum-variance combination is
 
 \begin{equation}
@@ -85,32 +97,43 @@ For two unbiased estimates \(\hat y_1\) and \(\hat y_2\) with independent errors
 
 which is never worse than the better of the two. The bias update of a soft sensor (\cref{sec-adaptation}) is itself a fusion: it combines the fast, possibly biased soft sensor with the slow, unbiased laboratory. The conditions behind \cref{eq-fusion} -- \textbf{unbiased} sources with \textbf{known} and \textbf{independent} errors -- are exactly the ones that fail in practice.
 
-\begin{hintbox}{Running case: Pannon Column}
+\begin{example}{An analyser and a soft sensor}{fusion}
+\extask The column has two continuous estimates of the bottom composition: the gas chromatograph, which drifts and has outages, and the soft sensor (PLS on the logarithm, with bias update). Is their fusion better than either?
 
-The Pannon Column has two continuous estimates of the bottom composition: the gas chromatograph, which drifts and has outages, and a soft sensor (PLS on the logarithm, with bias update). We fuse them with \cref{eq-fusion}, estimating the error variances against the laboratory results, first with the raw analyser and then with an analyser whose bias is itself updated from the laboratory.
+\excompute The two are fused with \cref{eq-fusion}, with error variances estimated against the laboratory results -- first with the raw analyser, then with an analyser whose bias is itself updated from the laboratory. The analyser reading is held for at most 30 minutes; during outages the fused estimate falls back on the soft sensor. Errors over four months of operation are measured against the true composition.
 
-\end{hintbox}
-\extab{08_reconciliation/tbl-fusion}{Fusing the gas chromatograph and the soft sensor of the Pannon Column over four months of operation (error against the true composition, mol \%). The analyser reading is held for at most 30 minutes; during outages the fused estimate falls back on the soft sensor. 'Available' is the share of time an estimate exists.}{tbl-fusion}
+\pysnippet{examples/08_reconciliation/plot_08_reconciliation.py}{fusion}
 
-The raw analyser is the least accurate source in this period because of its calibration drift; fusing it with the soft sensor as if it were unbiased makes the fused estimate \emph{worse} than the soft sensor alone. Correcting the analyser's bias with the laboratory makes it as accurate as the soft sensor, and the fused estimate is then close to the better source while being available whenever either source is. Two practical lessons follow. First, \textbf{validate and bias-correct every source before fusing} -- the analyser checks of \cref{sec-analyser-validation} do exactly that. Second, the error variances estimated against laboratory results include the laboratory's own noise; when the sources are better than the laboratory, the weights are uncertain, and the main benefit of fusion is \textbf{availability and robustness} rather than accuracy.
+\extab{08_reconciliation/tbl-fusion}{Fusing the gas chromatograph and the soft sensor of the simulated column over four months of operation (error against the true composition, mol\,\%). 'Available' is the share of time an estimate exists.}{tbl-fusion}
 
-\subsection{Spectra and process variables}\label{spectra-and-process-variables}
+\exsee The raw analyser is the least accurate source in this period (RMSE 0.091\,mol\,\%) because of its calibration drift; fusing it with the soft sensor as if it were unbiased gives 0.065, \emph{worse} than the soft sensor alone (0.062). Correcting the analyser's bias with the laboratory brings it to 0.058, and the fused estimate to 0.060 -- close to the better source, and available whenever either source is (\cref{tab:tbl-fusion}).
 
-\begin{hintbox}{Running case: Pannon Spectra}
+\exlesson Validate and bias-correct every source before fusing; the analyser checks of \cref{sec-continuous} do exactly that. And because the error variances are estimated against laboratory results that include the laboratory's own noise, the weights are uncertain when the sources are better than the laboratory: the main benefit of fusion is then availability and robustness rather than accuracy.
+\end{example}
 
-The Pannon Spectra case has two blocks of data for the same samples: 300-point spectra and four process variables (temperature, two feed flows and a density). We compare a PLS model on the spectra (after standard normal variate correction, \cref{sec-case-spectroscopy}), a model on the process variables, a low-level fusion of both blocks and a mid-level fusion of the spectral PLS scores with the process variables. The models are trained on the first half of the record and tested on the second, which was measured after a lamp change.
+\section{Fusing spectra and process variables}\label{sec-spectral-fusion}
 
-\end{hintbox}
-\extab{08_reconciliation/tbl-spectral-fusion}{Fusing spectra and process variables (Pannon Spectra). Models trained on the first half of the record, tested on the second half after the lamp change; RMSE against the true concentration (w/w \%).}{tbl-spectral-fusion}
+Fusion of data blocks of different nature -- a spectrum of hundreds of absorbances and a handful of process variables -- raises a question that the fusion of two estimates does not: how should the blocks be weighted? In low-level fusion, the block with more variables dominates unless the blocks are scaled; in mid-level fusion, the latent variables of each block are combined, which avoids the problem.
 
-The spectra carry most of the information; the process variables alone are far less accurate. Fusion adds a little, because the temperature explains part of the band shifts that SNV cannot remove. Block scaling matters in low-level fusion: without it, the 300 spectral variables swamp the four process variables. \cite{hanzelik2025} studied the fusion of spectroscopic data for machine learning models systematically; \cref{sec-case-spectroscopy} returns to spectroscopic soft sensors.
+\begin{example}{Spectra and process variables}{spectral-fusion}
+\extask The simulated spectroscopic data set has two blocks for the same samples: 300-point spectra and four process variables (temperature, two feed flows and a density). Does fusing them improve the estimate of the concentration?
+
+\excompute A PLS model on the spectra after standard normal variate correction (\cref{sec-case-spectroscopy}), a model on the process variables, a low-level fusion of both blocks with block scaling, and a mid-level fusion of the spectral PLS scores with the process variables are trained on the first half of the record and tested on the second, measured after a lamp change.
+
+\pysnippet{examples/08_reconciliation/plot_08_reconciliation.py}{blocks}
+
+\extab{08_reconciliation/tbl-spectral-fusion}{Fusing spectra and process variables (simulated spectroscopic data). Models trained on the first half of the record, tested on the second half after the lamp change; RMSE against the true concentration (w/w\,\%).}{tbl-spectral-fusion}
+
+\exsee The spectra carry most of the information (RMSE 0.30); the process variables alone are far less accurate (1.25). Fusion adds a little (0.29), because the temperature explains part of the band shifts that SNV cannot remove (\cref{tab:tbl-spectral-fusion}).
+
+\exlesson Block scaling matters in low-level fusion: without it, the 300 spectral variables swamp the four process variables. \cite{hanzelik2025} studied the fusion of spectroscopic data for machine learning models systematically, and multiblock PLS formalises mid-level fusion \cite{westerhuis1998}; \cref{sec-case-spectroscopy} returns to spectroscopic soft sensors.
+\end{example}
 
 \begin{methodbox}
 
 \textbf{Reconciling and fusing measurements.}
 
 \begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
 \item
   Write the balance equations of the network (incidence matrix) and the accuracy of every meter.
 \item
@@ -138,9 +161,6 @@ The spectra carry most of the information; the process variables alone are far l
 
 \applink{reconciliation}{Data reconciliation of a mixer: adjustments and the global test}
 
-\begin{companionbox}
-The data reconciliation book \cite{datarecbook} develops everything this chapter only sketches: \drbook{04-linear-reconciliation}{linear} and \drbook{05-nonlinear-reconciliation}{nonlinear reconciliation}, \drbook{06-when-the-assumptions-fail-gross}{gross errors}, \drbook{09-designing-measurement-networks}{measurement network design} and, closest to this book, \drbook{15-reconciliation-before-and-beside-the}{reconciliation before and beside the soft sensor}.
-\end{companionbox}
 
 \section{Summary}\label{sec-reconciliation-summary}
 
@@ -157,11 +177,12 @@ The data reconciliation book \cite{datarecbook} develops everything this chapter
   Spectra and process variables can be fused at low, mid or high level; block scaling and time-ordered validation are essential.
 \end{itemize}
 
+\nextchapter{Redundant measurements made gross errors detectable and fused estimates robust. \Cref{sec-placement} turns the question around: which measurements should be installed so that a soft sensor can estimate its target well?}
+
 \section*{Review questions}
 \addcontentsline{toc}{section}{Review questions}
 
 \begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
 \item
   Why are inaccurate measurements adjusted more than accurate ones in data reconciliation?
 \item
@@ -180,18 +201,12 @@ The data reconciliation book \cite{datarecbook} develops everything this chapter
 \addcontentsline{toc}{section}{Exercises}
 
 \begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
 \item
-  \textbf{Serial elimination.} Apply \code{DataReconciler.serial\_elimination} to the hours after the bias in \cref{fig:fig-reconciliation}. How often is F5 removed first? What happens if you make F4 and F5 equally accurate?
+  \textbf{Serial elimination.} Apply \code{DataReconciler.serial\_elimination} to the hours after the bias in \cref{fig:fig-reconciliation}. How often is F3 removed first? What happens if you make F3 as accurate as the other meters?
 \item
-  \textbf{Detectability.} Vary the size of the F5 bias from 0.5 \% to 5 \% and plot the share of rejected hours. What is the smallest detectable bias?
+  \textbf{Detectability.} Vary the size of the F3 bias from 0.5 \% to 5 \% and plot the share of rejected hours. What is the smallest detectable bias?
 \item
   \textbf{Analyser--soft sensor disagreement.} Monitor the difference between the gas chromatograph and the soft sensor of the column with an EWMA chart (\cref{sec-monitoring}). When does it signal during the analyser drift?
 \item
   \textbf{High-level spectral fusion.} Average the predictions of the spectral and the process model with inverse-variance weights estimated on the training half. Compare with \cref{tab:tbl-spectral-fusion}.
 \end{enumerate}
-
-\section*{Further reading}
-\addcontentsline{toc}{section}{Further reading}
-
-\cite{kuehn1961} is the origin of data reconciliation; \cite{crowe1996} reviews its progress and challenges, and \cite{narasimhan2000} is the standard textbook of data reconciliation and gross error detection. \cite{farsang2015} combine reconciliation with flowsheeting for catalyst monitoring, and \cite{dorgo2019} treat sensor placement for reconciliation. Multiblock PLS is analysed by \cite{westerhuis1998}; data fusion of spectroscopic data for machine learning models by \cite{hanzelik2025}, and hierarchical reconciliation-based fusion of soft sensors in \cite{hanzelik2025phd}.

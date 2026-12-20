@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.abspath("../src"))
 import pysoftsensor  # noqa: E402
 
 project = "pysoftsensor"
-author = "János Abonyi, Alex Kummer, Pál Péter Hanzelik"
+author = "János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer"
 copyright = f"{date.today().year}, {author}"
 release = pysoftsensor.__version__
 version = release

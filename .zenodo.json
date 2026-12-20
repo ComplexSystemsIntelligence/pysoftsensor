@@ -2,11 +2,12 @@
   "title": "pysoftsensor: soft sensor development and operation in Python",
   "upload_type": "software",
   "description": "<p>pysoftsensor is a Python package for the whole lifecycle of soft sensors (inferential sensors, virtual analysers): data preparation and the alignment of delayed laboratory results, input selection and sensor placement, PLS, locally weighted, just-in-time, hybrid and additive models, data reconciliation with gross error detection, time-aware validation with conformal prediction intervals, explanation, applicability-domain and control-chart monitoring, adaptation and retraining rules, soft sensor cards, a model registry and deployment helpers. It includes three simulated industrial cases with known ground truth. It is the companion package of the open textbook <em>Soft Sensors in Practice: A Lifecycle Methodology with Python</em> (University of Pannonia, 2026).</p>",
-  "notes": "Code: MIT License. Supported by the National Research, Development and Innovation Office of Hungary (NKFIH) through the OTKA K 143482 project.",
+  "notes": "Code: MIT License. Supported by the National Research, Development and Innovation Office of Hungary (NKFIH) under grant ADVANCED_26-157695.",
   "creators": [
     {"name": "Abonyi, János", "affiliation": "University of Pannonia, Veszprém, Hungary", "orcid": "0000-0001-8593-1493"},
-    {"name": "Kummer, Alex", "affiliation": "University of Pannonia, Veszprém, Hungary", "orcid": "0000-0002-6550-5101"},
-    {"name": "Hanzelik, Pál Péter", "orcid": "0000-0002-4518-2915"}
+    {"name": "Kulcsár, Tibor", "affiliation": "University of Pannonia, Veszprém, Hungary"},
+    {"name": "Hanzelik, Pál Péter", "orcid": "0000-0002-4518-2915"},
+    {"name": "Kummer, Alex", "affiliation": "University of Pannonia, Veszprém, Hungary", "orcid": "0000-0002-6550-5101"}
   ],
   "language": "eng",
   "license": "mit",

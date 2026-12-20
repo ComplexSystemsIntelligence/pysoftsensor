@@ -17,7 +17,8 @@ from sklearn.model_selection import TimeSeriesSplit, cross_val_score
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-__all__ = ["vip", "rank_inputs", "ols_ranking", "forward_selection", "greedy_sensor_placement"]
+__all__ = ["vip", "rank_inputs", "ols_ranking", "forward_selection", "stability_selection",
+           "conditional_variance", "greedy_sensor_placement"]
 
 
 def vip(pls: PLSRegression, feature_names=None) -> pd.Series:
@@ -103,8 +104,25 @@ def forward_selection(X: pd.DataFrame, y, estimator=None, cv=None, max_features=
     return selected, pd.DataFrame(path, columns=["added", "cv_error"])
 
 
-def greedy_sensor_placement(cov: pd.DataFrame, target: str, k: int,
-                            noise: dict | float = 0.0, candidates=None) -> pd.DataFrame:
+def conditional_variance(cov: pd.DataFrame, target: str, sensors, noise: dict | float = 0.0) -> float:
+    """Variance of the best linear estimate error of ``target`` from the measured ``sensors``.
+
+    ``σ²_t − Σ_tS (Σ_SS + R)⁻¹ Σ_St`` under a joint Gaussian model with covariance ``cov`` and
+    independent measurement noise with variances ``noise`` (a dict per sensor or one number).
+    """
+    S = list(sensors)
+    var0 = float(cov.loc[target, target])
+    if not S:
+        return var0
+    R = np.diag([(noise.get(c, 0.0) if isinstance(noise, dict) else noise) for c in S])
+    Sss = cov.loc[S, S].to_numpy() + R
+    Sts = cov.loc[target, S].to_numpy()
+    return float(var0 - Sts @ np.linalg.solve(Sss, Sts))
+
+
+def greedy_sensor_placement(cov, target: str, k: int, noise: dict | float = 0.0,
+                            candidates=None, criterion: str = "mean",
+                            tolerate_failures: int = 0) -> pd.DataFrame:
     """Choose ``k`` sensors that most reduce the conditional variance of ``target``.
 
     Under a joint Gaussian model with covariance ``cov``, the variance of the target given
@@ -112,24 +130,43 @@ def greedy_sensor_placement(cov: pd.DataFrame, target: str, k: int,
     covariance.  The greedy algorithm adds, in each step, the candidate that lowers this
     variance most – a simple and effective heuristic for the (NP-hard) placement problem.
 
+    ``cov`` may also be a dict of covariance matrices, one per operating regime; the variance
+    is then normalised per regime (share left unexplained) and combined by ``criterion``:
+    ``'mean'`` or ``'max'`` (worst regime).  With ``tolerate_failures=1`` each candidate set
+    is scored by its worst case after the loss of any one sensor (a fault-tolerant design).
+
     Returns
     -------
     DataFrame
-        The order of selection, the remaining target variance and the share explained.
+        The order of selection, the remaining (relative, for several regimes) target variance
+        and the share explained.
     """
-    names = [c for c in (candidates or cov.columns) if c != target]
-    R = {c: (noise.get(c, 0.0) if isinstance(noise, dict) else noise) for c in names}
-    var0 = float(cov.loc[target, target])
+    from itertools import combinations
+
+    covs = cov if isinstance(cov, dict) else {"all": cov}
+    first = next(iter(covs.values()))
+    names = [c for c in (candidates or first.columns) if c != target]
+
+    def score(S):
+        if tolerate_failures and len(S) > tolerate_failures:
+            subsets = [list(x) for x in combinations(S, len(S) - tolerate_failures)]
+        else:
+            subsets = [S]
+        vals = []
+        for C in covs.values():
+            v0 = float(C.loc[target, target])
+            worst = max(conditional_variance(C, target, sub, noise) for sub in subsets)
+            vals.append(worst / v0 if len(covs) > 1 else worst)
+        return float(np.max(vals) if criterion == "max" else np.mean(vals))
+
+    var0 = score([]) if len(covs) == 1 else 1.0
     chosen, rows = [], []
     for _ in range(min(k, len(names))):
         best, best_v = None, np.inf
         for c in names:
             if c in chosen:
                 continue
-            S = chosen + [c]
-            Sss = cov.loc[S, S].to_numpy() + np.diag([R[s] for s in S])
-            Sts = cov.loc[target, S].to_numpy()
-            v = var0 - Sts @ np.linalg.solve(Sss, Sts)
+            v = score(chosen + [c])
             if v < best_v:
                 best, best_v = c, v
         chosen.append(best)
@@ -175,3 +212,31 @@ def ols_ranking(X: pd.DataFrame, y, max_terms: int | None = None) -> pd.DataFram
     out = pd.DataFrame(rows, columns=["variable", "ERR"]).set_index("variable")
     out["cumulative"] = out.ERR.cumsum()
     return out
+
+
+def stability_selection(X: pd.DataFrame, y, n_resamples: int = 100, alpha: float | None = None,
+                        fraction: float = 0.5, block: int = 10, random_state: int = 0) -> pd.Series:
+    """Selection frequency of each input in Lasso fits on random subsamples (stability selection).
+
+    Meinshausen & Bühlmann (2010).  Each resample draws ``fraction`` of the training rows in
+    contiguous blocks of ``block`` rows (so that autocorrelated neighbours stay together), fits a
+    Lasso on standardised inputs and records which coefficients are non-zero.  ``alpha`` is the
+    penalty; by default it is chosen once by time-ordered cross-validation on all data.  Inputs
+    selected in a large share of resamples (e.g. above 0.6) are stable.
+    """
+    from sklearn.linear_model import Lasso
+
+    Z = pd.DataFrame(StandardScaler().fit_transform(X), columns=X.columns)
+    y = np.asarray(y, float)
+    if alpha is None:
+        alpha = float(LassoCV(cv=TimeSeriesSplit(5), random_state=random_state).fit(Z, y).alpha_)
+    rng = np.random.default_rng(random_state)
+    n = len(Z)
+    starts = np.arange(0, n, block)
+    counts = np.zeros(X.shape[1])
+    for _ in range(n_resamples):
+        pick = rng.choice(starts, size=max(1, int(fraction * len(starts))), replace=False)
+        idx = np.concatenate([np.arange(s, min(s + block, n)) for s in pick])
+        coef = Lasso(alpha=alpha, max_iter=20000).fit(Z.iloc[idx], y[idx]).coef_
+        counts += np.abs(coef) > 1e-10
+    return pd.Series(counts / n_resamples, index=X.columns, name="frequency").sort_values(ascending=False)

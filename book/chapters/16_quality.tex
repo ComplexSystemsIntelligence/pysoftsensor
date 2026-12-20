@@ -1,0 +1,242 @@
+\chapter{Product Quality in the Process Industries}\label{sec-quality}
+
+\begin{roadmap}
+
+Estimating product quality is the oldest and still the most common use of soft sensors. Compositions of distillation products, melt indices of polymers, octane numbers, viscosities and densities are measured by laboratories a few times a day or by analysers that are expensive and fail, while the control of the plant needs them continuously. This chapter shows how the methodology of the book works end to end on two typical quality problems. The first, a debutanizer column, runs through the whole lifecycle of \cref{sec-mlops} in one pass: charter and acceptance criteria, data, choice of sensor, release, and four months of operation in which the sensor is judged against its criteria and its monitoring against the events of the plant. The second, the melt index of a polyethylene reactor, turns accuracy into a decision: when does the product of a grade transition reach its new specification, and how much sooner does a soft sensor say so than the laboratory? Both plants are \emph{simulated} (\cref{sec-running-cases-appendix}); they were built to reproduce the physics, the measurement situation and the typical events of real units, and their truth is known, which lets every claim be checked. They are meant as templates: the same sequence, with real data, is the skeleton of an industrial soft sensor project.
+
+\textbf{By the end of the chapter, the reader} will be able to carry a soft sensor project through all lifecycle phases; select a sensor from candidates against acceptance criteria; evaluate a monitoring scheme by the events it detects; use a soft sensor, an analyser and the laboratory to check one another; validate a sensor across product grades; and evaluate a soft sensor by the decisions it supports rather than by its error alone.
+
+\end{roadmap}
+
+\taskcard{The whole lifecycle on quality sensors}{All stages applied consistently and documented; decisions evaluated, not only errors.}{How does the methodology work end to end on a column and a polymer reactor, and what is a quality sensor worth?}{Eight months of simulated column data; five months of simulated reactor data with grade transitions.}{Released, monitored and maintained sensors with their records, and a switching rule for grade transitions.}
+
+\section{Quality soft sensors in industry}\label{sec-quality-industry}
+
+Product quality was the first target of inferential control. Distillation compositions estimated from tray temperatures were used for control already in the 1970s, and the estimation of compositions from several temperatures was analysed systematically by \cite{mejdell1991}. \cite{mcauley1991} developed an on-line inference of the melt index and density of polyethylene from reactor conditions, combining a mixing model with laboratory updates -- the structure that \cref{sec-hybrid} builds on -- and semi-mechanistic melt index sensors were later developed for industrial reactors \cite{feil2004}. \cite{fortuna2007} describe soft sensors for refinery units, including the debutanizer that inspired our simulated column. Surveys of industrial practice show that quality estimation dominates the applications, and that model maintenance, not model building, is the main difficulty \cite{kano2008,kano2010,kadlec2009}; \cite{kim2013} report the long-term use of just-in-time quality sensors in the inferential control of a chemical plant and their economic impact.
+
+Two features distinguish quality sensors from the other applications of Part V. Their reference is a laboratory, with its delays, errors and sparse sampling (\cref{sec-process-data}); and they usually feed decisions with direct economic consequences -- how close to the specification a column is run, when a product is switched to the prime silo. Both features shape the projects that follow.
+
+\section{A debutanizer from charter to operation}\label{sec-case-column}
+
+The debutanizer separates butanes from the gasoline fraction (\cref{fig:fig-column}); the whole project is run on the simulated column used throughout the book.
+
+\label{sec-column-charter}\textbf{Charter.} The debutaniser separates butanes from the gasoline fraction; the butane content of the bottom product (C4, mol \%) must stay below the specification of the gasoline pool, while every unnecessary tenth of a percent below it costs reboiler steam and gasoline volume. A gas chromatograph analyses the bottom product four times an hour; the laboratory measures it three times a day (\cref{sec-running-cases-appendix}). The soft sensor's \textbf{role} is threefold:
+
+\begin{itemize}
+\item
+  to give a continuous estimate while the chromatograph is out of service -- several days a year;
+\item
+  to check the chromatograph's plausibility, because a drifting analyser misleads the controller and the operators without anyone noticing;
+\item
+  to give operators a trend between analyser cycles that reacts to the temperatures immediately.
+\end{itemize}
+
+The \textbf{acceptance criteria}, fixed before modelling, follow from these roles: over each month of operation, RMSE against the reference below 0.10 mol \% and absolute bias below 0.05 mol \%; at least 85 \% of the laboratory results inside the nominal 90 \% interval (a wider interval is acceptable for a back-up, a narrower one is not); and every estimate outside the validated input region flagged.
+
+\label{sec-column-data}\textbf{Data and preparation.} Four months of historian data (5-minute averages of twelve tags), 332 laboratory results and the chromatograph readings form the development period, January to April. The preparation follows \cref{sec-data-preparation}: quality report and cleaning, the logarithm of the target, alignment of each laboratory result with the 30-minute process average before its sampling time, and removal of laboratory gross errors.
+
+\extab{16_quality/tbl-column-quality}{Data quality of the development period: share of missing, spike and frozen values for the tags considered as inputs.}{tbl-column-quality}
+
+\pysnippet{examples/16_quality/plot_16_quality.py}{cs2}
+
+\label{sec-column-choice}\textbf{Choosing the sensor.}
+
+\begin{example}{Three candidates for the column}{candidates}
+\extask Choose the sensor to release among three candidates: PLS on the four inputs (three temperatures and the top pressure), the same with a logarithmic target, and the logarithmic model with two additional inputs -- the top temperature and the reboiler duty -- that a plant engineer might argue for.
+
+\excompute Pooled forward-chaining predictions of the development period (5 folds, gap of 6 samples), against the laboratory.
+
+\pysnippet{examples/16_quality/plot_16_quality.py}{candidates}
+
+\extab{16_quality/tbl-column-candidates}{Candidate soft sensors for the simulated column: pooled forward-chaining predictions of the development period (5 folds, 6-sample gap), against the laboratory.}{tbl-column-candidates}
+
+\exsee The logarithmic target more than halves the error (0.176 to 0.076\,mol\,\%); the two extra inputs change it only within noise (0.074) while increasing the bias and the largest error (\cref{tab:tbl-column-candidates}).
+
+\exlesson The simplest adequate candidate -- log-PLS on three temperatures and the top pressure -- is chosen, and its card is completed for release:
+
+\pysnippet{examples/16_quality/plot_16_quality.py}{cs4}
+\end{example}
+
+
+\section{The debutanizer in operation}\label{sec-column-operation}
+
+\label{sec-column-acceptance}\textbf{Operation against the acceptance criteria.} The sensor goes into operation on 1 May with the bias update. \cref{tab:tbl-column-acceptance} judges each month against the acceptance criteria, using the true composition that only a simulator knows; in a plant the laboratory would stand in for it, with its own error added.
+
+\extab{16_quality/tbl-column-acceptance}{Monthly performance of the released column soft sensor (bias update) against the acceptance criteria: RMSE < 0.10 mol \% and |bias| < 0.05 mol \% against the true composition, at least 85 \% of the laboratory results inside the 90 \% interval; and the share of estimates outside the applicability domain.}{tbl-column-acceptance}
+
+The sensor meets its RMSE and bias criteria until August, when the drifting bottom thermocouple -- an input fault, not a model fault -- breaks it (\cref{sec-masking}). The coverage criterion is the harder one: in July, after the end of the summer specification moved the column to a new operating point, the errors grew faster than the rolling conformal interval adapted, and too many laboratory results fell outside it. Coverage is a property of the interval method and of the residuals it learns from, and it needs its own review; a month that fails on coverage alone calls for a wider interval, not a new model.
+
+\label{sec-column-events}\textbf{Did the monitoring see the events?} The simulator planted seven events in the operation period. \cref{tab:tbl-column-events} lists, for each, how the two monitoring signals of the soft sensor reacted: the share of estimates outside the applicability domain during the event -- to be compared with the quarter of all estimates that are outside anyway, because the column moves to operating points not seen in development -- and the first alarm of the EWMA chart of the laboratory residuals.
+
+\extab{16_quality/tbl-column-events}{Planted events of the operation period and the reaction of the soft sensor's monitoring: share of the estimates outside the applicability domain during the event (all running time: about 25 \%), and hours from the start of the event until the first EWMA alarm on the laboratory residuals (within the event or the week after; a dash: no alarm).}{tbl-column-events}
+
+The table repays a careful reading. The data gap, the shutdown and the frozen pressure put most estimates outside the domain, and the new crude and the thermocouple drift clearly more than usual -- the domain sees what happens to the inputs. The residual chart responds to the thermocouple drift within about a day, because the bias update cannot quite keep up with it; most slower changes are absorbed by the bias update before they become alarms. Events that do not touch the soft sensor's inputs or its reference -- the analyser's calibration drift and outage -- are invisible to its monitoring, as they should be. The alarms listed against them belong to other causes: the one a month after the start of the analyser drift to the change of operating point at the end of the summer specification in mid-July, the one shortly after the analyser outage to the end of the thermocouple fault. The analyser's problems are visible from another angle.
+
+\label{sec-column-triangle}\textbf{Soft sensor, analyser and laboratory.} The chromatograph, the soft sensor and the laboratory measure the same quantity in three independent ways. Comparing them pairwise is a powerful diagnostic: when two agree and the third does not, the third is the suspect. \cref{fig:fig-column-triangle} shows the daily difference between the chromatograph and the soft sensor, and between the laboratory and the soft sensor.
+
+\exfig{16_quality/plot_16_quality_1}{Daily mean differences between the gas chromatograph and the soft sensor (blue) and between the laboratory and the soft sensor (orange), with the planted analyser calibration drift and the thermocouple fault shaded. During the analyser drift only the chromatograph disagrees; during the thermocouple fault both disagree with the soft sensor.}{fig-column-triangle}
+
+During the analyser's calibration drift the chromatograph disagrees with the soft sensor while the laboratory agrees with it: the analyser is wrong. During the thermocouple fault, both the chromatograph and the laboratory disagree with the soft sensor (until its bias update catches up): the soft sensor is wrong. This triangle is one of the most valuable uses of a soft sensor in a plant with online analysers -- it turns three imperfect measurements into a self-checking system -- and it is the reason why the charter listed the plausibility check among the roles.
+
+\label{sec-column-lessons}\textbf{Lessons.} \begin{itemize}
+\item
+  \textbf{Fix the criteria first.} The monthly acceptance table is a test only because the criteria were written before the model.
+\item
+  \textbf{Choose the simplest adequate candidate.} The logarithm mattered, extra inputs did not.
+\item
+  \textbf{Judge monitoring by events.} A list of what happened in the plant, compared with what the monitoring flagged, shows which signals are worth their alarms.
+\item
+  \textbf{Use redundancy.} Analyser, soft sensor and laboratory check one another; none of them is the truth.
+\end{itemize}
+
+
+\section{Melt index in grade transitions}\label{sec-case-polymer}
+
+The second project runs on the simulated polyethylene reactor (\cref{sec-running-cases-appendix}). It reuses the semi-mechanistic sensor of \cref{sec-hybrid} and adds what a production sensor needs: validation across grades, a new catalyst batch in operation, intervals in the logarithmic scale and a decision rule for switching the product to the prime silo.
+
+\label{sec-polymer-business}\textbf{The business case.} The simulated polyethylene reactor produces four grades, A to D, whose melt indices span almost a decade, in a campaign that cycles A--B--C--D--C--B. The melt index is measured in the laboratory about every four hours, with a result one to one and a half hours later; its repeatability is about 4 \%. During a grade transition the recipe -- hydrogen and comonomer ratios, temperature -- changes within an hour, but the product in the fluidised bed follows with the residence time of several hours (\cref{sec-melt-index}). Product made between the end of the old grade's and the start of the new grade's specification is off-grade and is sold at a discount.
+
+The conventional practice is to wait for laboratory confirmation -- often two consecutive results within specification -- before switching the product to the prime silo. Every hour of waiting after the product has actually reached specification is prime material sold as off-grade. The soft sensor's role is therefore to \textbf{support the switching decision during transitions}, and to give operators a continuous melt index between laboratory results. Acceptance criteria follow from this role: the sensor must track the transition dynamics (the timing matters more than the level, which the bias update corrects), it must not declare a product on specification much earlier than it is, and it must stay valid across grades and catalyst batches.
+
+\label{sec-polymer-model}\textbf{Data and model.} The sensor is the semi-mechanistic model of \cref{sec-semimechanistic}: the logarithm of the melt index is a linear function of the recipe variables passed through the residence-time mixing filter of the reactor. Wrapped in a \code{SoftSensor} with the mixing as its feature function, the same computation runs in training and in operation.
+
+\pysnippet{examples/16_quality/plot_16_quality.py}{ys1}
+
+\label{sec-polymer-validation}\textbf{Validation across grades.} A melt index sensor that is accurate on average but biased for one grade is useless for that grade. Two tests matter beyond forward chaining: the error \textbf{by grade}, and \textbf{leave-one-grade-out} validation, which trains without a grade and tests on it -- the situation of a new grade introduced after the sensor was built.
+
+\extab{16_quality/tbl-polymer-grades}{Validation of the melt index soft sensor by grade: relative RMSE (in the log scale, $\approx$ relative error) of the forward-chaining predictions of the development period, and of leave-one-grade-out predictions (trained on the other three grades).}{tbl-polymer-grades}
+
+The relative error is between about 5 and 11 \% -- the laboratory's repeatability of 4 \% plus the errors of the transitions, which are larger for the grades reached by long transitions. Leaving a grade out does not increase it; for grades C and D it is even smaller, because the leave-out models are trained on more data than the early folds of forward chaining. The hydrogen exponent and the temperature coefficient learnt on the other grades carry over, because they are properties of the catalyst, not of the grade (\cref{tab:tbl-kinetic}). For the extreme grades A and D, leaving them out means extrapolating, and a data-driven model without the logarithmic structure would do much worse (\cref{sec-hybrid-comparison}).
+
+
+\section{The melt index sensor in operation}\label{sec-polymer-in-operation}
+
+\label{sec-polymer-operation}\textbf{Operation: a new catalyst batch.} Shortly after the development period a new catalyst batch is loaded, with a higher activity and a higher kinetic constant -- a step in the level of the melt index at the same recipe. With the bias update the sensor follows within a few laboratory results (\cref{tab:tbl-polymer-operation}).
+
+\extab{16_quality/tbl-polymer-operation}{Ten weeks of operation of the melt index soft sensor after the development period, including a new catalyst batch, without and with the bias update; error against the true MI and empirical coverage of the 90 \% interval.}{tbl-polymer-operation}
+
+The interval covers the true melt index more often than its nominal 90 \%. It is calibrated on residuals against the laboratory, which contain the laboratory's error; against the true value -- which the laboratory itself estimates -- it is conservative. For a decision about the product this is the right side to err on.
+
+\label{sec-polymer-switching}\textbf{When is the product on specification?}
+
+\begin{example}{Switching to the prime silo}{switching}
+\extask How much sooner than the laboratory rule can the soft sensor declare the product of a grade transition on specification, and how often is it too early?
+
+\excompute For each transition of the operation period we compare three times at which the product would be declared on specification -- within \(\pm 8\,\%\) of the new grade's target melt index:
+
+\begin{itemize}
+\item
+  the \textbf{true} time, when the true melt index enters the band and stays in it for an hour;
+\item
+  the \textbf{soft sensor} time, when the estimate does the same;
+\item
+  the \textbf{laboratory} time, when the second consecutive laboratory result within the band is \emph{reported}.
+\end{itemize}
+
+\pysnippet{examples/16_quality/plot_16_quality.py}{switching}
+
+\extab{16_quality/tbl-polymer-switching}{Grade transitions of the operation period of the simulated reactor: hours from the start of the transition until the product is declared on specification ($\pm$8\,\% of the target MI, held for one hour), by the true MI, by the soft sensor and by two consecutive laboratory results, and the lead of the soft sensor over the laboratory.}{tbl-polymer-switching}
+
+\exsee The soft sensor declares the product on specification a median of 0.9 hours after it actually is, the laboratory rule 5.3 hours after; over the 14 transitions of ten weeks, the soft sensor is ahead of the laboratory by 102 hours in total -- hours of prime product that the conventional rule sends to the off-grade silo. The lead is not uniform: in the transition to grade A in mid-April the estimate stays just outside the narrow band of the low-melt-index grade for almost a day after the true value has entered it, and the laboratory is faster. A small bias in a tight band is enough to delay the decision. In 3 of the transitions, moreover, the soft sensor declares the product on specification \emph{before} the true melt index has arrived (\cref{tab:tbl-polymer-switching}, \cref{fig:fig-polymer-transition}).
+
+\exlesson An early declaration is the error that matters most, because it sends off-grade product to the prime silo. A responsible switching rule therefore does not replace the laboratory but combines the two: the soft sensor triggers an extra laboratory sample when it predicts that the product has reached specification, and the switch is confirmed by that one result instead of waiting for two routine samples. The hold time and the band can be tightened for the soft sensor (for example ±6 \% for two hours) to trade a little of the lead for safety (Exercise 2).
+\end{example}
+
+\exfig{16_quality/plot_16_quality_2}{One grade transition of the operation period: true melt index, soft sensor estimate with its 90 \% interval, laboratory results at their sampling times, and the $\pm$8 \% band of the new grade. The vertical lines mark the on-specification times of the true MI, the soft sensor and the laboratory rule.}{fig-polymer-transition}
+
+\label{sec-polymer-card}\textbf{The card and the lessons.} \pysnippet{examples/16_quality/plot_16_quality.py}{ys7}
+
+Three lessons carry over to other product-quality sensors:
+
+\begin{itemize}
+\item
+  \textbf{Evaluate the decision, not only the error.} The RMSE of the sensor says little about the hours gained in transitions or the risk of an early switch; both follow from the decision rule built on it.
+\item
+  \textbf{Validate by product.} Errors by grade and leave-one-grade-out tests reveal whether the sensor will survive the next new grade.
+\item
+  \textbf{Physics carries the transitions.} The mixing structure gives the sensor the right dynamics, the logarithm the right scaling across grades; the bias update handles the catalyst.
+\end{itemize}
+
+
+\begin{methodbox}
+\textbf{A product-quality soft sensor project in brief.}
+\begin{enumerate}
+\item Charter: define the role through the decision the sensor supports and the cost of errors in both directions; fix the acceptance criteria and the data inventory before modelling.
+\item Data: quality report, cleaning, target transformation, alignment, gross errors.
+\item Candidates: a few sensors of increasing complexity, with the process dynamics in their structure, compared by forward chaining and by product (leave-one-grade-out); choose the simplest adequate one.
+\item Release: card, check, registry, shadow mode.
+\item Operation: monthly acceptance review; event review of the monitoring; pairwise comparison with analysers and the laboratory; bias update for catalyst and feed changes; interval coverage check.
+\item Decisions: evaluate decision rules built on the sensor on replayed periods -- time gained and premature decisions -- and combine the estimate with targeted laboratory confirmation.
+\end{enumerate}
+\end{methodbox}
+
+\begin{promptbox}
+\begin{itemize}
+\item \emph{``Here is a one-page description of our [unit] and the role of a planned soft sensor. Draft acceptance criteria and explain how each follows from the role.''}
+\item \emph{``Our plant has a soft sensor, an online analyser and laboratory results for the same quantity. Write Python code that computes the three pairwise differences daily and flags which of the three is the likely outlier.''}
+\item \emph{``For our polymer plant, estimate the value of declaring the product on specification N hours earlier per transition, given a production rate of P t/h, T transitions a year and a price difference D between prime and off-grade. Make the assumptions explicit.''}
+\end{itemize}
+\end{promptbox}
+
+\section{Summary}\label{sec-quality-summary}
+
+\begin{itemize}
+\item Quality estimation is the oldest and most common use of soft sensors; maintenance, not model building, is its main difficulty.
+\item The column project runs through charter, data, candidates, release and operation in the order of CRISP-ML(Q); the released log-PLS sensor meets its accuracy criteria until an input fault, while interval coverage needs its own review.
+\item The applicability domain reacts within hours to input-side events; residual charts confirm errors; events outside the sensor's inputs are invisible to its monitoring. Comparing the soft sensor with the analyser and the laboratory identifies which of the three is wrong.
+\item The melt index sensor's value lies in grade transitions; it is validated by grade and with grades left out, handles a new catalyst batch with the bias update, and is hours ahead of the laboratory rule per transition -- occasionally too early, which a targeted laboratory confirmation prevents.
+\end{itemize}
+
+\nextchapter{Both sensors of this chapter infer quality from ordinary process measurements. \Cref{sec-case-spectroscopy} turns to a richer input: spectra, which carry chemical information directly and bring their own modelling and validation problems.}
+
+\section*{Review questions}
+\addcontentsline{toc}{section}{Review questions}
+
+\begin{enumerate}
+
+
+\item
+  Why are acceptance criteria stated per month rather than for the whole operation period?
+\item
+  Why did the analyser's calibration drift not trigger the soft sensor's monitoring?
+\item
+  How can a soft sensor, an analyser and the laboratory be used to decide which one is wrong?
+\item
+  Why is interval coverage harder to guarantee than RMSE?
+
+
+\item
+  Why is the timing of a melt index estimate during a transition more important than its level?
+\item
+  What does leave-one-grade-out validation test that forward chaining does not?
+\item
+  Why is the prediction interval conservative against the true melt index?
+\item
+  What are the costs of declaring a product on specification too late, and too early?
+\end{enumerate}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{enumerate}
+
+
+\item
+  \textbf{Without adaptation.} Repeat the acceptance table without the bias update. Which months fail, and why?
+\item
+  \textbf{Analyser plausibility alarm.} Design a chart on the daily chromatograph − soft sensor difference and tune it so that it alarms during the analyser drift but not otherwise.
+\item
+  \textbf{Back-up mode.} During the analyser outages, how accurate is the soft sensor? Compare with the alternative of holding the last analyser value.
+\item
+  \textbf{Your own unit.} Write a one-page charter for a soft sensor in a process you know, with roles, acceptance criteria and a data inventory.
+
+
+\item
+  \textbf{Static model.} Repeat the switching analysis with the static PLS sensor of \cref{sec-hybrid-comparison}. How do the time gained and the premature decisions change?
+\item
+  \textbf{Safer rule.} Require the estimate to be within ±6 \% for two hours. Compare the total lead over the laboratory and the number of premature declarations with the ±8 \%, one-hour rule.
+\item
+  \textbf{Targeted sampling.} Simulate the combined rule: an extra laboratory sample when the soft sensor enters the band, and the switch on its result. Use the simulator's laboratory delay and noise.
+\item
+  \textbf{Economics.} Assume 20 t/h and €150/t between prime and off-grade prices. What is the annual value of the lead over the laboratory, with 60 transitions a year?
+\end{enumerate}

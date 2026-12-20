@@ -1,0 +1,53 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pe-tikz}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \hyphenpenalty=10000 \exhyphenpenalty=10000
+  \tikzset{part/.style={pe/stepfill, text width=2.7cm, minimum height=1.0cm, align=center, font=\footnotesize\bfseries},
+           ch/.style={pe/box, text width=3.05cm, minimum height=0.72cm, align=left, font=\footnotesize, inner sep=3pt, anchor=west},
+           stage/.style={font=\scriptsize\itshape, text=cA, align=left, anchor=west}}
+  % rows: y positions of chapter rows
+  % Part I
+  \node[part] (p1) at (0,0) {Part I\\Foundations};
+  \node[ch] at (1.9,0) {1\enspace Soft sensors and the measurement gap};
+  \node[ch] at (5.4,0) {2\enspace The pysoftsensor toolbox};
+  \node[stage] at (8.95,0) {purpose\\and context};
+  % Part II
+  \node[part, minimum height=2.6cm] (p2) at (0,-2.10) {Part II\\Building a soft sensor};
+  \node[ch] at (1.9,-1.30) {3\enspace Data};
+  \node[ch] at (5.4,-1.30) {4\enspace Data-driven models};
+  \node[ch] at (1.9,-2.10) {5\enspace Hybrid models};
+  \node[ch] at (5.4,-2.10) {6\enspace Recursive estimation};
+  \node[ch] at (1.9,-2.90) {7\enspace Selecting inputs};
+  \node[ch] at (5.4,-2.90) {8\enspace Reconciliation, fusion};
+  \node[ch] at (1.9,-3.70) {9\enspace Sensor placement};
+  \node[stage] at (8.95,-2.10) {data, model,\\inputs,\\measurements};
+  % Part III
+  \node[part] (p3) at (0,-4.90) {Part III\\Trust};
+  \node[ch] at (1.9,-4.90) {10\enspace Validation, uncertainty};
+  \node[ch] at (5.4,-4.90) {11\enspace Interpretability};
+  \node[stage] at (8.95,-4.90) {validation\\and release};
+  % Part IV
+  \node[part, minimum height=1.7cm] (p4) at (0,-6.90) {Part IV\\Operation};
+  \node[ch] at (1.9,-6.50) {12\enspace Deployment, integration};
+  \node[ch] at (5.4,-6.50) {13\enspace Monitoring, validation};
+  \node[ch] at (1.9,-7.30) {14\enspace Adaptation};
+  \node[ch] at (5.4,-7.30) {15\enspace MLOps, practice};
+  \node[stage] at (8.95,-6.90) {deployment,\\monitoring,\\adaptation};
+  % Part V
+  \node[part, minimum height=2.5cm] (p5) at (0,-9.70) {Part V\\Applications\\and outlook};
+  \node[ch] at (1.9,-8.90) {16\enspace Product quality};
+  \node[ch] at (5.4,-8.90) {17\enspace Spectroscopy};
+  \node[ch] at (1.9,-9.70) {18\enspace Energy monitoring};
+  \node[ch] at (5.4,-9.70) {19\enspace Manufacturing};
+  \node[ch] at (1.9,-10.50) {20\enspace Outlook};
+  \node[stage] at (8.95,-9.70) {the lifecycle\\applied};
+  % flow between parts
+  \draw[pe/flow] (p1.south) -- (p2.north);
+  \draw[pe/flow] (p2.south) -- (p3.north);
+  \draw[pe/flow] (p3.south) -- (p4.north);
+  \draw[pe/flow] (p4.south) -- (p5.north);
+  \draw[pe/back] (p4.west) -- ++(-0.45,0) |- node[pos=0.25, left, pe/note, align=right]{new data,\\retraining} (p2.west);
+  \node[pe/note, anchor=north west] at (-1.4,-11.30) {Appendices: A API reference, B examples, C simulated data sets and benchmarks, D mathematical background, E glossary};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,189 @@
+"""
+Where to Measure: Sensor Placement
+==================================
+
+Choosing measurement locations that make an unmeasured quantity estimable: the conditional
+variance criterion and greedy placement, first for the average temperature of a corridor, then
+for the bottom composition of the simulated debutanizer column, over operating regimes and with
+tolerance to sensor failures.
+"""
+
+# %%
+# Setup
+import warnings
+
+warnings.filterwarnings("ignore")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+import pysoftsensor as pss
+
+pss.set_style()
+pd.set_option("display.max_columns", 12)
+pd.set_option("display.width", 110)
+
+# %%
+# Example 9.1 -- thermometers in a corridor
+# The temperature along a 10 m corridor is a random field: neighbouring points are similar,
+# distant points nearly independent (correlation length 2 m). Target: the average temperature.
+# [snippet:corridor]
+x = np.linspace(0, 10, 101)  # fine grid [m]
+K = np.exp(-np.abs(x[:, None] - x[None, :]) / 2.0)  # covariance, 1 K standard deviation
+avg = np.full(len(x), 1 / len(x))  # the average is a linear functional
+cand = [f"x={v:.1f}" for v in x[::5]]  # candidate positions every 0.5 m
+idx = {f"x={v:.1f}": i for i, v in enumerate(x) if i % 5 == 0}
+C = pd.DataFrame(0.0, index=cand + ["mean"], columns=cand + ["mean"])
+for a in cand:
+    for b in cand:
+        C.loc[a, b] = K[idx[a], idx[b]]
+    C.loc[a, "mean"] = C.loc["mean", a] = K[idx[a]] @ avg
+C.loc["mean", "mean"] = avg @ K @ avg
+corridor = pss.select.greedy_sensor_placement(C, "mean", 5, noise=0.1**2)
+print(corridor.round(3))
+even = {
+    n: [
+        f"x={round(v * 2) / 2:.1f}"
+        for v in np.linspace(10 / (2 * n), 10 - 10 / (2 * n), n)
+    ]
+    for n in [1, 2, 3, 4, 5]
+}  # evenly spaced, for comparison
+# [/snippet:corridor]
+v0 = C.loc["mean", "mean"]
+even_expl = [
+    1 - pss.select.conditional_variance(C, "mean", even[n], 0.1**2) / v0 for n in even
+]
+rng = np.random.default_rng(4)
+L = np.linalg.cholesky(K + 1e-9 * np.eye(len(x)))
+fig, ax = plt.subplots(1, 2, figsize=(6.6, 2.7), gridspec_kw={"width_ratios": [1.6, 1]})
+for i in range(5):
+    ax[0].plot(x, 20 + L @ rng.normal(size=len(x)), lw=0.9, alpha=0.8)
+for k, s in enumerate(corridor.sensor[:4]):
+    pos = float(s.split("=")[1])
+    ax[0].axvline(pos, color="#14304A", lw=1, ls="--")
+    ax[0].text(pos, 23.6, str(k + 1), ha="center", fontsize=8, color="#14304A")
+ax[0].set_xlabel("position along the corridor [m]")
+ax[0].set_ylabel("temperature [°C]")
+ax[0].set_ylim(16.5, 24)
+n = np.arange(1, 6)
+ax[1].plot(n, corridor.explained, "o-", color="#0072B2", label="greedy")
+ax[1].plot(n, even_expl, "s--", color="#E69F00", label="evenly spaced", ms=4)
+ax[1].set_xlabel("number of thermometers")
+ax[1].set_ylabel("share of variance explained")
+ax[1].set_xticks(n)
+ax[1].legend(fontsize=8)
+plt.tight_layout()
+
+# %%
+# Example 9.2 -- which measurements for the column?
+# [snippet:column]
+column = pss.datasets.make_column()
+dev, ops = column.split("2026-05-01")
+TAGS = [
+    "F_feed", "T_feed", "P_top", "T_top", "F_reflux", "T_tray6", "T_tray12",
+    "T_bottom", "Q_reb", "F_bottom", "L_sump"
+]
+run = dev.truth.running
+H = dev.process.loc[run, TAGS].resample("1h").mean()
+H["lnC4"] = np.log(dev.truth.C4_bottom[run].resample("1h").mean())
+H["mode"] = dev.truth["mode"][run].resample("1h").first()
+H = H.dropna()
+NOISE = {
+    c: 0.1**2 if c.startswith("T") else (0.02**2 if c == "P_top" else 0.3**2)
+    for c in TAGS
+}
+cov = H[TAGS + ["lnC4"]].cov()
+greedy = pss.select.greedy_sensor_placement(cov, "lnC4", 5, noise=NOISE)
+single = pd.Series(
+    {
+        c: 1
+        - pss.select.conditional_variance(cov, "lnC4", [c], NOISE)
+        / cov.loc["lnC4", "lnC4"]
+        for c in TAGS
+    }
+).sort_values(ascending=False)
+best_single = [
+    1
+    - pss.select.conditional_variance(cov, "lnC4", single.index[:k].tolist(), NOISE)
+    / cov.loc["lnC4", "lnC4"]
+    for k in range(1, 6)
+]
+# [/snippet:column]
+place = pd.DataFrame(
+    {
+        "greedy sensor": greedy.sensor.to_numpy(),
+        "explained (greedy)": greedy.explained.to_numpy(),
+        "best individual sensors": single.index[:5].to_numpy(),
+        "explained (individual)": best_single,
+    },
+    index=pd.Index(range(1, 6), name="sensors"),
+)
+print(place.round(4))
+pss.plotting.show_table(place.round(4), "09_placement/tbl-placement")
+
+# %%
+# Example 9.3 -- one design for two operating regimes
+# [snippet:regimes]
+covs = {m: H.loc[H["mode"] == m, TAGS + ["lnC4"]].cov() for m in ["winter", "summer"]}
+rows = []
+for k in [1, 2, 3]:
+    own = {
+        m: pss.select.greedy_sensor_placement(covs[m], "lnC4", k, NOISE).sensor.tolist()
+        for m in covs
+    }
+    joint = pss.select.greedy_sensor_placement(
+        covs, "lnC4", k, NOISE, criterion="max"
+    ).sensor.tolist()
+    expl = [
+        1
+        - pss.select.conditional_variance(covs[m], "lnC4", joint, NOISE)
+        / covs[m].loc["lnC4", "lnC4"]
+        for m in covs
+    ]
+    differ = [
+        f"{m}: {', '.join(sorted(set(own[m]) - set(joint)))}"
+        for m in covs
+        if set(own[m]) != set(joint)
+    ]
+    rows.append([k, ", ".join(joint)] + expl + ["; ".join(differ) or "same"])
+regimes = pd.DataFrame(
+    rows,
+    columns=[
+        "sensors", "worst-case design", "explained in winter",
+        "explained in summer", "regime optimum differs"
+    ],
+).set_index("sensors")
+# [/snippet:regimes]
+print(regimes.round(3))
+pss.plotting.show_table(regimes.round(3), "09_placement/tbl-placement-regimes")
+
+# %%
+# Example 9.4 -- a design that tolerates the loss of a sensor
+# [snippet:failures]
+covw = covs["winter"]
+v0w = covw.loc["lnC4", "lnC4"]
+plain = pss.select.greedy_sensor_placement(covw, "lnC4", 3, NOISE).sensor.tolist()
+robust = pss.select.greedy_sensor_placement(
+    covw, "lnC4", 3, NOISE, tolerate_failures=1
+).sensor.tolist()
+rows = []
+for name, S in [("greedy", plain), ("fault-tolerant greedy", robust)]:
+    intact = 1 - pss.select.conditional_variance(covw, "lnC4", S, NOISE) / v0w
+    losses = {
+        s: 1
+        - pss.select.conditional_variance(covw, "lnC4", [t for t in S if t != s], NOISE)
+        / v0w
+        for s in S
+    }
+    worst = min(losses, key=losses.get)
+    rows.append((name, ", ".join(S), intact, losses[worst], worst))
+failures = pd.DataFrame(
+    rows,
+    columns=[
+        "design", "sensors", "explained, all working",
+        "explained, worst single loss", "sensor lost"
+    ],
+).set_index("design")
+# [/snippet:failures]
+print(failures.round(4))
+pss.plotting.show_table(failures.round(4), "09_placement/tbl-placement-failures")

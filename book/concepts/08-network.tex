@@ -1,0 +1,21 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pe-tikz}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{tag/.style={circle, draw=peblue, fill=white, line width=0.7pt, inner sep=1pt,
+     font=\tiny\bfseries, text=peblue, minimum size=6.4mm},
+     unit/.style={pe/stepfill, minimum width=1.6cm, minimum height=0.9cm, font=\scriptsize}}
+  \node[unit] (mix) at (3,0) {mixer};
+  \node[unit] (spl) at (7,0) {splitter};
+  \draw[pe/flow] (0,0.25) -- ([yshift=2.5mm]mix.west);
+  \draw[pe/flow] (0,-0.25) -- ([yshift=-2.5mm]mix.west);
+  \draw[pe/flow] (mix.east) -- (spl.west);
+  \draw[pe/flow] ([yshift=2.5mm]spl.east) -- (10,0.25);
+  \draw[pe/flow] ([yshift=-2.5mm]spl.east) -- (10,-0.25);
+  \node[tag] at (1.0,0.85) {F1}; \draw[muted] (1.0,0.55) -- (1.0,0.25); \node[tag] at (1.0,-0.85) {F2}; \draw[muted] (1.0,-0.55) -- (1.0,-0.25);
+  \node[tag] at (5.0,0.6) {F3}; \draw[muted] (5.0,0.28) -- (5.0,0);
+  \node[tag] at (9.0,0.85) {F4}; \draw[muted] (9.0,0.55) -- (9.0,0.25); \node[tag] at (9.0,-0.85) {F5}; \draw[muted] (9.0,-0.55) -- (9.0,-0.25);
+  \node[pe/note] at (3,-1.0) {F1 + F2 = F3};
+  \node[pe/note] at (7,-1.0) {F3 = F4 + F5};
+\end{tikzpicture}
+\end{document}

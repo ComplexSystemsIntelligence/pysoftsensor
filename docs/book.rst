@@ -8,7 +8,7 @@ The book
    :target: pysoftsensor-book.pdf
 
 *Soft Sensors in Python: A lifecycle methodology with pysoftsensor* (János Abonyi,
-Alex Kummer, Pál Péter Hanzelik) is the companion book of the package. It follows a soft
+Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer) is the companion book of the package. It follows a soft
 sensor through its whole lifecycle and illustrates every method with the scripts of the
 :doc:`example gallery <auto_examples/index>`, so the book, the documentation and the code
 show the same results. The book is published under the CC BY 4.0 license: read the

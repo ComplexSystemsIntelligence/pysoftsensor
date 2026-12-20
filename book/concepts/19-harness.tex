@@ -1,0 +1,32 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pe-tikz}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \hyphenpenalty=10000 \exhyphenpenalty=10000
+  \tikzset{st/.style={pe/box, minimum width=1.75cm, minimum height=1.05cm, align=center, font=\scriptsize},
+     tag/.style={circle, draw=peblue, fill=white, line width=0.7pt, inner sep=1pt, font=\tiny\bfseries, text=peblue, minimum size=6mm},
+     sys/.style={pe/stepfill, text width=3.1cm, minimum height=1.0cm, align=center, font=\scriptsize},
+     res/.style={pe/box, text width=2.7cm, minimum height=0.8cm, align=center, font=\scriptsize}}
+  % conveyor
+  \draw[muted, line width=2.2pt] (-0.6,0) -- (12.4,0);
+  \draw[pe/flow] (11.4,-0.35) -- node[below, pe/note]{conveyor} (12.4,-0.35);
+  \foreach \i in {1,...,6}{
+    \node[st] (s\i) at (2.0*\i-1.4,1.0) {station \i\\assembly board};
+    \node[tag] (f\i) at (2.0*\i-1.4,2.05) {FS};
+    \draw[muted] (f\i) -- (s\i);
+    \draw[peblue, line width=0.8pt] (f\i.north) -- (2.0*\i-1.4,2.7);
+  }
+  \node[tag] (ips) at (-0.6,2.05) {IPS};
+  \draw[peblue, line width=0.8pt] (ips.north) -- (-0.6,2.7) -- (13.3,2.7) -- (13.3,-0.7);
+  \node[pe/note, anchor=south] at (5.6,2.75) {events from fixture sensors (FS) and indoor positioning (IPS): station, product, time stamps};
+  % systems below
+  \node[sys] (mes) at (0.4,-2.35) {\textbf{MES and product data}\\variant, bill of activities};
+  \node[sys] (ss) at (5.6,-2.35) {\textbf{Soft sensor}\\station times $\to$ activity times, operator speeds};
+  \node[res] (o1) at (10.0,-1.75) {line balancing, standard times};
+  \node[res] (o2) at (10.0,-2.95) {fault detection, performance indicators};
+  \draw[pe/flow] (13.3,-0.7) -- (5.6,-0.7) -- (ss.north);
+  \draw[pe/flow] (mes.east) -- (ss.west);
+  \draw[pe/flow] ([yshift=-0.2cm]ss.east) -- ++(0.55,0) |- (o2.west);
+  \draw[pe/flow] ([yshift=0.2cm]ss.east) -- ++(0.55,0) |- (o1.west);
+\end{tikzpicture}
+\end{document}

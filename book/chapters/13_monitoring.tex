@@ -1,21 +1,18 @@
-\chapter{Monitoring a Soft Sensor in Operation}\label{sec-monitoring}
-
-
+\chapter{Monitoring and Continuous Validation}\label{sec-monitoring}
 
 \begin{roadmap}
 
-Every soft sensor degrades; the question is whether anyone notices in time. This chapter builds the monitoring of a deployed soft sensor from two kinds of signals. Input-side signals -- the applicability domain and input drift tests -- are available at every time step and warn that the sensor is working outside the conditions it was validated for. Output-side signals -- control charts of the residuals against laboratory results -- confirm that the estimate is wrong and quantify the error. The chapter applies both to four months of operation of the Pannon Column, in which a feed change, a fouling and cleaning cycle and a drifting thermocouple are hidden, and ends with a design for alarms and actions.
+Every soft sensor degrades; the question is whether anyone notices in time. This chapter builds the monitoring of a deployed soft sensor in two stages. The first watches the soft sensor itself through two kinds of signals: input-side signals -- the applicability domain and input drift tests -- are available at every time step and warn that the sensor is working outside the conditions it was validated for; output-side signals -- control charts of the residuals against laboratory results -- confirm that the estimate is wrong and quantify the error. The second stage widens the view to all measurement systems of a quality: the laboratory, the online analyser and the soft sensor check each other, and a four-level continuous validation framework names the one that has changed and tells removable from irreducible error. Both stages are applied to four months of simulated operation of the debutanizer column, in which a feed change, a fouling and cleaning cycle, an analyser calibration drift and a drifting thermocouple are hidden. The chapter ends with a design that turns signals into actions.
 
-\textbf{By the end of the chapter, the reader} will be able to define the applicability domain of a soft sensor with Hotelling's T² and the squared prediction error and compute their limits; test input distributions for drift with the population stability index and the Kolmogorov--Smirnov test; monitor residuals with Shewhart, EWMA and CUSUM charts and choose their parameters; handle laboratory gross errors in operation; and map monitoring signals to actions.
+\textbf{By the end of the chapter, the reader} will be able to define the applicability domain of a soft sensor with Hotelling's \(T^2\) and the squared prediction error and compute their limits; test input distributions for drift; monitor residuals with Shewhart, EWMA and CUSUM charts and choose their parameters; handle laboratory gross errors in operation; keep the laboratory in statistical control with quality-control samples (ASTM D6299); validate an analyser and a soft sensor against the primary test method (ASTM D6122); use the triangle of laboratory, analyser and soft sensor to name a suspect; interpret the modified Harris index; and map monitoring signals to actions.
 
 \end{roadmap}
 
-\taskcard{Operation: monitoring}{Continuous evidence that the sensor works inside its validated range.}{Is the soft sensor still working inside the conditions it was validated for?}{Live inputs, estimates and laboratory results.}{Applicability-domain flags, drift statistics, residual charts and actions.}
-
+\taskcard{Operation: monitoring and validation}{Continuous evidence that the sensor and the measurement systems around it work inside their validated range.}{Is the soft sensor still working inside the conditions it was validated for, and if a quality measurement disagrees, which system has changed?}{Live inputs and estimates, laboratory results, QC samples, analyser readings.}{Domain flags, drift statistics, residual and validation charts, suspects, performance indices and actions.}
 
 \section{Two kinds of signals}\label{sec-two-signals}
 
-A soft sensor can go wrong in two ways that call for different monitoring. Its \textbf{inputs} can move to conditions the model has not seen -- a new feed, a new grade, a faulty instrument -- where its estimate is an extrapolation of unknown quality. Its \textbf{relation} to the target can change -- catalyst ageing, fouling, a modified flowsheet -- so that even familiar inputs give wrong estimates. The first is visible immediately in the inputs; the second only when laboratory results arrive and disagree with the estimate. A complete monitoring scheme therefore combines input-side and output-side signals, and adds a third, more mundane layer: \textbf{data health} (missing, frozen, out-of-range inputs; \cref{sec-cleaning}).
+A soft sensor can go wrong in two ways that call for different monitoring. Its \textbf{inputs} can move to conditions the model has not seen -- a new feed, a new grade, a faulty instrument -- where its estimate is an extrapolation of unknown quality. Its \textbf{relation} to the target can change -- catalyst ageing, fouling, a modified flowsheet -- so that even familiar inputs give wrong estimates. The first is visible immediately in the inputs; the second only when laboratory results arrive and disagree with the estimate. A complete monitoring scheme therefore combines input-side and output-side signals, and adds a third, more mundane layer: \textbf{data health} (missing, frozen, out-of-range inputs; \cref{sec-cleaning}). The input-side signals build on multivariate statistical process control \cite{macgregor1995,qin2012}; the output-side signals on classical control charts \cite{montgomery2019}. In the machine learning literature the same problem is known as concept drift \cite{gama2014}.
 
 \section{The applicability domain}\label{sec-applicability-domain}
 
@@ -31,13 +28,21 @@ where \(t_a\) are the scores on the first \(k\) principal components, \(\lambda_
 
 \exfig{concepts/13-t2spe}{The two distances of the applicability domain. The training inputs span a plane of a few principal components; \(T^2\) measures how far a new input vector lies from the centre \emph{within} this plane, SPE how far it lies \emph{from} the plane.}{fig-t2spe}
 
-\exfig{13_monitoring/plot_13_monitoring_1}{Applicability domain of the column soft sensor over four months of operation: T$^2$ and SPE (hourly means, divided by their 99 \% limits) with the planted events. The heavier crude and several later operating points break the correlation structure of the training data and push the SPE to its limit; the drifting bottom thermocouple drives it far above.}{fig-domain}
+\begin{example}{The applicability domain in operation}{domain}
+\extask How often did the column sensor work outside its validated input region in four months of operation, and how good were those estimates?
+
+\excompute The \(T^2\) and SPE of the inputs against the PCA model carried by the sensor, divided by their 99\,\% limits, hourly; the share of time outside the domain and the error against the truth inside and outside, by month.
+
+\pysnippet{examples/13_monitoring/plot_13_monitoring.py}{domain}
+
+\exfig{13_monitoring/plot_13_monitoring_1}{Applicability domain of the simulated column soft sensor over four months of operation: T$^2$ and SPE (hourly means, divided by their 99 \% limits) with the planted events. The heavier crude and several later operating points break the correlation structure of the training data and push the SPE to its limit; the drifting bottom thermocouple drives it far above.}{fig-domain}
 
 \extab{13_monitoring/tbl-domain-month}{Share of the time the inputs of the column soft sensor were outside the applicability domain (T$^2$ or SPE above its 99 \% limit), and the mean error against the truth, inside and outside the domain, by month of operation.}{tbl-domain-month}
 
-During the thermocouple drift, the SPE of the inputs is about twice its limit on average and 58 \% of the estimates are flagged; the SPE contributions of the four inputs point to the bottom temperature as the suspect (Exercise 1).
+\exsee The inputs are outside the domain 19--31\,\% of the time in every month. Estimates outside the domain are two to three times less accurate than those inside (in August 0.50 against 0.15\,mol\,\%; \cref{tab:tbl-domain-month}). During the thermocouple drift the SPE is about twice its limit on average and 58\,\% of the estimates are flagged; the SPE contributions point to the bottom temperature as the suspect (Exercise 1).
 
-Estimates made outside the domain are less accurate on average (\cref{tab:tbl-domain-month}), but not always: a model may extrapolate well, as the log-target PLS does along the physics. The domain flag does not say that the estimate is wrong; it says that it has not been validated -- exactly what an operator and an advanced controller need to know.
+\exlesson The domain flag does not say that an estimate is wrong -- a model may extrapolate well, as the log-target PLS does along the physics -- but that it has not been validated, which is exactly what an operator and an advanced controller need to know. The SPE, which detects broken correlations, is the more useful of the two statistics for instrument faults.
+\end{example}
 
 \section{Input drift tests}\label{sec-drift-tests}
 
@@ -50,9 +55,19 @@ The applicability domain judges single input vectors. Drift tests compare \textb
 
 with the rule of thumb that values below 0.1 mean stability and above 0.25 a large shift, and the two-sample \textbf{Kolmogorov--Smirnov} test. A fermentation soft sensor based on MLOps used a PSI threshold to trigger retraining automatically \cite{mlopssoft2025}.
 
-\extab{13_monitoring/tbl-psi}{Population stability index of the four inputs of the column soft sensor for each month of operation, against the development period. Every month shows large shifts: the operating point of a process moves with seasons, feeds and specifications.}{tbl-psi}
+\begin{example}{Monthly input drift}{psi}
+\extask Do the input distributions of the column sensor drift during operation?
 
-\cref{tab:tbl-psi} illustrates the main limitation of distribution tests on process data: \textbf{they flag every change of operating point}, harmful or not. Seasonal specifications and throughput changes shift the input distributions without degrading the sensor. Drift statistics are therefore context for the other signals -- a large PSI together with residual alarms points to a change that matters -- rather than alarms by themselves.
+\excompute The PSI of each input for each month of operation against the running periods of the development data.
+
+\pysnippet{examples/13_monitoring/plot_13_monitoring.py}{psi}
+
+\extab{13_monitoring/tbl-psi}{Population stability index of the four inputs of the simulated column soft sensor for each month of operation, against the development period. Every month shows large shifts: the operating point of a process moves with seasons, feeds and specifications.}{tbl-psi}
+
+\exsee Every input exceeds the 0.25 threshold in every month except the pressure in May, many by an order of magnitude; July, when the sensor errs most, shows the \emph{smallest} values (\cref{tab:tbl-psi}).
+
+\exlesson Distribution tests on process data \textbf{flag every change of operating point}, harmful or not. Seasonal specifications and throughput changes shift the input distributions without degrading the sensor. Drift statistics are therefore context for the other signals -- a large PSI together with residual alarms points to a change that matters -- rather than alarms by themselves.
+\end{example}
 
 \section{Residual control charts}\label{sec-residual-charts}
 
@@ -69,19 +84,148 @@ The output-side signal is the residual of the soft sensor against each new labor
 
 The performance of a chart is described by its \textbf{average run length} (ARL): the expected number of samples until a signal, which should be long when the process is in control (few false alarms) and short after a shift (fast detection). With three laboratory results a day, an in-control ARL of 370 samples -- the classic 3σ Shewhart value -- means one false alarm every four months.
 
-\exfig{13_monitoring/plot_13_monitoring_2}{Residual control charts of the column soft sensor (no adaptation) over four months of laboratory results: Shewhart (top), EWMA with $\lambda$ = 0.2 (middle) and CUSUM with k = 0.5, h = 5 (bottom). $\sigma$ is estimated from the calibration residuals of the development period. The EWMA and CUSUM charts signal the slow drifts long before the Shewhart chart.}{fig-residual-charts}
+\begin{example}{Which chart notices first?}{charts}
+\extask Compare Shewhart, EWMA and CUSUM charts on the residuals of the column sensor without adaptation.
+
+\excompute The residuals against four months of laboratory results, with \(\sigma\) from the calibration residuals of the development period; Shewhart with \(L = 3\), EWMA with \(\lambda = 0.2\), \(L = 2.7\), CUSUM with \(k = 0.5\), \(h = 5\).
+
+\pysnippet{examples/13_monitoring/plot_13_monitoring.py}{charts}
+
+\exfig{13_monitoring/plot_13_monitoring_2}{Residual control charts of the simulated column soft sensor (no adaptation) over four months of laboratory results: Shewhart (top), EWMA with $\lambda$ = 0.2 (middle) and CUSUM with k = 0.5, h = 5 (bottom). $\sigma$ is estimated from the calibration residuals of the development period. The EWMA and CUSUM charts signal the slow drifts long before the Shewhart chart.}{fig-residual-charts}
 
 \extab{13_monitoring/tbl-first-alarm}{Share of laboratory results raising an alarm and the date of the first alarm for each chart, column soft sensor without adaptation.}{tbl-first-alarm}
 
-The EWMA and CUSUM charts raise their first alarms in the second week of May, within days of the historian outage and before the new crude arrives; the Shewhart chart needs until mid-July, when the errors have become large. Without adaptation the charts stay in alarm once the sensor has drifted, which is why more than half of the laboratory results fall in alarm periods: the sensor needs correction, the subject of \cref{sec-adaptation}.
+\exsee The EWMA and CUSUM charts raise their first alarms on 9 May, before the new crude arrives; the Shewhart chart needs until 16 July, when the errors have become large. Without adaptation the charts stay in alarm once the sensor has drifted: 57\,\% of the laboratory results fall in EWMA alarm periods, 86\,\% in CUSUM alarm periods (\cref{tab:tbl-first-alarm}).
+
+\exlesson Small persistent biases are the typical failure of a soft sensor, and the charts designed for them find them months earlier. An alarm that persists says the sensor needs correction, the subject of \cref{sec-adaptation}.
+\end{example}
 
 Charts on residuals inherit the properties of the laboratory: the residual includes the laboratory's error (\cref{sec-lab-error}), so σ must be estimated from residuals -- not from the model's own error -- and the charts cannot detect shifts much smaller than the laboratory's repeatability in a reasonable time.
 
 \applink{ewma-chart}{Residual control charts: λ, L and the average run length}
 
-\section{Gross errors in operation}\label{sec-gross-operation}
+\textbf{Gross errors in operation.}\label{sec-gross-operation} A laboratory gross error produces one large residual. If it is treated as a real shift, the sensor is ``corrected'' in the wrong direction and the next results show the opposite error. If every large residual is ignored, a real step change is never followed. \code{simulate\_operation} uses a simple rule that resolves the dilemma: an isolated residual beyond 5 σ is recorded as a gross error and not used for adaptation; two consecutive large residuals of the same sign are accepted as a real shift. The rule costs one laboratory interval of delay after a genuine step, which is usually acceptable; it is also a candidate for the review discussed in \cref{sec-lab-errors}.
 
-A laboratory gross error produces one large residual. If it is treated as a real shift, the sensor is ``corrected'' in the wrong direction and the next results show the opposite error. If every large residual is ignored, a real step change is never followed. \code{simulate\_operation} uses a simple rule that resolves the dilemma: an isolated residual beyond 5 σ is recorded as a gross error and not used for adaptation; two consecutive large residuals of the same sign are accepted as a real shift. The rule costs one laboratory interval of delay after a genuine step, which is usually acceptable; it is also a candidate for the review discussed in \cref{sec-lab-errors}.
+\section{Continuous validation: three measurement systems of one quality}\label{sec-continuous}\label{sec-why-continuous}
+
+The signals so far watch the soft sensor alone. In a plant, however, the soft sensor is one of three measurement systems that report the same quality -- the laboratory with its primary test method, the online analyser and the soft sensor -- and each of them can drift while being used to check the others. The rest of the chapter develops the framework that we proposed for this situation \cite{abonyi2014}, in four levels: statistical quality control of the laboratory, control charts of the paired differences against the laboratory, the validation triangle, and a modified Harris index.
+
+
+
+Soft sensors are rarely the only measurement of a quality. In a refinery, the quality of a product stream is typically measured by the laboratory a few times a day, by an online analyser every few minutes, and estimated by one or more soft sensors every few seconds. The advanced process control uses the fastest reliable signal and falls back on the others when it fails. The value of the control lies in the reduction of the variance of the quality, which allows the plant to operate closer to the specification \cite{abonyi2014}; the variance of the measurement used for control sets a floor below which the variance of the quality cannot be pushed. A drifting analyser or soft sensor therefore costs money directly, through quality giveaway or off-specification product, long before anyone declares it broken.
+
+Industrial experience with advanced control confirms this. Its models need maintenance whenever the process, the feed or the instrumentation changes; when maintenance is manual and reactive, the loss of benefit over a four- to five-year application life cycle can reach 50--60\,\% \cite{lodolo2012}. The remedies proposed for controllers apply equally to the soft sensors and analysers that feed them: baselines and key performance indicators for models as well as controllers, automated reports that detect changes quickly, diagnostic rules that isolate the root cause, and a proactive rather than reactive maintenance practice \cite{lodolo2012}. Surveys of process control practice name the maintenance of soft sensors as one of the main obstacles to their wider use \cite{kano2010,kadlec2009}. The validation at release (\cref{sec-validation}) answers whether a soft sensor is good enough; continuous validation answers whether it still is.
+
+\exfig{concepts/10-hierarchy}{The hierarchy of variances in quality measurement. The repeatability of the laboratory limits the validation of the analyser and the soft sensor, and the error of the measurement used for control limits the variance of the product quality that the plant can achieve.}{fig-hierarchy}
+
+The variances form a hierarchy (\cref{fig:fig-hierarchy}). The laboratory error is part of every comparison with the laboratory: an analyser or soft sensor can never appear better than the repeatability of the primary test method allows (\cref{sec-lab-error}). The error of the analyser or soft sensor enters the control loop and, through it, the variance of the product. Validation therefore proceeds from the top: first the laboratory, then the analyser and the soft sensor against the laboratory, then the analyser and the soft sensor against each other.
+
+\section{Level 1: the laboratory in statistical control}\label{sec-qc-samples}
+
+ASTM D6299 describes how to monitor the stability, precision and bias of an analytical measurement system with \textbf{quality-control (QC) samples} \cite{astmd6299}. A QC sample is a stable, homogeneous material with properties similar to the samples routinely tested; it is analysed at regular intervals like any other sample, and the results are plotted on control charts. Because the true value of the QC material does not change, any signal on the chart is a change of the measurement system: a new reagent, a recalibration, a new operator, a worn column.
+
+The standard's basic tool is the \textbf{individuals and moving-range (I/MR) chart}. The standard deviation is estimated from the average moving range of successive results, \(\hat\sigma = \overline{\mathrm{MR}}/1.128\); the I chart has limits \(\bar x \pm 3\hat\sigma\), the MR chart an upper limit \(3.267\,\overline{\mathrm{MR}}\) \cite{montgomery2019}. EWMA and CUSUM charts are added to detect small shifts sooner.
+
+\begin{example}{A small shift in the laboratory}{qc}
+\extask Would the laboratory's own quality control notice a shift smaller than its repeatability?
+
+\excompute A QC material is analysed once a day; I/MR and EWMA charts are run on the results.
+
+\pysnippet{examples/13_monitoring/plot_13_monitoring.py}{imr}
+
+\exsee The example analyses a QC material of 2.0 mol\,\% butane once a day from May, with the repeatability of the laboratory of the column data set (0.049 mol\,\%). From 1 July, a new calibration gas shifts every result by 0.04 mol\,\%, less than one standard deviation. The I/MR chart does not signal the shift in two months; the EWMA chart (\(\lambda = 0.2\)) signals it on 13 July, twelve days after the change (\cref{fig:fig-qc}). Shifts of this size are exactly the ones that matter for validation, because every comparison of analyser and soft sensor with the laboratory inherits them: during those twelve days, both would have appeared to be biased by 0.04 mol\,\%.
+
+\exfig{13_monitoring/plot_13_monitoring_3}{Quality-control samples of the simulated laboratory on an I/MR chart with an EWMA chart overlaid (green). A shift of 0.8 standard deviations from 1 July (dotted line) stays inside the Shewhart limits; the EWMA crosses its limit after twelve days.}{fig-qc}
+
+\exlesson Validation starts at the top of the hierarchy: a laboratory that has shifted unnoticed makes every analyser and soft sensor look biased.
+\end{example}
+
+\section{Level 2: analyser and soft sensor against the laboratory}\label{sec-against-ptm}
+
+ASTM D6122 extends the same techniques to online analysers: analyser results are compared with the results of the primary test method (PTM) on the same samples, and the differences are plotted on control charts \cite{astmd6122}. When a difference leaves the control limits, the analyser result is invalid; persistent patterns call for recalibration. The analyser check of \cref{sec-analyser-validation}, from our study of online analysers of a refinery \cite{kulcsar2013}, is the same procedure with a bias test and an EWMA chart. The soft sensor is treated identically: its residual against the laboratory is a paired difference.
+
+\begin{example}{Analyser and soft sensor against the laboratory}{paired}
+\extask Chart the paired differences of the gas chromatograph and of the bias-updated soft sensor against the laboratory over four months.
+
+\excompute Every laboratory result is paired with the analyser reading and the soft sensor estimate at its sampling time; individuals-chart limits are set on the first 60 pairs.
+
+\exfig{13_monitoring/plot_13_monitoring_4}{Paired differences of the analyser (top) and the soft sensor (bottom) against the laboratory, simulated column, with the limits of individuals charts set on the first 60 pairs and a running median. Shaded: the feed change, the calibration drift of the analyser and the thermocouple drift.}{fig-paired}
+
+\exsee The analyser difference rises from mid-June, when the gas chromatograph starts to drift, crosses the upper limit at the beginning of July and returns to zero with the recalibration on 13 July. The soft sensor residuals stay inside their limits for most of the period; during the drift of the bottom thermocouple in August they scatter more widely, but the bias update keeps their mean near zero (\cref{fig:fig-paired}).
+
+\exlesson The paired-difference chart finds the analyser drift, but only through laboratory results, and it cannot say which side of a difference is wrong.
+\end{example}
+
+The paired-difference charts have two weaknesses. They need laboratory results, which come three times a day at best and carry their own error; and they cannot say which side of a difference is wrong. The next two levels address these weaknesses.
+
+\section{Level 3: the validation triangle}\label{sec-triangle}
+
+When three measurement systems report the same quality, every pair can be compared (\cref{fig:fig-triangle}). The comparison of the analyser with the soft sensor needs no laboratory at all and is available continuously: this is the \textbf{indirect validation} of the soft sensor by the analyser, and of the analyser by the soft sensor, that we proposed in \cite{abonyi2014}. The two comparisons with the laboratory anchor the triangle to the primary test method. Together, the three differences make the diagnosis possible: when two systems agree and the third disagrees with both, the third is the suspect.
+
+\exfig{concepts/10-triangle}{Simultaneous and indirect validation of the laboratory, the online analyser and the soft sensor. Each edge is a paired-difference comparison; the analyser--soft sensor edge needs no laboratory and is available continuously.}{fig-triangle}
+
+\code{validate.validation\_triangle} computes the daily mean of each difference, compares it with its behaviour in a reference period -- here May -- using a robust estimate of the standard deviation, and names the suspect.
+
+\begin{example}{The validation triangle of the column}{triangle}
+\extask Which of the three measurement systems of the column is wrong, day by day?
+
+\excompute \code{validation\_triangle} with May as reference period.
+
+\pysnippet{examples/13_monitoring/plot_13_monitoring.py}{triangle}
+
+\exfig{13_monitoring/plot_13_monitoring_5}{The validation triangle of the simulated column: daily mean differences of the three pairs. Tick marks above the curves mark the days on which the triangle names a suspect (blue: analyser, vermilion: soft sensor, green: laboratory).}{fig-triangle-run}
+
+\extab{13_monitoring/tbl-suspects}{Number of days per month on which the validation triangle names each measurement system as the suspect.}{tbl-suspects}
+
+\exsee The triangle names the analyser on 16 days, all of them during its calibration drift (\cref{fig:fig-triangle-run}, \cref{tab:tbl-suspects}); it starts to do so about a week after the drift begins, when the analyser has moved by more than three robust standard deviations from the other two. The thermocouple drift in August is largely hidden: the soft sensor is named on only two days.
+
+\exlesson This is not a weakness of the triangle but of the configuration. The bias update of the soft sensor corrects it towards the laboratory after every result, so the soft sensor keeps agreeing with the laboratory while its inputs are wrong -- the masking of faults by adaptation discussed in \cref{sec-masking}. The triangle validates outputs; the fault has to be seen in the inputs (\cref{sec-applicability-domain}) or in the bias correction itself.
+\end{example}
+
+\section{Level 4: the modified Harris index}\label{sec-harris}
+
+Control charts answer whether a measurement system has changed. Maintenance planning needs a different answer: how much of its error could be removed. A residual that is pure white noise cannot be improved by recalibration or adaptation; a residual with a bias, a drift or slow oscillations can. Control performance assessment faces the same question for control loops and answers it with the \textbf{Harris index}, which compares the variance of the controlled variable with the variance a minimum-variance controller would achieve, estimated from routine operating data \cite{harris1999}. We proposed a modified version of the index for analysers and soft sensors \cite{abonyi2014}.
+
+Let \(I_t\) be the residual of the analyser or soft sensor against the reference, \(I_t = y^{\mathrm{PTM}}_t - \hat y_t\). An autoregressive model of order \(M\) predicts the next residual from the past ones, \(F_{t+1} = f(I_t, \dots, I_{t-M})\), with one-step prediction error \(e_t = I_t - F_t\). The modified Harris index is
+
+\begin{equation}
+\eta = 1 - \frac{\sigma_e^2}{\sigma_I^2},
+\label{eq-harris}
+\end{equation}
+
+where \(\sigma_I^2\) is the mean square of the residuals, bias included, and \(\sigma_e^2\) the variance of the prediction error. \(\eta \approx 0\) means that the residuals are unpredictable: the measurement system is as good as its noise allows. \(\eta \to 1\) means that most of the residual is systematic and could be removed.
+
+\begin{example}{Removable and irreducible error}{harris}
+\extask How much of the residual of the analyser and of the soft sensor could be removed by recalibration or adaptation?
+
+\excompute The modified Harris index over a moving window of 45 laboratory results, with the root mean square residual, by month.
+
+\pysnippet{examples/13_monitoring/plot_13_monitoring.py}{harris}
+
+\exfig{13_monitoring/plot_13_monitoring_6}{Modified Harris index of the analyser and the soft sensor against the laboratory over a moving window of 45 results. The index of the analyser rises during its calibration drift and falls after the recalibration; that of the bias-updated soft sensor stays low.}{fig-harris}
+
+\extab{13_monitoring/tbl-harris}{Root mean square residual against the laboratory and modified Harris index, by month, for the analyser and the soft sensor.}{tbl-harris}
+
+\exsee The index of the analyser is 0.04 in May, rises to 0.40 in June and 0.73 in July, and falls to 0.07 after the recalibration (\cref{tab:tbl-harris}, \cref{fig:fig-harris}): during the drift, three quarters of its residual variance is removable. The soft sensor tells a different story. Its root mean square residual doubles from 0.07 to 0.14 mol\,\% in July and August, yet its index stays below 0.1. The bias update has already removed the predictable part, and what remains is the noise added by the drifting thermocouple, which the update cannot follow.
+
+\exlesson Read together, the two numbers form a diagnostic rule:
+
+\begin{itemize}
+\item \textbf{RMS normal, η low}: the system is in good order.
+\item \textbf{RMS high, η high}: systematic error -- recalibrate the analyser, adapt or retrain the soft sensor.
+\item \textbf{RMS high, η low}: the error is noise-like. For a soft sensor with adaptation, check the inputs and the size of the bias corrections: adaptation may be compensating a fault it cannot remove.
+\end{itemize}
+\end{example}
+
+Because the index needs only the residual sequence, it can be computed for every analyser and soft sensor of a plant in the same way and reported as one key performance indicator of the whole measurement and control system, in the spirit of the automated maintenance reports described above.
+
+\section{An automated validation report}\label{sec-validation-routine}
+
+The four levels combine into a routine that runs without manual data extraction. Every day, the QC results update the laboratory chart; every laboratory result updates the paired-difference charts of the analyser and the soft sensor; the analyser--soft sensor difference is charted continuously; the triangle names suspects; and once a week the Harris index and the root mean square residual of each system are reported with the rule above. Signals become work orders with a named owner: the laboratory for level 1, the analyser technician for the analyser, the soft sensor owner for the model (\cref{sec-mlops-roles}). The report is a natural part of the monitoring layer of \cref{sec-monitoring} and of the model card of \cref{sec-card}.
+
+\begin{methodbox}
+\textbf{Continuous validation in four levels.} (1) Keep the laboratory in statistical control with QC samples on I/MR and EWMA charts (ASTM D6299). (2) Chart the paired differences of analyser and soft sensor against the primary test method (ASTM D6122), with limits set in a reference period. (3) Compare the analyser and the soft sensor continuously and use the triangle of the three systems to name the suspect of a disagreement. (4) Compute the modified Harris index of each residual sequence to separate removable from irreducible error, and read it together with the root mean square residual. (5) Turn signals into work orders for named owners, and report the indices as key performance indicators of the measurement system.
+\end{methodbox}
 
 \section{From signals to actions}\label{sec-signals-actions}
 
@@ -98,7 +242,6 @@ Alarm fatigue is as real for soft sensors as for process alarms: a monitoring sc
 \textbf{Monitoring a deployed soft sensor.}
 
 \begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
 \item
   Data health: check every input for missing, frozen and out-of-range values at every cycle.
 \item
@@ -113,43 +256,34 @@ Alarm fatigue is as real for soft sensors as for process alarms: a monitoring sc
 
 \end{methodbox}
 
+
 \begin{promptbox}
-
 \begin{itemize}
-\item
-  \emph{``Our soft sensor's residual EWMA chart signals, but its inputs are inside the applicability domain. List possible causes in order of likelihood for a {[}unit{]} and the checks that would distinguish them.''}
-\item
-  \emph{``Compute the in-control average run length of an EWMA chart with λ = 0.2 and L = 2.7 by simulation in Python, and the out-of-control ARL for shifts of 0.5, 1 and 2 σ.''}
+\item \emph{``Our soft sensor's residual EWMA chart signals, but its inputs are inside the applicability domain. List possible causes in order of likelihood for a [unit] and the checks that would distinguish them.''}
+\item \emph{``Compute the in-control average run length of an EWMA chart with \(\lambda = 0.2\) and \(L = 2.7\) by simulation in Python, and the out-of-control ARL for shifts of 0.5, 1 and 2\(\sigma\).''}
 \end{itemize}
-
 \end{promptbox}
 
-\begin{companionbox}
-\dsbook{11-anomaly-detection}{Detecting anomalies and deviations} in the \emph{Data Science} textbook \cite{datasciencebook} and \drbook{17-monitoring-diagnosis-and-the-applicability}{Monitoring, diagnosis and the applicability domain} in the data reconciliation book \cite{datarecbook} complement this chapter.
-\end{companionbox}
+Anomaly detection in general is treated in the \dsbook{11-anomaly-detection}{Detecting anomalies and deviations} chapter of the \emph{Data Science} textbook \cite{datasciencebook}, and the applicability domain of reconciliation-based models in the chapter \drbook{17-monitoring-diagnosis-and-the-applicability}{Monitoring, diagnosis and the applicability domain} of the data reconciliation book \cite{datarecbook}.
 
 \section{Summary}\label{sec-monitoring-summary}
 
 \begin{itemize}
-\item
-  Soft sensors fail by moving out of their validated input region or by a change of the input--target relation; monitoring combines input-side, output-side and data-health signals.
-\item
-  The applicability domain is described by Hotelling's T² and SPE of a PCA model of the training inputs; SPE detects broken correlations such as a drifting sensor.
-\item
-  Input drift tests (PSI, KS) flag every change of operating point and serve as context.
-\item
-  Residual charts against laboratory results confirm and quantify errors; EWMA and CUSUM detect the small persistent biases typical of drifting soft sensors.
-\item
-  Isolated large residuals are treated as gross errors, confirmed shifts as real.
-\item
-  Every signal needs a cause, an action and a responsible person; separate information from alarms.
+\item Soft sensors fail by moving out of their validated input region or by a change of the input--target relation; monitoring combines input-side, output-side and data-health signals.
+\item The applicability domain is described by Hotelling's \(T^2\) and the SPE of a PCA model of the training inputs; the SPE detects broken correlations such as a drifting sensor.
+\item Input drift tests flag every change of operating point and serve as context rather than alarms.
+\item Residual charts against laboratory results confirm and quantify errors; EWMA and CUSUM detect the small persistent biases typical of drifting soft sensors. Isolated large residuals are treated as gross errors, confirmed shifts as real.
+\item The laboratory, the analyser and the soft sensor must be validated continuously and against each other; the laboratory limits every validation.
+\item The validation triangle names the suspect when two systems agree and one disagrees; the modified Harris index measures the removable share of the error.
+\item Every signal needs a cause, an action and a responsible person; separate information from alarms.
 \end{itemize}
+
+\nextchapter{Monitoring tells \emph{that} a soft sensor has to change; \cref{sec-adaptation} shows \emph{how}: from bias updates through recursive adaptation to retraining.}
 
 \section*{Review questions}
 \addcontentsline{toc}{section}{Review questions}
 
 \begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
 \item
   What is the difference between what T² and SPE detect?
 \item
@@ -162,13 +296,14 @@ Alarm fatigue is as real for soft sensors as for process alarms: a monitoring sc
   Why must σ of the residual chart include the laboratory's error?
 \item
   How should a single very large residual be handled in operation?
+\item Why must the laboratory itself be kept in statistical control before analysers and soft sensors are validated against it?
+\item How can adaptation hide a soft sensor fault from the validation triangle?
 \end{enumerate}
 
 \section*{Exercises}
 \addcontentsline{toc}{section}{Exercises}
 
 \begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
 \item
   \textbf{Contributions.} During the thermocouple drift, compute the SPE contributions of the four inputs (\code{ApplicabilityDomain.contributions}). Do they point to the bottom temperature?
 \item
@@ -177,9 +312,9 @@ Alarm fatigue is as real for soft sensors as for process alarms: a monitoring sc
   \textbf{Domain with fewer components.} Refit the applicability domain with 1, 2 and 3 principal components. How do the shares outside the domain change?
 \item
   \textbf{Alarm design.} Write the monitoring section of the column sensor's card: signals, limits, actions, responsible roles.
+
+\item Repeat the QC-sample example with shifts of 0.5, 1 and 2 standard deviations and compare the detection delays of the I/MR, EWMA and CUSUM charts.
+\item Run the validation triangle with the soft sensor without adaptation (\code{adapt="none"}). Which suspects does it name in August, and why?
+\item Compute the modified Harris index of the analyser--soft sensor difference on hourly means. Why is it high even in May? What does this say about the choice of the reference signal?
+\item Write the weekly validation report of the column for July as a one-page summary for the plant manager.
 \end{enumerate}
-
-\section*{Further reading}
-\addcontentsline{toc}{section}{Further reading}
-
-\cite{macgregor1995} and \cite{qin2012} describe multivariate statistical process control; \cite{jackson1979} derive the SPE limit; \cite{montgomery2019} covers control charts and run lengths, with the original EWMA and CUSUM papers of \cite{roberts1959} and \cite{page1954}. \cite{gama2014} survey concept drift adaptation in machine learning, and \cite{mlopssoft2025} apply drift-triggered retraining to a fermentation soft sensor.

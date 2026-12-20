@@ -1,0 +1,127 @@
+\chapter{The pysoftsensor Toolbox and the Lifecycle}\label{sec-toolbox}
+
+\begin{roadmap}
+
+A book about soft sensors could stop at the methods. This one does not, because a soft sensor is only useful when it runs, and because modern automation systems have made it easy to run software written in Python next to a plant. Every method of the book is therefore implemented in an open Python package, \code{pysoftsensor}, and every number and figure of the book is computed with it. This chapter explains how the package is built and why: which part of the package serves which stage of the lifecycle, which objects carry a soft sensor from the first data to operation, and how a sensor written with the package reaches the automation system of a plant. It introduces the package through four worked examples that the later chapters build on.
+
+\textbf{By the end of the chapter, the reader} will be able to install the package and find their way among its modules; build, replay and inspect a soft sensor with the \code{SoftSensor} object; exchange its model like any scikit-learn estimator; run it sample by sample as on an edge device; and explain how the package can serve as the basis of an industrial integration.
+
+\end{roadmap}
+
+\taskcard{All stages: the tools of the lifecycle}{Reproducible development, a single object from training to operation, standard interfaces.}{How do the methods of the book become a soft sensor that runs in a plant?}{A historian export or a simulator, laboratory results.}{A fitted, documented sensor object that can be replayed, saved and run online.}
+
+\section{Why a package}\label{sec-why-package}
+
+Soft sensor projects tend to fail in the gap between the analysis and the plant. A model is developed in a notebook on an export of the historian; it looks good; and then it has to be rewritten for the advanced control package or the control system, with its preprocessing reimplemented by somebody else, its averaging window guessed from a slide and its range of validity forgotten. The model that runs is no longer the model that was validated. The ``hidden technical debt'' of machine learning systems lies exactly here, in the data handling, configuration and monitoring around the model \cite{sculley2015}.
+
+\code{pysoftsensor} is designed to close this gap. A soft sensor is one Python object that holds everything needed to compute an estimate from raw historian data -- the inputs, the averaging window, the delays, the features, the model, the prediction interval and the applicability domain -- and the same object is used for development, for the replay of historical operation and for online operation. The package follows the conventions of scikit-learn \cite{pedregosa2011}, the most widely used machine learning library in Python, so that any of its models -- or any model that follows its interface -- can be the model of a soft sensor. It depends only on NumPy, pandas, SciPy and scikit-learn, so that it can be installed on an industrial edge computer as easily as on a laptop.
+
+The choice of Python is deliberate. Python has become the common language of data analysis in engineering and science, and modern automation systems give programs written in it a place to run: industrial edge devices host Python applications next to the instruments, historians and control systems expose their data through OPC UA and other standard interfaces, and the monitoring and optimisation domain of the NAMUR Open Architecture is open to such software by design (\cref{sec-implementation}). A method that is available as a tested Python function can be evaluated on a plant's own data in an afternoon and built into its automation in weeks rather than months. The package is meant to serve as the basis of such integrations: its code is open under the MIT licence, its behaviour is documented in this book, and its examples show the complete path from data to operation.
+
+\section{How the package is built}\label{sec-package-structure}
+
+\exfig{concepts/02-package}{The structure of \code{pysoftsensor}. The modules are grouped by the stage of the lifecycle they serve; the \code{SoftSensor} object assembles the result of the development stages into one deployable sensor, and the \code{lifecycle} module records its released versions.}{fig-package}
+
+The modules of the package follow the lifecycle of \cref{fig:fig-lifecycle} (\cref{fig:fig-package}).
+
+\textbf{Data.} \code{datasets} provides the simulated plants of this book, each returning the data a plant engineer would see -- historian, laboratory table, analyser readings -- together with the true quality and the planted events, as well as loaders for classic open benchmarks. \code{prep} cleans historian data, estimates delays, aligns each laboratory result with the process state of its sample, detects steady states and operating regimes, and preprocesses spectra (\cref{sec-process-data}).
+
+\textbf{Model and inputs.} \code{models} contains the regression models of soft sensing that scikit-learn does not provide or provides in a less suitable form: PLS with automatic choice of components, locally weighted and just-in-time models, dynamic models with lagged inputs, hybrid models with a mixing structure (\cref{sec-models,sec-hybrid}). \code{estimation} contains recursive estimators -- recursive least squares with constraints, Kalman filters and the extended Kalman filter (\cref{sec-recursive}). \code{select} ranks and selects inputs and places sensors (\cref{sec-input-selection,sec-placement}).
+
+\textbf{Validation and trust.} \code{reconcile} reconciles measurements with balances and fuses estimates (\cref{sec-reconciliation}); \code{validate} provides time-ordered splits, error measures, conformal prediction intervals and the tools of continuous validation (\cref{sec-validation,sec-monitoring}); \code{explain} computes contributions, importances and Shapley values (\cref{sec-interpretability}).
+
+\textbf{Operation.} \code{deploy} saves and loads sensors and runs them sample by sample (\cref{sec-deployment}); \code{monitor} implements the applicability domain, control charts and drift tests (\cref{sec-monitoring}); \code{adapt} implements bias updates, recursive and moving-window adaptation and retraining rules (\cref{sec-adaptation}); \code{lifecycle} keeps the soft sensor card and a model registry (\cref{sec-mlops}).
+
+Two objects connect the modules. \code{ProcessData} holds the data of a plant: the historian as a time-indexed table, the laboratory table with sampling and reporting times, the analyser readings and, for simulated plants, the truth and the events. \code{SoftSensor} is the soft sensor itself. A third function, \code{simulate\_operation}, replays a period of operation with a fitted sensor: it computes the estimate as it would have been computed online, feeds back each laboratory result at the moment it was reported, monitors the sensor and adapts it according to a chosen strategy. Because the simulated plants know the truth, a replay measures the true error of a sensor over months of operation.
+
+\section{From data to a running sensor}\label{sec-quickstart}
+
+\begin{example}{A soft sensor in a dozen lines}{quickstart}
+\extask Build a soft sensor for the butane content of the simulated debutanizer of \cref{sec-first-sensor}, and replay four months of operation with the laboratory results fed back.
+
+\excompute We remove gross errors from the laboratory table, model the logarithm of the butane content with PLS -- the logarithm keeps the estimate positive and makes the relation with the temperatures more linear -- and fit the sensor. Fitting aligns every laboratory result with the 30-minute input average before its sampling time, trains the model, calibrates a prediction interval on the most recent part of the data and builds the applicability domain. The replay uses a filtered bias update with every new laboratory result.
+
+\pysnippet{examples/02_toolbox/plot_02_toolbox.py}{quick}
+
+\exsee Over four months of operation, the estimate has an RMSE of 0.062 mol\,\% and a bias of $-0.008$ mol\,\% against the true composition -- four times better than the naive sensor of \cref{ex:first-sensor} in its last month. Three changes made the difference: the gross laboratory errors no longer distort the model, the logarithmic target suits the physics, and the bias update corrects the slow drift with every laboratory result.
+
+\exlesson With the right object, the whole path from data to operation is a few lines of code, and every step of it is explicit and repeatable. Each of the three improvements is the subject of a later chapter.
+\end{example}
+
+\begin{example}{What the sensor object keeps}{inside}
+\extask Look inside the fitted sensor: what does it know about itself, and what does it return?
+
+\excompute We print the attributes that the fit has stored and ask for the estimates of twenty minutes of operation.
+
+\pysnippet{examples/02_toolbox/plot_02_toolbox.py}{inside}
+
+\extab{02_toolbox/tbl-kept}{What the fitted soft sensor of \cref{ex:quickstart} keeps about itself: its training data, its prediction interval, its inputs and preprocessing, and the model of its applicability domain.}{tbl-kept}
+
+\exsee The sensor knows how many laboratory results it was trained on and from which period, the half-width of its 90\,\% prediction interval (0.066 mol\,\%), the range of each input and a model of the input region it has seen (\cref{tab:tbl-kept}). Each estimate comes with its interval and with two statistics, \code{T2\_ratio} and \code{SPE\_ratio}, that say how far the current inputs are from the training data; \code{inside} is false when either exceeds its limit.
+
+\exlesson A soft sensor is more than a regression model. It carries its preprocessing, its uncertainty and the limits of its validity, and these travel with it from development into operation. The soft sensor card of \cref{sec-mlops} is generated from exactly these attributes.
+\end{example}
+
+\section{The model is a replaceable part}\label{sec-replaceable}
+
+Because the sensor accepts any estimator with the scikit-learn interface -- an object with \code{fit} and \code{predict} methods -- the model can be exchanged without touching the rest. This matters in development, where model families are compared on the same footing, and in operation, where a model may be replaced by a better one without changing the data handling around it.
+
+\begin{example}{Exchanging the model}{swap}
+\extask Compare the PLS sensor with a random forest, everything else being equal.
+
+\excompute The same inputs, window, laboratory data and bias update are used; only the model changes. Each sensor is replayed over the four months of operation.
+
+\pysnippet{examples/02_toolbox/plot_02_toolbox.py}{swap}
+
+\extab{02_toolbox/tbl-swap}{The same soft sensor with two different models, replayed over four months of operation with bias update: error against the true composition [mol\,\%].}{tbl-swap}
+
+\exsee The random forest is twice as far from the truth as PLS (RMSE 0.128 against 0.062 mol\,\%; \cref{tab:tbl-swap}). The reason is not that forests are poor models, but that operation leaves the range of the training data -- a new feed, a fouling reboiler -- and a forest cannot extrapolate: outside its training region it repeats the values of its outermost leaves, while the linear PLS model follows the temperatures.
+
+\exlesson Model families must be compared on the conditions of operation, not only on the development data; \cref{sec-models} explains why, and \cref{sec-validation} how.
+\end{example}
+
+\section{Running online and integrating into a plant}\label{sec-online}
+
+In a plant, the sensor does not receive months of data at once. It receives the newest values of its input tags every minute or every few seconds, and a laboratory result whenever one is reported. \code{deploy.OnlineRunner} runs a fitted sensor in this way: it keeps a buffer long enough for the averaging window and the delays, returns an estimate with its interval and its applicability flag at each step, and applies the bias update when a laboratory result is fed back with its sampling time.
+
+\begin{example}{One sample at a time, as on an edge device}{online}
+\extask Run the sensor online for two days of operation, feeding back the laboratory results when they are reported.
+
+\excompute A loop stands in for the plant interface: it passes the input tags to the runner every five minutes and, when a laboratory result is reported, passes it back with its sampling time. In a plant, the same loop reads the tags from OPC UA or from the historian and writes the returned estimate, its interval and its flag back as tags.
+
+\pysnippet{examples/02_toolbox/plot_02_toolbox.py}{online}
+
+\exfig{02_toolbox/plot_02_toolbox_1}{Two days of online operation of the soft sensor (simulated plant). The estimate and its 90\,\% interval follow the true butane content; each laboratory result is drawn at its sampling time, with an arrow to the time it was reported and fed back to the sensor.}{fig-online}
+
+\exsee The online estimate follows the true composition within its interval (\cref{fig:fig-online}). Each laboratory result arrives hours after its sample was taken; the runner compares it with the estimate it had made \emph{at the sampling time}, not with the current one, and corrects its bias by a fraction of the difference. The five results of these two days moved the bias to $-0.024$ mol\,\%.
+
+\exlesson The online runner and the replay of \cref{ex:quickstart} give the same estimates, because they use the same sensor object. What remains for a real installation is the connection to the plant's interfaces and the organisation around it, treated in \cref{sec-deployment}.
+\end{example}
+
+A sensor can be saved with \code{deploy.save} and loaded with \code{deploy.load} on the target machine; \code{deploy.make\_api} wraps it in a small web service for systems that prefer to call a model over HTTP; and \code{deploy.to\_onnx} exports suitable models to the ONNX format for runtimes that cannot run Python. The edge--cloud framework of \cref{sec-edge-framework} and the compact open-source monitoring stack ObServML \cite{ipkovich2026} show two complete industrial integrations built on the same principles.
+
+\begin{methodbox}
+\textbf{Building and running a soft sensor with pysoftsensor.} (1) Load the historian and the laboratory table into a \code{ProcessData} object, or use a simulator. (2) Prepare the data: clean, estimate delays, align every laboratory result with the input history before its sampling time. (3) Choose a model and inputs; validate in time order and calibrate the prediction interval. (4) Wrap everything in a \code{SoftSensor} and fit it. (5) Replay operation with \code{simulate\_operation} -- estimate, monitoring, adaptation -- and release the sensor with its card. (6) Deploy the saved sensor with the online runner, a web service or an exported model, connected to the plant through its standard interfaces.
+\end{methodbox}
+
+\section{Summary}\label{sec-toolbox-summary}
+
+\begin{itemize}
+\item Soft sensor projects often fail between the analysis and the plant; \code{pysoftsensor} keeps the whole sensor -- preprocessing, model, interval and validity -- in one object used from development to operation.
+\item Its modules follow the lifecycle: data, model and inputs, validation and trust, operation; it builds on NumPy, pandas, SciPy and scikit-learn and accepts any scikit-learn model.
+\item \code{simulate\_operation} replays months of operation with laboratory feedback, monitoring and adaptation; with simulated plants it measures the true error.
+\item The online runner computes estimates sample by sample, as on an edge device, and applies the laboratory feedback at the sampling time of each result.
+\item Python and standard interfaces such as OPC UA make the package a practical basis for industrial integration.
+\end{itemize}
+
+\nextchapter{Part II begins with the data: \cref{sec-process-data} explains how the historian and the laboratory record a process, what makes their data difficult, and how they are cleaned and aligned before any model is fitted.}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{enumerate}
+\item \textbf{Without the logarithm.} Repeat \cref{ex:quickstart} with a plain PLS model on the butane content. How do the error and the interval change?
+\item \textbf{A third model.} Add a Gaussian process regressor (\code{sklearn.gaussian\_process}) to \cref{ex:swap}. How does it behave outside the training range?
+\item \textbf{Online without feedback.} Run \cref{ex:online} without passing the laboratory results to the runner and compare the two estimates over a month.
+\item \textbf{Save and load.} Save the sensor, load it in a new Python session and check that it returns the same estimates.
+\end{enumerate}

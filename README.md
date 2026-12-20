@@ -68,7 +68,7 @@ bias   RMSE=0.062  bias=-0.008  R2=0.988  EWMA alarms=47  outside domain=26 %
 
 The methodology behind the package is explained in the companion open book
 **Soft Sensors in Python: A lifecycle methodology with pysoftsensor**
-(János Abonyi, Alex Kummer, Pál Péter Hanzelik; University of Pannonia, 2026; CC BY 4.0):
+(János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer; University of Pannonia, 2026; CC BY 4.0):
 [web edition](https://complexsystemsintelligence.github.io/pysoftsensor/book/), [PDF](https://complexsystemsintelligence.github.io/pysoftsensor/pysoftsensor-book.pdf),
 [EPUB](https://complexsystemsintelligence.github.io/pysoftsensor/pysoftsensor-book.epub).
 Every computed figure, table and code listing of the book comes from a script of the
@@ -82,7 +82,7 @@ under CC BY 4.0, the code under MIT.
 ## Citing
 
 See [CITATION.cff](CITATION.cff).  The development was supported by the National Research,
-Development and Innovation Office of Hungary (NKFIH) through the OTKA K 143482 project.
+Development and Innovation Office of Hungary (NKFIH) under grant ADVANCED_26-157695.
 
 ## License
 

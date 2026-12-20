@@ -1,0 +1,23 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pe-tikz}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \hyphenpenalty=10000 \exhyphenpenalty=10000
+  \tikzset{b/.style={pe/box, text width=3.3cm, minimum height=1.15cm, align=center, font=\scriptsize},
+           bf/.style={pe/stepfill, text width=3.3cm, minimum height=1.15cm, align=center, font=\scriptsize}}
+  \node[b] (cov) at (0,3) {\textbf{Covariance} of candidates and target\\from the historian or a process model};
+  \node[b] (noise) at (0,1.2) {\textbf{Measurement noise} and cost of each candidate sensor};
+  \node[b] (scen) at (0,-0.6) {\textbf{Scenarios}: operating regimes, loss of a sensor};
+  \node[bf] (eval) at (5,1.2) {For every remaining candidate: \textbf{target variance} given the chosen set plus the candidate};
+  \node[bf] (add) at (10,1.2) {\textbf{Add} the candidate with the lowest (worst-case) variance};
+  \node[pe/decision, font=\scriptsize, align=center, inner sep=1pt] (dec) at (10,-1.3) {budget or\\accuracy\\reached?};
+  \node[b] (des) at (14.2,-1.3) {\textbf{Design}: ordered sensor list with the variance after each step};
+  \draw[ink, line width=0.8pt, draw=peblue] (cov.east) -| ([xshift=-6mm]eval.west);
+  \draw[pe/flow] (noise.east) -- (eval.west);
+  \draw[line width=0.8pt, draw=peblue] (scen.east) -| ([xshift=-6mm]eval.west);
+  \draw[pe/flow] (eval.east) -- (add.west);
+  \draw[pe/flow] (add.south) -- (dec.north);
+  \draw[pe/flow] (dec.east) -- node[above, pe/note]{yes} (des.west);
+  \draw[pe/back] (dec.west) -- node[above, pe/note]{no} (5,-1.3) -- (eval.south);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,29 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pe-tikz}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \hyphenpenalty=10000 \exhyphenpenalty=10000
+  \tikzset{fam/.style={pe/stepfill, minimum width=2.7cm, text width=2.5cm, minimum height=0.8cm, align=center, font=\scriptsize\bfseries},
+           meth/.style={pe/box, text width=2.55cm, minimum height=2.3cm, align=flush left, font=\scriptsize, anchor=north},
+           q/.style={font=\scriptsize\itshape, text=muted, align=center, text width=2.7cm, anchor=north}}
+  \node[pe/step, minimum width=4.2cm, minimum height=0.8cm, font=\small\bfseries] (root) at (8,3.2) {Selecting inputs};
+  \foreach \x/\n/\t in {0/k/Process knowledge, 3.2/f/Filter, 6.4/w/Wrapper, 9.6/e/Embedded, 12.8/s/Stability, 16/p/Projection}{
+    \node[fam] (\n) at (\x,1.6) {\t};
+  }
+  \draw[ink, line width=0.6pt] (root.south) -- ++(0,-0.45) coordinate (bus);
+  \draw[ink, line width=0.6pt] (k.north |- bus) -- (p.north |- bus);
+  \foreach \n in {k,f,w,e,s,p}{ \draw[pe/flow] (\n.north |- bus) -- (\n.north); }
+  \node[meth] at (0,1.0) {physical path\\set points and controller outputs flagged\\compensations, ratios, balances\\delays and windows};
+  \node[meth] at (3.2,1.0) {correlation (Pearson, Spearman)\\mutual information\\VIP scores\\max-relevance, min-redundancy};
+  \node[meth] at (6.4,1.0) {forward, backward, stepwise\\orthogonal least squares (ERR)\\metaheuristic search};
+  \node[meth] at (9.6,1.0) {Lasso\\elastic net\\tree importances};
+  \node[meth] at (12.8,1.0) {selection on periods and regimes\\stability selection\\bootstrap frequencies};
+  \node[meth] at (16,1.0) {PCA, PLS latent variables (combine instead of select)};
+  \node[q] at (0,-1.7) {Is there a reason?};
+  \node[q] at (3.2,-1.7) {Is each input informative?};
+  \node[q] at (6.4,-1.7) {Which subset predicts best?};
+  \node[q] at (9.6,-1.7) {Which inputs survive a penalty?};
+  \node[q] at (12.8,-1.7) {Is the choice reproducible?};
+  \node[q] at (16,-1.7) {Can we avoid choosing?};
+\end{tikzpicture}
+\end{document}

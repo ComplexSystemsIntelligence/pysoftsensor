@@ -1,0 +1,316 @@
+\chapter{Data-Driven Models: From Linear Regression to Local Learning}\label{sec-models}
+
+\begin{roadmap}
+
+A soft sensor model maps a few input summaries to an estimate of the quality. This chapter builds the model families used for that purpose from the simplest upwards, and at every step asks what the more complex model buys and what it costs on process data. It starts with linear regression and the problem that breaks it on plant data -- correlated inputs; it introduces ridge regression and partial least squares (PLS), which dominate industrial practice, and dynamic extensions for slowly responding qualities; it then turns to nonlinear global models (Gaussian processes, tree ensembles, neural networks), to local and just-in-time models and to additive models. A comparison on the simulated plants with interpolating and extrapolating validation closes the chapter and leads to its practical conclusion: on process data the ability to extrapolate sensibly matters more than flexibility. The choice of the inputs themselves follows in \cref{sec-input-selection}; models that build on physical knowledge follow in \cref{sec-hybrid}.
+
+\textbf{By the end of the chapter, the reader} will be able to explain why least squares fails with correlated inputs and how ridge regression and PLS repair it; choose the number of PLS latent variables; build a dynamic (FIR) soft sensor from lagged inputs; describe the behaviour of nonlinear, local and additive models inside and outside the training data; compare model families with time-ordered validation; and choose a model family for a given soft sensor task.
+
+\end{roadmap}
+
+\taskcard{Model development: model family}{The simplest model that meets the requirement, compared fairly with alternatives.}{Which model family suits the data, the nonlinearity and the dynamics of the task?}{Aligned training table (\cref{sec-process-data}).}{A compared set of models with time-ordered validation errors and a justified choice.}
+
+\section{What a soft sensor model has to do}\label{sec-model-requirements}
+
+A soft sensor model maps a vector of input summaries \(\mathbf{x}\) -- window averages of temperatures, pressures and flows, possibly transformed as in \cref{sec-features} -- to an estimate \(\hat y\) of the quality. In a machine learning course this is a standard regression problem. The data it learns from, however, have the properties of \cref{sec-process-data}: a few hundred labelled samples, strongly correlated inputs, noise in the target, nonlinear but smooth relations, slow drifts and -- decisively -- a future that will visit conditions the past did not contain. A useful soft sensor model therefore has to
+
+\begin{itemize}
+\item \textbf{cope with correlated inputs} without producing unstable coefficients;
+\item \textbf{use few parameters} relative to the number of laboratory results;
+\item \textbf{extrapolate sensibly}, degrading gracefully rather than abruptly when the inputs leave the training range;
+\item \textbf{be maintainable}: cheap to retrain, easy to check, possible to explain to the engineers who rely on it.
+\end{itemize}
+
+Flexibility -- the ability to represent arbitrary nonlinear relations -- is the property that machine learning research optimises. It is valuable when the data cover the operating space densely, which for soft sensors is the exception. Reviews of the field confirm the pattern: linear latent-variable models have been the workhorse of industrial soft sensors for three decades, while the much larger body of research on neural and deep models has reached industry far more slowly \cite{kadlec2009,souza2016,sun2021,lawrence2024}. The chapter therefore climbs the ladder of complexity one rung at a time.
+
+Throughout the chapter, the simulated debutanizer column of \cref{sec-first-sensor} (bottom butane content, inputs: two tray temperatures, the bottom temperature and the top pressure, target transformed to its logarithm as in \cref{ex:features}) and the simulated polyethylene reactor described in \cref{sec-running-cases-appendix} (melt index of the product) serve as test beds. Both are simulations whose true quality is known at every instant, so every error can be measured against the truth rather than against noisy laboratory values.
+
+\section{Linear regression and correlated inputs}\label{sec-linear-regression}
+
+The simplest soft sensor is a linear combination of the inputs,
+
+\begin{equation}
+\hat y = b_0 + \sum_{j=1}^{m} b_j x_j = b_0 + \mathbf{x}^\top \mathbf{b},
+\label{eq-linear}
+\end{equation}
+
+whose coefficients are estimated by \textbf{ordinary least squares} (OLS) from the \(n\) rows of the training table, collected in the matrix \(\mathbf{X}\) (\(n \times m\), inputs centred) and the vector \(\mathbf{y}\):
+
+\begin{equation}
+\hat{\mathbf{b}} = (\mathbf{X}^\top\mathbf{X})^{-1}\mathbf{X}^\top\mathbf{y},
+\qquad
+\operatorname{Cov}(\hat{\mathbf{b}}) = \sigma^2 (\mathbf{X}^\top\mathbf{X})^{-1}.
+\label{eq-ols}
+\end{equation}
+
+The second expression is the source of the trouble. When two inputs carry nearly the same information, \(\mathbf{X}^\top\mathbf{X}\) is nearly singular: one of its eigenvalues is close to zero, and the variance of the coefficients along the corresponding direction -- the \emph{difference} of the two coefficients -- becomes huge. The model still predicts well inside the data, because errors in the two coefficients cancel, but the coefficients themselves are meaningless and the predictions become erratic as soon as the two inputs stop moving together, for example when one of the sensors drifts.
+
+\begin{example}{Correlated inputs make least squares unstable}{collinear}
+\extask Two thermocouples in the bottom of the column measure almost the same temperature. What happens to the coefficients of a linear soft sensor that uses both?
+
+\excompute We add a second bottom temperature -- the first plus 0.05\,K of independent noise -- to the tray-12 temperature, fit ln C4 by least squares, ridge regression and a one-component PLS model on 200 bootstrap resamples of the training table, and look at the spread of the two bottom-temperature coefficients.
+
+\pysnippet{examples/04_models/plot_04_models.py}{collinear}
+
+\exfig{04_models/plot_04_models_1}{Coefficients of two nearly identical bottom temperatures in 200 bootstrap fits of a linear soft sensor of the simulated column. Least squares (left) gives coefficients of opposite sign that change from resample to resample; ridge regression and PLS share the effect equally between the two sensors and give almost the same coefficients every time.}{fig-collinear}
+
+\exsee The two temperatures correlate with \(r = 0.9999\). The least-squares coefficient of the first varies around \(-0.50\)\,K\(^{-1}\) with a bootstrap standard deviation of 0.15, the second around \(+0.04\) with the same spread; individual fits even give the second sensor the larger weight. Ridge regression gives both sensors \(-0.088 \pm 0.004\), PLS \(-0.050 \pm 0.001\) (\cref{fig:fig-collinear}).
+
+\exlesson Least squares divides the effect between redundant inputs arbitrarily, and the division changes with every new data set. A model whose coefficients flip with each retraining cannot be checked by an engineer and fails when one sensor drifts. Regularised and latent-variable models spread the effect over correlated inputs and give stable, interpretable coefficients.
+\end{example}
+
+Two classic remedies follow from \cref{eq-ols}. \textbf{Ridge regression} adds a penalty \(\lambda\lVert\mathbf b\rVert^2\) to the least-squares criterion, which replaces \((\mathbf{X}^\top\mathbf{X})^{-1}\) by \((\mathbf{X}^\top\mathbf{X} + \lambda\mathbf{I})^{-1}\): directions with small input variance are shrunk, those with large variance are almost untouched. \textbf{Principal component regression} (PCR) regresses the target on the first \(a\) principal components of the inputs -- the directions of largest input variance -- and discards the rest \cite{jolliffe2002}. Both trade a small bias for a large reduction in variance \cite{hastie2009}. Their common weakness is that they decide which directions to keep from the inputs alone, regardless of whether those directions matter for the target.
+
+\section{Partial least squares}\label{sec-pls}
+
+\textbf{Partial least squares} (PLS) regression also projects the inputs onto a few \emph{latent variables}, but chooses the projection directions by their covariance with the target \cite{geladi1986,wold2001}. The algorithm proceeds one latent variable at a time (\cref{fig:fig-pls}). It finds the weight vector \(\mathbf{w}_a\) whose score \(\mathbf{t}_a = \mathbf{X}_a\mathbf{w}_a\) has the largest covariance with the target, removes from the inputs what this score explains (\emph{deflation}), and repeats with the residual inputs:
+
+\begin{equation}
+\mathbf{w}_a = \arg\max_{\lVert\mathbf{w}\rVert = 1} \operatorname{cov}(\mathbf{X}_a\mathbf{w}, \mathbf{y})^2 ,
+\qquad \mathbf{t}_a = \mathbf{X}_a \mathbf{w}_a ,
+\qquad \mathbf{X}_{a+1} = \mathbf{X}_a - \mathbf{t}_a \mathbf{p}_a^\top .
+\label{eq-pls}
+\end{equation}
+
+Here \(\mathbf{X}_1\) is the autoscaled input matrix and \(\mathbf{p}_a = \mathbf{X}_a^\top\mathbf{t}_a / \mathbf{t}_a^\top\mathbf{t}_a\) the loading vector of the \(a\)-th latent variable. The target is regressed on the scores, and the result can be written back as an ordinary linear model of the inputs, \cref{eq-linear}. With one latent variable, PLS gives every input a weight proportional to its covariance with the target -- which is why, in \cref{ex:collinear}, the two redundant sensors receive identical coefficients.
+
+\exfig{concepts/05-pls}{PLS regression. Each latent variable is a weighted combination of the autoscaled inputs; the weights maximise its covariance with the target. After each component the explained part is removed from the inputs (deflation); the target is regressed on the scores.}{fig-pls}
+
+PLS became the standard method of industrial soft sensors because it handles correlated inputs, works even with fewer samples than inputs, produces scores and loadings that engineers can inspect, and shares its latent space with multivariate statistical process monitoring, so that the same model both estimates the quality and checks whether the inputs are still normal (\cref{sec-monitoring}) \cite{kresta1994,macgregor1995}. Its one hyperparameter is the number of latent variables \(a\). Too few leave information unused; too many fit the noise of the laboratory results. \code{pss.models.PLSRegressor} autoscales the inputs, estimates the error for each \(a\) by time-ordered (forward-chaining) cross-validation, and applies the \textbf{one-standard-error rule}: it takes the smallest model whose error is within one standard error of the best \cite{hastie2009}.
+
+\begin{example}{How many latent variables?}{plscv}
+\extask Choose the number of latent variables of the PLS model of ln C4 on the four inputs of the column.
+
+\excompute The cross-validation curve of \code{PLSRegressor} for one to four latent variables.
+
+\pysnippet{examples/04_models/plot_04_models.py}{plscv}
+
+\exfig{04_models/plot_04_models_2}{Choosing the number of PLS latent variables for the simulated column (target ln C4, forward-chaining cross-validation, error bars: one standard error). The error falls sharply up to three latent variables; the one-standard-error rule (dashed line) selects the smallest model close to the minimum.}{fig-pls-cv}
+
+\exsee One latent variable leaves a cross-validated error of 0.26 (in ln C4), two reduce it to 0.070, three to 0.058; a fourth adds nothing (\cref{fig:fig-pls-cv}). The rule selects three.
+
+\exlesson The curve flattens at the number of independent effects in the data -- here the composition, the pressure and the operating mode. A model with more latent variables than effects does not improve the estimate but makes it more sensitive to noise and drift.
+\end{example}
+
+\applink{pls-components}{PLS: latent variables, collinearity and the bias–variance trade-off}
+
+\section{Dynamic models}\label{sec-dynamic-models}
+
+A static model relates the target to the current window averages of the inputs. When the target responds to the inputs with delays and time constants that are long compared with the averaging window, past inputs carry information that the current ones do not. A typical case is a well-mixed reactor: the product leaving it is a blend of everything produced during the last few residence times, so its quality depends on the history of the recipe, not on its present value.
+
+The simplest dynamic extension is the \textbf{finite impulse response} (FIR) structure: the input vector is augmented with lagged copies of the inputs, and a linear model is fitted on the augmented vector \cite{ku1995}:
+
+\begin{equation}
+\hat y(t) = b_0 + \sum_{j} \sum_{\ell=0}^{L} b_{j\ell}\, \bar x_j(t - \ell\,\Delta) .
+\label{eq-fir}
+\end{equation}
+
+Here \(\bar x_j(t - \ell\Delta)\) is the window average of input \(j\) \(\ell\) steps of length \(\Delta\) back, and the coefficients \(b_{j0}, \ldots, b_{jL}\) of each input form its impulse response: how strongly an input change \(\ell\) steps ago still affects the quality. The lagged copies of an input are strongly correlated with each other, so the FIR model is fitted with PLS. Recurrent, convolutional and attention-based neural networks generalise the idea to nonlinear dynamics \cite{yuan2020,sun2021}, at the price of many more parameters and much more data.
+
+\begin{example}{A dynamic soft sensor for a mixing reactor}{fir}
+\extask In the simulated polyethylene reactor, the melt index (MI) of the product depends on the hydrogen-to-ethylene ratio, the comonomer ratio and the temperature of the last several hours. Does a dynamic model help?
+
+\excompute A static PLS model of ln MI on 30-minute averages of ln(H\(_2\)/C\(_2\)), C\(_4\)/C\(_2\) and the reactor temperature is compared with an FIR model that adds hourly means of the same variables lagged by 1, 2, 3, 4, 6 and 8 hours; both are evaluated by forward-chaining cross-validation against the true MI.
+
+\pysnippet{examples/04_models/plot_04_models.py}{fir}
+
+\extab{04_models/tbl-polymer-fir}{Static versus dynamic (FIR) soft sensors for the melt index of the simulated polyethylene reactor (PLS on ln MI, forward-chaining cross-validation on the development period, error against the true MI at the sampling times). The lagged inputs approximate the residence-time mixing of the reactor.}{tbl-polymer-fir}
+
+\exsee The FIR model reduces the error from 0.44 to 0.35\,g/10\,min and raises \(R^2\) from 0.944 to 0.966 (\cref{tab:tbl-polymer-fir}).
+
+\exlesson The lagged inputs let the model learn the mixing of the reactor from data -- with 21 correlated inputs where three would do. \Cref{sec-hybrid} captures the same effect with a single input computed from a mixing model, which needs fewer data and extrapolates better.
+\end{example}
+
+\section{Nonlinear global models}\label{sec-nonlinear}
+
+When the relation between inputs and target is markedly nonlinear and the data cover the operating space well, nonlinear regression can improve on linear models. Four families are common in the soft sensor literature.
+
+\textbf{Gaussian process regression} (GPR) places a prior distribution over functions, defined by a covariance kernel that states how similar the outputs of two input points are expected to be \cite{rasmussen2006}. Conditioning on the data gives a predictive mean and a predictive variance. With a radial-basis kernel the mean reverts to the training average far from the data, and the variance grows there -- a useful warning that the model is extrapolating. GPR works well with a few hundred samples, which matches the size of laboratory data sets.
+
+\textbf{Tree ensembles} -- random forests \cite{breiman2001} and gradient boosting -- combine many regression trees, each of which partitions the input space into boxes with a constant prediction. They are robust, need little tuning and handle interactions automatically, but their predictions are piecewise constant, and outside the training range every tree returns the value of its outermost box: the ensemble is \emph{flat}.
+
+\textbf{Neural networks} -- multilayer perceptrons and recurrent, convolutional and attention-based architectures -- are universal approximators with many parameters. They dominate the research literature on soft sensors \cite{sun2021}, but a recent practical survey notes their limited industrial success \cite{lawrence2024}: they need large data sets, careful regularisation and expertise to maintain, and their behaviour outside the data is unpredictable. \textbf{Kolmogorov--Arnold networks} (KAN) place learnable univariate functions on the edges of the network \cite{liu2024kan}; their components can be inspected and, through symbolic regression, turned into formulas. \cite{fricz2026} applied them to industrial product quality prediction and analysed their interpretability.
+
+The behaviour of these families is easiest to see in one dimension.
+
+\begin{example}{Inside and outside the data}{toy}
+\extask A smooth, saturating relation \(y = 1.5\ln(1+x)\) is observed with noise for inputs between 0 and 6. How do four model families predict it, inside this range and beyond it, up to 9?
+
+\excompute A linear model, a Gaussian process, a random forest and a small neural network are fitted to 60 noisy points; their errors against the true relation are computed inside and outside the data.
+
+\pysnippet{examples/04_models/plot_04_models.py}{toy}
+
+\exfig{04_models/plot_04_models_3}{Four model families fitted to 60 noisy samples of a saturating relation between 0 and 6 (simulated data). Inside the data the Gaussian process follows the curve; the random forest is a staircase; the linear model misses the curvature. Outside the data (shaded) the forest is flat, the neural network keeps rising, the Gaussian process bends towards the training mean.}{fig-toy}
+
+\extab{04_models/tbl-toy}{Error of the four models of \cref{fig:fig-toy} against the true relation, inside (0--6) and outside (6--9) the training data.}{tbl-toy}
+
+\exsee Inside the data the Gaussian process is best (RMSE 0.049), the neural network and the random forest follow with 0.12 and 0.15, and the linear model, which cannot bend, is worst with 0.20. Outside the data the ranking changes: the Gaussian process stays good (0.069), the forest's flat line gives 0.39, the linear model 0.51, and the neural network, which keeps the slope of its last units, 0.88 (\cref{tab:tbl-toy}).
+
+\exlesson Fitting well inside the data says little about behaviour outside it, and each family has its characteristic way of extrapolating. Because a soft sensor will meet new operating conditions, this behaviour must be checked explicitly (\cref{sec-model-comparison}), not inferred from the fit.
+\end{example}
+
+\section{Local and just-in-time models}\label{sec-local-models}
+
+Local models take a different route to nonlinearity. Instead of one global model, they build a new simple model for every query from the training samples most similar to it. \textbf{Locally weighted PLS} (LW-PLS) weights all training samples by their similarity to the query and fits a weighted PLS model \cite{kim2011}; \textbf{just-in-time} (JIT) learning selects the \(k\) nearest samples and fits any local model to them \cite{cheng2004}. The mechanics are simple (\cref{fig:fig-jit}). For a query \(\mathbf x_q\), every training sample receives a similarity weight, for example
+
+\begin{equation}
+w_i = \exp\!\left(-\frac{d(\mathbf x_i, \mathbf x_q)^2}{2\,h^2}\right),
+\label{eq-jit-weight}
+\end{equation}
+
+where \(d\) is the Euclidean or Mahalanobis distance and \(h\) a bandwidth; JIT learning keeps only the \(k\) samples with the largest weights. A weighted linear or PLS model fitted to these samples gives the estimate for \(\mathbf x_q\) and is then discarded. The bandwidth plays the role in input space that the forgetting factor of recursive estimation plays in time (\cref{sec-rls}): a small \(h\) follows local curvature but rests on few samples, a large \(h\) approaches the global model.
+
+\exfig{concepts/05-jit}{Just-in-time and locally weighted modelling. Training samples are weighted by their similarity to the query (marker size); a local linear model built for the query follows the nonlinear relationship (dashed) that a global linear model misses.}{fig-jit}
+
+Local models capture nonlinearity and multiple operating regimes with simple, well-understood building blocks, and they adapt naturally: a new laboratory result is simply added to the database and influences the estimates of similar future states. Long-term industrial applications of JIT-based inferential control have been reported \cite{kim2013}. Their costs are computation at prediction time, the choice of the similarity measure and the neighbourhood size, and the weakness shared by every data-driven model: a query far from all training samples has no good neighbours.
+
+\section{Additive models}\label{sec-additive}
+
+A \textbf{generalised additive model} (GAM) writes the estimate as a sum of smooth univariate functions,
+
+\begin{equation}
+\hat y = b_0 + \sum_{j=1}^{m} s_j(x_j),
+\label{eq-gam}
+\end{equation}
+
+one shape function per input \cite{hastie1986}. Each shape function can be plotted and checked against physical expectations -- monotonicity, saturation, plausible slopes -- which makes additive models a middle ground between linear models and black boxes \cite{caruana2015}. Interactions between inputs are excluded unless added explicitly, which keeps the number of parameters moderate. \code{pss.models.SplineGAM} represents each \(s_j\) with cubic B-splines and a ridge penalty chosen by cross-validation; outside the training range each spline continues with its edge slope. \Cref{sec-interpretability} uses additive models for interpretation.
+
+\section{Comparing the families}\label{sec-model-comparison}
+
+A fair comparison of model families needs the same inputs, the same target transformation and, above all, a validation scheme that matches how the soft sensor will be used. Two schemes answer different questions. \textbf{Random \(K\)-fold cross-validation} mixes the samples of all periods, so every test sample has training neighbours from the same weeks: it measures \emph{interpolation}. \textbf{Forward-chaining validation} trains on the past and tests on the next block of time, as in operation: it measures \emph{extrapolation} to conditions that come later (\cref{sec-validation}).
+
+\begin{example}{Nine models, two validation schemes}{compare}
+\extask Compare nine model families on the column and the reactor.
+
+\excompute PLS, ridge, an additive model, a Gaussian process, a random forest, gradient boosting, a neural network, LW-PLS and JIT learning, all predicting the logarithm of the target from the same inputs, are evaluated by random five-fold and by forward-chaining cross-validation; the errors are measured against the truth.
+
+\pysnippet{examples/04_models/plot_04_models.py}{compare}
+
+\extab{04_models/tbl-model-comparison}{Error (RMSE against the truth at the sampling times) of nine model families on the simulated column (C4, mol\,\%) and the simulated polyethylene reactor (MI, g/10\,min, static inputs), with random 5-fold cross-validation (interpolation) and forward-chaining validation (extrapolation to later conditions). All models predict the logarithm of the target.}{tbl-model-comparison}
+
+\exsee Under random cross-validation the families differ moderately: on the reactor all lie between 0.30 and 0.41\,g/10\,min, and on the column the linear and local models reach 0.024--0.030\,mol\,\% while the tree ensembles and the neural network, which wiggle with the noise of a few hundred laboratory results, are two to three times worse. Under forward-chaining validation the ranking changes sharply (\cref{tab:tbl-model-comparison}). PLS and ridge degrade least (column 0.026--0.027, reactor 0.42--0.46). The tree ensembles and the neural network degrade most: on the column their error grows to 0.16--0.35, on the reactor to 0.93--1.0; the additive model fails on the reactor (1.84). The Gaussian process and the local models lie in between.
+\end{example}
+
+The later folds contain operating conditions -- the summer specification of the column, new grade combinations of the reactor -- that lie outside the range of the earlier training data. \Cref{ex:extrapolation} makes the effect visible.
+
+\begin{example}{From winter to summer}{extrapolation}
+\extask Train on the winter operation of the column only and estimate the butane content in summer, when the bottom temperature is higher.
+
+\excompute A linear model of ln C4, a random forest and an additive model, each on the bottom temperature alone.
+
+\exfig{04_models/plot_04_models_4}{Extrapolation from winter to summer operation of the simulated column. Models of ln C4 are trained on winter laboratory results only (blue) and predict the summer (orange), whose bottom temperatures lie outside the training range. The linear model of the logarithm continues the trend; the random forest stays at the value of its last leaf; the additive model continues its edge slope.}{fig-extrapolation}
+
+\exsee Beyond 125\,°C the random forest returns a constant 1.0\,mol\,\%, twice the true summer values. The linear model of the logarithm continues downwards and stays closest to the summer data, though still somewhat high; the additive model lies in between (\cref{fig:fig-extrapolation}).
+
+\exlesson The lesson is not that flexible models are useless -- the simulated plants are deliberately close to the linear-in-the-right-variables physics of real columns and reactors, and processes with strong, well-sampled nonlinearities do benefit from flexible models -- but that \textbf{the validation scheme decides the ranking}, and the scheme that matches operation is the extrapolating one. A soft sensor should be judged by how it degrades outside its training data, not only by how well it fits inside.
+\end{example}
+
+\section{Choosing a model family}\label{sec-choosing-model}
+
+\Cref{tab:tbl-families} collects the practical properties of the families, and \cref{fig:fig-families} places them on a map of flexibility against the data needed to remain reliable outside the training range.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption{A practical comparison of model families for soft sensors.}\label{tab:tbl-families}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Family
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Data needed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Outside the training range
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Interpretability
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Maintenance
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Family
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Data needed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Outside the training range
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Interpretability
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Maintenance
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+PLS, PCR, ridge & small & continues linearly & coefficients, scores, loadings & cheap; recursive updates exist \\
+dynamic PLS / FIR & moderate & continues linearly & impulse responses & cheap \\
+hybrid (\cref{sec-hybrid}) & small & follows the physics & physical parameters & needs process knowledge \\
+additive (GAM) & moderate & edge slope or constant & shape functions & cheap \\
+Gaussian process & small--moderate & reverts to the mean, wide intervals & kernel, uncertainty & moderate \\
+LW-PLS, just-in-time & moderate--large & nearest neighbours only & local coefficients & database grows by itself \\
+tree ensembles & large & flat & importances only & cheap to retrain \\
+neural networks, KAN & large & unpredictable & low (KAN: edge functions) & expensive \\
+\end{longtable}
+\exfig{concepts/05-families}{A map of model families. Moving right adds flexibility; moving up increases the data needed for the model to stay reliable outside the training range. Hybrid and local models occupy the lower right: flexible, but anchored in physics or in the nearest data.}{fig-families}
+
+A sensible default sequence follows. Start with a linear latent-variable model on physically meaningful inputs and target transformations; add dynamics if the delays demand them; consider a hybrid structure if the physics is known (\cref{sec-hybrid}); try local models when there are several regimes with different relations; use flexible global models only when the data are rich, the relation is demonstrably nonlinear and the extrapolation behaviour has been tested. The model families used here are introduced in more depth in the \dsbook{08-regression}{regression} and \dsbook{10-deep-learning}{neural network} chapters of the \emph{Data Science} textbook \cite{datasciencebook}; the chapter \drbook{14-data-driven-soft-sensors}{Data-driven soft sensors} of the data reconciliation book \cite{datarecbook} builds the same models on reconciled data; \cite{hastie2009} is the standard reference for ridge regression, additive models and tree ensembles, and \cite{souza2016} review regression methods for soft sensors.
+
+\begin{methodbox}
+\textbf{Choosing and fitting a soft sensor model.}
+\begin{enumerate}
+\item Fix the validation scheme first: forward-chaining (time-ordered), judged against the laboratory or, in simulation, the truth.
+\item Fit a linear latent-variable model (PLS) on the selected inputs, with the target in the variable in which the physics is simple; choose the number of latent variables with the one-standard-error rule.
+\item If the target responds slowly, add lagged inputs (FIR) or a mixing model.
+\item Compare with a small set of alternatives -- hybrid, local, Gaussian process, a tree ensemble -- under the same scheme, and look at their behaviour outside the training range.
+\item Prefer the simplest model whose extrapolating error is within one standard error of the best.
+\end{enumerate}
+\end{methodbox}
+
+\begin{promptbox}
+\begin{itemize}
+\item \emph{``I have 400 laboratory results and 6 correlated inputs for a soft sensor. Compare PLS, Gaussian process regression and gradient boosting for this setting, focusing on behaviour outside the training range. Do not invent benchmark numbers.''}
+\item \emph{``Write scikit-learn code that compares several regressors with forward-chaining (expanding window) validation and reports RMSE and bias per fold.''}
+\end{itemize}
+\end{promptbox}
+
+\section{Summary}\label{sec-models-summary}
+
+\begin{itemize}
+\item A soft sensor model must cope with correlated inputs, use few parameters, extrapolate sensibly and be maintainable; flexibility is secondary.
+\item Least squares divides the effect of correlated inputs arbitrarily; ridge regression and PCR shrink or drop low-variance directions, PLS chooses latent variables by their covariance with the target.
+\item The number of PLS latent variables is chosen by time-ordered validation and the one-standard-error rule.
+\item Dynamic (FIR) models use lagged inputs when the target responds slowly.
+\item Gaussian processes, tree ensembles and neural networks capture nonlinearity but need dense data; trees are flat and networks unpredictable outside the training range, Gaussian processes revert to the mean and widen their intervals.
+\item Local (LW-PLS, JIT) models handle regimes and adapt by adding data; additive models are interpretable nonlinear models.
+\item Random cross-validation hides the differences between families; forward-chaining validation reveals them and favours models that extrapolate along the physics.
+\end{itemize}
+
+\nextchapter{The best-extrapolating models of this chapter owe their success to inputs and targets chosen with physical insight. \Cref{sec-hybrid} makes this insight explicit: it builds models from first principles and combines them with data.}
+
+\section*{Review questions}
+\addcontentsline{toc}{section}{Review questions}
+
+\begin{enumerate}
+\item Why do correlated inputs make least-squares coefficients unstable, even when the predictions remain good?
+\item How do ridge regression, PCR and PLS deal with correlated inputs differently?
+\item What does the one-standard-error rule do, and why is it useful with noisy laboratory data?
+\item When does a soft sensor need a dynamic model?
+\item Why do tree ensembles predict a constant outside the range of the training data?
+\item What are the costs of just-in-time models?
+\item Why does random cross-validation fail to distinguish the model families in \cref{tab:tbl-model-comparison}?
+\end{enumerate}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{enumerate}
+\item \textbf{A drifting twin.} In \cref{ex:collinear}, add a slow drift of 1\,K to the second bottom temperature in the operation period and compare the predictions of the least-squares, ridge and PLS models.
+\item \textbf{PCR versus PLS.} Implement principal component regression with scikit-learn and compare its cross-validation curve with that of PLS on the column. How many components does each need?
+\item \textbf{LW-PLS locality.} Vary the locality parameter of LW-PLS from 0.1 to 10 on the reactor. Plot the forward-chaining error against it and explain the shape.
+\item \textbf{Gaussian process intervals.} Fit a Gaussian process on winter data and plot its predictive standard deviation along the bottom temperature. Does the interval widen where the model is wrong?
+\item \textbf{A recurrent network.} If PyTorch is available, train a small LSTM on the reactor data with the hourly recipe history as input sequence and compare it with the FIR model of \cref{ex:fir}.
+\end{enumerate}

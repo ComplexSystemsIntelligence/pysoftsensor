@@ -3,7 +3,7 @@
 \newcommand{\fcversion}{1.0}
 \newcommand{\fcdate}{December 2026}
 \addbibresource{references.bib}
-\hypersetup{pdftitle={Soft Sensors in Python},pdfauthor={J\'anos Abonyi, Alex Kummer, P\'al P\'eter Hanzelik},pdfsubject={A lifecycle methodology with the pysoftsensor toolbox},pdfkeywords={soft sensor, virtual sensor, inferential sensor, MLOps, process monitoring, recursive estimation, energy monitoring, Python}}
+\hypersetup{pdftitle={Soft Sensors in Python},pdfauthor={J\'anos Abonyi, Tibor Kulcs\'ar, P\'al P\'eter Hanzelik, Alex Kummer},pdfsubject={A lifecycle methodology with the pysoftsensor toolbox},pdfkeywords={soft sensor, virtual sensor, inferential sensor, MLOps, process monitoring, recursive estimation, energy monitoring, Python}}
 \begin{document}
 \pagenumbering{alph}
 \includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{cover/cover.pdf}
@@ -11,39 +11,41 @@
 \frontmatter
 \input{titlepage}
 \cleardoublepage
+\input{chapters/00_making}
+\cleardoublepage
 \input{chapters/00_preface}
 \cleardoublepage
 \tableofcontents
+\cleardoublepage
+\input{chapters/00_guide}
 \cleardoublepage
 \listoffigures
 \mainmatter
 \part{Foundations}
 \input{chapters/01_introduction}
-\input{chapters/02_data}
-\part{Development}
-\input{chapters/03_preparation}
-\input{chapters/04_inputs}
-\input{chapters/05_models}
-\input{chapters/06_hybrid}
-\input{chapters/07_recursive}
+\input{chapters/02_toolbox}
+\part{Building a Soft Sensor}
+\input{chapters/03_data}
+\input{chapters/04_models}
+\input{chapters/05_hybrid}
+\input{chapters/06_recursive}
+\input{chapters/07_inputs}
 \input{chapters/08_reconciliation}
-\input{chapters/09_validation}
+\input{chapters/09_placement}
+\part{Trust}
+\input{chapters/10_validation}
 \input{chapters/11_interpretability}
 \part{Operation}
 \input{chapters/12_deployment}
 \input{chapters/13_monitoring}
-\input{chapters/10_continuous}
 \input{chapters/14_adaptation}
 \input{chapters/15_mlops}
-\part{Case Studies}
-\input{chapters/16_column}
-\input{chapters/17_polymer}
-\input{chapters/18_spectra}
-\input{chapters/19_energy}
-\input{chapters/20_beyond}
-\part{Practice and Outlook}
-\input{chapters/21_practice}
-\input{chapters/22_outlook}
+\part{Applications and Outlook}
+\input{chapters/16_quality}
+\input{chapters/17_spectra}
+\input{chapters/18_energy}
+\input{chapters/19_manufacturing}
+\input{chapters/20_outlook}
 \appendix
 \input{chapters/A_api}
 \input{chapters/B_examples}

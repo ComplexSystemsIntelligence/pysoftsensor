@@ -1,0 +1,142 @@
+\chapter{Outlook: Where Soft Sensing Is Going}\label{sec-outlook}
+
+\begin{roadmap}
+
+Soft sensors have been built for half a century, and the core of the craft -- good data, honest validation, simple models that respect the process, careful maintenance -- has changed less than the tools. This closing chapter looks at the developments that are changing the tools now and asks, for each, what is genuinely new for soft sensors, which problem of the lifecycle it addresses, and what remains to be shown. It first places six developments on the lifecycle; it then discusses pretrained foundation models and transfer learning, large language models and agents, physics-informed and interpretable models, open control architectures and the edge, and the industrialisation of machine learning operations. Two open problems -- how few laboratory results are enough, and how the laboratory should sample -- are made concrete with computed examples. The chapter, and the book, end with a list of research questions and a procedure for judging new methods.
+
+\textbf{By the end of the chapter, the reader} will be able to place new methods on the soft sensor lifecycle; judge the promise and the limits of foundation models, large language models, physics-informed learning and interpretable networks for soft sensors; explain how open control architectures change the implementation of soft sensors; quantify the small-data and sampling-design problems on a simulated plant; and evaluate a new method with the discipline of the preceding chapters.
+
+\end{roadmap}
+
+\taskcard{The next generation}{Critical use of new methods with the same validation discipline.}{Which developments will change soft sensors in the coming years, and what must they prove?}{Current research and industrial trends; the methods of this book as baselines.}{An informed view of the field, two quantified open problems and a procedure for evaluating new methods.}
+
+\section{What changes and what does not}\label{sec-constants}
+
+Every chapter of this book has returned to the same few facts. The reference is rare, noisy and late (\cref{sec-process-data}). Process data are correlated, drifting and shaped by control. A soft sensor is only as good as the validation that shows it works on later data (\cref{sec-validation}), and in operation it needs monitoring, adaptation and an owner (\cref{sec-monitoring,sec-adaptation,sec-mlops}). No model architecture removes these facts, and recent reviews of industrial machine learning for sensing and control reach the same conclusion: the gap between the research literature and industrial use lies less in modelling power than in data, validation and maintenance \cite{lawrence2024,sun2021,kadlec2009}.
+
+What does change is the set of tools for each stage of the lifecycle. \Cref{fig:fig-trends} places six developments on the stages they affect most. Two observations follow from the map. Most developments concentrate on the model, the stage that is already the best understood; and the stages where soft sensors fail most often in practice -- operation and the data that feed it -- are addressed mainly by the least spectacular developments: open architectures, MLOps, and better sampling and uncertainty methods. The rest of the chapter takes the developments in turn.
+
+\exfig{concepts/20-trends}{Six developments that are changing soft sensing, and the stages of the lifecycle they affect most (filled) or partly (open). Most new modelling methods act on the model; the operational stages, where soft sensors usually fail, are served by architectures, MLOps and sampling design.}{fig-trends}
+
+\section{Pretrained models and the small-data problem}\label{sec-foundation-models}
+
+Foundation models are large models pretrained on broad data and adapted to many tasks \cite{bommasani2021}. For time series, several such models have appeared in quick succession. Chronos tokenises numerical series and trains language-model architectures on large collections of public and synthetic series \cite{ansari2024}; TimesFM is a decoder-only model pretrained on a large corpus of real and synthetic series \cite{das2024timesfm}; Moirai trains a single transformer on series of different frequencies and numbers of variables \cite{woo2024moirai}. All three can forecast series they have never seen without task-specific training, which is new.
+
+For soft sensors, two uses are plausible. The first is \emph{representation}: features extracted by a pretrained model from process signals could replace hand-made window averages and reduce the number of laboratory results needed. The second is \emph{transfer}: knowledge from many units, or from a simulator, could be carried to a new unit with few laboratory results -- the classic setting of transfer learning \cite{pan2010transfer}, which in soft sensing appears as model transfer between similar units, between product grades, and between instruments in spectroscopy (\cref{sec-case-spectroscopy}). The challenge for both is the same, and it is not forecasting. A soft sensor maps inputs to a quality that the pretraining data never contained, its reference is a few hundred delayed laboratory values, and its validation must be time-ordered. How few laboratory results are enough is therefore the decisive question for any method that promises to reduce them.
+
+\begin{example}{How many laboratory results does a soft sensor need?}{smalldata}
+\extask Measure how the error of a column soft sensor on later data depends on the number of laboratory results it was trained on, for a knowledge-based sensor, a data-driven sensor with all candidates, and a flexible model.
+
+\excompute Training sets of 10 to 160 consecutive laboratory results are drawn twenty times each from the first 70\,\% of the development period; every model is tested on the last 30\,\% against the true composition, and the median error is reported.
+
+\pysnippet{examples/20_outlook/plot_20_outlook.py}{smalldata}
+
+\exfig{20_outlook/plot_20_outlook_1}{Error on later data of three soft sensors of the simulated column as a function of the number of consecutive laboratory results used for training (median of 20 draws, logarithmic axes). The knowledge-based sensor needs about 40 results; a sensor with all 14 candidate inputs needs four times as many to approach it; the random forest stays an order of magnitude worse.}{fig-smalldata}
+
+\exsee With ten laboratory results -- about three days of sampling -- the PLS sensor on the three pressure-compensated temperatures already reaches 0.056\,mol\,\%; with forty it reaches 0.026 and then levels off. The PLS sensor on all fourteen candidates needs 160 results to reach 0.030. The random forest improves steadily but is still at 0.22 with 160 results, because the test period lies partly outside the range of the training block (\cref{fig:fig-smalldata}).
+
+\exlesson Prior knowledge, encoded in the inputs and the target transformation, is worth more laboratory results than any amount of flexibility. A pretrained or transferred model has to beat this baseline -- forty results and three well-chosen inputs -- to be useful, and it has to do so under time-ordered validation.
+\end{example}
+
+\section{Large language models and agents}\label{sec-llms}
+
+Large language models enter soft sensor work in three roles. As \textbf{assistants}, they already change how sensors are built: they write data preparation and validation code, draft cards and reports, explain methods and review designs. The sample prompts of every chapter are written for this role, and this book was itself drafted with such an assistant (see \emph{How this book was made}). Their output must be checked like a junior colleague's: code tested, numbers recomputed, references verified.
+
+As \textbf{models}, language models are being explored for soft sensing itself. \cite{tong2025} proposed embedding textual process knowledge -- descriptions of units, variables and their relations -- with a large language model to build soft sensors for general industrial tasks. The idea addresses a real gap: process knowledge, which the chapters on inputs and hybrid models showed to be decisive, is usually written in text, not in equations. Whether such approaches are competitive with simpler models on real plant data, and how they can be validated, monitored and explained to operators, are open questions.
+
+As \textbf{agents}, language models can act: query the historian, run an example script, compare a candidate with the production version, draft the release report and open a change request. Much of the lifecycle of \cref{sec-mlops} is a sequence of such well-defined steps, and automating them is attractive where many sensors must be maintained by few people. The release and approval steps, however, stay with people: an agent can prepare a release, but the owner of the sensor decides it (\cref{sec-release}). The records of the lifecycle -- cards, registry, monitoring logs -- are what make agentic maintenance auditable.
+
+\section{Physics and interpretability}\label{sec-piml-outlook}
+
+Physics-informed machine learning integrates differential equations, conservation laws and symmetries into learning \cite{karniadakis2021,raissi2019}. For soft sensors its value lies where the hybrid models of \cref{sec-hybrid} already showed it: physics provides structure that holds outside the training data, and data provide what the physics does not know \cite{vonstosch2014}. The melt index sensor showed the effect with a simple mixing filter, and \cref{ex:smalldata} showed how much a few physically motivated inputs save. Richer process models -- reaction kinetics, column hydraulics, heat transfer in fouling exchangers -- can be embedded in the same way. The practical challenges are the effort of writing the physics, the identifiability of its parameters from routine data and the maintenance of models with many parts; the constrained recursive estimation of \cref{sec-recursive} is one answer to the second.
+
+Kolmogorov--Arnold networks replace the fixed activation functions of neural networks by learnable univariate functions on the edges, which can be plotted and sometimes replaced by symbolic expressions \cite{liu2024kan}. For soft sensors this revives the idea of additive, inspectable models (\cref{sec-additive}) with more flexibility; \cite{fricz2026} compared them with deep networks for explainable industrial product quality prediction. Interpretable architectures matter because operators and engineers must trust a sensor and recognise when it is wrong (\cref{sec-interpretability}). Interpretability of the model, however, is no substitute for validation of its estimates: a readable model can still extrapolate badly.
+
+\section{Open architectures and the edge}\label{sec-architectures-outlook}
+
+The way soft sensors reach the plant is changing faster than the way they are built. For decades, a soft sensor had to be reimplemented in the proprietary environment of the distributed control system, which separated the data scientist's model from the running sensor and invited training--serving skew (\cref{sec-deployment}). Open architectures remove much of this gap. The NAMUR Open Architecture adds a monitoring and optimisation domain beside the core control system, with a secure, one-way path for process data \cite{namur2020}; OPC UA provides standard access to those data \cite{iec62541}; the Module Type Package describes modular plant units and their services \cite{vdi2658}; and edge devices run Python next to the process. Our edge framework for soft sensors \cite{hanzelik2022} and the open MLOps platform ObServML \cite{ipkovich2026} show what this enables: the object that was validated in development is the object that runs in operation, with its monitoring and records.
+
+Two consequences follow. Soft sensors become \emph{services} of a plant module that can be versioned, monitored and replaced like other software, and the boundary between a soft sensor and the digital twin of a unit blurs: the same models estimate qualities, check analysers and evaluate energy performance (\cref{sec-energy}). And because the monitoring domain is separated from the core control, a soft sensor can be introduced, tested in shadow mode and improved without touching the safety-critical control -- a lower barrier for industrial adoption.
+
+\section{Industrialised MLOps and regulation}\label{sec-mlops-outlook}
+
+The largest change in the coming years is likely to be the least spectacular: soft sensors will be managed like other software. Registries, automated validation and release, monitoring dashboards and audit trails -- the lifecycle of \cref{sec-mlops} -- are becoming standard in industrial analytics platforms, pushed by the number of models in operation and by experience with advanced control, whose benefit erodes without systematic maintenance \cite{lodolo2012}. Regulation adds weight: the EU AI Act sets requirements for systems in its scope \cite{euaiact2024,aiomnibus2026}, and ISO/IEC 42001 describes a management system for organisations that develop or use AI \cite{iso42001}. Most process soft sensors will not be high-risk systems, but the documentation, validation and monitoring habits that the regulations require are those of a well-run soft sensor programme. For the practitioner, these habits will increasingly be expected rather than optional.
+
+\section{Sampling design and uncertainty in operation}\label{sec-sampling-outlook}
+
+The laboratory is the most expensive input of a soft sensor and the least designed. Samples are usually taken on a fixed schedule set long before any soft sensor existed. Yet the laboratory has three jobs in the lifecycle -- training data, validation reference and adaptation signal -- and its value for the last depends directly on how often it samples.
+
+\begin{example}{How often should the laboratory sample?}{sampling}
+\extask How does the laboratory sampling frequency limit the accuracy of the column soft sensor in four months of operation?
+
+\excompute The released sensor is replayed through the operation period with every laboratory result, every second, third, sixth and twelfth result -- from three samples a day to one every four days -- with and without the bias update; errors are measured against the true composition while the column runs.
+
+\pysnippet{examples/20_outlook/plot_20_outlook.py}{sampling}
+
+\extab{20_outlook/tbl-sampling}{Error of the simulated column soft sensor over four months of operation for different laboratory sampling frequencies, without adaptation and with the bias update (RMSE against the true composition, mol\,\%).}{tbl-sampling}
+
+\exsee Without adaptation the error is 0.156\,mol\,\% whatever the laboratory does, because the results are not used. With the bias update and three samples a day it is 0.062; with one sample a day 0.098; with one every four days 0.119 (\cref{tab:tbl-sampling}).
+
+\exlesson The laboratory sampling frequency sets a floor under the accuracy of an adaptive soft sensor: two thirds of the benefit of adaptation remain with daily sampling, a quarter with sampling every four days. Sampling is therefore a design variable of the soft sensor, not a given. Sampling more often when the sensor is least certain -- in transitions, outside the applicability domain, after a residual alarm -- is a natural idea that the methods of \cref{sec-monitoring} make possible but that has hardly been studied for soft sensors.
+\end{example}
+
+A related problem is \emph{uncertainty in operation}. Conformal prediction gives intervals with guaranteed coverage when the future resembles the calibration data \cite{angelopoulos2023}, and the rolling intervals of \cref{sec-validation} adapt to slow change. Under drift, laboratory error and adaptation, however, the coverage of the intervals is no longer guaranteed, as the coverage problems of \cref{sec-quality} showed. Intervals that remain calibrated while the sensor adapts, and that widen before an error rather than after it, would make soft sensors much safer to use in control.
+
+\section{Open questions}\label{sec-open-questions}
+
+The developments of this chapter leave a set of research questions on which progress would change practice. \textbf{Small data}: how can prior knowledge, pretrained representations and data from similar units be combined so that a reliable sensor needs fewer laboratory results than the forty of \cref{ex:smalldata}, and how can the saving be validated? \textbf{Sampling design}: when and where should laboratory samples be taken so that they are most informative for validation and adaptation? \textbf{Uncertainty under drift}: how can prediction intervals stay calibrated while the sensor adapts? \textbf{Adaptation with diagnosis}: how can an adaptive sensor tell a process change from an instrument fault automatically, instead of compensating the fault (\cref{sec-masking})? \textbf{Transfer}: how can a sensor developed on one unit be carried to a similar unit, or a spectroscopic calibration to another instrument, with a minimum of new data? \textbf{Benchmarks}: which open, realistic benchmarks with known truth allow methods to be compared fairly, under time-ordered validation and with operating changes -- the role the simulated plants of this book try to play (\cref{sec-running-cases-appendix})?
+
+\begin{methodbox}
+\textbf{Evaluating a new method for soft sensors.}
+\begin{enumerate}
+\item State which problem of the lifecycle it addresses: small data, nonlinearity, drift, interpretability, uncertainty, deployment, maintenance.
+\item Compare it with the simple baselines of this book -- PLS on physically motivated inputs and targets, with a bias update -- by forward chaining on data with known operating changes.
+\item Report the number of laboratory results it needs, its behaviour outside the training range and the calibration of its intervals.
+\item Check what it requires in operation: computation, monitoring, explanation, maintenance, documentation.
+\item Adopt it where it improves the lifecycle, not only the validation error.
+\end{enumerate}
+\end{methodbox}
+
+\begin{promptbox}
+\begin{itemize}
+\item \emph{``Summarise the evidence, with references I can check, on time-series foundation models for soft sensor or process quality prediction tasks. Separate peer-reviewed results from preprints and mark what you are unsure of.''}
+\item \emph{``Design a forward-chaining comparison of a pretrained time-series model and a log-PLS soft sensor on our data, including the alignment of laboratory results and the metrics I should report.''}
+\end{itemize}
+\end{promptbox}
+
+Recent collections of work on learning-based soft sensing are a good entry point to the current literature \cite{karimi2026,tomazic2023}.
+
+\section{Summary}\label{sec-outlook-summary}
+
+\begin{itemize}
+\item The core facts of soft sensing -- rare references, correlated drifting data, validation on later data, maintenance -- do not change with new methods; most new methods act on the model, while soft sensors usually fail in operation.
+\item Foundation models and transfer learning promise to reduce the laboratory data a sensor needs; they must beat knowledge-based baselines that already need only a few dozen results.
+\item Large language models serve as assistants, candidate models and agents; their output must be checked, and release decisions stay with people.
+\item Physics-informed learning and interpretable networks continue the ideas of hybrid and additive models.
+\item Open control architectures and edge platforms let the validated object run in operation; MLOps practices and regulation make the lifecycle of this book the expected standard.
+\item The laboratory sampling frequency sets a floor under the accuracy of an adaptive sensor; sampling design and uncertainty under drift are open problems, together with diagnosis, transfer and benchmarks.
+\end{itemize}
+
+\nextchapter{This is the end of the main text. The appendices summarise the interface of \code{pysoftsensor} (\cref{sec-api}), list the example scripts (\cref{sec-examples-appendix}), describe the simulated plants and public benchmarks (\cref{sec-running-cases-appendix}) and collect the mathematical background (\cref{sec-mathematics}).}
+
+\section*{Review questions}
+\addcontentsline{toc}{section}{Review questions}
+
+\begin{enumerate}
+\item Which stages of the lifecycle do most new modelling methods address, and where do soft sensors usually fail?
+\item Which problems of soft sensor development could pretrained models help with, and which not?
+\item What are the three roles of large language models in soft sensor work, and which decisions should stay with people?
+\item Why is physics-informed learning attractive for soft sensors, and what makes it hard in practice?
+\item How do open control architectures change the deployment of soft sensors?
+\item Why does the laboratory sampling frequency limit an adaptive soft sensor?
+\end{enumerate}
+
+\section*{Exercises}
+\addcontentsline{toc}{section}{Exercises}
+
+\begin{enumerate}
+\item \textbf{Learning curves.} Repeat \cref{ex:smalldata} with the training blocks taken from the summer specification only. How many results does each sensor need now?
+\item \textbf{Targeted sampling.} Modify \cref{ex:sampling} so that the laboratory samples once a day, plus an extra sample whenever the applicability domain flags the inputs. Compare the error and the number of samples with fixed sampling.
+\item \textbf{Baseline comparison.} Choose a recent paper proposing a new soft sensor method and check whether it is compared with a well-tuned linear baseline under forward-chaining validation.
+\item \textbf{A research proposal.} Pick one of the open questions and write a one-page research plan: hypothesis, data, method, validation and expected contribution.
+\end{enumerate}

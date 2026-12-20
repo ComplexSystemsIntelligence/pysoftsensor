@@ -1,0 +1,36 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pe-tikz}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{b/.style={pe/box, minimum width=3.0cm, minimum height=0.95cm, align=center, font=\scriptsize},
+           ss/.style={pe/stepfill, minimum width=3.4cm, minimum height=1.5cm, align=center, font=\scriptsize},
+           zone/.style={draw=#1, line width=0.7pt, dashed, rounded corners=3pt, fill=#1!4},
+           zl/.style={font=\scriptsize\bfseries, text=#1, anchor=north west}}
+  % domains (NAMUR Open Architecture)
+  \draw[zone=peblue] (-0.4,-0.5) rectangle (7.3,6.0);
+  \node[zl=peblue] at (-0.3,5.9) {Core process control};
+  \draw[zone=cD] (7.8,-0.5) rectangle (14.3,6.0);
+  \node[zl=cD] at (7.9,5.9) {Monitoring and optimisation};
+  % levels of the core
+  \node[b] (field) at (1.6,0.4) {field instruments\\$T$, $P$, $F$, levels};
+  \node[b] (an) at (5.2,0.4) {online analyser\\(e.g.\ chromatograph)};
+  \node[b] (dcs) at (1.6,2.4) {control system (DCS)\\PID loops, interlocks};
+  \node[b] (apc) at (5.2,2.4) {advanced control\\(MPC)};
+  \node[b] (hmi) at (1.6,4.6) {operator screens};
+  \node[b] (hist) at (5.2,4.6) {process historian};
+  \node[b] (lims) at (10.4,0.4) {laboratory (LIMS)\\samples, results};
+  \node[ss] (soft) at (11.2,2.4) {\textbf{soft sensor runtime}\\Python on an edge device\\or a server\\estimate, interval, alarms};
+  \node[b] (mlops) at (12.6,4.6) {development and\\model registry (MLOps)};
+  % connections (orthogonal only)
+  \draw[pe/flow] (field) -- (dcs);
+  \draw[pe/flow] (an) -- (apc);
+  \draw[pe/flow] (dcs) -- (hmi);
+  \draw[pe/flow] (dcs) -- (apc);
+  \draw[pe/flow] (apc) -- (hist);
+  \draw[pe/flow] (hmi) -- (hist);
+  \draw[pe/flow, draw=cD] (hist.east) -| node[pos=0.22, above, pe/note, text=cD]{OPC UA / historian API} ([xshift=-8mm]soft.north);
+  \draw[pe/flow, draw=cD] (lims.north) -| node[pos=0.6, left, pe/note, text=cD]{results} ([xshift=-8mm]soft.south);
+  \draw[pe/flow, draw=cB] (soft.west) -- node[below, pe/note, text=cB, align=center]{estimate written\\back as a tag} (apc.east);
+  \draw[pe/flow] (mlops.south) -- node[right, pe/note]{released model} (mlops.south |- soft.north);
+\end{tikzpicture}
+\end{document}

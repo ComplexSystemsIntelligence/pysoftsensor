@@ -1,0 +1,38 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{pe-tikz}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{b/.style={pe/box, minimum width=2.4cm, minimum height=0.8cm, align=center, font=\scriptsize},
+           head/.style={font=\footnotesize\bfseries, text=ink, anchor=south},
+           u/.style={font=\scriptsize, anchor=east}, o/.style={font=\scriptsize, anchor=west}}
+  % column 1: first principles
+  \node[head] at (1.7,3.2) {First-principles};
+  \node[b, fill=cA!10] (fp) at (1.7,1.6) {balances,\\kinetics, ODEs};
+  \draw[pe/flow] (0.0,1.6) node[u]{$\mathbf u$} -- (fp);
+  \draw[pe/flow] (fp) -- (3.4,1.6) node[o]{$\hat y$};
+  \node[pe/note, align=center, text width=3.3cm] at (1.7,0.1) {extrapolates, physically meaningful; costly to build, uncertain parameters};
+  % column 2: data-driven
+  \node[head] at (6.4,3.2) {Data-driven};
+  \node[b, fill=cE!12] (dd) at (6.4,1.6) {regression\\learned from data};
+  \draw[pe/flow] (4.7,1.6) node[u]{$\mathbf u$} -- (dd);
+  \draw[pe/flow] (dd) -- (8.1,1.6) node[o]{$\hat y$};
+  \node[pe/note, align=center, text width=3.3cm] at (6.4,0.1) {fast to build; knows only the conditions it has seen};
+  % column 3: hybrid, serial and parallel
+  \node[head] at (11.6,3.2) {Hybrid (grey-box)};
+  \node[b, fill=cE!12, minimum width=1.5cm] (h1) at (10.4,2.35) {data\\model};
+  \node[b, fill=cA!10, minimum width=1.6cm] (h2) at (12.6,2.35) {physical\\model};
+  \draw[pe/flow] (9.3,2.35) node[u]{$\mathbf u$} -- (h1);
+  \draw[pe/flow] (h1) -- node[above, pe/note]{$\theta$} (h2);
+  \draw[pe/flow] (h2) -- (13.9,2.35) node[o]{$\hat y$};
+  \node[pe/note, anchor=west] at (9.3,2.95) {serial: learned parameters};
+  \node[b, fill=cA!10, minimum width=1.6cm] (p1) at (11.0,1.05) {physical\\model};
+  \node[b, fill=cE!12, minimum width=1.6cm] (p2) at (11.0,0.05) {data model\\of the error};
+  \node[circle, draw=peblue, line width=0.8pt, inner sep=1pt, font=\scriptsize] (sum) at (12.7,1.05) {$+$};
+  \draw[pe/flow] (9.3,1.05) node[u]{$\mathbf u$} -- (p1);
+  \draw[pe/flow] (9.7,1.05) |- (p2);
+  \draw[pe/flow] (p1) -- (sum);
+  \draw[pe/flow] (p2) -| (sum);
+  \draw[pe/flow] (sum) -- (13.9,1.05) node[o]{$\hat y$};
+  \node[pe/note, anchor=west] at (9.3,1.65) {parallel: learned correction};
+\end{tikzpicture}
+\end{document}

@@ -1,17 +1,14 @@
-\chapter{MLOps for Soft Sensors}\label{sec-mlops}
-
-
+\chapter{MLOps and Industrial Practice}\label{sec-mlops}\label{sec-practice}
 
 \begin{roadmap}
 
-The previous chapters built, validated, deployed, monitored and adapted one soft sensor. A plant runs dozens of them, for years, while people, instruments and software change. This chapter puts the pieces together into a lifecycle methodology: the CRISP-ML(Q) process model adapted to soft sensors, the soft sensor card that documents each version, the model registry that keeps the versions and their stages, the release process with automated checks, and the governance that a regulated or safety-relevant application requires. It is the methodological core of the book; the case studies of Part IV follow it step by step.
+The previous chapters built, validated, deployed, monitored and adapted one soft sensor. A plant runs dozens of them, for years, while people, instruments and software change, and every one of them must earn its keep. This chapter puts the pieces together into a lifecycle methodology and places it in industrial practice. The first half organises the lifecycle: the CRISP-ML(Q) process model adapted to soft sensors \cite{studer2021}, the soft sensor card that documents each version, the model registry that keeps the versions and their stages, and the release process with automated checks -- the practices that the machine learning community calls MLOps \cite{kreuzberger2023}. The second half asks what makes soft sensor projects succeed in industry: where the value comes from and how to estimate it before a project starts, how vendor tools and open-source development fit together, which people and roles a soft sensor needs, which governance requirements apply, and which mistakes recur. A checklist for starting a soft sensor programme closes the chapter, and with it the methodological core of the book; the applications of Part V follow it step by step.
 
-\textbf{By the end of the chapter, the reader} will be able to describe the lifecycle of a soft sensor with the phases of CRISP-ML(Q) and their deliverables; write a soft sensor card; keep sensor versions in a registry and promote them through stages; set up an automated release check; define the roles in a soft sensor team; and judge which governance requirements apply.
+\textbf{By the end of the chapter, the reader} will be able to describe the lifecycle of a soft sensor with the phases of CRISP-ML(Q) and their deliverables; write a soft sensor card; keep sensor versions in a registry and promote them through stages; set up an automated release check; estimate the economic value of a soft sensor from the reduction of quality variability; weigh vendor and open-source tools; define the roles in a soft sensor team; judge which governance requirements apply; and recognise common failure patterns of industrial projects.
 
 \end{roadmap}
 
-\taskcard{The whole lifecycle}{Traceable models, data and decisions; roles and governance.}{How is the lifecycle organised so that it still works in five years?}{Models, data, monitoring results and the organisation of the plant.}{A model card, a registry, release rules and assigned responsibilities.}
-
+\taskcard{The whole lifecycle}{Traceable models, data and decisions; a business case; roles and governance.}{How is the lifecycle organised so that it still works, and still pays, in five years?}{Models, data, monitoring results, plant economics and the organisation of the plant.}{A model card, a registry, release rules, a benefit estimate and assigned responsibilities.}
 
 \section{Why soft sensors need MLOps}\label{sec-why-mlops}
 
@@ -71,21 +68,35 @@ The \textbf{acceptance criteria} written in the first phase are the most importa
 
 Every released version of a soft sensor needs a data sheet that tells its users and its future owners what it is, what it was validated for and where it must not be trusted. Model cards were proposed for machine learning models in general \cite{mitchell2019}; the soft sensor card is their counterpart for process applications. \code{SoftSensor.card()} fills the technical entries from the fitted object -- inputs, window, delays, model, training period, calibration metrics, interval width, valid input ranges and applicability domain limits -- and the descriptive entries are added by the developer.
 
-\pysnippet{examples/15_mlops/plot_15_mlops.py}{s1}
+\begin{example}{The card of the column sensor}{card}
+\extask Write the soft sensor card of the column sensor and check whether it is complete enough for release.
 
-The release check lists the fields that are still empty: here the monitoring configuration and the approval. The validation entry so far holds only the calibration metrics on the newest training data; the evidence that counts -- the forward-chaining test of \cref{sec-validation} -- is added with the rest:
+\excompute \code{SoftSensor.card()} fills the technical entries; a release check lists the empty fields; the developer adds the descriptive entries and the forward-chaining validation.
 
-\pysnippet{examples/15_mlops/plot_15_mlops.py}{s2}
+\pysnippet{examples/15_mlops/plot_15_mlops.py}{os1}
 
-The card is stored as JSON or YAML next to the model, so that machines can read it (the online runner, the registry, the monitoring dashboard) as well as people.
+\exsee The release check lists the fields that are still empty: the monitoring configuration and the approval. The validation entry so far holds only the calibration metrics on the newest training data; the evidence that counts -- the forward-chaining test of \cref{sec-validation} -- is added with the rest:
+
+\pysnippet{examples/15_mlops/plot_15_mlops.py}{os2}
+
+\exlesson The card is stored as JSON or YAML next to the model, so that machines can read it (the online runner, the registry, the monitoring dashboard) as well as people. A release check that refuses incomplete cards makes documentation a condition of operation rather than an afterthought.
+\end{example}
 
 \section{The model registry}\label{sec-registry}
 
 A registry keeps every version of every sensor with its card and its \textbf{stage}: \emph{staging} (validated, in shadow mode), \emph{production} (in use) or \emph{archived} (replaced or retired). The production version is always the one the online system loads; a rollback is a promotion of the previous version. \code{pss.ModelRegistry} implements this with folders and a JSON index; the same concepts map one-to-one to the model registry of MLflow when a tracking server is available. A compact deployment of this kind, with MLflow as registry, message queues for data and YAML-defined experiments, is described in \cref{sec-edge-framework} \cite{ipkovich2026}; the edge framework of the same section shows how a registry entry travels to the plant as a PMML file with its metadata.
 
-\pysnippet{examples/15_mlops/plot_15_mlops.py}{s3}
+\begin{example}{Two versions in a registry}{registry}
+\extask Register the first version of the column sensor, retrain it with two more months of data, and promote the new version.
 
-The second version was retrained with two more months of data after the new crude and the reboiler cleaning; on promotion the first version was archived, and can be restored if the new one disappoints.
+\excompute \code{ModelRegistry} keeps both versions with their cards and stages.
+
+\pysnippet{examples/15_mlops/plot_15_mlops.py}{os3}
+
+\exsee The second version, retrained after the new crude and the reboiler cleaning, is in production; the first is archived.
+
+\exlesson A rollback is a promotion of the archived version -- trivial for the registry, and possible for the plant only if the online system loads whatever the registry marks as production.
+\end{example}
 
 \section{Releasing a new version}\label{sec-release}
 
@@ -106,6 +117,90 @@ A new version -- retrained, restructured or with new inputs -- goes through the 
 \end{enumerate}
 
 The pipeline makes retraining cheap and safe; the approval keeps a person responsible. Fully automatic retraining and promotion, without a person in the loop, is possible for sensors with low consequences, but most plants keep the approval for sensors that feed controllers.
+
+\section{Where the value comes from}\label{sec-value}
+
+A soft sensor creates value in three ways:
+
+\begin{itemize}
+\item
+  \textbf{Tighter control of quality.} A product whose quality is known continuously, rather than three times a day, can be controlled with less variability; less variability allows the operating point to move closer to the specification limit -- less giveaway of expensive components, less energy, more throughput.
+\item
+  \textbf{Fewer losses in transients.} Grade changes, start-ups and disturbances are shortened and their off-specification product reduced (\cref{sec-polymer-switching}).
+\item
+  \textbf{Cheaper and more reliable measurement.} A soft sensor backs up or checks an analyser (\cref{sec-column-triangle}), reduces laboratory workload, or replaces a measurement that would be too expensive to install.
+\end{itemize}
+
+The first is usually the largest and can be estimated before the project. The \textbf{same-limit rule} of advanced process control benefit studies states it simply: if the operating point is kept \(z\) standard deviations away from a specification limit to keep violations rare, reducing the standard deviation of the controlled quality from \(\sigma_0\) to \(\sigma_1\) allows the average to move closer to the limit by \(z(\sigma_0 - \sigma_1)\) at the same violation rate. The value of the move follows from the plant's economics: the price of the component given away, the energy saved per unit of quality.
+
+\section{How much better is the information?}\label{sec-information}
+
+The standard deviation of the controlled quality depends on the controller, but its lower bound is set by the information the controller has.
+
+\begin{example}{Information and money}{value}
+\extask How much better is the information the soft sensor gives about the current butane content of the column, and what could it be worth?
+
+\excompute Over four months of operation, the last reported laboratory result, the last chromatograph reading and the bias-updated soft sensor are compared with the true composition. The same-limit rule then values variability reductions under assumed plant economics.
+
+\pysnippet{examples/15_mlops/plot_15_mlops.py}{information}
+
+\extab{15_mlops/tbl-information}{Error of the information available about the current C4 content of the column's bottom product during four months of operation: the last reported laboratory result, the last chromatograph reading, and the soft sensor (bias update), against the true composition [mol \%].}{tbl-information}
+
+\pysnippet{examples/15_mlops/plot_15_mlops.py}{economics}
+
+\extab{15_mlops/tbl-economics}{Illustrative economics of the same-limit rule: the shift of the average C4 content towards the specification limit allowed by reducing the standard deviation of the controlled quality, for a 1 \% violation rate (z = 2.33), and its annual value under the stated assumptions. All economic inputs are assumptions for the example, not data of a real plant.}{tbl-economics}
+
+\exsee The last laboratory result misses the present by 0.21\,mol\,\% (RMSE), the last chromatograph reading by 0.10, the soft sensor by 0.06 (\cref{tab:tbl-information}). Under the assumed economics, a reduction of the standard deviation from 0.20 to 0.06\,mol\,\% would move the average 0.33\,mol\,\% closer to the limit, worth about 660\,k€ a year (\cref{tab:tbl-economics}).
+
+\exlesson The last laboratory result is hours old and the process has moved; the chromatograph is a sampled measurement with its own drift and outages; the soft sensor, corrected by the laboratory, is the best of the three -- the reason why inferentials are installed even where analysers exist. The economic numbers are assumptions, chosen only to show the arithmetic; the structure is what matters.
+\end{example}
+
+ A benefit study multiplies three factors -- the variability reduction the better information allows, the distance to the limit that the reduction frees, and the value of that distance -- and each must be checked with the plant's own data and economics. The browser application lets the reader vary them.
+
+\applink{soft-sensor-economics}{Soft sensor economics: the same-limit rule}
+
+\section{Vendor tools or open source?}\label{sec-tools}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Vendor tools and open-source development of soft sensors.}\label{tab:tbl-tools}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Consideration
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Vendor APC module
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Open-source development (this book)
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Consideration
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Vendor APC module
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Open-source development (this book)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+integration with control system & native & through OPC UA, MQTT, REST \\
+modelling methods & those of the tool & any; newest methods available \\
+support and liability & vendor contract & own team or service partner \\
+transparency & varies & full: code, data, validation \\
+lifecycle tooling & built in, tool-specific & to be built (registry, monitoring, CI) \\
+cost & licences & engineering effort \\
+\end{longtable}
+
+\label{sec-market}\textbf{The market.}
+
+Soft sensor technology is sold in several forms: as modules of advanced process control suites (Aspen IQ, Honeywell's Profit Sensor Pro, Yokogawa's Exarqe, Emerson's DeltaV Neural and others; \cref{sec-architectures}), as part of industrial analytics and digital twin platforms, as engineering services, and -- in pharmaceutical and food production -- as chemometric software for spectroscopic analysers. Market research firms estimate the size of this market, but their figures differ widely. One report valued the soft sensor market at about USD 2.4 billion in 2025, growing at about 12 \% a year to 2035 \cite{mrfr2025}; another valued the soft and virtual sensor market at about USD 1.2 billion in the same year, with a similar growth rate \cite{wiseguy2025}. A factor of two between estimates is typical of a market whose boundaries are unclear: is a soft sensor inside an APC licence, a digital twin or an analyser's software counted, and how are services valued? The agreement on growth is more informative than the level: demand rises with digitalisation, analyser costs and the pressure to run closer to limits.
+
+The choice is rarely either--or. A common pattern is to develop and validate sensors with open tools -- where methods, validation and documentation are transparent -- and to deploy them in the vendor environment that runs the plant's control, exporting the model (ONNX, coefficients) and re-implementing the features with a skew test (\cref{sec-one-object}). The open-source Python ecosystem offers general machine learning \cite{pedregosa2011}, streaming learning \cite{montiel2021}, conformal prediction \cite{taquet2022} and chemometrics \cite{pyphi}; \code{pysoftsensor} adds what is specific to soft sensors -- laboratory alignment, process-aware validation, monitoring and the lifecycle objects of this book.
 
 \section{People and roles}\label{sec-mlops-roles}
 
@@ -128,6 +223,11 @@ A soft sensor is a socio-technical system. Its lifecycle involves several roles,
 
 The card names the owner; the release process names the approver; the monitoring scheme names who reacts to which alarm (\cref{sec-signals-actions}). A sensor without an owner should not be in production.
 
+
+\label{sec-team}
+
+A soft sensor project needs process knowledge, data skills and operations experience, rarely found in one person. The process or control engineer of the unit knows what the sensor is for, what the measurements mean and which data are trustworthy; the data scientist knows the methods and the pitfalls of validation; the automation engineer knows the interfaces and the control system; operators and laboratory staff know how the data were made. In the questionnaire survey of Japanese chemical companies by \cite{kano2010}, model maintenance came out as the most important issue concerning soft sensors -- a task that needs all of these skills, long after the developer has moved on. Training engineers in the methods and data scientists in the process, and documenting each sensor so that its successor owners can maintain it (\cref{sec-card}), is the most durable investment of a soft sensor programme.
+
 \section{Governance and regulation}\label{sec-governance}
 
 Most soft sensors in process plants are tools of operation and are governed by the plant's management of change and its quality system. Three frameworks are worth knowing:
@@ -141,24 +241,38 @@ Most soft sensors in process plants are tools of operation and are governed by t
   \textbf{AI management systems.} ISO/IEC 42001 \cite{iso42001} specifies a management system for organisations that develop or use AI; a company with many soft sensors can use it to organise responsibilities, risk assessment and lifecycle control across sensors.
 \end{itemize}
 
+\section{Recurring mistakes}\label{sec-mistakes}
+
+Industrial experience and the literature \cite{kadlec2009,kano2010,yeo2023,lawrence2024} point to the same failure patterns:
+
+\begin{itemize}
+\item
+  \textbf{Random cross-validation} on time-correlated data, which makes every model look excellent (\cref{sec-splits}).
+\item
+  \textbf{Misaligned laboratory data}: results matched to the time they were reported instead of sampled (\cref{sec-alignment}).
+\item
+  \textbf{Training--serving skew}: features computed differently online (\cref{sec-one-object}).
+\item
+  \textbf{No owner and no monitoring}: the sensor degrades for months before anyone notices.
+\item
+  \textbf{Adaptation without diagnosis}: a bias update that hides an instrument fault (\cref{sec-masking}).
+\item
+  \textbf{Complexity without benefit}: a deep network where a log-PLS model is as accurate and easier to maintain (\cref{sec-choosing-model}).
+\item
+  \textbf{Value not stated}: a sensor without a business case loses its sponsor at the first problem.
+\end{itemize}
+
 \begin{methodbox}
-
-\textbf{The soft sensor lifecycle in brief.}
-
+\textbf{The soft sensor lifecycle and programme in brief.}
 \begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\item
-  Write the project charter: role, users, acceptance criteria, data inventory.
-\item
-  Build the training table with versioned code; fit and validate the sensor by forward chaining against the acceptance criteria.
-\item
-  Fill the soft sensor card: purpose, owner, inputs, model, validation, interval, valid ranges, applicability domain, monitoring, limitations, approval.
-\item
-  Register the version; commission it through shadow mode; promote it to production.
-\item
-  Monitor, adapt and review; release new versions through the same automated checks and a human approval; archive the old ones; retire the sensor when it is no longer needed.
+\item List candidate quality variables with their measurement situation and the value of knowing them better; start with one or two sensors where value is clear and data are good.
+\item Write the project charter: role, users, acceptance criteria, data inventory.
+\item Build the training table with versioned code; fit and validate the sensor by forward chaining against the acceptance criteria.
+\item Fill the soft sensor card: purpose, owner, inputs, model, validation, interval, valid ranges, applicability domain, monitoring, limitations, approval.
+\item Register the version; commission it through shadow mode; promote it to production. Develop transparently, deploy where the control runs, and test for skew.
+\item Monitor, adapt and review; release new versions through the same automated checks and a human approval; archive the old ones.
+\item Review the portfolio yearly: value delivered, sensors to retire, sensors to add; keep an owner for every sensor and train people both ways.
 \end{enumerate}
-
 \end{methodbox}
 
 \begin{promptbox}
@@ -168,6 +282,11 @@ Most soft sensors in process plants are tools of operation and are governed by t
   \emph{``Draft a soft sensor card in YAML for a melt index sensor of a polyethylene reactor used by operators and a grade-change controller. Leave the numbers as placeholders and list the questions I must answer to fill it.''}
 \item
   \emph{``Write a GitHub Actions workflow that, on a schedule, rebuilds our soft sensor from the newest data, runs the unit tests, compares it with the production version on the last month and opens a pull request with the validation report if it is better.''}
+
+\item
+  \emph{``Help me prepare a benefit estimate for a soft sensor on {[}unit{]}: which data do I need, how do I estimate the current variability of {[}quality{]}, and how do I value moving the average closer to the limit? Ask me for the plant numbers rather than assuming them.''}
+\item
+  \emph{``Compare deploying a scikit-learn soft sensor through ONNX inside our control system with running it as a Python service connected through OPC UA. List the risks of each.''}
 \end{itemize}
 
 \end{promptbox}
@@ -175,25 +294,23 @@ Most soft sensors in process plants are tools of operation and are governed by t
 \section{Summary}\label{sec-mlops-summary}
 
 \begin{itemize}
-\item
-  Soft sensors fail more often through their surroundings than their models; MLOps practices make them reproducible, deployable, monitored and maintainable.
-\item
-  CRISP-ML(Q) structures the lifecycle into six phases with deliverables and quality assurance; the acceptance criteria are fixed before modelling.
-\item
-  The soft sensor card documents each version for people and machines; the registry keeps versions and stages and makes rollback trivial.
-\item
-  New versions go through an automated release pipeline and a human approval.
-\item
-  Every sensor needs an owner; roles and responsibilities belong in the card and the monitoring scheme.
-\item
-  Regulation -- PAT guidance, the EU AI Act, ISO/IEC 42001 -- applies to some sensors and is a useful reference for all.
+\item Soft sensors fail more often through their surroundings than their models; MLOps practices make them reproducible, deployable, monitored and maintainable \cite{sculley2015}.
+\item CRISP-ML(Q) structures the lifecycle into phases with deliverables and quality assurance; the acceptance criteria are fixed before modelling.
+\item The soft sensor card documents each version for people and machines \cite{mitchell2019}; the registry keeps versions and stages and makes rollback trivial; new versions go through an automated release pipeline and a human approval.
+\item Soft sensors create value through tighter quality control, shorter transients and cheaper, more reliable measurement; the same-limit rule turns a reduction of variability into a shift of the operating point and money.
+\item Vendor and open-source tools are complementary; skills and ownership matter more than tools. Every sensor needs an owner.
+\item Regulation -- PAT guidance, the EU AI Act, ISO/IEC 42001 -- applies to some sensors and is a useful reference for all.
+\item Recurring mistakes are known -- and avoidable.
 \end{itemize}
+
+\nextchapter{Part V applies the methodology to industrial problems, starting in \cref{sec-quality} with the oldest and most common use of soft sensors: estimating product quality in the process industries.}
 
 \section*{Review questions}
 \addcontentsline{toc}{section}{Review questions}
 
 \begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
+
+
 \item
   What is hidden technical debt in a machine learning system, and how does it show in a soft sensor?
 \item
@@ -206,13 +323,26 @@ Most soft sensors in process plants are tools of operation and are governed by t
   Which steps of a release can be automated, and which should not be?
 \item
   When could a soft sensor be a high-risk AI system under the EU AI Act?
+
+
+\item
+  Explain the same-limit rule and the assumptions behind it.
+\item
+  Why is the last laboratory result a poor estimate of the current quality?
+\item
+  Why do estimates of the soft sensor market differ so much?
+\item
+  What are the advantages of developing with open tools and deploying in a vendor environment?
+\item
+  Which skills does a soft sensor team need, and why are they rarely found in one person?
 \end{enumerate}
 
 \section*{Exercises}
 \addcontentsline{toc}{section}{Exercises}
 
 \begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
+
+
 \item
   \textbf{Acceptance criteria.} Write acceptance criteria for the column sensor from its role in the column's control (\cref{sec-case-column}). Does the released version meet them over the operation period?
 \item
@@ -221,9 +351,14 @@ Most soft sensors in process plants are tools of operation and are governed by t
   \textbf{Rollback.} Promote version 1 back to production in the registry of this chapter, and inspect the index. What would the online system need to do on a rollback?
 \item
   \textbf{MLflow.} If MLflow is installed, log the two versions of this chapter to a local tracking server with their cards as artefacts, and register them in its model registry.
+
+
+\item
+  \textbf{Benefit study.} For a process you know, estimate the current variability of a quality variable and the value of halving it, stating every assumption.
+\item
+  \textbf{Violation rate.} Repeat the economics table for violation rates of 0.1 \% and 5 \%. How does the value depend on the chosen rate?
+\item
+  \textbf{Holding the analyser.} During the chromatograph outages of the column, compare the last analyser reading with the soft sensor.
+\item
+  \textbf{Mistake hunt.} Take a published soft sensor case study and check it against the list of recurring mistakes. Which can you rule out from the paper, and which not?
 \end{enumerate}
-
-\section*{Further reading}
-\addcontentsline{toc}{section}{Further reading}
-
-\cite{studer2021} present CRISP-ML(Q); \cite{kreuzberger2023} give an overview of MLOps; \cite{sculley2015} analyse hidden technical debt; \cite{mitchell2019} propose model cards. \cite{hanzelik2022} and \cite{mlopssoft2025} apply these ideas to soft sensors. The FDA's PAT guidance \cite{fda2004}, the EU AI Act \cite{euaiact2024,aiomnibus2026} and ISO/IEC 42001 \cite{iso42001} are the main regulatory references.

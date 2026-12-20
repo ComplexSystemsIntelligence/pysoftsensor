@@ -62,6 +62,8 @@ The public objects of the package, module by module, with their call signatures 
 \code{rank\_inputs} {\footnotesize\color{fcgray}function} & Rank candidate inputs by a filter criterion. \\[2pt]
 \code{ols\_ranking} {\footnotesize\color{fcgray}function} & Orthogonal least squares (OLS) ranking of candidate explanatory variables. \\[2pt]
 \code{forward\_selection} {\footnotesize\color{fcgray}function} & Greedy forward (wrapper) selection with time-ordered cross-validation. \\[2pt]
+\code{stability\_selection} {\footnotesize\color{fcgray}function} & Selection frequency of each input in Lasso fits on random subsamples (stability selection). \\[2pt]
+\code{conditional\_variance} {\footnotesize\color{fcgray}function} & Variance of the best linear estimate error of target from the measured sensors. \\[2pt]
 \code{greedy\_sensor\_placement} {\footnotesize\color{fcgray}function} & Choose k sensors that most reduce the conditional variance of target. \\[2pt]
 \end{longtable}}
 
@@ -73,6 +75,7 @@ The public objects of the package, module by module, with their call signatures 
 \code{JITRegressor} {\footnotesize\color{fcgray}class} & Just-in-time learning: fit a local model on the k nearest training samples. \\[2pt]
 \code{HybridRegressor} {\footnotesize\color{fcgray}class} & First-principles model + data-driven correction. \\[2pt]
 \code{SplineGAM} {\footnotesize\color{fcgray}class} & Generalised additive model: y = b + Σ\_j s\_j(x\_j) with cubic B-spline shape functions. \\[2pt]
+\code{logged} {\footnotesize\color{fcgray}function} & Wrap a regressor so that it is fitted on ln(y) and predicts in the original units. \\[2pt]
 \end{longtable}}
 
 \section{Recursive and constrained estimation: \code{pysoftsensor.estimation}}

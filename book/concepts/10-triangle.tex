@@ -8,11 +8,11 @@
   \node[corner] (lab) at (0,4.3) {\textbf{Laboratory}\\[-1pt]{\scriptsize primary test method (PTM)}\\[-1pt]{\scriptsize 3 results per day}};
   \node[corner] (gc) at (-3.6,0) {\textbf{Online analyser}\\[-1pt]{\scriptsize gas chromatograph}\\[-1pt]{\scriptsize 4 readings per hour}};
   \node[corner] (ss) at (3.6,0) {\textbf{Soft sensor}\\[-1pt]{\scriptsize model of routine data}\\[-1pt]{\scriptsize every 5 minutes}};
-  \draw[edge, cA] (lab) -- node[elab, text=cA]{analyser $-$ lab\\ASTM D6122 chart\\Harris index} (gc);
-  \draw[edge, cB] (lab) -- node[elab, text=cB]{soft sensor $-$ lab\\residual charts\\Harris index} (ss);
+  \draw[edge, cA] (lab.west) -| node[elab, text=cA, pos=0.75]{analyser $-$ lab\\ASTM D6122 chart\\Harris index} (gc.north);
+  \draw[edge, cB] (lab.east) -| node[elab, text=cB, pos=0.75]{soft sensor $-$ lab\\residual charts\\Harris index} (ss.north);
   \draw[edge, cD] (gc) -- node[elab, text=cD, below=2pt]{analyser $-$ soft sensor\\continuous, no laboratory needed} (ss);
-  \draw[pe/back] ([yshift=-2.5mm]lab.east) .. controls +(1.5,-0.5) and +(1.5,0.5) .. ([yshift=2.5mm]lab.east);
-  \node[pe/note, anchor=west, align=left] at (3.05,4.3) {QC samples of a\\reference material:\\I/MR chart, ASTM D6299};
+  \node[pe/box, font=\scriptsize, align=center] (qc) at (0,6.0) {QC samples of a reference material:\\I/MR chart, ASTM D6299};
+  \draw[pe/back] (qc.south) -- (lab.north);
   \node[pe/note, text=ink, align=center] at (0,-1.55) {two agree, the third disagrees with both: the third is the suspect};
 \end{tikzpicture}
 \end{document}
