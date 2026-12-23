@@ -84,6 +84,17 @@ class _Recursive:
         return self._frame(rows, index if index is not None else np.arange(len(y)))
 
 
+def trace_limit(max_trace, P0) -> float:
+    """Trace of P above which recursive least squares stops forgetting (see ``max_trace``)."""
+    if max_trace is None:
+        return np.inf
+    if isinstance(max_trace, str):
+        if max_trace != "auto":
+            raise ValueError("max_trace must be a number, 'auto' or None")
+        return 10.0 * float(np.trace(P0))
+    return float(max_trace)
+
+
 class ConstrainedRLS(_Recursive):
     """Recursive least squares with forgetting and constraint projection (RLS-QP).
 
@@ -97,10 +108,13 @@ class ConstrainedRLS(_Recursive):
         Initial covariance (scalar times identity or a matrix).
     lb, ub, A_eq, b_eq, A_ub, b_ub
         Prior knowledge as bounds, linear equalities and inequalities (see :func:`project`).
-    max_trace : float, optional
+    max_trace : float, "auto" or None
         Safeguard against estimator wind-up: when the data carry too little excitation, the
         forgetting inflates ``P`` without bound; above ``max_trace`` the forgetting is switched
-        off (λ = 1) until new information arrives.
+        off (λ = 1) until new information arrives.  ``"auto"`` is ten times the trace of the
+        initial covariance.  The default is ``None``, no protection: the right limit depends on
+        the units of the regressors and on ``P0``, and a limit that is too low slows the
+        tracking.  Set one if the regressors may stay constant for long.
     names : list of str, optional
         Names of the estimated quantities (columns of :meth:`run`).
     """
@@ -113,13 +127,14 @@ class ConstrainedRLS(_Recursive):
         self.forgetting = forgetting
         self.lb, self.ub, self.A_eq, self.b_eq, self.A_ub, self.b_ub = lb, ub, A_eq, b_eq, A_ub, b_ub
         self.max_trace = max_trace
+        self.max_trace_ = trace_limit(max_trace, self.P_)
         self.names = names
         self.constrained = any(v is not None for v in (lb, ub, A_eq, A_ub))
         self.trace_ = []
 
     def update(self, phi, y):
         phi = np.asarray(phi, float)
-        lam = 1.0 if (self.max_trace is not None and np.trace(self.P_) > self.max_trace) else self.forgetting
+        lam = 1.0 if np.trace(self.P_) > self.max_trace_ else self.forgetting
         Pphi = self.P_ @ phi
         K = Pphi / (lam + phi @ Pphi)
         self.theta_ = self.theta_ + K * (y - phi @ self.theta_)

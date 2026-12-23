@@ -4,7 +4,7 @@ Citing
 If you use ``pysoftsensor`` in your work, please cite the book and the package:
 
    J. Abonyi, T. Kulcsár, P. P. Hanzelik, A. Kummer, *pysoftsensor: soft sensor development and
-   operation in Python*, version 1.0.0, 2026. https://doi.org/10.5281/zenodo.25444307
+   operation in Python*, version 1.1.0, 2026. https://doi.org/10.5281/zenodo.25444307
 
 ``CITATION.cff`` in the repository holds the same information in machine-readable form.
 The archived releases (with the PDF of the book) are on Zenodo under the same DOI.
@@ -25,7 +25,7 @@ The archived releases (with the PDF of the book) are on Zenodo under the same DO
      author  = {Abonyi, J{\'a}nos and Kulcs{\'a}r, Tibor and Hanzelik, P{\'a}l P{\'e}ter and Kummer, Alex},
      title   = {pysoftsensor: soft sensor development and operation in Python},
      year    = {2026},
-     version = {1.0.0},
+     version = {1.1.0},
      doi     = {10.5281/zenodo.25444307},
      url     = {https://doi.org/10.5281/zenodo.25444307}
    }

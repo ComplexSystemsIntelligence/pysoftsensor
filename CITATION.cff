@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use pysoftsensor, please cite it as below, together with the book and the original publications of the methods you use."
 type: software
 title: "pysoftsensor: soft sensor development and operation in Python"
-version: "1.0.0"
-date-released: 2026-12-20
+version: "1.1.0"
+date-released: 2026-12-23
 doi: "10.5281/zenodo.25444307"
 identifiers:
   - type: doi
