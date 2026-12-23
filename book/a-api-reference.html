@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A API Reference · Soft Sensors in Python</title>
+<meta name="description" content="The public objects of the package, module by module, with their call signatures and the first sentence of their documentation." />
+<meta name="author" content="János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/a-api-reference.html" />
+<meta property="og:title" content="A API Reference · Soft Sensors in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/a-api-reference.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/cover.png" />
+<meta property="og:description" content="The public objects of the package, module by module, with their call signatures and the first sentence of their documentation." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/a-api-reference.html#chapter","name":"A API Reference","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/a-api-reference.html","description":"The public objects of the package, module by module, with their call signatures and the first sentence of their documentation.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/#book","name":"Soft Sensors in Python","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/pysoftsensor/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/a-api-reference.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Soft Sensors in Python</b><small>A lifecycle methodology with the pysoftsensor toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../pysoftsensor-book.pdf'>PDF</a><a href='../pysoftsensor-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='how-to-read-this-book.html'><span class='num'></span>How to Read This Book</a></li><li><a href='01-soft-sensors-closing-the-measurement.html'><span class='num'>1</span>Soft Sensors: Closing the Measurement Gap</a></li><li><a href='02-the-pysoftsensor-toolbox-and-the.html'><span class='num'>2</span>The pysoftsensor Toolbox and the Lifecycle</a></li><li><a href='03-data-for-soft-sensors-from.html'><span class='num'>3</span>Data for Soft Sensors: From the Historian and the Laboratory to
+a Training Table</a></li><li><a href='04-data-driven-models-from-linear.html'><span class='num'>4</span>Data-Driven Models: From Linear Regression to Local
+Learning</a></li><li><a href='05-hybrid-and-semi-mechanistic-models.html'><span class='num'>5</span>Hybrid and Semi-Mechanistic Models</a></li><li><a href='06-recursive-and-constrained-estimation.html'><span class='num'>6</span>Recursive and Constrained Estimation</a></li><li><a href='07-selecting-inputs.html'><span class='num'>7</span>Selecting Inputs</a></li><li><a href='08-data-reconciliation-and-data-fusion.html'><span class='num'>8</span>Data Reconciliation and Data Fusion</a></li><li><a href='09-where-to-measure-sensor-placement.html'><span class='num'>9</span>Where to Measure: Sensor Placement</a></li><li><a href='10-validation-and-uncertainty.html'><span class='num'>10</span>Validation and Uncertainty</a></li><li><a href='11-interpretable-soft-sensors.html'><span class='num'>11</span>Interpretable Soft Sensors</a></li><li><a href='12-deployment-and-industrial-integration.html'><span class='num'>12</span>Deployment and Industrial Integration</a></li><li><a href='13-monitoring-and-continuous-validation.html'><span class='num'>13</span>Monitoring and Continuous Validation</a></li><li><a href='14-adaptation-and-maintenance.html'><span class='num'>14</span>Adaptation and Maintenance</a></li><li><a href='15-mlops-and-industrial-practice.html'><span class='num'>15</span>MLOps and Industrial Practice</a></li><li><a href='16-product-quality-in-the-process.html'><span class='num'>16</span>Product Quality in the Process Industries</a></li><li><a href='17-spectroscopic-soft-sensors.html'><span class='num'>17</span>Spectroscopic Soft Sensors</a></li><li><a href='18-energy-monitoring-with-soft-sensors.html'><span class='num'>18</span>Energy Monitoring with Soft Sensors</a></li><li><a href='19-manufacturing-and-beyond.html'><span class='num'>19</span>Manufacturing and Beyond</a></li><li><a href='20-outlook-where-soft-sensing-is.html'><span class='num'>20</span>Outlook: Where Soft Sensing Is Going</a></li><li class='current'><a href='a-api-reference.html'><span class='num'>A</span>API Reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The Example Gallery</a></li><li><a href='c-the-running-cases.html'><span class='num'>C</span>The Running Cases</a></li><li><a href='d-mathematical-summary.html'><span class='num'>D</span>Mathematical Summary</a></li><li><a href='e-glossary.html'><span class='num'>E</span>Glossary</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="appendixHead" id="api-reference"><span class="titlemark">Appendix A</span><br/> <a id="x24-242000A"></a>API Reference</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   The public objects of the package, module by module, with their call
+signatures and the first sentence of their documentation. The complete
+reference with all parameters, attributes and examples is part of the online
+documentation.
+</p>
+</div>
+<h3 class="sectionHead" id="sec-A-1"><span class="titlemark">A.1   </span> <a id="x24-243000A.1"></a>Soft sensor object and simulated operation: <span class="ec-lmtt-10x-x-109">pysoftsensor.core</span></h3>
+<!-- l. 7 --><p class="nopar">
+<a id="x24-243001r1"></a></p> <!-- l. 8 --><div class="longtable"> <table class="longtable" id="TBL-127"><colgroup id="TBL-127-1g"><col id="TBL-127-1"/><col id="TBL-127-2"/></colgroup>
+<tr id="TBL-127-1-"><td class="td01" colspan="2" id="TBL-127-1-1" style="text-align:left;"></td></tr><tr id="TBL-127-2-"><td class="td01" id="TBL-127-2-1" style="text-align:left;">
+<!-- l. 8 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-127-2-2" style="text-align:left;">
+<!-- l. 8 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-127-3-"><td class="td01" colspan="2" id="TBL-127-3-1" style="text-align:left;"></td></tr><tr id="TBL-127-5-"><td class="td01" id="TBL-127-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-127-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-127-14-"><td class="td01" id="TBL-127-14-1" style="text-align:left;">
+<!-- l. 9 --><p class="noindent"><span class="ec-lmtt-10">SoftSensor
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-127-14-2" style="text-align:left;">
+<!-- l. 9 --><p class="noindent"><span class="ec-lmr-10">A
+  soft
+  sensor:
+  input
+  definition
+  +
+  model
+  +
+  uncertainty
+  +
+  applicability
+  domain.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-127-15-"><td class="td01" id="TBL-127-15-1" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmtt-10">simulate_operation
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-127-15-2" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Replay
+  a
+  period
+  of
+  operation
+  through
+  a
+  fitted
+  soft
+  sensor.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-127-16-"><td class="td01" id="TBL-127-16-1" style="text-align:left;">
+<!-- l. 11 --><p class="noindent"><span class="ec-lmtt-10">OperationResult
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-127-16-2" style="text-align:left;">
+<!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Outcome
+  of
+  simulate_operation.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-127-11-"><td class="td01" colspan="2" id="TBL-127-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-2"><span class="titlemark">A.2   </span> <a id="x24-244000A.2"></a>Running cases: <span class="ec-lmtt-10x-x-109">pysoftsensor.datasets</span></h3>
+<!-- l. 15 --><p class="nopar">
+<a id="x24-244001r2"></a></p> <!-- l. 16 --><div class="longtable"> <table class="longtable" id="TBL-128"><colgroup id="TBL-128-1g"><col id="TBL-128-1"/><col id="TBL-128-2"/></colgroup>
+<tr id="TBL-128-1-"><td class="td01" colspan="2" id="TBL-128-1-1" style="text-align:left;"></td></tr><tr id="TBL-128-2-"><td class="td01" id="TBL-128-2-1" style="text-align:left;">
+<!-- l. 16 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-128-2-2" style="text-align:left;">
+<!-- l. 16 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-128-3-"><td class="td01" colspan="2" id="TBL-128-3-1" style="text-align:left;"></td></tr><tr id="TBL-128-5-"><td class="td01" id="TBL-128-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-128-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-128-14-"><td class="td01" id="TBL-128-14-1" style="text-align:left;">
+<!-- l. 17 --><p class="noindent"><span class="ec-lmtt-10">ProcessData
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-128-14-2" style="text-align:left;">
+<!-- l. 17 --><p class="noindent"><span class="ec-lmr-10">Container
+  of
+  a
+  simulated
+  (or
+  real)
+  soft
+  sensor
+  case.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-128-15-"><td class="td01" id="TBL-128-15-1" style="text-align:left;">
+<!-- l. 18 --><p class="noindent"><span class="ec-lmtt-10">make_column
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-128-15-2" style="text-align:left;">
+<!-- l. 18 --><p class="noindent"><span class="ec-lmr-10">Pannon
+  Column:
+  a
+  debutanizer
+  with
+  a
+  butane
+  soft
+  sensor.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-128-16-"><td class="td01" id="TBL-128-16-1" style="text-align:left;">
+<!-- l. 19 --><p class="noindent"><span class="ec-lmtt-10">make_polymer
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-128-16-2" style="text-align:left;">
+<!-- l. 19 --><p class="noindent"><span class="ec-lmr-10">Pannon
+  Polymer:
+  melt
+  index
+  (MI)
+  of
+  a
+  gas-phase
+  polyethylene
+  reactor.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-128-17-"><td class="td01" id="TBL-128-17-1" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"><span class="ec-lmtt-10">make_spectra
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-128-17-2" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"><span class="ec-lmr-10">Pannon
+  Spectra:
+  near-infrared-like
+  absorbance
+  spectra
+  of
+  a
+  three-component
+  blend.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-128-18-"><td class="td01" id="TBL-128-18-1" style="text-align:left;">
+<!-- l. 21 --><p class="noindent"><span class="ec-lmtt-10">make_blending
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-128-18-2" style="text-align:left;">
+<!-- l. 21 --><p class="noindent"><span class="ec-lmr-10">Well-mixed
+  blending
+  tank
+  with
+  five
+  inlet
+  streams
+  of
+  unmeasured
+  property.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-128-19-"><td class="td01" id="TBL-128-19-1" style="text-align:left;">
+<!-- l. 22 --><p class="noindent"><span class="ec-lmtt-10">make_assembly_line
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-128-19-2" style="text-align:left;">
+<!-- l. 22 --><p class="noindent"><span class="ec-lmr-10">Paced
+  assembly
+  line
+  with
+  fixture
+  sensors:
+  activity
+  times
+  of
+  a
+  wire-harness-type
+  product.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-128-20-"><td class="td01" id="TBL-128-20-1" style="text-align:left;">
+<!-- l. 23 --><p class="noindent"><span class="ec-lmtt-10">make_furnace
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-128-20-2" style="text-align:left;">
+<!-- l. 23 --><p class="noindent"><span class="ec-lmr-10">Pannon
+  Furnace:
+  fired
+  duty
+  of
+  a
+  crude/vacuum
+  furnace
+  for
+  energy
+  monitoring.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-128-21-"><td class="td01" id="TBL-128-21-1" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmtt-10">make_machine_states
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-128-21-2" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmr-10">Vibration
+  windows
+  of
+  a
+  CNC
+  machine
+  with
+  logged
+  operating
+  states.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-128-22-"><td class="td01" id="TBL-128-22-1" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">MACHINE_STATES
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-128-22-2" style="text-align:left;"> <!-- l. 25 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-128-23-"><td class="td01" id="TBL-128-23-1" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmtt-10">BLENDING_NOMINAL
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-128-23-2" style="text-align:left;"> <!-- l. 26 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-128-24-"><td class="td01" id="TBL-128-24-1" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmtt-10">ACTIVITY_NOMINAL
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-128-24-2" style="text-align:left;"> <!-- l. 27 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-128-25-"><td class="td01" id="TBL-128-25-1" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmtt-10">STATION_ACTIVITIES
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-128-25-2" style="text-align:left;"> <!-- l. 28 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-128-26-"><td class="td01" id="TBL-128-26-1" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmtt-10">load_debutanizer
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-128-26-2" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">Debutanizer
+  benchmark
+  of
+  Fortuna
+  et
+  al.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-128-27-"><td class="td01" id="TBL-128-27-1" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmtt-10">load_sru
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-128-27-2" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmr-10">Sulphur
+  recovery
+  unit
+  benchmark
+  of
+  Fortuna
+  et
+  al.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-128-11-"><td class="td01" colspan="2" id="TBL-128-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-3"><span class="titlemark">A.3   </span> <a id="x24-245000A.3"></a>Data preparation: <span class="ec-lmtt-10x-x-109">pysoftsensor.prep</span></h3>
+<!-- l. 34 --><p class="nopar">
+<a id="x24-245001r3"></a></p> <!-- l. 35 --><div class="longtable"> <table class="longtable" id="TBL-129"><colgroup id="TBL-129-1g"><col id="TBL-129-1"/><col id="TBL-129-2"/></colgroup>
+<tr id="TBL-129-1-"><td class="td01" colspan="2" id="TBL-129-1-1" style="text-align:left;"></td></tr><tr id="TBL-129-2-"><td class="td01" id="TBL-129-2-1" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-129-2-2" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-129-3-"><td class="td01" colspan="2" id="TBL-129-3-1" style="text-align:left;"></td></tr><tr id="TBL-129-5-"><td class="td01" id="TBL-129-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-129-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-129-14-"><td class="td01" id="TBL-129-14-1" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"><span class="ec-lmtt-10">smote
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-129-14-2" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"><span class="ec-lmr-10">Synthetic
+  Minority
+  Oversampling
+  Technique
+  (Chawla
+  et
+  al.,
+  2002).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-129-15-"><td class="td01" id="TBL-129-15-1" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"><span class="ec-lmtt-10">borderline_smote
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-129-15-2" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">Borderline-SMOTE
+  (Han,
+  Wang
+  and
+  Mao,
+  2005;
+  variant
+  1).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-129-16-"><td class="td01" id="TBL-129-16-1" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmtt-10">band_powers
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-129-16-2" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmr-10">Average
+  power
+  spectral
+  density
+  of
+  a
+  signal
+  in
+  frequency
+  bands
+  (Welch’s
+  method).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-129-17-"><td class="td01" id="TBL-129-17-1" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><span class="ec-lmtt-10">segment_timeseries
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-129-17-2" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">Bottom-up
+  segmentation
+  of
+  a
+  multivariate
+  time
+  series
+  into
+  homogeneous
+  periods.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-129-18-"><td class="td01" id="TBL-129-18-1" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmtt-10">hampel
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-129-18-2" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmr-10">Hampel
+  identifier:
+  flag
+  points
+  far
+  from
+  the
+  rolling
+  median.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-129-19-"><td class="td01" id="TBL-129-19-1" style="text-align:left;">
+<!-- l. 41 --><p class="noindent"><span class="ec-lmtt-10">clean_spikes
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-129-19-2" style="text-align:left;">
+<!-- l. 41 --><p class="noindent"><span class="ec-lmr-10">Apply
+  hampel
+  column
+  by
+  column;
+  returns
+  the
+  cleaned
+  frame
+  and
+  the
+  outlier
+  mask.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-129-20-"><td class="td01" id="TBL-129-20-1" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"><span class="ec-lmtt-10">flatline
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-129-20-2" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"><span class="ec-lmr-10">Flag
+  frozen
+  (flat-lined)
+  values:
+  runs
+  where
+  the
+  signal
+  changes
+  by
+  at
+  most
+  tol.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-129-21-"><td class="td01" id="TBL-129-21-1" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><span class="ec-lmtt-10">range_check
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-129-21-2" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><span class="ec-lmr-10">Flag
+  values
+  outside
+  physically
+  plausible
+  limits,
+  {tag:
+  (low,
+  high)}.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-129-22-"><td class="td01" id="TBL-129-22-1" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"><span class="ec-lmtt-10">quality_report
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-129-22-2" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"><span class="ec-lmr-10">Share
+  of
+  missing,
+  spiky
+  and
+  frozen
+  samples
+  per
+  tag
+  –
+  a
+  first
+  look
+  at
+  a
+  historian
+  export.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-129-23-"><td class="td01" id="TBL-129-23-1" style="text-align:left;">
+<!-- l. 45 --><p class="noindent"><span class="ec-lmtt-10">steady_state
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-129-23-2" style="text-align:left;">
+<!-- l. 45 --><p class="noindent"><span class="ec-lmr-10">Steady-state
+  indicator
+  from
+  a
+  rolling
+  linear
+  slope
+  and
+  rolling
+  standard
+  deviation.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-129-24-"><td class="td01" id="TBL-129-24-1" style="text-align:left;">
+<!-- l. 46 --><p class="noindent"><span class="ec-lmtt-10">estimate_delay
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-129-24-2" style="text-align:left;">
+<!-- l. 46 --><p class="noindent"><span class="ec-lmr-10">Estimate
+  the
+  dead
+  time
+  from
+  x
+  to
+  y
+  by
+  cross-correlation
+  of
+  the
+  differenced
+  signals.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-129-25-"><td class="td01" id="TBL-129-25-1" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"><span class="ec-lmtt-10">align_lab
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-129-25-2" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"><span class="ec-lmr-10">Build
+  the
+  soft
+  sensor
+  training
+  table:
+  one
+  row
+  per
+  laboratory
+  sample.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-129-26-"><td class="td01" id="TBL-129-26-1" style="text-align:left;">
+<!-- l. 48 --><p class="noindent"><span class="ec-lmtt-10">lab_outliers
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-129-26-2" style="text-align:left;">
+<!-- l. 48 --><p class="noindent"><span class="ec-lmr-10">Flag
+  suspicious
+  laboratory
+  results
+  with
+  a
+  Hampel
+  identifier
+  on
+  the
+  lab
+  sequence.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-129-27-"><td class="td01" id="TBL-129-27-1" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"><span class="ec-lmtt-10">pressure_compensate
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-129-27-2" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"><span class="ec-lmr-10">Pressure-compensated
+  temperature
+  T</span>
+<!-- l. 49 --><math display="inline"><mo>−</mo></math>
+<span class="ec-lmr-10">slope</span><!-- l. 49 --><math display="inline"><mo>⋅</mo></math><span class="ec-lmr-10">(P</span>
+<!-- l. 49 --><math display="inline"><mo>−</mo></math>
+<span class="ec-lmr-10">P0).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-129-28-"><td class="td01" id="TBL-129-28-1" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><span class="ec-lmtt-10">mixing_filter
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-129-28-2" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><span class="ec-lmr-10">First-order
+  (perfectly
+  mixed
+  tank)
+  filter
+  with
+  a
+  possibly
+  time-varying
+  time
+  constant.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-129-29-"><td class="td01" id="TBL-129-29-1" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><span class="ec-lmtt-10">LagFeatures
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-129-29-2" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><span class="ec-lmr-10">Add
+  lagged
+  copies
+  of
+  the
+  inputs
+  (rows
+  must
+  be
+  equidistant
+  and
+  in
+  time
+  order).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-129-30-"><td class="td01" id="TBL-129-30-1" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"><span class="ec-lmtt-10">OperatingRegimes
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-129-30-2" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"><span class="ec-lmr-10">Identify
+  operating
+  regimes
+  with
+  a
+  Gaussian
+  mixture
+  model
+  on
+  scaled
+  inputs.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-129-31-"><td class="td01" id="TBL-129-31-1" style="text-align:left;">
+<!-- l. 53 --><p class="noindent"><span class="ec-lmtt-10">SNV
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-129-31-2" style="text-align:left;">
+<!-- l. 53 --><p class="noindent"><span class="ec-lmr-10">Standard
+  normal
+  variate:
+  centre
+  and
+  scale
+  every
+  spectrum
+  by
+  its
+  own
+  mean
+  and
+  std.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-129-32-"><td class="td01" id="TBL-129-32-1" style="text-align:left;">
+<!-- l. 54 --><p class="noindent"><span class="ec-lmtt-10">MSC
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-129-32-2" style="text-align:left;">
+<!-- l. 54 --><p class="noindent"><span class="ec-lmr-10">Multiplicative
+  scatter
+  correction
+  against
+  the
+  mean
+  spectrum
+  of
+  the
+  training
+  set.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-129-33-"><td class="td01" id="TBL-129-33-1" style="text-align:left;">
+<!-- l. 55 --><p class="noindent"><span class="ec-lmtt-10">SavGol
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-129-33-2" style="text-align:left;">
+<!-- l. 55 --><p class="noindent"><span class="ec-lmr-10">Savitzky–Golay
+  smoothing
+  or
+  derivative
+  along
+  the
+  wavelength
+  axis
+  (Savitzky
+  &amp;
+  Golay,
+  1964).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-129-11-"><td class="td01" colspan="2" id="TBL-129-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-4"><span class="titlemark">A.4   </span> <a id="x24-246000A.4"></a>Input selection: <span class="ec-lmtt-10x-x-109">pysoftsensor.select</span></h3>
+<!-- l. 59 --><p class="nopar">
+<a id="x24-246001r4"></a></p> <!-- l. 60 --><div class="longtable"> <table class="longtable" id="TBL-130"><colgroup id="TBL-130-1g"><col id="TBL-130-1"/><col id="TBL-130-2"/></colgroup>
+<tr id="TBL-130-1-"><td class="td01" colspan="2" id="TBL-130-1-1" style="text-align:left;"></td></tr><tr id="TBL-130-2-"><td class="td01" id="TBL-130-2-1" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-130-2-2" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-130-3-"><td class="td01" colspan="2" id="TBL-130-3-1" style="text-align:left;"></td></tr><tr id="TBL-130-5-"><td class="td01" id="TBL-130-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-130-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-130-14-"><td class="td01" id="TBL-130-14-1" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"><span class="ec-lmtt-10">vip
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-130-14-2" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"><span class="ec-lmr-10">Variable
+  importance
+  in
+  projection
+  (VIP)
+  of
+  a
+  fitted
+  PLS
+  model.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-130-15-"><td class="td01" id="TBL-130-15-1" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"><span class="ec-lmtt-10">rank_inputs
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-130-15-2" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"><span class="ec-lmr-10">Rank
+  candidate
+  inputs
+  by
+  a
+  filter
+  criterion.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-130-16-"><td class="td01" id="TBL-130-16-1" style="text-align:left;">
+<!-- l. 63 --><p class="noindent"><span class="ec-lmtt-10">ols_ranking
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-130-16-2" style="text-align:left;">
+<!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">Orthogonal
+  least
+  squares
+  (OLS)
+  ranking
+  of
+  candidate
+  explanatory
+  variables.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-130-17-"><td class="td01" id="TBL-130-17-1" style="text-align:left;">
+<!-- l. 64 --><p class="noindent"><span class="ec-lmtt-10">forward_selection
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-130-17-2" style="text-align:left;">
+<!-- l. 64 --><p class="noindent"><span class="ec-lmr-10">Greedy
+  forward
+  (wrapper)
+  selection
+  with
+  time-ordered
+  cross-validation.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-130-18-"><td class="td01" id="TBL-130-18-1" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"><span class="ec-lmtt-10">stability_selection
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-130-18-2" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"><span class="ec-lmr-10">Selection
+  frequency
+  of
+  each
+  input
+  in
+  Lasso
+  fits
+  on
+  random
+  subsamples
+  (stability
+  selection).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-130-19-"><td class="td01" id="TBL-130-19-1" style="text-align:left;">
+<!-- l. 66 --><p class="noindent"><span class="ec-lmtt-10">conditional_variance
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-130-19-2" style="text-align:left;">
+<!-- l. 66 --><p class="noindent"><span class="ec-lmr-10">Variance
+  of
+  the
+  best
+  linear
+  estimate
+  error
+  of
+  target
+  from
+  the
+  measured
+  sensors.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-130-20-"><td class="td01" id="TBL-130-20-1" style="text-align:left;">
+<!-- l. 67 --><p class="noindent"><span class="ec-lmtt-10">greedy_sensor_placement
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-130-20-2" style="text-align:left;">
+<!-- l. 67 --><p class="noindent"><span class="ec-lmr-10">Choose
+  k
+  sensors
+  that
+  most
+  reduce
+  the
+  conditional
+  variance
+  of
+  target.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-130-21-"><td class="td01" id="TBL-130-21-1" style="text-align:left;">
+<!-- l. 68 --><p class="noindent"><span class="ec-lmtt-10">pareto_sensor_placement
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-130-21-2" style="text-align:left;">
+<!-- l. 68 --><p class="noindent"><span class="ec-lmr-10">All
+  sensor
+  sets
+  of
+  a
+  small
+  candidate
+  list
+  with
+  three
+  objectives,
+  and
+  their
+  Pareto
+  front.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-130-11-"><td class="td01" colspan="2" id="TBL-130-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-5"><span class="titlemark">A.5   </span> <a id="x24-247000A.5"></a>Models: <span class="ec-lmtt-10x-x-109">pysoftsensor.models</span></h3>
+<!-- l. 72 --><p class="nopar">
+<a id="x24-247001r5"></a></p> <!-- l. 73 --><div class="longtable"> <table class="longtable" id="TBL-131"><colgroup id="TBL-131-1g"><col id="TBL-131-1"/><col id="TBL-131-2"/></colgroup>
+<tr id="TBL-131-1-"><td class="td01" colspan="2" id="TBL-131-1-1" style="text-align:left;"></td></tr><tr id="TBL-131-2-"><td class="td01" id="TBL-131-2-1" style="text-align:left;">
+<!-- l. 73 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-131-2-2" style="text-align:left;">
+<!-- l. 73 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-131-3-"><td class="td01" colspan="2" id="TBL-131-3-1" style="text-align:left;"></td></tr><tr id="TBL-131-5-"><td class="td01" id="TBL-131-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-131-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-131-14-"><td class="td01" id="TBL-131-14-1" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"><span class="ec-lmtt-10">PLSRegressor
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-131-14-2" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"><span class="ec-lmr-10">PLS
+  regression
+  with
+  autoscaling
+  and
+  an
+  optional
+  cross-validated
+  number
+  of
+  components.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-131-15-"><td class="td01" id="TBL-131-15-1" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"><span class="ec-lmtt-10">LWPLS
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-131-15-2" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"><span class="ec-lmr-10">Locally
+  weighted
+  PLS
+  (LW-PLS).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-131-16-"><td class="td01" id="TBL-131-16-1" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"><span class="ec-lmtt-10">JITRegressor
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-131-16-2" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"><span class="ec-lmr-10">Just-in-time
+  learning:
+  fit
+  a
+  local
+  model
+  on
+  the
+  k
+  nearest
+  training
+  samples.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-131-17-"><td class="td01" id="TBL-131-17-1" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmtt-10">HybridRegressor
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-131-17-2" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmr-10">First-principles
+  model
+  +
+  data-driven
+  correction.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-131-18-"><td class="td01" id="TBL-131-18-1" style="text-align:left;">
+<!-- l. 78 --><p class="noindent"><span class="ec-lmtt-10">SplineGAM
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-131-18-2" style="text-align:left;">
+<!-- l. 78 --><p class="noindent"><span class="ec-lmr-10">Generalised
+  additive
+  model:
+  y
+  =
+  b
+  +</span>
+<!-- l. 78 --><math display="inline"><mi mathvariant="normal">Σ</mi></math><span class="ec-lmr-10">_j
+  s_j(x_j)
+  with
+  cubic
+  B-spline
+  shape
+  functions.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-131-19-"><td class="td01" id="TBL-131-19-1" style="text-align:left;">
+<!-- l. 79 --><p class="noindent"><span class="ec-lmtt-10">logged
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-131-19-2" style="text-align:left;">
+<!-- l. 79 --><p class="noindent"><span class="ec-lmr-10">Wrap
+  a
+  regressor
+  so
+  that
+  it
+  is
+  fitted
+  on
+  ln(y)
+  and
+  predicts
+  in
+  the
+  original
+  units.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-131-11-"><td class="td01" colspan="2" id="TBL-131-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-6"><span class="titlemark">A.6   </span> <a id="x24-248000A.6"></a>Recursive and constrained estimation: <span class="ec-lmtt-10x-x-109">pysoftsensor.estimation</span></h3>
+<!-- l. 83 --><p class="nopar">
+<a id="x24-248001r6"></a></p> <!-- l. 84 --><div class="longtable"> <table class="longtable" id="TBL-132"><colgroup id="TBL-132-1g"><col id="TBL-132-1"/><col id="TBL-132-2"/></colgroup>
+<tr id="TBL-132-1-"><td class="td01" colspan="2" id="TBL-132-1-1" style="text-align:left;"></td></tr><tr id="TBL-132-2-"><td class="td01" id="TBL-132-2-1" style="text-align:left;">
+<!-- l. 84 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-132-2-2" style="text-align:left;">
+<!-- l. 84 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-132-3-"><td class="td01" colspan="2" id="TBL-132-3-1" style="text-align:left;"></td></tr><tr id="TBL-132-5-"><td class="td01" id="TBL-132-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-132-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-132-14-"><td class="td01" id="TBL-132-14-1" style="text-align:left;">
+<!-- l. 85 --><p class="noindent"><span class="ec-lmtt-10">ConstrainedRLS
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-132-14-2" style="text-align:left;">
+<!-- l. 85 --><p class="noindent"><span class="ec-lmr-10">Recursive
+  least
+  squares
+  with
+  forgetting
+  and
+  constraint
+  projection
+  (RLS-QP).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-132-15-"><td class="td01" id="TBL-132-15-1" style="text-align:left;">
+<!-- l. 86 --><p class="noindent"><span class="ec-lmtt-10">RandomWalkKalman
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-132-15-2" style="text-align:left;">
+<!-- l. 86 --><p class="noindent"><span class="ec-lmr-10">Kalman
+  filter
+  for
+  parameters
+  that
+  follow
+  a
+  random
+  walk:</span>
+<!-- l. 86 --><math display="inline"><mi>𝜃</mi></math><span class="ec-lmr-10">_k
+  =</span>
+<!-- l. 86 --><math display="inline"><mi>𝜃</mi></math><span class="ec-lmr-10">_{k</span><!-- l. 86 --><math display="inline"><mo>−</mo></math><span class="ec-lmr-10">1}
+  +
+  w,
+  y
+  =</span>
+<!-- l. 86 --><math display="inline"><mi>φ</mi></math><!-- l. 86 --><math display="inline"><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></math><!-- l. 86 --><math display="inline"><mi>𝜃</mi></math>
+<span class="ec-lmr-10">+
+  v.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-132-16-"><td class="td01" id="TBL-132-16-1" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><span class="ec-lmtt-10">MovingWindowLS
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-132-16-2" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">Least
+  squares
+  on
+  the
+  most
+  recent
+  window
+  samples,
+  optionally
+  within
+  bounds.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-132-17-"><td class="td01" id="TBL-132-17-1" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmtt-10">ExtendedKalmanFilter
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-132-17-2" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">Extended
+  Kalman
+  filter
+  with
+  numerical
+  Jacobians.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-132-18-"><td class="td01" id="TBL-132-18-1" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmtt-10">blending_regression
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-132-18-2" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmr-10">Regression
+  form
+  of
+  a
+  well-mixed
+  tank
+  for
+  inlet-property
+  estimation.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-132-19-"><td class="td01" id="TBL-132-19-1" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmtt-10">project
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-132-19-2" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmr-10">Project
+  an
+  estimate
+  onto
+  linear
+  constraints
+  in
+  the
+  metric
+  of
+  P</span><!-- l. 90 --><math display="inline"><mo>−</mo></math><!-- l. 90 --><math display="inline"><mn>1</mn></math><span class="ec-lmr-10">.</span> </p> </td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-132-11-"><td class="td01" colspan="2" id="TBL-132-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-7"><span class="titlemark">A.7   </span> <a id="x24-249000A.7"></a>Reconciliation and data fusion: <span class="ec-lmtt-10x-x-109">pysoftsensor.reconcile</span></h3>
+<!-- l. 94 --><p class="nopar">
+<a id="x24-249001r7"></a></p> <!-- l. 95 --><div class="longtable"> <table class="longtable" id="TBL-133"><colgroup id="TBL-133-1g"><col id="TBL-133-1"/><col id="TBL-133-2"/></colgroup>
+<tr id="TBL-133-1-"><td class="td01" colspan="2" id="TBL-133-1-1" style="text-align:left;"></td></tr><tr id="TBL-133-2-"><td class="td01" id="TBL-133-2-1" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-133-2-2" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-133-3-"><td class="td01" colspan="2" id="TBL-133-3-1" style="text-align:left;"></td></tr><tr id="TBL-133-5-"><td class="td01" id="TBL-133-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-133-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-133-14-"><td class="td01" id="TBL-133-14-1" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"><span class="ec-lmtt-10">ReconciliationResult
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-133-14-2" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"><span class="ec-lmr-10">Result
+  of
+  one
+  reconciliation.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-133-15-"><td class="td01" id="TBL-133-15-1" style="text-align:left;">
+<!-- l. 97 --><p class="noindent"><span class="ec-lmtt-10">reconcile
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-133-15-2" style="text-align:left;">
+<!-- l. 97 --><p class="noindent"><span class="ec-lmr-10">Linear
+  data
+  reconciliation
+  with
+  the
+  global
+  and
+  measurement
+  tests.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-133-16-"><td class="td01" id="TBL-133-16-1" style="text-align:left;">
+<!-- l. 98 --><p class="noindent"><span class="ec-lmtt-10">DataReconciler
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-133-16-2" style="text-align:left;">
+<!-- l. 98 --><p class="noindent"><span class="ec-lmr-10">Reconcile
+  a
+  time
+  series
+  of
+  measurements
+  row
+  by
+  row
+  and
+  run
+  gross
+  error
+  detection.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-133-17-"><td class="td01" id="TBL-133-17-1" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><span class="ec-lmtt-10">unit_balance_matrix
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-133-17-2" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><span class="ec-lmr-10">Incidence
+  matrix
+  from
+  {unit:
+  (inlet
+  streams,
+  outlet
+  streams)}:
+  +1
+  in,</span>
+<!-- l. 99 --><math display="inline"><mo>−</mo></math><span class="ec-lmr-10">1
+  out.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-133-11-"><td class="td01" colspan="2" id="TBL-133-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-8"><span class="titlemark">A.8   </span> <a id="x24-250000A.8"></a>Validation and continuous validation: <span class="ec-lmtt-10x-x-109">pysoftsensor.validate</span></h3>
+<!-- l. 103 --><p class="nopar">
+<a id="x24-250001r8"></a></p> <!-- l. 104 --><div class="longtable"> <table class="longtable" id="TBL-134"><colgroup id="TBL-134-1g"><col id="TBL-134-1"/><col id="TBL-134-2"/></colgroup>
+<tr id="TBL-134-1-"><td class="td01" colspan="2" id="TBL-134-1-1" style="text-align:left;"></td></tr><tr id="TBL-134-2-"><td class="td01" id="TBL-134-2-1" style="text-align:left;">
+<!-- l. 104 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-134-2-2" style="text-align:left;">
+<!-- l. 104 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-134-3-"><td class="td01" colspan="2" id="TBL-134-3-1" style="text-align:left;"></td></tr><tr id="TBL-134-5-"><td class="td01" id="TBL-134-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-134-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-134-14-"><td class="td01" id="TBL-134-14-1" style="text-align:left;">
+<!-- l. 105 --><p class="noindent"><span class="ec-lmtt-10">oversampled_cv
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-134-14-2" style="text-align:left;">
+<!-- l. 105 --><p class="noindent"><span class="ec-lmr-10">Stratified
+  cross-validation
+  of
+  a
+  classifier
+  trained
+  on
+  oversampled
+  data.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-134-15-"><td class="td01" id="TBL-134-15-1" style="text-align:left;">
+<!-- l. 106 --><p class="noindent"><span class="ec-lmtt-10">reproducibility_limit
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-134-15-2" style="text-align:left;">
+<!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">Reproducibility
+  limit
+  R
+  =
+  2.8</span>
+<!-- l. 106 --><math display="inline"><mo>⋅</mo></math>
+<span class="ec-lmr-10">s_R
+  (ISO
+  5725-6):
+  two
+  results
+  obtained
+  in
+  different
+  laboratories
+  differ
+  by
+  more
+  than
+  R
+  with
+  a
+  probability
+  of
+  about
+  5
+  %.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-134-16-"><td class="td01" id="TBL-134-16-1" style="text-align:left;">
+<!-- l. 107 --><p class="noindent"><span class="ec-lmtt-10">ModelBoard
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-134-16-2" style="text-align:left;">
+<!-- l. 107 --><p class="noindent"><span class="ec-lmr-10">Ranking
+  of
+  deployed
+  soft
+  sensor
+  models
+  by
+  their
+  agreement
+  with
+  the
+  reference
+  method.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-134-17-"><td class="td01" id="TBL-134-17-1" style="text-align:left;">
+<!-- l. 108 --><p class="noindent"><span class="ec-lmtt-10">BlockedTimeSplit
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-134-17-2" style="text-align:left;">
+<!-- l. 108 --><p class="noindent"><span class="ec-lmr-10">Time-ordered
+  splitter
+  with
+  a
+  gap.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-134-18-"><td class="td01" id="TBL-134-18-1" style="text-align:left;">
+<!-- l. 109 --><p class="noindent"><span class="ec-lmtt-10">metrics
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-134-18-2" style="text-align:left;">
+<!-- l. 109 --><p class="noindent"><span class="ec-lmr-10">Industrial
+  accuracy
+  indicators
+  of
+  a
+  soft
+  sensor.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-134-19-"><td class="td01" id="TBL-134-19-1" style="text-align:left;">
+<!-- l. 110 --><p class="noindent"><span class="ec-lmtt-10">cross_validate
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-134-19-2" style="text-align:left;">
+<!-- l. 110 --><p class="noindent"><span class="ec-lmr-10">Fit
+  and
+  score
+  estimator
+  on
+  every
+  split;
+  returns
+  one
+  row
+  of
+  metrics
+  per
+  fold.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-134-20-"><td class="td01" id="TBL-134-20-1" style="text-align:left;">
+<!-- l. 111 --><p class="noindent"><span class="ec-lmtt-10">cross_val_predictions
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-134-20-2" style="text-align:left;">
+<!-- l. 111 --><p class="noindent"><span class="ec-lmr-10">Out-of-sample
+  predictions
+  of
+  every
+  split
+  pooled
+  into
+  one
+  vector
+  (NaN
+  where
+  a
+  sample
+  was
+  never
+  in
+  a
+  test
+  set,
+  e.g.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-134-21-"><td class="td01" id="TBL-134-21-1" style="text-align:left;">
+<!-- l. 112 --><p class="noindent"><span class="ec-lmtt-10">SplitConformal
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-134-21-2" style="text-align:left;">
+<!-- l. 112 --><p class="noindent"><span class="ec-lmr-10">Split
+  conformal
+  prediction
+  intervals
+  for
+  any
+  regressor.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-134-22-"><td class="td01" id="TBL-134-22-1" style="text-align:left;">
+<!-- l. 113 --><p class="noindent"><span class="ec-lmtt-10">RollingConformal
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-134-22-2" style="text-align:left;">
+<!-- l. 113 --><p class="noindent"><span class="ec-lmr-10">Prediction
+  intervals
+  from
+  the
+  most
+  recent
+  window
+  laboratory
+  residuals.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-134-23-"><td class="td01" id="TBL-134-23-1" style="text-align:left;">
+<!-- l. 114 --><p class="noindent"><span class="ec-lmtt-10">AnalyserReport
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-134-23-2" style="text-align:left;">
+<!-- l. 114 --><p class="noindent"><span class="ec-lmr-10">Comparison
+  of
+  an
+  online
+  analyser
+  with
+  laboratory
+  results.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-134-24-"><td class="td01" id="TBL-134-24-1" style="text-align:left;">
+<!-- l. 115 --><p class="noindent"><span class="ec-lmtt-10">analyser_check
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-134-24-2" style="text-align:left;">
+<!-- l. 115 --><p class="noindent"><span class="ec-lmr-10">Statistical
+  process
+  control
+  of
+  an
+  online
+  analyser
+  against
+  laboratory
+  results.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-134-25-"><td class="td01" id="TBL-134-25-1" style="text-align:left;">
+<!-- l. 116 --><p class="noindent"><span class="ec-lmtt-10">harris_index
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-134-25-2" style="text-align:left;">
+<!-- l. 116 --><p class="noindent"><span class="ec-lmr-10">Modified
+  Harris
+  index
+  of
+  a
+  residual
+  sequence
+  (Abonyi,
+  Farsang,
+  Kulcsár
+  2014).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-134-26-"><td class="td01" id="TBL-134-26-1" style="text-align:left;">
+<!-- l. 117 --><p class="noindent"><span class="ec-lmtt-10">rolling_harris_index
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-134-26-2" style="text-align:left;">
+<!-- l. 117 --><p class="noindent"><span class="ec-lmr-10">Modified
+  Harris
+  index
+  on
+  a
+  moving
+  window
+  of
+  the
+  residual
+  sequence.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-134-27-"><td class="td01" id="TBL-134-27-1" style="text-align:left;">
+<!-- l. 118 --><p class="noindent"><span class="ec-lmtt-10">imr_chart
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-134-27-2" style="text-align:left;">
+<!-- l. 118 --><p class="noindent"><span class="ec-lmr-10">Individuals
+  and
+  moving-range
+  chart
+  as
+  in
+  ASTM
+  D6299
+  (quality-control
+  samples).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-134-28-"><td class="td01" id="TBL-134-28-1" style="text-align:left;">
+<!-- l. 119 --><p class="noindent"><span class="ec-lmtt-10">validation_triangle
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-134-28-2" style="text-align:left;">
+<!-- l. 119 --><p class="noindent"><span class="ec-lmr-10">Pairwise
+  comparison
+  of
+  an
+  online
+  analyser,
+  a
+  soft
+  sensor
+  and
+  the
+  laboratory.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-134-11-"><td class="td01" colspan="2" id="TBL-134-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-9"><span class="titlemark">A.9   </span> <a id="x24-251000A.9"></a>Interpretability: <span class="ec-lmtt-10x-x-109">pysoftsensor.explain</span></h3>
+<!-- l. 123 --><p class="nopar">
+<a id="x24-251001r9"></a></p> <!-- l. 124 --><div class="longtable"> <table class="longtable" id="TBL-135"><colgroup id="TBL-135-1g"><col id="TBL-135-1"/><col id="TBL-135-2"/></colgroup>
+<tr id="TBL-135-1-"><td class="td01" colspan="2" id="TBL-135-1-1" style="text-align:left;"></td></tr><tr id="TBL-135-2-"><td class="td01" id="TBL-135-2-1" style="text-align:left;">
+<!-- l. 124 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-135-2-2" style="text-align:left;">
+<!-- l. 124 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-135-3-"><td class="td01" colspan="2" id="TBL-135-3-1" style="text-align:left;"></td></tr><tr id="TBL-135-5-"><td class="td01" id="TBL-135-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-135-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-135-14-"><td class="td01" id="TBL-135-14-1" style="text-align:left;">
+<!-- l. 125 --><p class="noindent"><span class="ec-lmtt-10">linear_contributions
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-135-14-2" style="text-align:left;">
+<!-- l. 125 --><p class="noindent"><span class="ec-lmr-10">Contribution
+  of
+  each
+  input
+  to
+  each
+  estimate
+  of
+  a
+  linear
+  model.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-135-15-"><td class="td01" id="TBL-135-15-1" style="text-align:left;">
+<!-- l. 126 --><p class="noindent"><span class="ec-lmtt-10">importance
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-135-15-2" style="text-align:left;">
+<!-- l. 126 --><p class="noindent"><span class="ec-lmr-10">Permutation
+  importance:
+  increase
+  of
+  the
+  error
+  when
+  an
+  input
+  is
+  shuffled.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-135-16-"><td class="td01" id="TBL-135-16-1" style="text-align:left;">
+<!-- l. 127 --><p class="noindent"><span class="ec-lmtt-10">dependence
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-135-16-2" style="text-align:left;">
+<!-- l. 127 --><p class="noindent"><span class="ec-lmr-10">Partial
+  dependence
+  of
+  the
+  estimate
+  on
+  one
+  input
+  (averaged
+  over
+  the
+  other
+  inputs).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-135-17-"><td class="td01" id="TBL-135-17-1" style="text-align:left;">
+<!-- l. 128 --><p class="noindent"><span class="ec-lmtt-10">shapley_values
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-135-17-2" style="text-align:left;">
+<!-- l. 128 --><p class="noindent"><span class="ec-lmr-10">Shapley
+  values
+  of
+  the
+  inputs
+  for
+  each
+  estimate
+  (interventional,
+  model-agnostic).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-135-11-"><td class="td01" colspan="2" id="TBL-135-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-10"><span class="titlemark">A.10   </span> <a id="x24-252000A.10"></a>Deployment: <span class="ec-lmtt-10x-x-109">pysoftsensor.deploy</span></h3>
+<!-- l. 132 --><p class="nopar">
+<a id="x24-252001r10"></a></p> <!-- l. 133 --><div class="longtable"> <table class="longtable" id="TBL-136"><colgroup id="TBL-136-1g"><col id="TBL-136-1"/><col id="TBL-136-2"/></colgroup>
+<tr id="TBL-136-1-"><td class="td01" colspan="2" id="TBL-136-1-1" style="text-align:left;"></td></tr><tr id="TBL-136-2-"><td class="td01" id="TBL-136-2-1" style="text-align:left;">
+<!-- l. 133 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-136-2-2" style="text-align:left;">
+<!-- l. 133 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-136-3-"><td class="td01" colspan="2" id="TBL-136-3-1" style="text-align:left;"></td></tr><tr id="TBL-136-5-"><td class="td01" id="TBL-136-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-136-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-136-14-"><td class="td01" id="TBL-136-14-1" style="text-align:left;">
+<!-- l. 134 --><p class="noindent"><span class="ec-lmtt-10">save
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-136-14-2" style="text-align:left;">
+<!-- l. 134 --><p class="noindent"><span class="ec-lmr-10">Pickle
+  a
+  fitted
+  sensor
+  with
+  joblib
+  (and
+  write
+  its
+  card
+  next
+  to
+  it
+  as
+  JSON).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-136-15-"><td class="td01" id="TBL-136-15-1" style="text-align:left;">
+<!-- l. 135 --><p class="noindent"><span class="ec-lmtt-10">load
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-136-15-2" style="text-align:left;">
+<!-- l. 135 --><p class="noindent"><span class="ec-lmr-10">Load
+  a
+  sensor
+  saved
+  with
+  save.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-136-16-"><td class="td01" id="TBL-136-16-1" style="text-align:left;">
+<!-- l. 136 --><p class="noindent"><span class="ec-lmtt-10">OnlineRunner
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-136-16-2" style="text-align:left;">
+<!-- l. 136 --><p class="noindent"><span class="ec-lmr-10">Run
+  a
+  fitted
+  sensor
+  sample
+  by
+  sample,
+  as
+  on
+  an
+  edge
+  device.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-136-17-"><td class="td01" id="TBL-136-17-1" style="text-align:left;">
+<!-- l. 137 --><p class="noindent"><span class="ec-lmtt-10">make_api
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-136-17-2" style="text-align:left;">
+<!-- l. 137 --><p class="noindent"><span class="ec-lmr-10">A
+  FastAPI
+  application
+  serving
+  the
+  sensor
+  (pip
+  install
+  pysoftsensor[deploy]).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-136-18-"><td class="td01" id="TBL-136-18-1" style="text-align:left;">
+<!-- l. 138 --><p class="noindent"><span class="ec-lmtt-10">to_onnx
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-136-18-2" style="text-align:left;">
+<!-- l. 138 --><p class="noindent"><span class="ec-lmr-10">Export
+  the
+  model
+  part
+  of
+  the
+  sensor
+  to
+  ONNX
+  (needs
+  skl2onnx;
+  scikit-learn
+  models
+  only).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-136-11-"><td class="td01" colspan="2" id="TBL-136-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-11"><span class="titlemark">A.11   </span> <a id="x24-253000A.11"></a>Monitoring: <span class="ec-lmtt-10x-x-109">pysoftsensor.monitor</span></h3>
+<!-- l. 142 --><p class="nopar">
+<a id="x24-253001r11"></a></p> <!-- l. 143 --><div class="longtable"> <table class="longtable" id="TBL-137"><colgroup id="TBL-137-1g"><col id="TBL-137-1"/><col id="TBL-137-2"/></colgroup>
+<tr id="TBL-137-1-"><td class="td01" colspan="2" id="TBL-137-1-1" style="text-align:left;"></td></tr><tr id="TBL-137-2-"><td class="td01" id="TBL-137-2-1" style="text-align:left;">
+<!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-137-2-2" style="text-align:left;">
+<!-- l. 143 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-137-3-"><td class="td01" colspan="2" id="TBL-137-3-1" style="text-align:left;"></td></tr><tr id="TBL-137-5-"><td class="td01" id="TBL-137-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-137-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-137-14-"><td class="td01" id="TBL-137-14-1" style="text-align:left;">
+<!-- l. 144 --><p class="noindent"><span class="ec-lmtt-10">ApplicabilityDomain
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-137-14-2" style="text-align:left;">
+<!-- l. 144 --><p class="noindent"><span class="ec-lmr-10">PCA-based
+  applicability
+  domain:
+  Hotelling
+  T</span><!-- l. 144 --><math display="inline"><msup><mrow></mrow><mrow><mn>2</mn></mrow></msup></math>
+<span class="ec-lmr-10">and
+  squared
+  prediction
+  error
+  (SPE).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-137-15-"><td class="td01" id="TBL-137-15-1" style="text-align:left;">
+<!-- l. 145 --><p class="noindent"><span class="ec-lmtt-10">Shewhart
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-137-15-2" style="text-align:left;">
+<!-- l. 145 --><p class="noindent"><span class="ec-lmr-10">Individuals
+  (Shewhart)
+  chart
+  with</span>
+<!-- l. 145 --><math display="inline"><mo>±</mo></math><span class="ec-lmr-10">L</span><!-- l. 145 --><math display="inline"><mo>⋅</mo></math><!-- l. 145 --><math display="inline"><mi>σ</mi></math>
+<span class="ec-lmr-10">limits;</span>
+<!-- l. 145 --><math display="inline"><mi>σ</mi></math>
+<span class="ec-lmr-10">from
+  the
+  average
+  moving
+  range.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-137-16-"><td class="td01" id="TBL-137-16-1" style="text-align:left;">
+<!-- l. 146 --><p class="noindent"><span class="ec-lmtt-10">EWMA
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-137-16-2" style="text-align:left;">
+<!-- l. 146 --><p class="noindent"><span class="ec-lmr-10">Exponentially
+  weighted
+  moving
+  average
+  chart
+  (Roberts,
+  1959).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-137-17-"><td class="td01" id="TBL-137-17-1" style="text-align:left;">
+<!-- l. 147 --><p class="noindent"><span class="ec-lmtt-10">CUSUM
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-137-17-2" style="text-align:left;">
+<!-- l. 147 --><p class="noindent"><span class="ec-lmr-10">Tabular
+  CUSUM
+  (Page,
+  1954)
+  with
+  reference
+  value
+  k</span><!-- l. 147 --><math display="inline"><mo>⋅</mo></math><!-- l. 147 --><math display="inline"><mi>σ</mi></math>
+<span class="ec-lmr-10">and
+  decision
+  interval
+  h</span><!-- l. 147 --><math display="inline"><mo>⋅</mo></math><!-- l. 147 --><math display="inline"><mi>σ</mi></math><span class="ec-lmr-10">.</span> </p> </td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-137-18-"><td class="td01" id="TBL-137-18-1" style="text-align:left;">
+<!-- l. 148 --><p class="noindent"><span class="ec-lmtt-10">psi
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-137-18-2" style="text-align:left;">
+<!-- l. 148 --><p class="noindent"><span class="ec-lmr-10">Population
+  stability
+  index
+  between
+  a
+  reference
+  and
+  a
+  current
+  sample.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-137-19-"><td class="td01" id="TBL-137-19-1" style="text-align:left;">
+<!-- l. 149 --><p class="noindent"><span class="ec-lmtt-10">drift_table
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-137-19-2" style="text-align:left;">
+<!-- l. 149 --><p class="noindent"><span class="ec-lmr-10">PSI
+  and
+  Kolmogorov–Smirnov
+  p-value
+  for
+  every
+  common
+  column.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-137-11-"><td class="td01" colspan="2" id="TBL-137-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-12"><span class="titlemark">A.12   </span> <a id="x24-254000A.12"></a>Adaptation: <span class="ec-lmtt-10x-x-109">pysoftsensor.adapt</span></h3>
+<!-- l. 153 --><p class="nopar">
+<a id="x24-254001r12"></a></p> <!-- l. 154 --><div class="longtable"> <table class="longtable" id="TBL-138"><colgroup id="TBL-138-1g"><col id="TBL-138-1"/><col id="TBL-138-2"/></colgroup>
+<tr id="TBL-138-1-"><td class="td01" colspan="2" id="TBL-138-1-1" style="text-align:left;"></td></tr><tr id="TBL-138-2-"><td class="td01" id="TBL-138-2-1" style="text-align:left;">
+<!-- l. 154 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-138-2-2" style="text-align:left;">
+<!-- l. 154 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-138-3-"><td class="td01" colspan="2" id="TBL-138-3-1" style="text-align:left;"></td></tr><tr id="TBL-138-5-"><td class="td01" id="TBL-138-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-138-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-138-14-"><td class="td01" id="TBL-138-14-1" style="text-align:left;">
+<!-- l. 155 --><p class="noindent"><span class="ec-lmtt-10">BiasCorrector
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-138-14-2" style="text-align:left;">
+<!-- l. 155 --><p class="noindent"><span class="ec-lmr-10">Exponentially
+  filtered
+  bias
+  update.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-138-15-"><td class="td01" id="TBL-138-15-1" style="text-align:left;">
+<!-- l. 156 --><p class="noindent"><span class="ec-lmtt-10">RLSRegressor
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-138-15-2" style="text-align:left;">
+<!-- l. 156 --><p class="noindent"><span class="ec-lmr-10">Recursive
+  least
+  squares
+  with
+  exponential
+  forgetting.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-138-16-"><td class="td01" id="TBL-138-16-1" style="text-align:left;">
+<!-- l. 157 --><p class="noindent"><span class="ec-lmtt-10">MovingWindowRegressor
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-138-16-2" style="text-align:left;">
+<!-- l. 157 --><p class="noindent"><span class="ec-lmr-10">Refit
+  estimator
+  on
+  the
+  newest
+  window
+  samples
+  whenever
+  partial_fit
+  is
+  called.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-138-17-"><td class="td01" id="TBL-138-17-1" style="text-align:left;">
+<!-- l. 158 --><p class="noindent"><span class="ec-lmtt-10">RetrainPolicy
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-138-17-2" style="text-align:left;">
+<!-- l. 158 --><p class="noindent"><span class="ec-lmr-10">Decide
+  when
+  to
+  retrain
+  from
+  a
+  stream
+  of
+  alarms.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-138-11-"><td class="td01" colspan="2" id="TBL-138-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-13"><span class="titlemark">A.13   </span> <a id="x24-255000A.13"></a>Lifecycle records: <span class="ec-lmtt-10x-x-109">pysoftsensor.lifecycle</span></h3>
+<!-- l. 162 --><p class="nopar">
+<a id="x24-255001r13"></a></p> <!-- l. 163 --><div class="longtable"> <table class="longtable" id="TBL-139"><colgroup id="TBL-139-1g"><col id="TBL-139-1"/><col id="TBL-139-2"/></colgroup>
+<tr id="TBL-139-1-"><td class="td01" colspan="2" id="TBL-139-1-1" style="text-align:left;"></td></tr><tr id="TBL-139-2-"><td class="td01" id="TBL-139-2-1" style="text-align:left;">
+<!-- l. 163 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-139-2-2" style="text-align:left;">
+<!-- l. 163 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-139-3-"><td class="td01" colspan="2" id="TBL-139-3-1" style="text-align:left;"></td></tr><tr id="TBL-139-5-"><td class="td01" id="TBL-139-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-139-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-139-14-"><td class="td01" id="TBL-139-14-1" style="text-align:left;">
+<!-- l. 164 --><p class="noindent"><span class="ec-lmtt-10">SoftSensorCard
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-139-14-2" style="text-align:left;">
+<!-- l. 164 --><p class="noindent"><span class="ec-lmr-10">Data
+  sheet
+  of
+  a
+  soft
+  sensor
+  version.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-139-15-"><td class="td01" id="TBL-139-15-1" style="text-align:left;">
+<!-- l. 165 --><p class="noindent"><span class="ec-lmtt-10">ModelRegistry
+</span><span class="ec-lmr-9">class</span> </p></td><td class="td10" id="TBL-139-15-2" style="text-align:left;">
+<!-- l. 165 --><p class="noindent"><span class="ec-lmr-10">Versioned
+  storage
+  of
+  soft
+  sensors
+  with
+  stages
+  (staging,
+  production,
+  archived).</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-139-11-"><td class="td01" colspan="2" id="TBL-139-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-A-14"><span class="titlemark">A.14   </span> <a id="x24-256000A.14"></a>Figures: <span class="ec-lmtt-10x-x-109">pysoftsensor.plotting</span></h3>
+<!-- l. 169 --><p class="nopar">
+<a id="x24-256001r14"></a></p> <!-- l. 170 --><div class="longtable"> <table class="longtable" id="TBL-140"><colgroup id="TBL-140-1g"><col id="TBL-140-1"/><col id="TBL-140-2"/></colgroup>
+<tr id="TBL-140-1-"><td class="td01" colspan="2" id="TBL-140-1-1" style="text-align:left;"></td></tr><tr id="TBL-140-2-"><td class="td01" id="TBL-140-2-1" style="text-align:left;">
+<!-- l. 170 --><p class="noindent"><span class="ec-lmr-10">Object</span> </p></td><td class="td10" id="TBL-140-2-2" style="text-align:left;">
+<!-- l. 170 --><p class="noindent"><span class="ec-lmr-10">Purpose</span> </p></td>
+</tr><tr id="TBL-140-3-"><td class="td01" colspan="2" id="TBL-140-3-1" style="text-align:left;"></td></tr><tr id="TBL-140-5-"><td class="td01" id="TBL-140-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-140-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-140-14-"><td class="td01" id="TBL-140-14-1" style="text-align:left;">
+<!-- l. 171 --><p class="noindent"><span class="ec-lmtt-10">set_style
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-140-14-2" style="text-align:left;">
+<!-- l. 171 --><p class="noindent"><span class="ec-lmr-10">Apply
+  the
+  matplotlib
+  style
+  of
+  the
+  book.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-140-15-"><td class="td01" id="TBL-140-15-1" style="text-align:left;">
+<!-- l. 172 --><p class="noindent"><span class="ec-lmtt-10">PALETTE
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-140-15-2" style="text-align:left;"> <!-- l. 172 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-140-16-"><td class="td01" id="TBL-140-16-1" style="text-align:left;">
+<!-- l. 173 --><p class="noindent"><span class="ec-lmtt-10">PE_BLUE
+</span><span class="ec-lmr-9">constant</span> </p></td><td class="td10" id="TBL-140-16-2" style="text-align:left;"> <!-- l. 173 --><p class="noindent"> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-140-17-"><td class="td01" id="TBL-140-17-1" style="text-align:left;">
+<!-- l. 174 --><p class="noindent"><span class="ec-lmtt-10">plot_estimate
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-140-17-2" style="text-align:left;">
+<!-- l. 174 --><p class="noindent"><span class="ec-lmr-10">Soft
+  sensor
+  estimate
+  with
+  interval,
+  laboratory
+  results
+  and
+  (optionally)
+  the
+  true
+  signal.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-140-18-"><td class="td01" id="TBL-140-18-1" style="text-align:left;">
+<!-- l. 175 --><p class="noindent"><span class="ec-lmtt-10">plot_parity
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-140-18-2" style="text-align:left;">
+<!-- l. 175 --><p class="noindent"><span class="ec-lmr-10">Estimated
+  against
+  measured
+  values
+  with
+  the
+  identity
+  line.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-140-19-"><td class="td01" id="TBL-140-19-1" style="text-align:left;">
+<!-- l. 176 --><p class="noindent"><span class="ec-lmtt-10">plot_chart
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-140-19-2" style="text-align:left;">
+<!-- l. 176 --><p class="noindent"><span class="ec-lmr-10">Control
+  chart
+  from
+  the
+  output
+  of
+  EWMA.run
+  or
+  Shewhart.run.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr><tr id="TBL-140-20-"><td class="td01" id="TBL-140-20-1" style="text-align:left;">
+<!-- l. 177 --><p class="noindent"><span class="ec-lmtt-10">shade_events
+</span><span class="ec-lmr-9">function</span> </p></td><td class="td10" id="TBL-140-20-2" style="text-align:left;">
+<!-- l. 177 --><p class="noindent"><span class="ec-lmr-10">Shade
+  planted
+  events
+  (start–end)
+  on
+  a
+  time
+  axis.</span> </p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td></tr>
+<tr id="TBL-140-11-"><td class="td01" colspan="2" id="TBL-140-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webap1.html"></a> </p>
+<nav class='pager'><a class='prev' href='20-outlook-where-soft-sensing-is.html'><small>Previous</small>Outlook: Where Soft Sensing Is Going</a><a class='next' href='b-the-example-gallery.html'><small>Next</small>The Example Gallery</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x24-243000A.1'>A.1 Soft sensor object and simulated operation: pysoftsensor.core</a></li><li><a href='#x24-244000A.2'>A.2 Running cases: pysoftsensor.datasets</a></li><li><a href='#x24-245000A.3'>A.3 Data preparation: pysoftsensor.prep</a></li><li><a href='#x24-246000A.4'>A.4 Input selection: pysoftsensor.select</a></li><li><a href='#x24-247000A.5'>A.5 Models: pysoftsensor.models</a></li><li><a href='#x24-248000A.6'>A.6 Recursive and constrained estimation: pysoftsensor.estimation</a></li><li><a href='#x24-249000A.7'>A.7 Reconciliation and data fusion: pysoftsensor.reconcile</a></li><li><a href='#x24-250000A.8'>A.8 Validation and continuous validation: pysoftsensor.validate</a></li><li><a href='#x24-251000A.9'>A.9 Interpretability: pysoftsensor.explain</a></li><li><a href='#x24-252000A.10'>A.10 Deployment: pysoftsensor.deploy</a></li><li><a href='#x24-253000A.11'>A.11 Monitoring: pysoftsensor.monitor</a></li><li><a href='#x24-254000A.12'>A.12 Adaptation: pysoftsensor.adapt</a></li><li><a href='#x24-255000A.13'>A.13 Lifecycle records: pysoftsensor.lifecycle</a></li><li><a href='#x24-256000A.14'>A.14 Figures: pysoftsensor.plotting</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../pysoftsensor-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">pysoftsensor</a> (MIT) · <code>pip install pysoftsensor</code> · DOI <a href='https://doi.org/10.5281/zenodo.25444307' target="_blank" rel="noopener">10.5281/zenodo.25444307</a></footer>
+</body>
+</html>

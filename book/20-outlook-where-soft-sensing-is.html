@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>20 Outlook: Where Soft Sensing Is Going · Soft Sensors in Python</title>
+<meta name="description" content="Soft sensors have been built for half a century, and the core of the craft – good data, honest validation, simple models that respect the process, careful maintenance – has changed less than the tools." />
+<meta name="author" content="János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/20-outlook-where-soft-sensing-is.html" />
+<meta property="og:title" content="20 Outlook: Where Soft Sensing Is Going · Soft Sensors in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/20-outlook-where-soft-sensing-is.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/cover.png" />
+<meta property="og:description" content="Soft sensors have been built for half a century, and the core of the craft – good data, honest validation, simple models that respect the process, careful maintenance – has changed less than the tools." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/20-outlook-where-soft-sensing-is.html#chapter","name":"20 Outlook: Where Soft Sensing Is Going","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/20-outlook-where-soft-sensing-is.html","description":"Soft sensors have been built for half a century, and the core of the craft – good data, honest validation, simple models that respect the process, careful maintenance – has changed less than the tools.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/#book","name":"Soft Sensors in Python","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/pysoftsensor/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/20-outlook-where-soft-sensing-is.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Soft Sensors in Python</b><small>A lifecycle methodology with the pysoftsensor toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../pysoftsensor-book.pdf'>PDF</a><a href='../pysoftsensor-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='how-to-read-this-book.html'><span class='num'></span>How to Read This Book</a></li><li><a href='01-soft-sensors-closing-the-measurement.html'><span class='num'>1</span>Soft Sensors: Closing the Measurement Gap</a></li><li><a href='02-the-pysoftsensor-toolbox-and-the.html'><span class='num'>2</span>The pysoftsensor Toolbox and the Lifecycle</a></li><li><a href='03-data-for-soft-sensors-from.html'><span class='num'>3</span>Data for Soft Sensors: From the Historian and the Laboratory to
+a Training Table</a></li><li><a href='04-data-driven-models-from-linear.html'><span class='num'>4</span>Data-Driven Models: From Linear Regression to Local
+Learning</a></li><li><a href='05-hybrid-and-semi-mechanistic-models.html'><span class='num'>5</span>Hybrid and Semi-Mechanistic Models</a></li><li><a href='06-recursive-and-constrained-estimation.html'><span class='num'>6</span>Recursive and Constrained Estimation</a></li><li><a href='07-selecting-inputs.html'><span class='num'>7</span>Selecting Inputs</a></li><li><a href='08-data-reconciliation-and-data-fusion.html'><span class='num'>8</span>Data Reconciliation and Data Fusion</a></li><li><a href='09-where-to-measure-sensor-placement.html'><span class='num'>9</span>Where to Measure: Sensor Placement</a></li><li><a href='10-validation-and-uncertainty.html'><span class='num'>10</span>Validation and Uncertainty</a></li><li><a href='11-interpretable-soft-sensors.html'><span class='num'>11</span>Interpretable Soft Sensors</a></li><li><a href='12-deployment-and-industrial-integration.html'><span class='num'>12</span>Deployment and Industrial Integration</a></li><li><a href='13-monitoring-and-continuous-validation.html'><span class='num'>13</span>Monitoring and Continuous Validation</a></li><li><a href='14-adaptation-and-maintenance.html'><span class='num'>14</span>Adaptation and Maintenance</a></li><li><a href='15-mlops-and-industrial-practice.html'><span class='num'>15</span>MLOps and Industrial Practice</a></li><li><a href='16-product-quality-in-the-process.html'><span class='num'>16</span>Product Quality in the Process Industries</a></li><li><a href='17-spectroscopic-soft-sensors.html'><span class='num'>17</span>Spectroscopic Soft Sensors</a></li><li><a href='18-energy-monitoring-with-soft-sensors.html'><span class='num'>18</span>Energy Monitoring with Soft Sensors</a></li><li><a href='19-manufacturing-and-beyond.html'><span class='num'>19</span>Manufacturing and Beyond</a></li><li class='current'><a href='20-outlook-where-soft-sensing-is.html'><span class='num'>20</span>Outlook: Where Soft Sensing Is Going</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API Reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The Example Gallery</a></li><li><a href='c-the-running-cases.html'><span class='num'>C</span>The Running Cases</a></li><li><a href='d-mathematical-summary.html'><span class='num'>D</span>Mathematical Summary</a></li><li><a href='e-glossary.html'><span class='num'>E</span>Glossary</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesoutlookplotoutlookpy1"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="outlook-where-soft-sensing-is-going"><span class="titlemark">Chapter 20</span><br/> <a id="x23-23000020"></a>Outlook: Where Soft Sensing Is Going</h2>
+<div class="box roadmap">
+<!-- l. 5 --><p class="indent">   Soft sensors have been built for half a century, and the core of the craft –
+good data, honest validation, simple models that respect the process,
+careful maintenance – has changed less than the tools. This closing chapter
+looks at the developments that are changing the tools now and asks,
+for each, what is genuinely new for soft sensors, which problem of the
+lifecycle it addresses, and what remains to be shown. It first places six
+developments on the lifecycle; it then discusses pretrained foundation models and
+transfer learning, large language models and agents, physics-informed and
+interpretable models, open control architectures and the edge, and the
+industrialisation of machine learning operations. Two open problems – how few
+laboratory results are enough, and how the laboratory should sample – are
+made concrete with computed examples. The chapter, and the book,
+end with a list of research questions and a procedure for judging new
+methods.
+</p><!-- l. 7 --><p class="indent"> <span class="ec-lmbx-10x-x-109">By the end of the chapter, the reader </span>will be able to place new methods
+on the soft sensor lifecycle; judge the promise and the limits of foundation
+models, large language models, physics-informed learning and interpretable
+networks for soft sensors; explain how open control architectures change the
+implementation of soft sensors; quantify the small-data and sampling-design
+problems on a simulated plant; and evaluate a new method with the discipline of
+the preceding chapters.
+</p>
+</div>
+<!-- l. 11 --><p class="nopar"></p>
+<table class="tabular" id="TBL-125"><colgroup id="TBL-125-1g"><col id="TBL-125-1"/><col id="TBL-125-2"/></colgroup><tr id="TBL-125-1-"><td class="td01" id="TBL-125-1-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
+stage</span> </p></td><td class="td10" id="TBL-125-1-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">The
+  next
+  generation</span> </p></td>
+</tr><tr id="TBL-125-2-"><td class="td01" id="TBL-125-2-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Good
+practice
+asks</span> </p></td><td class="td10" id="TBL-125-2-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Critical
+  use
+  of
+  new
+  methods
+  with
+  the
+  same
+  validation
+  discipline.</span> </p></td>
+</tr><tr id="TBL-125-3-"><td class="td01" id="TBL-125-3-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-125-3-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Which
+  developments
+  will
+  change
+  soft
+  sensors
+  in
+  the
+  coming
+  years,
+  and
+  what
+  must
+  they
+  prove?</span> </p></td>
+</tr><tr id="TBL-125-4-"><td class="td01" id="TBL-125-4-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-125-4-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Current
+  research
+  and
+  industrial
+  trends;
+  the
+  methods
+  of
+  this
+  book
+  as
+  baselines.</span> </p></td>
+</tr><tr id="TBL-125-5-"><td class="td01" id="TBL-125-5-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-125-5-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">An
+  informed
+  view
+  of
+  the
+  field,
+  two
+  quantified
+  open
+  problems
+  and
+  a
+  procedure
+  for
+  evaluating
+  new
+  methods.</span> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-20-1"><span class="titlemark">20.1   </span> <a id="x23-23100020.1"></a>What changes and what does not</h3>
+<!-- l. 15 --><p class="nopar">Every chapter of this book has returned to the same few facts. The reference is
+rare, noisy and late (chapter <a href="03-data-for-soft-sensors-from.html#data-for-soft-sensors-from-the-historian-and-the-laboratory-to-a-training-table">3</a>). Process data are correlated, drifting and shaped
+by control. A soft sensor is only as good as the validation that shows it works on
+later data (chapter <a href="10-validation-and-uncertainty.html#validation-and-uncertainty">10</a>), and in operation it needs monitoring, adaptation and an
+owner (chapters 13 to 15). No model architecture removes these facts, and
+recent reviews of industrial machine learning for sensing and control reach the
+same conclusion: the gap between the research literature and industrial use lies
+less in modelling power than in data, validation and maintenance [<a id="x23-231001"></a><a id="page.697"></a><a href="#X0-kadlec2009">3</a>, <a id="x23-231002"></a><a href="#X0-lawrence2024">4</a>,
+<a id="x23-231003"></a><a href="#X0-sun2021">27</a>].
+</p><!-- l. 17 --><p class="indent">   What does change is the set of tools for each stage of the lifecycle.
+Figure <a href="#six-developments-that-are-changing-soft-sensing-and-the-stages-of-the-lifecycle-they-affect-most-filled-or-partly-open-most-new-modelling-methods-act-on-the-model-the-operational-stages-where-soft-sensors-usually-fail-are-served-by-architectures-mlops-and-sampling-design">20.1</a> places six developments on the stages they affect most. Two
+observations follow from the map. Most developments concentrate on the model,
+the stage that is already the best understood; and the stages where soft sensors
+fail most often in practice – operation and the data that feed it – are addressed
+mainly by the least spectacular developments: open architectures, MLOps, and
+better sampling and uncertainty methods. The rest of the chapter takes the
+developments in turn.
+</p>
+<figure class="figure">
+<!-- l. 19 --><p class="noindent" id="six-developments-that-are-changing-soft-sensing-and-the-stages-of-the-lifecycle-they-affect-most-filled-or-partly-open-most-new-modelling-methods-act-on-the-model-the-operational-stages-where-soft-sensors-usually-fail-are-served-by-architectures-mlops-and-sampling-design"><img alt="Figure 20.1" class="exfig" src="figures/concepts/20-trends.png"/> <a id="x23-231004r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 20.1. </span></span><span class="content"><span class="ec-lmr-10">Six developments that are changing soft sensing, and the stages of
+the lifecycle they affect most (filled) or partly (open). Most new modelling methods
+act on the model; the operational stages, where soft sensors usually fail, are served
+by architectures, MLOps and sampling design.</span> </span></figcaption><!-- tex4ht:label?: x23-231004r1  -->
+</figure>
+<h3 class="sectionHead" id="sec-20-2"><span class="titlemark">20.2   </span> <a id="x23-23200020.2"></a>Pretrained models and the small-data problem</h3>
+<!-- l. 23 --><p class="nopar">Foundation models are large models pretrained on broad data and adapted to
+many tasks [<a id="x23-232001"></a><a id="page.700"></a><a href="#X0-bommasani2021">146</a>]. For time series, several such models have appeared in quick
+succession. Chronos tokenises numerical series and trains language-model
+architectures on large collections of public and synthetic series [<a id="x23-232002"></a><a href="#X0-ansari2024">147</a>];
+TimesFM is a decoder-only model pretrained on a large corpus of real
+and synthetic series [<a id="x23-232003"></a><a href="#X0-das2024timesfm">148</a>]; Moirai trains a single transformer on series
+of different frequencies and numbers of variables [<a id="x23-232004"></a><a href="#X0-woo2024moirai">149</a>]. All three can
+forecast series they have never seen without task-specific training, which is
+new.
+</p><!-- l. 25 --><p class="indent">   For soft sensors, two uses are plausible. The first is <span class="ec-lmri-10x-x-109">representation</span>: features
+extracted by a pretrained model from process signals could replace hand-made
+window averages and reduce the number of laboratory results needed. The second
+is <span class="ec-lmri-10x-x-109">transfer</span>: knowledge from many units, or from a simulator, could be carried to
+a new unit with few laboratory results – the classic setting of transfer learning
+[<a id="x23-232005"></a><a href="#X0-pan2010transfer">150</a>], which in soft sensing appears as model transfer between similar
+units, between product grades, and between instruments in spectroscopy
+(chapter <a href="17-spectroscopic-soft-sensors.html#spectroscopic-soft-sensors">17</a>). The challenge for both is the same, and it is not forecasting.
+A soft sensor maps inputs to a quality that the pretraining data never
+contained, its reference is a few hundred delayed laboratory values, and its
+validation must be time-ordered. How few laboratory results are enough is
+therefore the decisive question for any method that promises to reduce
+them.
+<a id="x23-232006r1"></a>
+</p><!-- l. 27 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 20.1 How many laboratory results does a soft sensor
+need?</span>
+</p><!-- l. 28 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Measure how the error of a column soft sensor on later data
+depends on the number of laboratory results it was trained on, for a
+knowledge-based sensor, a data-driven sensor with all candidates, and a flexible
+model.
+</p><!-- l. 30 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>Training sets of 10 to 160 consecutive laboratory
+results are drawn twenty times each from the first 70 % of the development
+period; every model is tested on the last 30 % against the true composition, and
+                                                                     
+
+                                                                     
+the median error is reported.
+</p>
+<!-- l. 32 --><pre class="lstinputlisting" id="listing-87"><span class="label"><a id="x23-232007r40"></a></span><span style="color:#000000"><span class="ec-lmtt-9">P</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= compensate(dev.process)</span> 
+</span><span class="label"><a id="x23-232008r41"></a></span><span style="color:#000000"><span class="ec-lmtt-9">KNOW</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_tray6_pc</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_tray12_pc</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_bottom_pc</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x23-232009r42"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ALL</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span> 
+</span><span class="label"><a id="x23-232010r43"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F_feed</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_feed</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P_top</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_top</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F_reflux</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_tray6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_tray12</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x23-232011r44"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_bottom</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Q_reb</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F_bottom</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">L_sump</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span> 
+<span class="label"><a id="x23-232012r45"></a></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">+ KNOW</span> 
+</span><span class="label"><a id="x23-232013r46"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.prep.align_lab(P, lab, inputs=ALL)</span> 
+</span><span class="label"><a id="x23-232014r47"></a></span><span style="color:#000000"><span class="ec-lmtt-9">truth</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.prep.align_lab(P, lab, inputs=ALL, value_col=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">true</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span> 
+<span class="label"><a id="x23-232015r48"></a></span><span style="color:#000000"><span class="ec-lmtt-9">split</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span><span style="color:#000000"><span class="ec-lmtt-9">(0.7</span></span><span style="color:#000000"> <span class="ec-lmtt-9">*</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">last 30 % of the period is the test set</span> 
+</span><span class="label"><a id="x23-232016r49"></a></span><span style="color:#000000"><span class="ec-lmtt-9">test</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">true_test = table.iloc[split:], truth.iloc[split:]</span> 
+</span><span class="label"><a id="x23-232017r50"></a></span><span style="color:#000000"><span class="ec-lmtt-9">candidates</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x23-232018r51"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">PLS</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">3 compensated temperatures"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(pss.models.PLSRegressor(n_components=2), KNOW),</span> 
+</span><span class="label"><a id="x23-232019r52"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">PLS</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">all 14 candidates"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(pss.models.PLSRegressor(), ALL),</span> 
+</span><span class="label"><a id="x23-232020r53"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">random</span></span><span style="color:#008662"> <span class="ec-lmtt-9">forest, all 14 candidates"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span> 
+</span><span class="label"><a id="x23-232021r54"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">RandomForestRegressor(300, min_samples_leaf=3, random_state=0),</span> 
+</span><span class="label"><a id="x23-232022r55"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">ALL,</span> 
+</span><span class="label"><a id="x23-232023r56"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">),</span> 
+</span><span class="label"><a id="x23-232024r57"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x23-232025r58"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rng</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.random.default_rng(0)</span> 
+</span><span class="label"><a id="x23-232026r59"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x23-232027r60"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[10, 20, 40, 80, 160]:</span> 
+</span><span class="label"><a id="x23-232028r61"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rep</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(20)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000">  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">20 random contiguous training blocks of n results</span> 
+</span><span class="label"><a id="x23-232029r62"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">start = rng.integers(0, split - n + 1)</span> 
+</span><span class="label"><a id="x23-232030r63"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">train = table.iloc[start : start + n]</span> 
+</span><span class="label"><a id="x23-232031r64"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, (est, inp)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">candidates.items():</span> 
+</span><span class="label"><a id="x23-232032r65"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">m = pss.models.logged(est).fit(train[inp], train.y)</span> 
+</span><span class="label"><a id="x23-232033r66"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">rows.append(</span> 
+</span><span class="label"><a id="x23-232034r67"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">(n, name, pss.validate.metrics(true_test, m.predict(test[inp]))[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x23-232035r68"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x23-232036r69"></a></span><span style="color:#000000"><span class="ec-lmtt-9">curve</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (</span> 
+</span><span class="label"><a id="x23-232037r70"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">pd.DataFrame(rows, columns=[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">n</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">model</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x23-232038r71"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">.groupby([</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">n</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">model</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x23-232039r72"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">.RMSE.median()</span> 
+</span><span class="label"><a id="x23-232040r73"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">.unstack()</span> 
+</span><span class="label"><a id="x23-232041r74"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x23-232042r75"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">curve</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                               </span><span class="ec-lmtt-8">20_outlook/plot_20_outlook</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/20_outlook/plot_20_outlook.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 32 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/20_outlook/plot_20_outlook.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 34 --><p class="noindent" id="error-on-later-data-of-three-soft-sensors-of-the-simulated-column-as-a-function-of-the-number-of-consecutive-laboratory-results-used-for-training-median-of-draws-logarithmic-axes-the-knowledgebased-sensor-needs-about-results-a-sensor-with-all-candidate-inputs-needs-four-times-as-many-to-approach-it-the-random-forest-stays-an-order-of-magnitude-worse"><img alt="Figure 20.2" class="exfig" src="figures/20_outlook/plot_20_outlook_1.png"/> <a id="x23-232045r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 20.2. </span></span><span class="content"><span class="ec-lmr-10">Error on later data of three soft sensors of the simulated column as a
+function of the number of consecutive laboratory results used for training (median
+of 20 draws, logarithmic axes). The knowledge-based sensor needs about 40 results;
+a sensor with all 14 candidate inputs needs four times as many to approach it; the
+random forest stays an order of magnitude worse.</span> </span></figcaption><!-- tex4ht:label?: x23-232045r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/20_outlook/plot_20_outlook.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/20_outlook/plot_20_outlook.html" target="_blank" rel="noopener">Example <code>plot_20_outlook.py</code> in the gallery</a></p></figure>
+<!-- l. 36 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>With ten laboratory results – about three days of sampling –
+the PLS sensor on the three pressure-compensated temperatures already
+reaches 0.056 mol %; with forty it reaches 0.026 and then levels off. The
+PLS sensor on all fourteen candidates needs 160 results to reach 0.030.
+The random forest improves steadily but is still at 0.22 with 160 results,
+because the test period lies partly outside the range of the training block
+(fig. <a href="#error-on-later-data-of-three-soft-sensors-of-the-simulated-column-as-a-function-of-the-number-of-consecutive-laboratory-results-used-for-training-median-of-draws-logarithmic-axes-the-knowledgebased-sensor-needs-about-results-a-sensor-with-all-candidate-inputs-needs-four-times-as-many-to-approach-it-the-random-forest-stays-an-order-of-magnitude-worse">20.2</a>).
+</p><!-- l. 38 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>Prior knowledge, encoded in the inputs and the target transformation,
+is worth more laboratory results than any amount of flexibility. A pretrained
+or transferred model has to beat this baseline – forty results and three
+well-chosen inputs – to be useful, and it has to do so under time-ordered
+validation.
+   
+</p>
+<h3 class="sectionHead" id="sec-20-3"><span class="titlemark">20.3   </span> <a id="x23-23300020.3"></a>Large language models and agents</h3>
+<!-- l. 43 --><p class="nopar">Large language models enter soft sensor work in three roles. As <span class="ec-lmbx-10x-x-109">assistants</span>, they
+already change how sensors are built: they write data preparation and validation
+code, draft cards and reports, explain methods and review designs. The sample
+prompts of every chapter are written for this role, and this book was itself
+drafted with such an assistant under the direction of its authors. Their output
+must be checked like a junior colleague’s: code tested, numbers recomputed,
+references verified.
+</p><!-- l. 45 --><p class="indent">   As <span class="ec-lmbx-10x-x-109">models</span>, language models are being explored for soft sensing itself. [<a id="x23-233001"></a><a id="page.704"></a><a href="#X0-tong2025">151</a>]
+proposed embedding textual process knowledge – descriptions of units,
+variables and their relations – with a large language model to build soft
+sensors for general industrial tasks. The idea addresses a real gap: process
+knowledge, which the chapters on inputs and hybrid models showed to
+be decisive, is usually written in text, not in equations. Whether such
+approaches are competitive with simpler models on real plant data, and how
+they can be validated, monitored and explained to operators, are open
+questions.
+</p><!-- l. 47 --><p class="indent">   As <span class="ec-lmbx-10x-x-109">agents</span>, language models can act: query the historian, run an example
+script, compare a candidate with the production version, draft the release report
+and open a change request. Much of the lifecycle of chapter <a href="15-mlops-and-industrial-practice.html#mlops-and-industrial-practice">15</a> is a sequence of
+                                                                     
+
+                                                                     
+such well-defined steps, and automating them is attractive where many
+sensors must be maintained by few people. The release and approval
+steps, however, stay with people: an agent can prepare a release, but the
+owner of the sensor decides it (section <a href="15-mlops-and-industrial-practice.html#releasing-a-new-version">15.5</a>). The records of the lifecycle –
+cards, registry, monitoring logs – are what make agentic maintenance
+auditable.
+   
+</p>
+<h3 class="sectionHead" id="sec-20-4"><span class="titlemark">20.4   </span> <a id="x23-23400020.4"></a>Physics and interpretability</h3>
+<!-- l. 51 --><p class="nopar">Physics-informed machine learning integrates differential equations, conservation
+laws and symmetries into learning [<a id="x23-234001"></a><a id="page.705"></a><a href="#X0-karniadakis2021">62</a>, <a id="x23-234002"></a><a href="#X0-raissi2019">63</a>]. For soft sensors its value lies where
+the hybrid models of chapter <a href="05-hybrid-and-semi-mechanistic-models.html#hybrid-and-semimechanistic-models">5</a> already showed it: physics provides structure that
+holds outside the training data, and data provide what the physics does not know
+[<a id="x23-234003"></a><a href="#X0-vonstosch2014">30</a>]. The melt index sensor showed the effect with a simple mixing filter, and
+<span class="ec-lmbx-10x-x-109">??</span> 20.1 showed how much a few physically motivated inputs save. Richer
+process models – reaction kinetics, column hydraulics, heat transfer in
+fouling exchangers – can be embedded in the same way. The practical
+challenges are the effort of writing the physics, the identifiability of its
+parameters from routine data and the maintenance of models with many parts;
+the constrained recursive estimation of chapter <a href="06-recursive-and-constrained-estimation.html#recursive-and-constrained-estimation">6</a> is one answer to the
+second.
+</p><!-- l. 53 --><p class="indent">   Kolmogorov–Arnold networks replace the fixed activation functions of neural
+networks by learnable univariate functions on the edges, which can be plotted
+and sometimes replaced by symbolic expressions [<a id="x23-234004"></a><a href="#X0-liu2024kan">53</a>]. For soft sensors this
+revives the idea of additive, inspectable models (section <a href="04-data-driven-models-from-linear.html#additive-models">4.7</a>) with more
+flexibility; [<a id="x23-234005"></a><a href="#X0-fricz2026">54</a>] compared them with deep networks for explainable industrial
+product quality prediction. Interpretable architectures matter because
+operators and engineers must trust a sensor and recognise when it is wrong
+(chapter <a href="11-interpretable-soft-sensors.html#interpretable-soft-sensors">11</a>). Interpretability of the model, however, is no substitute
+for validation of its estimates: a readable model can still extrapolate
+badly.
+   
+</p>
+<h3 class="sectionHead" id="sec-20-5"><span class="titlemark">20.5   </span> <a id="x23-23500020.5"></a>Open architectures and the edge</h3>
+<!-- l. 57 --><p class="nopar">The way soft sensors reach the plant is changing faster than the way
+they are built. For decades, a soft sensor had to be reimplemented in
+the proprietary environment of the distributed control system, which
+separated the data scientist’s model from the running sensor and invited
+training–serving skew (chapter <a href="12-deployment-and-industrial-integration.html#deployment-and-industrial-integration">12</a>). Open architectures remove much
+of this gap. The NAMUR Open Architecture adds a monitoring and
+optimisation domain beside the core control system, with a secure, one-way
+path for process data [<a id="x23-235001"></a><a href="#X0-namur2020">8</a>]; OPC UA provides standard access to those
+data [<a id="x23-235002"></a><a href="#X0-iec62541">9</a>]; the Module Type Package describes modular plant units and
+their services [<a id="x23-235003"></a><a href="#X0-vdi2658">10</a>]; and edge devices run Python next to the process.
+Our edge framework for soft sensors [<a id="x23-235004"></a><a href="#X0-hanzelik2022">32</a>] and the open MLOps platform
+ObServML [<a id="x23-235005"></a><a href="#X0-ipkovich2026">35</a>] show what this enables: the object that was validated in
+development is the object that runs in operation, with its monitoring and
+records.
+</p><!-- l. 59 --><p class="indent">   Two consequences follow. Soft sensors become <span class="ec-lmri-10x-x-109">services </span>of a plant module that
+can be versioned, monitored and replaced like other software, and the
+boundary between a soft sensor and the digital twin of a unit blurs: the same
+models estimate qualities, check analysers and evaluate energy performance
+(chapter <a href="18-energy-monitoring-with-soft-sensors.html#energy-monitoring-with-soft-sensors">18</a>). And because the monitoring domain is separated from the core
+control, a soft sensor can be introduced, tested in shadow mode and improved
+without touching the safety-critical control – a lower barrier for industrial
+adoption.
+   
+</p>
+<h3 class="sectionHead" id="sec-20-6"><span class="titlemark">20.6   </span> <a id="x23-23600020.6"></a>Industrialised MLOps and regulation</h3>
+<!-- l. 63 --><p class="nopar">The largest change in the coming years is likely to be the least spectacular: soft
+sensors will be managed like other software. Registries, automated validation and
+release, monitoring dashboards and audit trails – the lifecycle of chapter <a href="15-mlops-and-industrial-practice.html#mlops-and-industrial-practice">15</a> – are
+becoming standard in industrial analytics platforms, pushed by the number of
+models in operation and by experience with advanced control, whose benefit
+erodes without systematic maintenance [<a id="x23-236001"></a><a id="page.706"></a><a href="#X0-lodolo2012">114</a>]. Regulation adds weight: the
+EU AI Act sets requirements for systems in its scope [<a id="x23-236002"></a><a href="#X0-euaiact2024">124</a>, <a id="x23-236003"></a><a href="#X0-aiomnibus2026">125</a>], and
+ISO/IEC 42001 describes a management system for organisations that
+develop or use AI [<a id="x23-236004"></a><a href="#X0-iso42001">126</a>]. Most process soft sensors will not be high-risk
+systems, but the documentation, validation and monitoring habits that the
+                                                                     
+
+                                                                     
+regulations require are those of a well-run soft sensor programme. For
+the practitioner, these habits will increasingly be expected rather than
+optional.
+   
+</p>
+<h3 class="sectionHead" id="sec-20-7"><span class="titlemark">20.7   </span> <a id="x23-23700020.7"></a>Sampling design and uncertainty in operation</h3>
+<!-- l. 67 --><p class="nopar">The laboratory is the most expensive input of a soft sensor and the least
+designed. Samples are usually taken on a fixed schedule set long before any soft
+sensor existed. Yet the laboratory has three jobs in the lifecycle – training data,
+validation reference and adaptation signal – and its value for the last depends
+directly on how often it samples.
+<a id="x23-237001r2"></a>
+</p><!-- l. 69 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 20.2 How often should the laboratory sample?</span>
+</p><!-- l. 70 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>How does the laboratory sampling frequency limit the accuracy of the
+column soft sensor in four months of operation?
+</p><!-- l. 72 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>The released sensor is replayed through the operation
+period with every laboratory result, every second, third, sixth and twelfth result
+– from three samples a day to one every four days – with and without the bias
+update; errors are measured against the true composition while the column
+runs.
+</p>
+<!-- l. 74 --><pre class="lstinputlisting" id="listing-88"><span class="label"><a id="x23-237002r93"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sensor</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.SoftSensor(</span> 
+</span><span class="label"><a id="x23-237003r94"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">pss.models.logged(pss.models.PLSRegressor()),</span> 
+</span><span class="label"><a id="x23-237004r95"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_tray6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_tray12</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_bottom</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P_top</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x23-237005r96"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">window=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">30</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x23-237006r97"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">dev</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">process</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">lab)</span> 
+</span><span class="label"><a id="x23-237007r98"></a></span><span style="color:#000000"><span class="ec-lmtt-9">mask</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ops.truth.running</span> 
+</span><span class="label"><a id="x23-237008r99"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x23-237009r100"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">every, label</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span> 
+</span><span class="label"><a id="x23-237010r101"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">(1,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">3</span></span><span style="color:#008662"> <span class="ec-lmtt-9">per day"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x23-237011r102"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">(2,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">1.5</span></span><span style="color:#008662"> <span class="ec-lmtt-9">per day"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x23-237012r103"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">(3,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">1</span></span><span style="color:#008662"> <span class="ec-lmtt-9">per day"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x23-237013r104"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">(6,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">1</span></span><span style="color:#008662"> <span class="ec-lmtt-9">per 2 days"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x23-237014r105"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">(12,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">1</span></span><span style="color:#008662"> <span class="ec-lmtt-9">per 4 days"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x23-237015r106"></a></span><span style="color:#000000"><span class="ec-lmtt-9">]:</span></span> 
+<span class="label"><a id="x23-237016r107"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">sub = ops.lab.iloc[::every]</span> 
+</span><span class="label"><a id="x23-237017r108"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">adapt</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">none</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bias</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]:</span></span> 
+<span class="label"><a id="x23-237018r109"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">run = pss.simulate_operation(sensor, ops.process, sub, adapt=adapt)</span> 
+</span><span class="label"><a id="x23-237019r110"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">rows.append(</span> 
+</span><span class="label"><a id="x23-237020r111"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">(label,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">sub</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">adapt, run.score(ops.truth.C4_bottom, mask=mask)[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x23-237021r112"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x23-237022r113"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sampling</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame(</span> 
+</span><span class="label"><a id="x23-237023r114"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows, columns=[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">laboratory</span></span><span style="color:#008662"> <span class="ec-lmtt-9">sampling"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">results</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">adaptation</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x23-237024r115"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">pivot_table</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x23-237025r116"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">index=[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">laboratory</span></span><span style="color:#008662"> <span class="ec-lmtt-9">sampling"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">results</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x23-237026r117"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">columns=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">adaptation</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x23-237027r118"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">values=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x23-237028r119"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">sort=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x23-237029r120"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x23-237030r121"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sampling</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sampling.rename(</span> 
+</span><span class="label"><a id="x23-237031r122"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">columns={</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">none</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">no adaptation"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bias</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">bias update"</span></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x23-237032r123"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x23-237033r124"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sampling</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sampling[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">no adaptation"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">bias update"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]]</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                               </span><span class="ec-lmtt-8">20_outlook/plot_20_outlook</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/20_outlook/plot_20_outlook.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 74 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/20_outlook/plot_20_outlook.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><div class="table">
+<!-- l. 76 --><p class="indent"> </p><figure class="float" id="x23-237036r1"><span id="error-of-the-simulated-column-soft-sensor-over-four-months-of-operation-for-different-laboratory-sampling-frequencies-without-adaptation-and-with-the-bias-update-rmse-against-the-true-composition-mol"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 20.1.  </span></span><span class="content"><span class="ec-lmr-10">Error  of  the  simulated  column  soft  sensor  over  four  months  of
+operation for different laboratory sampling frequencies, without adaptation and
+with the bias update (RMSE against the true composition, mol %).</span> </span></figcaption><!-- tex4ht:label?: x23-237036r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-126"><colgroup id="TBL-126-1g"><col id="TBL-126-1"/><col id="TBL-126-2"/><col id="TBL-126-3"/><col id="TBL-126-4"/></colgroup><tr id="TBL-126-1-"><td class="td11" id="TBL-126-1-1" style="text-align:left; white-space:nowrap;"> laboratory sampling  </td><td class="td11" id="TBL-126-1-2" style="text-align:left; white-space:nowrap;"> results  </td><td class="td11" id="TBL-126-1-3" style="text-align:right; white-space:nowrap;"> RMSE, no adaptation  </td><td class="td11" id="TBL-126-1-4" style="text-align:right; white-space:nowrap;"> RMSE, bias update  </td>
+</tr><tr id="TBL-126-2-"><td class="td11" id="TBL-126-2-1" style="text-align:left; white-space:nowrap;"> 3 per day                 </td><td class="td11" id="TBL-126-2-2" style="text-align:left; white-space:nowrap;"> 335      </td><td class="td11" id="TBL-126-2-3" style="text-align:right; white-space:nowrap;">               0.156  </td><td class="td11" id="TBL-126-2-4" style="text-align:right; white-space:nowrap;">             0.062  </td>
+</tr><tr id="TBL-126-3-"><td class="td11" id="TBL-126-3-1" style="text-align:left; white-space:nowrap;"> 1.5 per day              </td><td class="td11" id="TBL-126-3-2" style="text-align:left; white-space:nowrap;"> 168      </td><td class="td11" id="TBL-126-3-3" style="text-align:right; white-space:nowrap;">               0.156  </td><td class="td11" id="TBL-126-3-4" style="text-align:right; white-space:nowrap;">             0.077  </td>
+</tr><tr id="TBL-126-4-"><td class="td11" id="TBL-126-4-1" style="text-align:left; white-space:nowrap;"> 1 per day                 </td><td class="td11" id="TBL-126-4-2" style="text-align:left; white-space:nowrap;"> 112      </td><td class="td11" id="TBL-126-4-3" style="text-align:right; white-space:nowrap;">               0.156  </td><td class="td11" id="TBL-126-4-4" style="text-align:right; white-space:nowrap;">             0.098  </td>
+</tr><tr id="TBL-126-5-"><td class="td11" id="TBL-126-5-1" style="text-align:left; white-space:nowrap;"> 1 per 2 days             </td><td class="td11" id="TBL-126-5-2" style="text-align:left; white-space:nowrap;"> 56       </td><td class="td11" id="TBL-126-5-3" style="text-align:right; white-space:nowrap;">               0.156  </td><td class="td11" id="TBL-126-5-4" style="text-align:right; white-space:nowrap;">             0.113  </td>
+</tr><tr id="TBL-126-6-"><td class="td11" id="TBL-126-6-1" style="text-align:left; white-space:nowrap;"> 1 per 4 days             </td><td class="td11" id="TBL-126-6-2" style="text-align:left; white-space:nowrap;"> 28       </td><td class="td11" id="TBL-126-6-3" style="text-align:right; white-space:nowrap;">               0.156  </td><td class="td11" id="TBL-126-6-4" style="text-align:right; white-space:nowrap;">             0.119  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 78 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>Without adaptation the error is 0.156 mol % whatever the
+laboratory does, because the results are not used. With the bias update and three
+samples a day it is 0.062; with one sample a day 0.098; with one every four days
+0.119 (table <a href="#error-of-the-simulated-column-soft-sensor-over-four-months-of-operation-for-different-laboratory-sampling-frequencies-without-adaptation-and-with-the-bias-update-rmse-against-the-true-composition-mol">20.1</a>).
+</p><!-- l. 80 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>The laboratory sampling frequency sets a floor under the accuracy of
+an adaptive soft sensor: two thirds of the benefit of adaptation remain
+with daily sampling, a quarter with sampling every four days. Sampling
+is therefore a design variable of the soft sensor, not a given. Sampling
+more often when the sensor is least certain – in transitions, outside the
+applicability domain, after a residual alarm – is a natural idea that the methods
+of chapter <a href="13-monitoring-and-continuous-validation.html#monitoring-and-continuous-validation">13</a> make possible but that has hardly been studied for soft
+sensors.
+</p><!-- l. 83 --><p class="indent">   A related problem is <span class="ec-lmri-10x-x-109">uncertainty in operation</span>. Conformal prediction gives
+intervals with guaranteed coverage when the future resembles the calibration
+data [<a id="x23-237037"></a><a id="page.710"></a><a href="#X0-angelopoulos2023">95</a>], and the rolling intervals of chapter <a href="10-validation-and-uncertainty.html#validation-and-uncertainty">10</a> adapt to slow change. Under
+drift, laboratory error and adaptation, however, the coverage of the intervals is
+no longer guaranteed, as the coverage problems of chapter <a href="16-product-quality-in-the-process.html#product-quality-in-the-process-industries">16</a> showed. Intervals
+that remain calibrated while the sensor adapts, and that widen before an
+error rather than after it, would make soft sensors much safer to use in
+control.
+   
+</p>
+<h3 class="sectionHead" id="sec-20-8"><span class="titlemark">20.8   </span> <a id="x23-23800020.8"></a>Open questions</h3>
+<!-- l. 87 --><p class="nopar">The developments of this chapter leave a set of research questions on which
+progress would change practice. <span class="ec-lmbx-10x-x-109">Small data</span>: how can prior knowledge,
+pretrained representations and data from similar units be combined so that a
+reliable sensor needs fewer laboratory results than the forty of <span class="ec-lmbx-10x-x-109">??</span> 20.1, and how
+can the saving be validated? <span class="ec-lmbx-10x-x-109">Sampling design</span>: when and where should
+laboratory samples be taken so that they are most informative for validation and
+adaptation? <span class="ec-lmbx-10x-x-109">Uncertainty under drift</span>: how can prediction intervals stay
+calibrated while the sensor adapts? <span class="ec-lmbx-10x-x-109">Adaptation with diagnosis</span>: how
+can an adaptive sensor tell a process change from an instrument fault
+automatically, instead of compensating the fault (section <a href="14-adaptation-and-maintenance.html#when-adaptation-hides-a-fault">14.4</a>)? <span class="ec-lmbx-10x-x-109">Transfer</span>: how
+                                                                     
+
+                                                                     
+can a sensor developed on one unit be carried to a similar unit, or a
+spectroscopic calibration to another instrument, with a minimum of new data?
+<span class="ec-lmbx-10x-x-109">Benchmarks</span>: which open, realistic benchmarks with known truth allow
+methods to be compared fairly, under time-ordered validation and with
+operating changes – the role the simulated plants of this book try to play
+(chapter <a href="c-the-running-cases.html#the-running-cases">C</a>)?
+</p><!-- l. 89 --><p class="nopar"><span class="ec-lmbx-10x-x-109">The method in brief</span>
+</p><!-- l. 90 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Evaluating a new method for soft sensors.</span>
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem">State        which        problem        of        the        lifecycle        it
+     addresses: small data, nonlinearity, drift, interpretability, uncertainty,
+     deployment, maintenance.
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">Compare it with the simple baselines of this book – PLS on physically
+     motivated inputs and targets, with a bias update – by forward chaining
+     on data with known operating changes.
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem">Report the number of laboratory results it needs, its behaviour outside
+     the training range and the calibration of its intervals.
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem">Check  what  it  requires  in  operation:  computation,  monitoring,
+     explanation, maintenance, documentation.
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem">Adopt it where it improves the lifecycle, not only the validation error.</dd></dl>
+<!-- l. 100 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Sample prompts for an AI assistant</span>
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmri-10x-x-109">“Summarise the evidence, with references I can check, on time-series
+     foundation models for soft sensor or process quality prediction tasks.
+     Separate peer-reviewed results from preprints and mark what you are
+     unsure of.”</span>
+</li>
+<li class="itemize"><span class="ec-lmri-10x-x-109">“Design a forward-chaining comparison of a pretrained time-series
+     model and a log-PLS soft sensor on our data, including the alignment
+     of laboratory results and the metrics I should report.”</span></li></ul>
+<!-- l. 107 --><p class="indent">   Recent collections of work on learning-based soft sensing are a good entry
+point to the current literature [<a id="x23-238006"></a><a id="page.711"></a><a href="#X0-karimi2026">19</a>, <a id="x23-238007"></a><a href="#X0-tomazic2023">152</a>].
+   
+</p>
+<h3 class="sectionHead" id="sec-20-9"><span class="titlemark">20.9   </span> <a id="x23-23900020.9"></a>Summary</h3>
+<ul class="itemize1">
+<li class="itemize">The core facts of soft sensing – rare references, correlated drifting
+     data,  validation  on  later  data,  maintenance  –  do  not  change  with
+     new methods; most new methods act on the model, while soft sensors
+     usually fail in operation.
+     </li>
+<li class="itemize">Foundation  models  and  transfer  learning  promise  to  reduce  the
+     laboratory  data  a  sensor  needs;  they  must  beat  knowledge-based
+     baselines that already need only a few dozen results.
+     </li>
+<li class="itemize">Large  language  models  serve  as  assistants,  candidate  models  and
+     agents; their output must be checked, and release decisions stay with
+     people.
+     </li>
+<li class="itemize">Physics-informed  learning  and  interpretable  networks  continue  the
+     ideas of hybrid and additive models.
+     </li>
+<li class="itemize">Open control architectures and edge platforms let the validated object
+     run in operation; MLOps practices and regulation make the lifecycle
+     of this book the expected standard.
+     </li>
+<li class="itemize">The laboratory sampling frequency sets a floor under the accuracy of
+     an adaptive sensor; sampling design and uncertainty under drift are
+     open problems, together with diagnosis, transfer and benchmarks.</li></ul>
+<!-- l. 120 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Next. </span>This is the end of the main text. The appendices summarise the interface
+of <span class="ec-lmtt-10x-x-109">pysoftsensor </span>(chapter <a href="a-api-reference.html#api-reference">A</a>), list the example scripts (chapter <a href="b-the-example-gallery.html#the-example-gallery">B</a>), describe the
+simulated plants and public benchmarks (chapter <a href="c-the-running-cases.html#the-running-cases">C</a>) and collect the
+mathematical background (chapter <a href="d-mathematical-summary.html#mathematical-summary">D</a>).
+   
+</p>
+<h3 class="likesectionHead" id="review-questions36"> <a id="x23-240000"></a>Review questions</h3>
+<p id="review-questions37"><a id="Q1-23-519"></a>
+<!-- l. 126 --></p><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem">Which stages of the lifecycle do most new modelling methods address,
+     and where do soft sensors usually fail?
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">Which problems of soft sensor development could pretrained models
+     help with, and which not?
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem">What are the three roles of large language models in soft sensor work,
+     and which decisions should stay with people?
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem">Why is physics-informed learning attractive for soft sensors, and what
+     makes it hard in practice?
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem">How  do  open  control  architectures  change  the  deployment  of  soft
+     sensors?
+     </dd><dt class="enumerate-enumitem">
+   6. </dt><dd class="enumerate-enumitem">Why does the laboratory sampling frequency limit an adaptive soft
+     sensor?</dd></dl>
+<h3 class="likesectionHead" id="exercises38"> <a id="x23-241000"></a>Exercises</h3>
+<p id="exercises39"><a id="Q1-23-521"></a>
+<!-- l. 138 --></p><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+                                                                     
+
+                                                                     
+   1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Learning curves. </span>Repeat <span class="ec-lmbx-10x-x-109">??</span> 20.1 with the training blocks taken from
+     the summer specification only. How many results does each sensor need
+     now?
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Targeted sampling. </span>Modify <span class="ec-lmbx-10x-x-109">??</span> 20.2 so that the laboratory samples
+     once a day, plus an extra sample whenever the applicability domain
+     flags the inputs. Compare the error and the number of samples with
+     fixed sampling.
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Baseline comparison. </span>Choose a recent paper proposing a new soft
+     sensor method and check whether it is compared with a well-tuned
+     linear baseline under forward-chaining validation.
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">A  research  proposal. </span>Pick  one  of  the  open  questions  and  write
+     a one-page research plan: hypothesis, data, method, validation and
+     expected contribution.</dd></dl>
+<!-- l. 50 -->
+<!-- l. 50 --><p class="indent"> <a id="tailmain_webch20.html"></a> </p>
+<nav class='pager'><a class='prev' href='19-manufacturing-and-beyond.html'><small>Previous</small>Manufacturing and Beyond</a><a class='next' href='a-api-reference.html'><small>Next</small>API Reference</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x23-23100020.1'>20.1 What changes and what does not</a></li><li><a href='#x23-23200020.2'>20.2 Pretrained models and the small-data problem</a></li><li><a href='#x23-23300020.3'>20.3 Large language models and agents</a></li><li><a href='#x23-23400020.4'>20.4 Physics and interpretability</a></li><li><a href='#x23-23500020.5'>20.5 Open architectures and the edge</a></li><li><a href='#x23-23600020.6'>20.6 Industrialised MLOps and regulation</a></li><li><a href='#x23-23700020.7'>20.7 Sampling design and uncertainty in operation</a></li><li><a href='#x23-23800020.8'>20.8 Open questions</a></li><li><a href='#x23-23900020.9'>20.9 Summary</a></li><li><a href='#x23-240000'>Review questions</a></li><li><a href='#x23-241000'>Exercises</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../pysoftsensor-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">pysoftsensor</a> (MIT) · <code>pip install pysoftsensor</code> · DOI <a href='https://doi.org/10.5281/zenodo.25444307' target="_blank" rel="noopener">10.5281/zenodo.25444307</a></footer>
+</body>
+</html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>B The Example Gallery · Soft Sensors in Python</title>
+<meta name="description" content="Every method of the toolbox has at least one runnable example script. The scripts load or simulate their own data and produce the gallery of the online documentation, the Jupyter notebooks and every computed figure and code…" />
+<meta name="author" content="János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/b-the-example-gallery.html" />
+<meta property="og:title" content="B The Example Gallery · Soft Sensors in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/b-the-example-gallery.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/cover.png" />
+<meta property="og:description" content="Every method of the toolbox has at least one runnable example script. The scripts load or simulate their own data and produce the gallery of the online documentation, the Jupyter notebooks and every computed figure and code…" />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/b-the-example-gallery.html#chapter","name":"B The Example Gallery","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/b-the-example-gallery.html","description":"Every method of the toolbox has at least one runnable example script. The scripts load or simulate their own data and produce the gallery of the online documentation, the Jupyter notebooks and every computed figure and code…","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/#book","name":"Soft Sensors in Python","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/pysoftsensor/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/b-the-example-gallery.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Soft Sensors in Python</b><small>A lifecycle methodology with the pysoftsensor toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../pysoftsensor-book.pdf'>PDF</a><a href='../pysoftsensor-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='how-to-read-this-book.html'><span class='num'></span>How to Read This Book</a></li><li><a href='01-soft-sensors-closing-the-measurement.html'><span class='num'>1</span>Soft Sensors: Closing the Measurement Gap</a></li><li><a href='02-the-pysoftsensor-toolbox-and-the.html'><span class='num'>2</span>The pysoftsensor Toolbox and the Lifecycle</a></li><li><a href='03-data-for-soft-sensors-from.html'><span class='num'>3</span>Data for Soft Sensors: From the Historian and the Laboratory to
+a Training Table</a></li><li><a href='04-data-driven-models-from-linear.html'><span class='num'>4</span>Data-Driven Models: From Linear Regression to Local
+Learning</a></li><li><a href='05-hybrid-and-semi-mechanistic-models.html'><span class='num'>5</span>Hybrid and Semi-Mechanistic Models</a></li><li><a href='06-recursive-and-constrained-estimation.html'><span class='num'>6</span>Recursive and Constrained Estimation</a></li><li><a href='07-selecting-inputs.html'><span class='num'>7</span>Selecting Inputs</a></li><li><a href='08-data-reconciliation-and-data-fusion.html'><span class='num'>8</span>Data Reconciliation and Data Fusion</a></li><li><a href='09-where-to-measure-sensor-placement.html'><span class='num'>9</span>Where to Measure: Sensor Placement</a></li><li><a href='10-validation-and-uncertainty.html'><span class='num'>10</span>Validation and Uncertainty</a></li><li><a href='11-interpretable-soft-sensors.html'><span class='num'>11</span>Interpretable Soft Sensors</a></li><li><a href='12-deployment-and-industrial-integration.html'><span class='num'>12</span>Deployment and Industrial Integration</a></li><li><a href='13-monitoring-and-continuous-validation.html'><span class='num'>13</span>Monitoring and Continuous Validation</a></li><li><a href='14-adaptation-and-maintenance.html'><span class='num'>14</span>Adaptation and Maintenance</a></li><li><a href='15-mlops-and-industrial-practice.html'><span class='num'>15</span>MLOps and Industrial Practice</a></li><li><a href='16-product-quality-in-the-process.html'><span class='num'>16</span>Product Quality in the Process Industries</a></li><li><a href='17-spectroscopic-soft-sensors.html'><span class='num'>17</span>Spectroscopic Soft Sensors</a></li><li><a href='18-energy-monitoring-with-soft-sensors.html'><span class='num'>18</span>Energy Monitoring with Soft Sensors</a></li><li><a href='19-manufacturing-and-beyond.html'><span class='num'>19</span>Manufacturing and Beyond</a></li><li><a href='20-outlook-where-soft-sensing-is.html'><span class='num'>20</span>Outlook: Where Soft Sensing Is Going</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API Reference</a></li><li class='current'><a href='b-the-example-gallery.html'><span class='num'>B</span>The Example Gallery</a></li><li><a href='c-the-running-cases.html'><span class='num'>C</span>The Running Cases</a></li><li><a href='d-mathematical-summary.html'><span class='num'>D</span>Mathematical Summary</a></li><li><a href='e-glossary.html'><span class='num'>E</span>Glossary</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="appendixHead" id="the-example-gallery"><span class="titlemark">Appendix B</span><br/> <a id="x25-257000B"></a>The Example Gallery</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Every method of the toolbox has at least one runnable example script. The
+scripts load or simulate their own data and produce the gallery of the online
+documentation, the Jupyter notebooks and every computed figure and code
+listing of this book. The tables list them by folder of <span class="ec-lmtt-10x-x-109">examples/</span>, with the first
+figure of the book that each script produced.
+</p>
+</div>
+<h3 class="sectionHead" id="sec-B-1"><span class="titlemark">B.1   </span> <a id="x25-258000B.1"></a>Soft sensors and the measurement gap</h3>
+<!-- l. 7 --><p class="nopar">Folder <span class="ec-lmtt-10x-x-109">examples/01_introduction/</span>. The methods are described in chapter <a href="01-soft-sensors-closing-the-measurement.html#soft-sensors-closing-the-measurement-gap">1</a>.
+</p><!-- l. 9 --><p class="indent">
+<a id="x25-258001r1"></a></p> <!-- l. 10 --><div class="longtable"> <table class="longtable" id="TBL-141"><colgroup id="TBL-141-1g"><col id="TBL-141-1"/><col id="TBL-141-2"/><col id="TBL-141-3"/></colgroup>
+<tr id="TBL-141-1-"><td class="td01" colspan="3" id="TBL-141-1-1" style="text-align:left;"></td></tr><tr id="TBL-141-2-"><td class="td01" id="TBL-141-2-1" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-141-2-2" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-141-2-3" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-141-3-"><td class="td01" colspan="3" id="TBL-141-3-1" style="text-align:left;"></td></tr><tr id="TBL-141-5-"><td class="td01" id="TBL-141-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-141-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-141-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-141-14-"><td class="td01" id="TBL-141-14-1" style="text-align:left;">
+<!-- l. 11 --><p class="noindent"><span class="ec-lmtt-10">plot_01_introduction.py</span> </p></td><td class="td11" id="TBL-141-14-2" style="text-align:left;">
+<!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Soft
+  Sensors:
+  Closing
+  the
+  Measurement
+  Gap</span> </p></td><td class="td10" id="TBL-141-14-3" style="text-align:left;">
+<!-- l. 11 --><p class="noindent"><a href="01-soft-sensors-closing-the-measurement.html#the-range-display-of-a-car-as-a-soft-sensor-simulated-trip-top-the-true-fuel-in-the-tank-and-the-noisy-gauge-readings-bottom-the-true-remaining-range-and-two-estimates-grey-lines-mark-the-change-from-motorway-to-city-at-km-and-to-country-roads-at-km-the-short-memory-follows-the-road-quickly-but-amplifies-the-gauge-noise-the-long-memory-is-calm-but-lags-behind-the-change-at-km"><span class="ec-lmr-10">1.1</span><!-- tex4ht:ref: fig:01_introduction/plot_01_introduction_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-141-11-"><td class="td01" colspan="3" id="TBL-141-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-2"><span class="titlemark">B.2   </span> <a id="x25-259000B.2"></a>The pysoftsensor toolbox</h3>
+<!-- l. 15 --><p class="nopar">Folder <span class="ec-lmtt-10x-x-109">examples/02_toolbox/</span>. The methods are described in chapter <a href="02-the-pysoftsensor-toolbox-and-the.html#the-pysoftsensor-toolbox-and-the-lifecycle">2</a>.
+</p><!-- l. 17 --><p class="indent">
+<a id="x25-259001r2"></a></p> <!-- l. 18 --><div class="longtable"> <table class="longtable" id="TBL-142"><colgroup id="TBL-142-1g"><col id="TBL-142-1"/><col id="TBL-142-2"/><col id="TBL-142-3"/></colgroup>
+<tr id="TBL-142-1-"><td class="td01" colspan="3" id="TBL-142-1-1" style="text-align:left;"></td></tr><tr id="TBL-142-2-"><td class="td01" id="TBL-142-2-1" style="text-align:left;">
+<!-- l. 18 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-142-2-2" style="text-align:left;">
+<!-- l. 18 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-142-2-3" style="text-align:left;">
+<!-- l. 18 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-142-3-"><td class="td01" colspan="3" id="TBL-142-3-1" style="text-align:left;"></td></tr><tr id="TBL-142-5-"><td class="td01" id="TBL-142-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-142-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-142-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-142-14-"><td class="td01" id="TBL-142-14-1" style="text-align:left;">
+<!-- l. 19 --><p class="noindent"><span class="ec-lmtt-10">plot_02_toolbox.py</span> </p></td><td class="td11" id="TBL-142-14-2" style="text-align:left;">
+<!-- l. 19 --><p class="noindent"><span class="ec-lmr-10">The
+  pysoftsensor
+  Toolbox
+  and
+  the
+  Lifecycle</span> </p></td><td class="td10" id="TBL-142-14-3" style="text-align:left;">
+<!-- l. 19 --><p class="noindent"><a href="02-the-pysoftsensor-toolbox-and-the.html#two-days-of-online-operation-of-the-soft-sensor-simulated-plant-the-estimate-and-its-interval-follow-the-true-butane-content-each-laboratory-result-is-drawn-at-its-sampling-time-with-an-arrow-to-the-time-it-was-reported-and-fed-back-to-the-sensor"><span class="ec-lmr-10">2.2</span><!-- tex4ht:ref: fig:02_toolbox/plot_02_toolbox_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-142-11-"><td class="td01" colspan="3" id="TBL-142-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-3"><span class="titlemark">B.3   </span> <a id="x25-260000B.3"></a>Data for soft sensors</h3>
+<!-- l. 23 --><p class="nopar">Folder <span class="ec-lmtt-10x-x-109">examples/03_data/</span>. The methods are described in chapter <a href="03-data-for-soft-sensors-from.html#data-for-soft-sensors-from-the-historian-and-the-laboratory-to-a-training-table">3</a>.
+</p><!-- l. 25 --><p class="indent">
+<a id="x25-260001r3"></a></p> <!-- l. 26 --><div class="longtable"> <table class="longtable" id="TBL-143"><colgroup id="TBL-143-1g"><col id="TBL-143-1"/><col id="TBL-143-2"/><col id="TBL-143-3"/></colgroup>
+<tr id="TBL-143-1-"><td class="td01" colspan="3" id="TBL-143-1-1" style="text-align:left;"></td></tr><tr id="TBL-143-2-"><td class="td01" id="TBL-143-2-1" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-143-2-2" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-143-2-3" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-143-3-"><td class="td01" colspan="3" id="TBL-143-3-1" style="text-align:left;"></td></tr><tr id="TBL-143-5-"><td class="td01" id="TBL-143-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-143-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-143-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-143-14-"><td class="td01" id="TBL-143-14-1" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmtt-10">plot_03_data.py</span> </p></td><td class="td11" id="TBL-143-14-2" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmr-10">Data
+  for
+  Soft
+  Sensors</span> </p></td><td class="td10" id="TBL-143-14-3" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><a href="03-data-for-soft-sensors-from.html#feedback-control-in-the-simulated-pannon-column-over-three-weeks-the-controlled-tray-temperature-top-follows-its-set-point-dashed-closely-the-disturbances-are-visible-in-the-manipulated-reboiler-duty-middle-and-in-the-bottom-composition-bottom-which-the-controller-does-not-hold-constant"><span class="ec-lmr-10">3.2</span><!-- tex4ht:ref: fig:03_data/plot_03_data_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-143-11-"><td class="td01" colspan="3" id="TBL-143-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-4"><span class="titlemark">B.4   </span> <a id="x25-261000B.4"></a>Data-driven models</h3>
+<!-- l. 31 --><p class="nopar">Folder <span class="ec-lmtt-10x-x-109">examples/04_models/</span>. The methods are described in chapter <a href="04-data-driven-models-from-linear.html#datadriven-models-from-linear-regression-to-local-learning">4</a>.
+</p><!-- l. 33 --><p class="indent">
+<a id="x25-261001r4"></a></p> <!-- l. 34 --><div class="longtable"> <table class="longtable" id="TBL-144"><colgroup id="TBL-144-1g"><col id="TBL-144-1"/><col id="TBL-144-2"/><col id="TBL-144-3"/></colgroup>
+<tr id="TBL-144-1-"><td class="td01" colspan="3" id="TBL-144-1-1" style="text-align:left;"></td></tr><tr id="TBL-144-2-"><td class="td01" id="TBL-144-2-1" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-144-2-2" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-144-2-3" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-144-3-"><td class="td01" colspan="3" id="TBL-144-3-1" style="text-align:left;"></td></tr><tr id="TBL-144-5-"><td class="td01" id="TBL-144-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-144-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-144-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-144-14-"><td class="td01" id="TBL-144-14-1" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"><span class="ec-lmtt-10">plot_04_models.py</span> </p></td><td class="td11" id="TBL-144-14-2" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"><span class="ec-lmr-10">Data-Driven
+  Models</span> </p></td><td class="td10" id="TBL-144-14-3" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"><a href="04-data-driven-models-from-linear.html#coefficients-of-two-nearly-identical-bottom-temperatures-in-bootstrap-fits-of-a-linear-soft-sensor-of-the-simulated-column-least-squares-left-gives-coefficients-of-opposite-sign-that-change-from-resample-to-resample-ridge-regression-and-pls-share-the-effect-equally-between-the-two-sensors-and-give-almost-the-same-coefficients-every-time"><span class="ec-lmr-10">4.1</span><!-- tex4ht:ref: fig:04_models/plot_04_models_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-144-11-"><td class="td01" colspan="3" id="TBL-144-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-5"><span class="titlemark">B.5   </span> <a id="x25-262000B.5"></a>Hybrid models</h3>
+<!-- l. 39 --><p class="nopar">Folder <span class="ec-lmtt-10x-x-109">examples/05_hybrid/</span>. The methods are described in chapter <a href="05-hybrid-and-semi-mechanistic-models.html#hybrid-and-semimechanistic-models">5</a>.
+</p><!-- l. 41 --><p class="indent">
+<a id="x25-262001r5"></a></p> <!-- l. 42 --><div class="longtable"> <table class="longtable" id="TBL-145"><colgroup id="TBL-145-1g"><col id="TBL-145-1"/><col id="TBL-145-2"/><col id="TBL-145-3"/></colgroup>
+<tr id="TBL-145-1-"><td class="td01" colspan="3" id="TBL-145-1-1" style="text-align:left;"></td></tr><tr id="TBL-145-2-"><td class="td01" id="TBL-145-2-1" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-145-2-2" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-145-2-3" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-145-3-"><td class="td01" colspan="3" id="TBL-145-3-1" style="text-align:left;"></td></tr><tr id="TBL-145-5-"><td class="td01" id="TBL-145-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-145-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-145-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-145-14-"><td class="td01" id="TBL-145-14-1" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><span class="ec-lmtt-10">plot_05_hybrid.py</span> </p></td><td class="td11" id="TBL-145-14-2" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><span class="ec-lmr-10">Hybrid
+  and
+  Semi-Mechanistic
+  Models</span> </p></td><td class="td10" id="TBL-145-14-3" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><a href="05-hybrid-and-semi-mechanistic-models.html#operation-of-melt-index-soft-sensors-of-the-simulated-reactor-over-two-grade-transitions-bias-update-after-each-laboratory-result-the-semimechanistic-model-follows-the-residencetime-mixing-of-the-reactor-the-static-model-jumps-with-the-recipe-and-lags-behind-the-product"><span class="ec-lmr-10">5.3</span><!-- tex4ht:ref: fig:05_hybrid/plot_05_hybrid_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-145-11-"><td class="td01" colspan="3" id="TBL-145-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-6"><span class="titlemark">B.6   </span> <a id="x25-263000B.6"></a>Recursive and constrained estimation</h3>
+<!-- l. 47 --><p class="nopar">Folder <span class="ec-lmtt-10x-x-109">examples/06_recursive/</span>. The methods are described in chapter <a href="06-recursive-and-constrained-estimation.html#recursive-and-constrained-estimation">6</a>.
+</p><!-- l. 49 --><p class="indent">
+<a id="x25-263001r6"></a></p> <!-- l. 50 --><div class="longtable"> <table class="longtable" id="TBL-146"><colgroup id="TBL-146-1g"><col id="TBL-146-1"/><col id="TBL-146-2"/><col id="TBL-146-3"/></colgroup>
+<tr id="TBL-146-1-"><td class="td01" colspan="3" id="TBL-146-1-1" style="text-align:left;"></td></tr><tr id="TBL-146-2-"><td class="td01" id="TBL-146-2-1" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-146-2-2" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-146-2-3" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-146-3-"><td class="td01" colspan="3" id="TBL-146-3-1" style="text-align:left;"></td></tr><tr id="TBL-146-5-"><td class="td01" id="TBL-146-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-146-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-146-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-146-14-"><td class="td01" id="TBL-146-14-1" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><span class="ec-lmtt-10">plot_06_recursive.py</span> </p></td><td class="td11" id="TBL-146-14-2" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><span class="ec-lmr-10">Recursive
+  and
+  Constrained
+  Estimation</span> </p></td><td class="td10" id="TBL-146-14-3" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><a href="06-recursive-and-constrained-estimation.html#inlet-properties-of-two-streams-of-the-simulated-blending-tank-and-their-recursive-estimates-unconstrained-rls-grey-leaves-the-physical-range-dashed-when-the-flows-carry-little-information-the-projection-keeps-rlsqp-vermilion-inside-it"><span class="ec-lmr-10">6.3</span><!-- tex4ht:ref: fig:06_recursive/plot_06_recursive_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-146-11-"><td class="td01" colspan="3" id="TBL-146-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-7"><span class="titlemark">B.7   </span> <a id="x25-264000B.7"></a>Selecting inputs</h3>
+<!-- l. 55 --><p class="nopar">Folder <span class="ec-lmtt-10x-x-109">examples/07_inputs/</span>. The methods are described in chapter <a href="07-selecting-inputs.html#selecting-inputs">7</a>.
+</p><!-- l. 57 --><p class="indent">
+<a id="x25-264001r7"></a></p> <!-- l. 58 --><div class="longtable"> <table class="longtable" id="TBL-147"><colgroup id="TBL-147-1g"><col id="TBL-147-1"/><col id="TBL-147-2"/><col id="TBL-147-3"/></colgroup>
+<tr id="TBL-147-1-"><td class="td01" colspan="3" id="TBL-147-1-1" style="text-align:left;"></td></tr><tr id="TBL-147-2-"><td class="td01" id="TBL-147-2-1" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-147-2-2" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-147-2-3" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-147-3-"><td class="td01" colspan="3" id="TBL-147-3-1" style="text-align:left;"></td></tr><tr id="TBL-147-5-"><td class="td01" id="TBL-147-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-147-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-147-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-147-14-"><td class="td01" id="TBL-147-14-1" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><span class="ec-lmtt-10">plot_07_inputs.py</span> </p></td><td class="td11" id="TBL-147-14-2" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><span class="ec-lmr-10">Selecting
+  Inputs</span> </p></td><td class="td10" id="TBL-147-14-3" style="text-align:left;">
+<!-- l. 59 --><p class="noindent"><a href="07-selecting-inputs.html#error-of-linear-soft-sensors-of-the-simulated-column-when-irrelevant-inputs-random-noise-are-added-to-the-four-informative-ones-forwardchaining-crossvalidation-laboratory-results-error-against-the-true-composition"><span class="ec-lmr-10">7.1</span><!-- tex4ht:ref: fig:07_inputs/plot_07_inputs_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-147-11-"><td class="td01" colspan="3" id="TBL-147-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-8"><span class="titlemark">B.8   </span> <a id="x25-265000B.8"></a>Reconciliation and data fusion</h3>
+<!-- l. 63 --><p class="nopar">Folder <span class="ec-lmtt-10x-x-109">examples/08_reconciliation/</span>. The methods are described in
+chapter <a href="08-data-reconciliation-and-data-fusion.html#data-reconciliation-and-data-fusion">8</a>.
+</p><!-- l. 65 --><p class="indent">
+<a id="x25-265001r8"></a></p> <!-- l. 66 --><div class="longtable"> <table class="longtable" id="TBL-148"><colgroup id="TBL-148-1g"><col id="TBL-148-1"/><col id="TBL-148-2"/><col id="TBL-148-3"/></colgroup>
+<tr id="TBL-148-1-"><td class="td01" colspan="3" id="TBL-148-1-1" style="text-align:left;"></td></tr><tr id="TBL-148-2-"><td class="td01" id="TBL-148-2-1" style="text-align:left;">
+<!-- l. 66 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-148-2-2" style="text-align:left;">
+<!-- l. 66 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-148-2-3" style="text-align:left;">
+<!-- l. 66 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-148-3-"><td class="td01" colspan="3" id="TBL-148-3-1" style="text-align:left;"></td></tr><tr id="TBL-148-5-"><td class="td01" id="TBL-148-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-148-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-148-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-148-14-"><td class="td01" id="TBL-148-14-1" style="text-align:left;">
+<!-- l. 67 --><p class="noindent"><span class="ec-lmtt-10">plot_08_reconciliation.py</span> </p></td><td class="td11" id="TBL-148-14-2" style="text-align:left;">
+<!-- l. 67 --><p class="noindent"><span class="ec-lmr-10">Data
+  Reconciliation
+  and
+  Data
+  Fusion</span> </p></td><td class="td10" id="TBL-148-14-3" style="text-align:left;">
+<!-- l. 67 --><p class="noindent"><a href="08-data-reconciliation-and-data-fusion.html#data-reconciliation-of-the-simulated-mixersplitter-network-over-hours-top-the-measured-and-reconciled-flow-of-the-biased-meter-f-and-its-true-value-bottom-the-pvalue-of-the-global-test-after-the-bias-appears-at-hour-the-test-rejects-most-of-the-time"><span class="ec-lmr-10">8.2</span><!-- tex4ht:ref: fig:08_reconciliation/plot_08_reconciliation_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-148-11-"><td class="td01" colspan="3" id="TBL-148-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-9"><span class="titlemark">B.9   </span> <a id="x25-266000B.9"></a>Sensor placement</h3>
+<!-- l. 71 --><p class="nopar">Folder <span class="ec-lmtt-10x-x-109">examples/09_placement/</span>. The methods are described in chapter <a href="09-where-to-measure-sensor-placement.html#where-to-measure-sensor-placement">9</a>.
+</p><!-- l. 73 --><p class="indent">
+<a id="x25-266001r9"></a></p> <!-- l. 74 --><div class="longtable"> <table class="longtable" id="TBL-149"><colgroup id="TBL-149-1g"><col id="TBL-149-1"/><col id="TBL-149-2"/><col id="TBL-149-3"/></colgroup>
+<tr id="TBL-149-1-"><td class="td01" colspan="3" id="TBL-149-1-1" style="text-align:left;"></td></tr><tr id="TBL-149-2-"><td class="td01" id="TBL-149-2-1" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-149-2-2" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-149-2-3" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-149-3-"><td class="td01" colspan="3" id="TBL-149-3-1" style="text-align:left;"></td></tr><tr id="TBL-149-5-"><td class="td01" id="TBL-149-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-149-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-149-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-149-14-"><td class="td01" id="TBL-149-14-1" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"><span class="ec-lmtt-10">plot_09_placement.py</span> </p></td><td class="td11" id="TBL-149-14-2" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"><span class="ec-lmr-10">Where
+  to
+  Measure:
+  Sensor
+  Placement</span> </p></td><td class="td10" id="TBL-149-14-3" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"><a href="09-where-to-measure-sensor-placement.html#placing-thermometers-to-estimate-the-average-temperature-of-a-m-corridor-simulated-temperature-field-correlation-length-m-left-five-realisations-of-the-field-and-the-first-four-greedy-positions-numbered-in-the-order-chosen-right-share-of-the-variance-of-the-average-explained-by-greedy-and-by-evenly-spaced-thermometers"><span class="ec-lmr-10">9.2</span><!-- tex4ht:ref: fig:09_placement/plot_09_placement_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-149-11-"><td class="td01" colspan="3" id="TBL-149-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-10"><span class="titlemark">B.10   </span> <a id="x25-267000B.10"></a>Validation</h3>
+<!-- l. 79 --><p class="nopar">Folder <span class="ec-lmtt-10x-x-109">examples/10_validation/</span>. The methods are described in chapter <a href="10-validation-and-uncertainty.html#validation-and-uncertainty">10</a>.
+</p><!-- l. 81 --><p class="indent">
+<a id="x25-267001r10"></a></p> <!-- l. 82 --><div class="longtable"> <table class="longtable" id="TBL-150"><colgroup id="TBL-150-1g"><col id="TBL-150-1"/><col id="TBL-150-2"/><col id="TBL-150-3"/></colgroup>
+<tr id="TBL-150-1-"><td class="td01" colspan="3" id="TBL-150-1-1" style="text-align:left;"></td></tr><tr id="TBL-150-2-"><td class="td01" id="TBL-150-2-1" style="text-align:left;">
+<!-- l. 82 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-150-2-2" style="text-align:left;">
+<!-- l. 82 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-150-2-3" style="text-align:left;">
+<!-- l. 82 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-150-3-"><td class="td01" colspan="3" id="TBL-150-3-1" style="text-align:left;"></td></tr><tr id="TBL-150-5-"><td class="td01" id="TBL-150-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-150-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-150-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-150-14-"><td class="td01" id="TBL-150-14-1" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"><span class="ec-lmtt-10">plot_10_validation.py</span> </p></td><td class="td11" id="TBL-150-14-2" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"><span class="ec-lmr-10">Validation
+  and
+  Uncertainty</span> </p></td><td class="td10" id="TBL-150-14-3" style="text-align:left;">
+<!-- l. 83 --><p class="noindent"><a href="10-validation-and-uncertainty.html#coverage-of-prediction-intervals-over-four-months-of-operation-of-a-lineartarget-pls-soft-sensor-of-the-simulated-column-judged-against-the-true-composition-a-fixed-splitconformal-interval-overcovers-at-first-and-undercovers-after-the-process-drifts-rolling-conformal-intervals-with-bias-update-stay-close-to-the-nominal-level-widening-when-the-sensor-errs"><span class="ec-lmr-10">10.3</span><!-- tex4ht:ref: fig:10_validation/plot_10_validation_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-150-11-"><td class="td01" colspan="3" id="TBL-150-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-11"><span class="titlemark">B.11   </span> <a id="x25-268000B.11"></a>Interpretability</h3>
+<!-- l. 87 --><p class="nopar">Folder <span class="ec-lmtt-10x-x-109">examples/11_interpretability/</span>. The methods are described in
+chapter <a href="11-interpretable-soft-sensors.html#interpretable-soft-sensors">11</a>.
+</p><!-- l. 89 --><p class="indent">
+<a id="x25-268001r11"></a></p> <!-- l. 90 --><div class="longtable"> <table class="longtable" id="TBL-151"><colgroup id="TBL-151-1g"><col id="TBL-151-1"/><col id="TBL-151-2"/><col id="TBL-151-3"/></colgroup>
+<tr id="TBL-151-1-"><td class="td01" colspan="3" id="TBL-151-1-1" style="text-align:left;"></td></tr><tr id="TBL-151-2-"><td class="td01" id="TBL-151-2-1" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-151-2-2" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-151-2-3" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-151-3-"><td class="td01" colspan="3" id="TBL-151-3-1" style="text-align:left;"></td></tr><tr id="TBL-151-5-"><td class="td01" id="TBL-151-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-151-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-151-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-151-14-"><td class="td01" id="TBL-151-14-1" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"><span class="ec-lmtt-10">plot_11_interpretability.py</span> </p></td><td class="td11" id="TBL-151-14-2" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"><span class="ec-lmr-10">Interpretable
+  Soft
+  Sensors</span> </p></td><td class="td10" id="TBL-151-14-3" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"><a href="11-interpretable-soft-sensors.html#input-contributions-to-the-simulated-column-soft-sensor-pls-on-ln-c-over-three-days-relative-to-the-training-mean-the-estimate-black-is-the-sum-of-the-contributions-the-rise-of-the-butane-content-is-attributed-mainly-to-the-bottom-temperature"><span class="ec-lmr-10">11.1</span><!-- tex4ht:ref: fig:11_interpretability/plot_11_interpretability_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-151-11-"><td class="td01" colspan="3" id="TBL-151-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-12"><span class="titlemark">B.12   </span> <a id="x25-269000B.12"></a>Deployment</h3>
+<!-- l. 95 --><p class="nopar">Folder <span class="ec-lmtt-10x-x-109">examples/12_deployment/</span>. The methods are described in chapter <a href="12-deployment-and-industrial-integration.html#deployment-and-industrial-integration">12</a>.
+</p><!-- l. 97 --><p class="indent">
+<a id="x25-269001r12"></a></p> <!-- l. 98 --><div class="longtable"> <table class="longtable" id="TBL-152"><colgroup id="TBL-152-1g"><col id="TBL-152-1"/><col id="TBL-152-2"/><col id="TBL-152-3"/></colgroup>
+<tr id="TBL-152-1-"><td class="td01" colspan="3" id="TBL-152-1-1" style="text-align:left;"></td></tr><tr id="TBL-152-2-"><td class="td01" id="TBL-152-2-1" style="text-align:left;">
+<!-- l. 98 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-152-2-2" style="text-align:left;">
+<!-- l. 98 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-152-2-3" style="text-align:left;">
+<!-- l. 98 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-152-3-"><td class="td01" colspan="3" id="TBL-152-3-1" style="text-align:left;"></td></tr><tr id="TBL-152-5-"><td class="td01" id="TBL-152-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-152-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-152-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-152-14-"><td class="td01" id="TBL-152-14-1" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><span class="ec-lmtt-10">plot_12_deployment.py</span> </p></td><td class="td11" id="TBL-152-14-2" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><span class="ec-lmr-10">Deployment:
+  From
+  Notebook
+  to
+  Plant</span> </p></td><td class="td10" id="TBL-152-14-3" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><a href="12-deployment-and-industrial-integration.html#cumulative-indications-of-the-four-estimators-of-the-column-open-circles-mark-validation-requests-the-analyser-collects-its-indications-during-its-calibration-drift-in-june-and-july-the-unadapted-pls-model-and-the-random-forest-steadily-after-the-feed-change"><span class="ec-lmr-10">12.4</span><!-- tex4ht:ref: fig:12_deployment/plot_12_deployment_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-152-11-"><td class="td01" colspan="3" id="TBL-152-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-13"><span class="titlemark">B.13   </span> <a id="x25-270000B.13"></a>Monitoring and continuous validation</h3>
+<!-- l. 103 --><p class="nopar">Folder <span class="ec-lmtt-10x-x-109">examples/13_monitoring/</span>. The methods are described in chapter <a href="13-monitoring-and-continuous-validation.html#monitoring-and-continuous-validation">13</a>.
+</p><!-- l. 105 --><p class="indent">
+<a id="x25-270001r13"></a></p> <!-- l. 106 --><div class="longtable"> <table class="longtable" id="TBL-153"><colgroup id="TBL-153-1g"><col id="TBL-153-1"/><col id="TBL-153-2"/><col id="TBL-153-3"/></colgroup>
+<tr id="TBL-153-1-"><td class="td01" colspan="3" id="TBL-153-1-1" style="text-align:left;"></td></tr><tr id="TBL-153-2-"><td class="td01" id="TBL-153-2-1" style="text-align:left;">
+<!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-153-2-2" style="text-align:left;">
+<!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-153-2-3" style="text-align:left;">
+<!-- l. 106 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-153-3-"><td class="td01" colspan="3" id="TBL-153-3-1" style="text-align:left;"></td></tr><tr id="TBL-153-5-"><td class="td01" id="TBL-153-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-153-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-153-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-153-14-"><td class="td01" id="TBL-153-14-1" style="text-align:left;">
+<!-- l. 107 --><p class="noindent"><span class="ec-lmtt-10">plot_13_monitoring.py</span> </p></td><td class="td11" id="TBL-153-14-2" style="text-align:left;">
+<!-- l. 107 --><p class="noindent"><span class="ec-lmr-10">Monitoring
+  a
+  Soft
+  Sensor
+  in
+  Operation</span> </p></td><td class="td10" id="TBL-153-14-3" style="text-align:left;">
+<!-- l. 107 --><p class="noindent"><a href="13-monitoring-and-continuous-validation.html#applicability-domain-of-the-simulated-column-soft-sensor-over-four-months-of-operation-t-and-spe-hourly-means-divided-by-their-limits-with-the-planted-events-the-heavier-crude-and-several-later-operating-points-break-the-correlation-structure-of-the-training-data-and-push-the-spe-to-its-limit-the-drifting-bottom-thermocouple-drives-it-far-above"><span class="ec-lmr-10">13.2</span><!-- tex4ht:ref: fig:13_monitoring/plot_13_monitoring_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-153-11-"><td class="td01" colspan="3" id="TBL-153-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-14"><span class="titlemark">B.14   </span> <a id="x25-271000B.14"></a>Adaptation</h3>
+<!-- l. 111 --><p class="nopar">Folder <span class="ec-lmtt-10x-x-109">examples/14_adaptation/</span>. The methods are described in chapter <a href="14-adaptation-and-maintenance.html#adaptation-and-maintenance">14</a>.
+</p><!-- l. 113 --><p class="indent">
+<a id="x25-271001r14"></a></p> <!-- l. 114 --><div class="longtable"> <table class="longtable" id="TBL-154"><colgroup id="TBL-154-1g"><col id="TBL-154-1"/><col id="TBL-154-2"/><col id="TBL-154-3"/></colgroup>
+<tr id="TBL-154-1-"><td class="td01" colspan="3" id="TBL-154-1-1" style="text-align:left;"></td></tr><tr id="TBL-154-2-"><td class="td01" id="TBL-154-2-1" style="text-align:left;">
+<!-- l. 114 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-154-2-2" style="text-align:left;">
+<!-- l. 114 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-154-2-3" style="text-align:left;">
+<!-- l. 114 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-154-3-"><td class="td01" colspan="3" id="TBL-154-3-1" style="text-align:left;"></td></tr><tr id="TBL-154-5-"><td class="td01" id="TBL-154-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-154-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-154-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-154-14-"><td class="td01" id="TBL-154-14-1" style="text-align:left;">
+<!-- l. 115 --><p class="noindent"><span class="ec-lmtt-10">plot_14_adaptation.py</span> </p></td><td class="td11" id="TBL-154-14-2" style="text-align:left;">
+<!-- l. 115 --><p class="noindent"><span class="ec-lmr-10">Adaptation
+  and
+  Maintenance</span> </p></td><td class="td10" id="TBL-154-14-3" style="text-align:left;">
+<!-- l. 115 --><p class="noindent"><a href="14-adaptation-and-maintenance.html#the-column-soft-sensor-in-operation-without-adaptation-top-and-with-the-bias-update-bottom-estimate-laboratory-results-and-the-true-composition-daily-means-with-the-planted-events-shaded"><span class="ec-lmr-10">14.1</span><!-- tex4ht:ref: fig:14_adaptation/plot_14_adaptation_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-154-11-"><td class="td01" colspan="3" id="TBL-154-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-15"><span class="titlemark">B.15   </span> <a id="x25-272000B.15"></a>MLOps and industrial practice</h3>
+<!-- l. 119 --><p class="nopar">Folder <span class="ec-lmtt-10x-x-109">examples/15_mlops/</span>. The methods are described in chapter <a href="15-mlops-and-industrial-practice.html#mlops-and-industrial-practice">15</a>.
+</p><!-- l. 121 --><p class="indent">
+<a id="x25-272001r15"></a></p> <!-- l. 122 --><div class="longtable"> <table class="longtable" id="TBL-155"><colgroup id="TBL-155-1g"><col id="TBL-155-1"/><col id="TBL-155-2"/><col id="TBL-155-3"/></colgroup>
+<tr id="TBL-155-1-"><td class="td01" colspan="3" id="TBL-155-1-1" style="text-align:left;"></td></tr><tr id="TBL-155-2-"><td class="td01" id="TBL-155-2-1" style="text-align:left;">
+<!-- l. 122 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-155-2-2" style="text-align:left;">
+<!-- l. 122 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-155-2-3" style="text-align:left;">
+<!-- l. 122 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-155-3-"><td class="td01" colspan="3" id="TBL-155-3-1" style="text-align:left;"></td></tr><tr id="TBL-155-5-"><td class="td01" id="TBL-155-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-155-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-155-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-155-14-"><td class="td01" id="TBL-155-14-1" style="text-align:left;">
+<!-- l. 123 --><p class="noindent"><span class="ec-lmtt-10">plot_15_mlops.py</span> </p></td><td class="td11" id="TBL-155-14-2" style="text-align:left;">
+<!-- l. 123 --><p class="noindent"><span class="ec-lmr-10">MLOps
+  for
+  Soft
+  Sensors</span> </p></td><td class="td10" id="TBL-155-14-3" style="text-align:left;">
+<!-- l. 123 --><p class="noindent"><span class="ec-lmr-10">—</span></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-155-11-"><td class="td01" colspan="3" id="TBL-155-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-16"><span class="titlemark">B.16   </span> <a id="x25-273000B.16"></a>Product quality</h3>
+<!-- l. 127 --><p class="nopar">Folder <span class="ec-lmtt-10x-x-109">examples/16_quality/</span>. The methods are described in chapter <a href="16-product-quality-in-the-process.html#product-quality-in-the-process-industries">16</a>.
+</p><!-- l. 129 --><p class="indent">
+<a id="x25-273001r16"></a></p> <!-- l. 130 --><div class="longtable"> <table class="longtable" id="TBL-156"><colgroup id="TBL-156-1g"><col id="TBL-156-1"/><col id="TBL-156-2"/><col id="TBL-156-3"/></colgroup>
+<tr id="TBL-156-1-"><td class="td01" colspan="3" id="TBL-156-1-1" style="text-align:left;"></td></tr><tr id="TBL-156-2-"><td class="td01" id="TBL-156-2-1" style="text-align:left;">
+<!-- l. 130 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-156-2-2" style="text-align:left;">
+<!-- l. 130 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-156-2-3" style="text-align:left;">
+<!-- l. 130 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-156-3-"><td class="td01" colspan="3" id="TBL-156-3-1" style="text-align:left;"></td></tr><tr id="TBL-156-5-"><td class="td01" id="TBL-156-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-156-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-156-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-156-14-"><td class="td01" id="TBL-156-14-1" style="text-align:left;">
+<!-- l. 131 --><p class="noindent"><span class="ec-lmtt-10">plot_16_quality.py</span> </p></td><td class="td11" id="TBL-156-14-2" style="text-align:left;">
+<!-- l. 131 --><p class="noindent"><span class="ec-lmr-10">Case
+  Study:
+  The
+  Pannon
+  Column
+  from
+  Start
+  to
+  Finish</span> </p></td><td class="td10" id="TBL-156-14-3" style="text-align:left;">
+<!-- l. 131 --><p class="noindent"><a href="16-product-quality-in-the-process.html#daily-mean-differences-between-the-gas-chromatograph-and-the-soft-sensor-blue-and-between-the-laboratory-and-the-soft-sensor-orange-with-the-planted-analyser-calibration-drift-and-the-thermocouple-fault-shaded-during-the-analyser-drift-only-the-chromatograph-disagrees-during-the-thermocouple-fault-both-disagree-with-the-soft-sensor"><span class="ec-lmr-10">16.1</span><!-- tex4ht:ref: fig:16_quality/plot_16_quality_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-156-11-"><td class="td01" colspan="3" id="TBL-156-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-17"><span class="titlemark">B.17   </span> <a id="x25-274000B.17"></a>Spectroscopic soft sensors</h3>
+<!-- l. 135 --><p class="nopar">Folder <span class="ec-lmtt-10x-x-109">examples/17_spectra/</span>. The methods are described in chapter <a href="17-spectroscopic-soft-sensors.html#spectroscopic-soft-sensors">17</a>.
+</p><!-- l. 137 --><p class="indent">
+<a id="x25-274001r17"></a></p> <!-- l. 138 --><div class="longtable"> <table class="longtable" id="TBL-157"><colgroup id="TBL-157-1g"><col id="TBL-157-1"/><col id="TBL-157-2"/><col id="TBL-157-3"/></colgroup>
+<tr id="TBL-157-1-"><td class="td01" colspan="3" id="TBL-157-1-1" style="text-align:left;"></td></tr><tr id="TBL-157-2-"><td class="td01" id="TBL-157-2-1" style="text-align:left;">
+<!-- l. 138 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-157-2-2" style="text-align:left;">
+<!-- l. 138 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-157-2-3" style="text-align:left;">
+<!-- l. 138 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-157-3-"><td class="td01" colspan="3" id="TBL-157-3-1" style="text-align:left;"></td></tr><tr id="TBL-157-5-"><td class="td01" id="TBL-157-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-157-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-157-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-157-14-"><td class="td01" id="TBL-157-14-1" style="text-align:left;">
+<!-- l. 139 --><p class="noindent"><span class="ec-lmtt-10">plot_17_spectra.py</span> </p></td><td class="td11" id="TBL-157-14-2" style="text-align:left;">
+<!-- l. 139 --><p class="noindent"><span class="ec-lmr-10">Case
+  Study:
+  Spectroscopic
+  Soft
+  Sensors</span> </p></td><td class="td10" id="TBL-157-14-3" style="text-align:left;">
+<!-- l. 139 --><p class="noindent"><a href="17-spectroscopic-soft-sensors.html#simulated-spectra-raw-left-and-after-firstderivative-savitzkygolay-filtering-and-standard-normal-variate-scaling-right-coloured-by-the-analyte-concentration-scatter-and-baseline-dominate-the-raw-spectra-after-preprocessing-the-differences-follow-the-composition"><span class="ec-lmr-10">17.1</span><!-- tex4ht:ref: fig:17_spectra/plot_17_spectra_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-157-11-"><td class="td01" colspan="3" id="TBL-157-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-18"><span class="titlemark">B.18   </span> <a id="x25-275000B.18"></a>Energy monitoring</h3>
+<!-- l. 143 --><p class="nopar">Folder <span class="ec-lmtt-10x-x-109">examples/18_energy/</span>. The methods are described in chapter <a href="18-energy-monitoring-with-soft-sensors.html#energy-monitoring-with-soft-sensors">18</a>.
+</p><!-- l. 145 --><p class="indent">
+<a id="x25-275001r18"></a></p> <!-- l. 146 --><div class="longtable"> <table class="longtable" id="TBL-158"><colgroup id="TBL-158-1g"><col id="TBL-158-1"/><col id="TBL-158-2"/><col id="TBL-158-3"/></colgroup>
+<tr id="TBL-158-1-"><td class="td01" colspan="3" id="TBL-158-1-1" style="text-align:left;"></td></tr><tr id="TBL-158-2-"><td class="td01" id="TBL-158-2-1" style="text-align:left;">
+<!-- l. 146 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-158-2-2" style="text-align:left;">
+<!-- l. 146 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-158-2-3" style="text-align:left;">
+<!-- l. 146 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-158-3-"><td class="td01" colspan="3" id="TBL-158-3-1" style="text-align:left;"></td></tr><tr id="TBL-158-5-"><td class="td01" id="TBL-158-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-158-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-158-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-158-14-"><td class="td01" id="TBL-158-14-1" style="text-align:left;">
+<!-- l. 147 --><p class="noindent"><span class="ec-lmtt-10">plot_18_energy.py</span> </p></td><td class="td11" id="TBL-158-14-2" style="text-align:left;">
+<!-- l. 147 --><p class="noindent"><span class="ec-lmr-10">Energy
+  Monitoring
+  with
+  Soft
+  Sensors</span> </p></td><td class="td10" id="TBL-158-14-3" style="text-align:left;">
+<!-- l. 147 --><p class="noindent"><a href="18-energy-monitoring-with-soft-sensors.html#feed-rate-and-coil-outlet-temperature-of-the-simulated-furnace-over-one-year-coloured-by-the-operating-regime-found-by-segmentation-and-clustering-thin-lines-mark-the-segment-boundaries"><span class="ec-lmr-10">18.2</span><!-- tex4ht:ref: fig:18_energy/plot_18_energy_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-158-11-"><td class="td01" colspan="3" id="TBL-158-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-19"><span class="titlemark">B.19   </span> <a id="x25-276000B.19"></a>Manufacturing and beyond</h3>
+<!-- l. 151 --><p class="nopar">Folder <span class="ec-lmtt-10x-x-109">examples/19_manufacturing/</span>. The methods are described in
+chapter <a href="19-manufacturing-and-beyond.html#manufacturing-and-beyond">19</a>.
+</p><!-- l. 153 --><p class="indent">
+<a id="x25-276001r19"></a></p> <!-- l. 154 --><div class="longtable"> <table class="longtable" id="TBL-159"><colgroup id="TBL-159-1g"><col id="TBL-159-1"/><col id="TBL-159-2"/><col id="TBL-159-3"/></colgroup>
+<tr id="TBL-159-1-"><td class="td01" colspan="3" id="TBL-159-1-1" style="text-align:left;"></td></tr><tr id="TBL-159-2-"><td class="td01" id="TBL-159-2-1" style="text-align:left;">
+<!-- l. 154 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-159-2-2" style="text-align:left;">
+<!-- l. 154 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-159-2-3" style="text-align:left;">
+<!-- l. 154 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-159-3-"><td class="td01" colspan="3" id="TBL-159-3-1" style="text-align:left;"></td></tr><tr id="TBL-159-5-"><td class="td01" id="TBL-159-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-159-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-159-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-159-14-"><td class="td01" id="TBL-159-14-1" style="text-align:left;">
+<!-- l. 155 --><p class="noindent"><span class="ec-lmtt-10">plot_19_manufacturing.py</span> </p></td><td class="td11" id="TBL-159-14-2" style="text-align:left;">
+<!-- l. 155 --><p class="noindent"><span class="ec-lmr-10">Manufacturing
+  and
+  Beyond</span> </p></td><td class="td10" id="TBL-159-14-3" style="text-align:left;">
+<!-- l. 155 --><p class="noindent"><a href="19-manufacturing-and-beyond.html#ewma-charts-of-the-log-ratio-of-measured-to-standard-station-time-on-the-simulated-wireharness-line-one-per-station-dashed-control-limits-vertical-lines-products-and-where-the-planted-changes-start-stations-whose-work-contains-a-slower-activity-or-whose-operator-slows-down-leave-the-limits"><span class="ec-lmr-10">19.2</span><!-- tex4ht:ref: fig:19_manufacturing/plot_19_manufacturing_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-159-11-"><td class="td01" colspan="3" id="TBL-159-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-20"><span class="titlemark">B.20   </span> <a id="x25-277000B.20"></a>Outlook</h3>
+<!-- l. 159 --><p class="nopar">Folder <span class="ec-lmtt-10x-x-109">examples/20_outlook/</span>. The methods are described in chapter <a href="20-outlook-where-soft-sensing-is.html#outlook-where-soft-sensing-is-going">20</a>.
+</p><!-- l. 161 --><p class="indent">
+<a id="x25-277001r20"></a></p> <!-- l. 162 --><div class="longtable"> <table class="longtable" id="TBL-160"><colgroup id="TBL-160-1g"><col id="TBL-160-1"/><col id="TBL-160-2"/><col id="TBL-160-3"/></colgroup>
+<tr id="TBL-160-1-"><td class="td01" colspan="3" id="TBL-160-1-1" style="text-align:left;"></td></tr><tr id="TBL-160-2-"><td class="td01" id="TBL-160-2-1" style="text-align:left;">
+<!-- l. 162 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-160-2-2" style="text-align:left;">
+<!-- l. 162 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-160-2-3" style="text-align:left;">
+<!-- l. 162 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-160-3-"><td class="td01" colspan="3" id="TBL-160-3-1" style="text-align:left;"></td></tr><tr id="TBL-160-5-"><td class="td01" id="TBL-160-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-160-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-160-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-160-14-"><td class="td01" id="TBL-160-14-1" style="text-align:left;">
+<!-- l. 163 --><p class="noindent"><span class="ec-lmtt-10">plot_20_outlook.py</span> </p></td><td class="td11" id="TBL-160-14-2" style="text-align:left;">
+<!-- l. 163 --><p class="noindent"><span class="ec-lmr-10">Outlook</span> </p></td><td class="td10" id="TBL-160-14-3" style="text-align:left;">
+<!-- l. 163 --><p class="noindent"><a href="20-outlook-where-soft-sensing-is.html#error-on-later-data-of-three-soft-sensors-of-the-simulated-column-as-a-function-of-the-number-of-consecutive-laboratory-results-used-for-training-median-of-draws-logarithmic-axes-the-knowledgebased-sensor-needs-about-results-a-sensor-with-all-candidate-inputs-needs-four-times-as-many-to-approach-it-the-random-forest-stays-an-order-of-magnitude-worse"><span class="ec-lmr-10">20.2</span><!-- tex4ht:ref: fig:20_outlook/plot_20_outlook_1  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-160-11-"><td class="td01" colspan="3" id="TBL-160-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="sec-B-21"><span class="titlemark">B.21   </span> <a id="x25-278000B.21"></a>Simulated data sets</h3>
+<!-- l. 167 --><p class="nopar">Folder <span class="ec-lmtt-10x-x-109">examples/C_cases/</span>. The methods are described in chapter <a href="c-the-running-cases.html#the-running-cases">C</a>.
+</p><!-- l. 169 --><p class="indent">
+<a id="x25-278001r21"></a></p> <!-- l. 170 --><div class="longtable"> <table class="longtable" id="TBL-161"><colgroup id="TBL-161-1g"><col id="TBL-161-1"/><col id="TBL-161-2"/><col id="TBL-161-3"/></colgroup>
+<tr id="TBL-161-1-"><td class="td01" colspan="3" id="TBL-161-1-1" style="text-align:left;"></td></tr><tr id="TBL-161-2-"><td class="td01" id="TBL-161-2-1" style="text-align:left;">
+<!-- l. 170 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-161-2-2" style="text-align:left;">
+<!-- l. 170 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-161-2-3" style="text-align:left;">
+<!-- l. 170 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-161-3-"><td class="td01" colspan="3" id="TBL-161-3-1" style="text-align:left;"></td></tr><tr id="TBL-161-5-"><td class="td01" id="TBL-161-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-161-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-161-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-161-14-"><td class="td01" id="TBL-161-14-1" style="text-align:left;">
+<!-- l. 171 --><p class="noindent"><span class="ec-lmtt-10">plot_C_cases.py</span> </p></td><td class="td11" id="TBL-161-14-2" style="text-align:left;">
+<!-- l. 171 --><p class="noindent"><span class="ec-lmr-10">The
+  Running
+  Cases</span> </p></td><td class="td10" id="TBL-161-14-3" style="text-align:left;">
+<!-- l. 171 --><p class="noindent"><span class="ec-lmr-10">—</span></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-161-11-"><td class="td01" colspan="3" id="TBL-161-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webap2.html"></a> </p>
+<nav class='pager'><a class='prev' href='a-api-reference.html'><small>Previous</small>API Reference</a><a class='next' href='c-the-running-cases.html'><small>Next</small>The Running Cases</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x25-258000B.1'>B.1 Soft sensors and the measurement gap</a></li><li><a href='#x25-259000B.2'>B.2 The pysoftsensor toolbox</a></li><li><a href='#x25-260000B.3'>B.3 Data for soft sensors</a></li><li><a href='#x25-261000B.4'>B.4 Data-driven models</a></li><li><a href='#x25-262000B.5'>B.5 Hybrid models</a></li><li><a href='#x25-263000B.6'>B.6 Recursive and constrained estimation</a></li><li><a href='#x25-264000B.7'>B.7 Selecting inputs</a></li><li><a href='#x25-265000B.8'>B.8 Reconciliation and data fusion</a></li><li><a href='#x25-266000B.9'>B.9 Sensor placement</a></li><li><a href='#x25-267000B.10'>B.10 Validation</a></li><li><a href='#x25-268000B.11'>B.11 Interpretability</a></li><li><a href='#x25-269000B.12'>B.12 Deployment</a></li><li><a href='#x25-270000B.13'>B.13 Monitoring and continuous validation</a></li><li><a href='#x25-271000B.14'>B.14 Adaptation</a></li><li><a href='#x25-272000B.15'>B.15 MLOps and industrial practice</a></li><li><a href='#x25-273000B.16'>B.16 Product quality</a></li><li><a href='#x25-274000B.17'>B.17 Spectroscopic soft sensors</a></li><li><a href='#x25-275000B.18'>B.18 Energy monitoring</a></li><li><a href='#x25-276000B.19'>B.19 Manufacturing and beyond</a></li><li><a href='#x25-277000B.20'>B.20 Outlook</a></li><li><a href='#x25-278000B.21'>B.21 Simulated data sets</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../pysoftsensor-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">pysoftsensor</a> (MIT) · <code>pip install pysoftsensor</code> · DOI <a href='https://doi.org/10.5281/zenodo.25444307' target="_blank" rel="noopener">10.5281/zenodo.25444307</a></footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+﻿pysoftsensor.deploy.load
+========================
+
+.. currentmodule:: pysoftsensor.deploy
+
+.. autofunction:: load
+
+.. include:: pysoftsensor.deploy.load.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

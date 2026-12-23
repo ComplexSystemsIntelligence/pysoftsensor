@@ -1,0 +1,12 @@
+﻿pysoftsensor.prep.quality\_report
+=================================
+
+.. currentmodule:: pysoftsensor.prep
+
+.. autofunction:: quality_report
+
+.. include:: pysoftsensor.prep.quality_report.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿pysoftsensor.estimation.project
+===============================
+
+.. currentmodule:: pysoftsensor.estimation
+
+.. autofunction:: project
+
+.. include:: pysoftsensor.estimation.project.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

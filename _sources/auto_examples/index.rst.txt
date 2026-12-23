@@ -1,0 +1,938 @@
+:orphan:
+
+Example gallery
+===============
+
+Every computed figure, table and code listing of the book *Soft Sensors in Python* comes from
+one of these scripts. Each script simulates or loads its own data and runs in a few seconds to
+a minute; download it as a Python file or as a Jupyter notebook, or open the notebook in
+Google Colab.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A butane soft sensor for the Pannon Column debutanizer, from data to operation.">
+
+.. only:: html
+
+  .. image:: /auto_examples/images/thumb/sphx_glr_quickstart_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/quickstart`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Quick start</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/quickstart
+
+What a Soft Sensor Does
+-----------------------
+
+Examples of the chapter *What a Soft Sensor Does*.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The examples of the first chapter: a soft sensor everybody knows (the range display of a car), the age of the information about product quality in a plant, and a first, deliberately naive soft sensor for a (simulated) distillation column.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_introduction/images/thumb/sphx_glr_plot_01_introduction_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_introduction/plot_01_introduction`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Soft Sensors: Closing the Measurement Gap</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+The pysoftsensor Toolbox
+------------------------
+
+Examples of the chapter *The pysoftsensor Toolbox and the Lifecycle*.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A soft sensor from data to operation in a dozen lines, what the sensor object keeps, how its model is exchanged like any scikit-learn estimator, and how it runs sample by sample as it would on an edge device connected to a plant.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_toolbox/images/thumb/sphx_glr_plot_02_toolbox_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_toolbox/plot_02_toolbox`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The pysoftsensor Toolbox and the Lifecycle</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Data for Soft Sensors
+---------------------
+
+Examples of the chapter *Data for Soft Sensors: From the Historian and the Laboratory to a Training Table*.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="How the historian and the laboratory record a (simulated) debutanizer, what makes the data difficult, and how they are cleaned and aligned into the training table of a soft sensor.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_data/images/thumb/sphx_glr_plot_03_data_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_data/plot_03_data`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Data for Soft Sensors</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Data-Driven Models
+------------------
+
+Examples of the chapter *Data-Driven Models*.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="From linear regression and its trouble with correlated inputs, through PLS and dynamic models, to nonlinear, local and additive models, compared on simulated plants with interpolating and extrapolating validation.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_models/images/thumb/sphx_glr_plot_04_models_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_models/plot_04_models`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Data-Driven Models</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Hybrid and Semi-Mechanistic Models
+----------------------------------
+
+Examples of the chapter *Hybrid and Semi-Mechanistic Models*.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The computations and figures of the chapter Hybrid and Semi-Mechanistic Models of the book, in the order in which they appear there.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_hybrid/images/thumb/sphx_glr_plot_05_hybrid_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_hybrid/plot_05_hybrid`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Hybrid and Semi-Mechanistic Models</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Recursive and Constrained Estimation
+------------------------------------
+
+Examples of the chapter *Recursive and Constrained Estimation*.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Unmeasured inputs of a blending tank and activity times of an assembly line are estimated recursively from routine measurements, with prior knowledge imposed as constraints.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_recursive/images/thumb/sphx_glr_plot_06_recursive_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_recursive/plot_06_recursive`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Recursive and Constrained Estimation</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Selecting Inputs
+----------------
+
+Examples of the chapter *Selecting Inputs*.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Why a soft sensor should have few inputs, and how to choose them: candidates from process knowledge, filter rankings, wrapper and embedded selection, the stability of the selection, and a test of the selected sets on later operation of the simulated debutanizer column.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_inputs/images/thumb/sphx_glr_plot_07_inputs_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_inputs/plot_07_inputs`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Selecting Inputs</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Data Reconciliation and Data Fusion
+-----------------------------------
+
+Examples of the chapter *Data Reconciliation and Data Fusion*.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The computations and figures of the chapter Data Reconciliation and Data Fusion of the book, in the order in which they appear there.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_reconciliation/images/thumb/sphx_glr_plot_08_reconciliation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_reconciliation/plot_08_reconciliation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Data Reconciliation and Data Fusion</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Sensor Placement
+----------------
+
+Examples of the chapter *Where to Measure: Sensor Placement*.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Choosing measurement locations that make an unmeasured quantity estimable: the conditional variance criterion and greedy placement, first for the average temperature of a corridor, then for the bottom composition of the simulated debutanizer column, over operating regimes and with tolerance to sensor failures.">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_placement/images/thumb/sphx_glr_plot_09_placement_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_placement/plot_09_placement`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Where to Measure: Sensor Placement</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Validation and Uncertainty
+--------------------------
+
+Examples of the chapter *Validation and Uncertainty*.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The computations and figures of the chapter Validation and Uncertainty of the book, in the order in which they appear there.">
+
+.. only:: html
+
+  .. image:: /auto_examples/10_validation/images/thumb/sphx_glr_plot_10_validation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/10_validation/plot_10_validation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Validation and Uncertainty</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Interpretable Soft Sensors
+--------------------------
+
+Examples of the chapter *Interpretable Soft Sensors*.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The computations and figures of the chapter Interpretable Soft Sensors of the book, in the order in which they appear there.">
+
+.. only:: html
+
+  .. image:: /auto_examples/11_interpretability/images/thumb/sphx_glr_plot_11_interpretability_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/11_interpretability/plot_11_interpretability`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Interpretable Soft Sensors</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Deployment: From Notebook to Plant
+----------------------------------
+
+Examples of the chapter *Deployment: From Notebook to Plant*.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The computations and figures of the chapter Deployment: From Notebook to Plant of the book, in the order in which they appear there.">
+
+.. only:: html
+
+  .. image:: /auto_examples/12_deployment/images/thumb/sphx_glr_plot_12_deployment_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/12_deployment/plot_12_deployment`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Deployment: From Notebook to Plant</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Monitoring a Soft Sensor in Operation
+-------------------------------------
+
+Examples of the chapter *Monitoring a Soft Sensor in Operation*.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The computations and figures of the chapter Monitoring a Soft Sensor in Operation of the book, in the order in which they appear there.">
+
+.. only:: html
+
+  .. image:: /auto_examples/13_monitoring/images/thumb/sphx_glr_plot_13_monitoring_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/13_monitoring/plot_13_monitoring`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Monitoring a Soft Sensor in Operation</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Adaptation and Maintenance
+--------------------------
+
+Examples of the chapter *Adaptation and Maintenance*.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The computations and figures of the chapter Adaptation and Maintenance of the book, in the order in which they appear there.">
+
+.. only:: html
+
+  .. image:: /auto_examples/14_adaptation/images/thumb/sphx_glr_plot_14_adaptation_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/14_adaptation/plot_14_adaptation`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Adaptation and Maintenance</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+MLOps for Soft Sensors
+----------------------
+
+Examples of the chapter *MLOps for Soft Sensors*.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The computations and figures of the chapter MLOps for Soft Sensors of the book, in the order in which they appear there.">
+
+.. only:: html
+
+  .. image:: /auto_examples/15_mlops/images/thumb/sphx_glr_plot_15_mlops_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/15_mlops/plot_15_mlops`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">MLOps for Soft Sensors</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Product Quality in the Process Industries
+-----------------------------------------
+
+Examples of the chapter *Product Quality in the Process Industries*.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The computations and figures of the chapter Case Study: The Pannon Column from Start to Finish of the book, in the order in which they appear there.">
+
+.. only:: html
+
+  .. image:: /auto_examples/16_quality/images/thumb/sphx_glr_plot_16_quality_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/16_quality/plot_16_quality`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Case Study: The Pannon Column from Start to Finish</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Spectroscopic Soft Sensors
+--------------------------
+
+Examples of the chapter *Spectroscopic Soft Sensors*.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The computations and figures of the chapter Case Study: Spectroscopic Soft Sensors of the book, in the order in which they appear there.">
+
+.. only:: html
+
+  .. image:: /auto_examples/17_spectra/images/thumb/sphx_glr_plot_17_spectra_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/17_spectra/plot_17_spectra`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Case Study: Spectroscopic Soft Sensors</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Energy Monitoring
+-----------------
+
+Examples of the chapter *Energy Monitoring*.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The energy target of a furnace – the fired duty a well-run furnace would need in the current operating conditions – is a soft sensor.  Time-series segmentation selects best-practice operation, local models give the target, control charts watch the deviation and feature ranking points to the root cause.">
+
+.. only:: html
+
+  .. image:: /auto_examples/18_energy/images/thumb/sphx_glr_plot_18_energy_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/18_energy/plot_18_energy`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Energy Monitoring with Soft Sensors</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Manufacturing and Beyond
+------------------------
+
+Examples of the chapter *Manufacturing and Beyond*.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two soft sensors of discrete manufacturing.  On a simulated wire-harness assembly line, station times recorded by fixture sensors are compared with the standard times of the bill of activities to detect slower activities and operators.  On a CNC machine, a retrofitted vibration sensor tells the operating state; the states are very unequally frequent, so the soft sensor is an imbalanced classification problem, and the minority states are augmented with Borderline-SMOTE.">
+
+.. only:: html
+
+  .. image:: /auto_examples/19_manufacturing/images/thumb/sphx_glr_plot_19_manufacturing_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/19_manufacturing/plot_19_manufacturing`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Manufacturing and Beyond</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Outlook
+-------
+
+Examples of the chapter *Outlook*.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two open questions of soft sensing made concrete on the simulated debutanizer column: how many laboratory results a soft sensor needs (the small-data problem), and how the laboratory sampling frequency limits an adaptive soft sensor in operation (the sampling-design problem).">
+
+.. only:: html
+
+  .. image:: /auto_examples/20_outlook/images/thumb/sphx_glr_plot_20_outlook_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/20_outlook/plot_20_outlook`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Outlook</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+The Running Cases
+-----------------
+
+Examples of the chapter *The Running Cases*.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The computations and figures of the chapter The Running Cases of the book, in the order in which they appear there.">
+
+.. only:: html
+
+  .. image:: /auto_examples/C_cases/images/thumb/sphx_glr_plot_C_cases_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/C_cases/plot_C_cases`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The Running Cases</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /auto_examples/01_introduction/index.rst
+   /auto_examples/02_toolbox/index.rst
+   /auto_examples/03_data/index.rst
+   /auto_examples/04_models/index.rst
+   /auto_examples/05_hybrid/index.rst
+   /auto_examples/06_recursive/index.rst
+   /auto_examples/07_inputs/index.rst
+   /auto_examples/08_reconciliation/index.rst
+   /auto_examples/09_placement/index.rst
+   /auto_examples/10_validation/index.rst
+   /auto_examples/11_interpretability/index.rst
+   /auto_examples/12_deployment/index.rst
+   /auto_examples/13_monitoring/index.rst
+   /auto_examples/14_adaptation/index.rst
+   /auto_examples/15_mlops/index.rst
+   /auto_examples/16_quality/index.rst
+   /auto_examples/17_spectra/index.rst
+   /auto_examples/18_energy/index.rst
+   /auto_examples/19_manufacturing/index.rst
+   /auto_examples/20_outlook/index.rst
+   /auto_examples/C_cases/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: auto_examples_python.zip </auto_examples/auto_examples_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: auto_examples_jupyter.zip </auto_examples/auto_examples_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

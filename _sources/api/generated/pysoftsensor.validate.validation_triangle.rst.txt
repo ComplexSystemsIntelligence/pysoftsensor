@@ -1,0 +1,12 @@
+﻿pysoftsensor.validate.validation\_triangle
+==========================================
+
+.. currentmodule:: pysoftsensor.validate
+
+.. autofunction:: validation_triangle
+
+.. include:: pysoftsensor.validate.validation_triangle.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

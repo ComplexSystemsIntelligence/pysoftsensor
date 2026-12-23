@@ -1,0 +1,12 @@
+﻿pysoftsensor.validate.imr\_chart
+================================
+
+.. currentmodule:: pysoftsensor.validate
+
+.. autofunction:: imr_chart
+
+.. include:: pysoftsensor.validate.imr_chart.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

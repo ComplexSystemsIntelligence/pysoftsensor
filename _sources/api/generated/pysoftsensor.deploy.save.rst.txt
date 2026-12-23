@@ -1,0 +1,12 @@
+﻿pysoftsensor.deploy.save
+========================
+
+.. currentmodule:: pysoftsensor.deploy
+
+.. autofunction:: save
+
+.. include:: pysoftsensor.deploy.save.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

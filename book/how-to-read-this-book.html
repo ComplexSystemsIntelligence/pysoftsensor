@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How to Read This Book · Soft Sensors in Python</title>
+<meta name="description" content="The book follows the lifecycle of a soft sensor (fig. 1). Part I introduces soft sensors and the toolbox; Part II builds a soft sensor from data to measurements; Part III establishes whether it can be trusted;" />
+<meta name="author" content="János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/how-to-read-this-book.html" />
+<meta property="og:title" content="How to Read This Book · Soft Sensors in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/how-to-read-this-book.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/cover.png" />
+<meta property="og:description" content="The book follows the lifecycle of a soft sensor (fig. 1). Part I introduces soft sensors and the toolbox; Part II builds a soft sensor from data to measurements; Part III establishes whether it can be trusted;" />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/how-to-read-this-book.html#chapter","name":"How to Read This Book","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/how-to-read-this-book.html","description":"The book follows the lifecycle of a soft sensor (fig. 1). Part I introduces soft sensors and the toolbox; Part II builds a soft sensor from data to measurements; Part III establishes whether it can be trusted;","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/#book","name":"Soft Sensors in Python","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/pysoftsensor/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/how-to-read-this-book.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Soft Sensors in Python</b><small>A lifecycle methodology with the pysoftsensor toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../pysoftsensor-book.pdf'>PDF</a><a href='../pysoftsensor-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li class='current'><a href='how-to-read-this-book.html'><span class='num'></span>How to Read This Book</a></li><li><a href='01-soft-sensors-closing-the-measurement.html'><span class='num'>1</span>Soft Sensors: Closing the Measurement Gap</a></li><li><a href='02-the-pysoftsensor-toolbox-and-the.html'><span class='num'>2</span>The pysoftsensor Toolbox and the Lifecycle</a></li><li><a href='03-data-for-soft-sensors-from.html'><span class='num'>3</span>Data for Soft Sensors: From the Historian and the Laboratory to
+a Training Table</a></li><li><a href='04-data-driven-models-from-linear.html'><span class='num'>4</span>Data-Driven Models: From Linear Regression to Local
+Learning</a></li><li><a href='05-hybrid-and-semi-mechanistic-models.html'><span class='num'>5</span>Hybrid and Semi-Mechanistic Models</a></li><li><a href='06-recursive-and-constrained-estimation.html'><span class='num'>6</span>Recursive and Constrained Estimation</a></li><li><a href='07-selecting-inputs.html'><span class='num'>7</span>Selecting Inputs</a></li><li><a href='08-data-reconciliation-and-data-fusion.html'><span class='num'>8</span>Data Reconciliation and Data Fusion</a></li><li><a href='09-where-to-measure-sensor-placement.html'><span class='num'>9</span>Where to Measure: Sensor Placement</a></li><li><a href='10-validation-and-uncertainty.html'><span class='num'>10</span>Validation and Uncertainty</a></li><li><a href='11-interpretable-soft-sensors.html'><span class='num'>11</span>Interpretable Soft Sensors</a></li><li><a href='12-deployment-and-industrial-integration.html'><span class='num'>12</span>Deployment and Industrial Integration</a></li><li><a href='13-monitoring-and-continuous-validation.html'><span class='num'>13</span>Monitoring and Continuous Validation</a></li><li><a href='14-adaptation-and-maintenance.html'><span class='num'>14</span>Adaptation and Maintenance</a></li><li><a href='15-mlops-and-industrial-practice.html'><span class='num'>15</span>MLOps and Industrial Practice</a></li><li><a href='16-product-quality-in-the-process.html'><span class='num'>16</span>Product Quality in the Process Industries</a></li><li><a href='17-spectroscopic-soft-sensors.html'><span class='num'>17</span>Spectroscopic Soft Sensors</a></li><li><a href='18-energy-monitoring-with-soft-sensors.html'><span class='num'>18</span>Energy Monitoring with Soft Sensors</a></li><li><a href='19-manufacturing-and-beyond.html'><span class='num'>19</span>Manufacturing and Beyond</a></li><li><a href='20-outlook-where-soft-sensing-is.html'><span class='num'>20</span>Outlook: Where Soft Sensing Is Going</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API Reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The Example Gallery</a></li><li><a href='c-the-running-cases.html'><span class='num'>C</span>The Running Cases</a></li><li><a href='d-mathematical-summary.html'><span class='num'>D</span>Mathematical Summary</a></li><li><a href='e-glossary.html'><span class='num'>E</span>Glossary</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="likechapterHead" id="how-to-read-this-book"> <a id="x3-8000"></a>How to Read This Book</h2>
+<p id="how-to-read-this-book1"><a id="Q1-3-10"></a>
+<!-- l. 3 --></p><p class="noindent">The book follows the lifecycle of a soft sensor (fig. <a href="#the-structure-of-the-book-the-five-parts-follow-the-lifecycle-of-a-soft-sensor-shown-in-the-band-below-the-chapters-the-dashed-arrow-marks-the-return-from-operation-to-development-when-new-data-call-for-retraining">1</a>). Part I introduces soft
+sensors and the toolbox; Part II builds a soft sensor from data to measurements;
+Part III establishes whether it can be trusted; Part IV keeps it running in a
+plant; Part V applies the whole methodology to industrial problems
+and looks ahead. Operation feeds back into development: new data and
+changed conditions lead to retraining, and the chapters of Part II are
+revisited.
+</p>
+<figure class="figure">
+<!-- l. 5 --><p class="noindent" id="the-structure-of-the-book-the-five-parts-follow-the-lifecycle-of-a-soft-sensor-shown-in-the-band-below-the-chapters-the-dashed-arrow-marks-the-return-from-operation-to-development-when-new-data-call-for-retraining"><img alt="Figure 1" class="exfig" src="figures/concepts/00-structure.png"/> <a id="x3-8001r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1. </span></span><span class="content"><span class="ec-lmr-10">The structure of the book. The five parts follow the lifecycle of a soft
+sensor, shown in the band below the chapters; the dashed arrow marks the return
+from operation to development when new data call for retraining.</span> </span></figcaption><!-- tex4ht:label?: x3-8001r1  -->
+</figure>
+<!-- l. 7 --><p class="indent">   The chapters build on each other, and the methods go from simple to
+complex within each chapter, but the book need not be read from cover to cover.
+Three paths through it serve different readers.
+</p><!-- l. 9 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Practitioners and implementers </span>who want to build and run a soft sensor
+in a plant can read chapters 1 to 4 and <a href="07-selecting-inputs.html#selecting-inputs">7</a>, then chapters <a href="10-validation-and-uncertainty.html#validation-and-uncertainty">10</a> and 12 to 15, and
+use chapter <a href="16-product-quality-in-the-process.html#product-quality-in-the-process-industries">16</a> as a template for their own project. The examples of these
+chapters run with <span class="ec-lmtt-10x-x-109">pip install pysoftsensor </span>and can be adapted to plant data
+by replacing the simulated data sets.
+</p><!-- l. 11 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Students </span>of a course on soft sensors or process data analytics can follow
+Parts I–III in order; the review questions and exercises at the end of each
+chapter support self-study, and every example can be run and modified in a
+Colab notebook.
+</p><!-- l. 13 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Researchers </span>will find the state of the art and the open problems in the
+chapters on hybrid and recursive estimation (chapters <a href="05-hybrid-and-semi-mechanistic-models.html#hybrid-and-semimechanistic-models">5</a> and <a href="06-recursive-and-constrained-estimation.html#recursive-and-constrained-estimation">6</a>), on validation
+and uncertainty (chapter <a href="10-validation-and-uncertainty.html#validation-and-uncertainty">10</a>), on interpretability (chapter <a href="11-interpretable-soft-sensors.html#interpretable-soft-sensors">11</a>), and in the
+outlook (chapter <a href="20-outlook-where-soft-sensing-is.html#outlook-where-soft-sensing-is-going">20</a>), which collects the directions in which the field is
+moving.
+</p><!-- l. 15 --><p class="indent">   Every example states the task, what is computed, what we see and the lesson;
+its code is cut from the example script of the chapter, which produces every
+number and figure of the example. All data are simulated (chapter <a href="c-the-running-cases.html#the-running-cases">C</a>), and the
+true values are known; where an example evaluates a method against the truth, it
+says so.
+   
+</p>
+<h3 class="likesectionHead" id="notation"> <a id="x3-9000"></a>Notation</h3>
+<p id="notation1"><a id="Q1-3-13"></a>
+<!-- l. 19 --></p><p class="noindent">Scalars are set in italic (<!-- l. 19 --><math display="inline"><mrow><mi>y</mi></mrow></math>),
+vectors in bold lower case (<!-- l. 19 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow></math>),
+matrices in bold upper case (<!-- l. 19 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow></math>).
+A hat marks an estimate (<!-- l. 19 --><math display="inline"><mrow><mo>ŷ</mo></mrow></math>),
+a bar a window average (<!-- l. 19 --><math display="inline"><mrow><mover accent="true"><mrow><mi>x</mi></mrow><mo accent="true">¯</mo></mover></mrow></math>).
+The symbols used in more than one chapter are listed below; symbols that
+appear only locally are defined where they are used.
+</p>
+<div class="center">
+<!-- l. 21 --><p class="noindent">
+</p><!-- l. 23 --><p class="noindent">
+<a id="x3-9001r1"></a></p><!-- l. 25 --><div class="longtable"> <table class="longtable" id="TBL-2"><colgroup id="TBL-2-1g"><col id="TBL-2-1"/><col id="TBL-2-2"/></colgroup>
+<tr id="TBL-2-1-"><td class="td01" colspan="2" id="TBL-2-1-1" style="text-align:left;"></td></tr><tr id="TBL-2-2-"><td class="td01" id="TBL-2-2-1" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">Symbol</span> </p></td><td class="td10" id="TBL-2-2-2" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">Meaning</span> </p></td>
+</tr><tr id="TBL-2-3-"><td class="td01" colspan="2" id="TBL-2-3-1" style="text-align:left;"></td></tr><tr id="TBL-2-5-"><td class="td01" id="TBL-2-5-1" style="text-align:left;"> </td><td class="td10" id="TBL-2-5-2" style="text-align:left;">
+</td></tr>
+<tr id="TBL-2-6-"><td class="td01" id="TBL-2-6-1" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><!-- l. 28 --><math display="inline"><mrow><mi>y</mi></mrow></math><span class="ec-lmr-10">,</span>
+<!-- l. 28 --><math display="inline"><mrow><mo>ŷ</mo></mrow></math> </p></td><td class="td10" id="TBL-2-6-2" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmr-10">target (the hard-to-measure quantity) and its estimate</span> </p></td>
+</tr><tr id="TBL-2-7-"><td class="td01" id="TBL-2-7-1" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><!-- l. 29 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow></math><span class="ec-lmr-10">,</span>
+<!-- l. 29 --><math display="inline"><mrow><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math> </p></td><td class="td10" id="TBL-2-7-2" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">input       vector       of       a       soft       sensor;       input</span>
+<!-- l. 29 --><math display="inline"><mrow><mi>j</mi></mrow></math></p></td>
+</tr><tr id="TBL-2-8-"><td class="td01" id="TBL-2-8-1" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><!-- l. 30 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow></math><span class="ec-lmr-10">,</span>
+<!-- l. 30 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow></math> </p></td><td class="td10" id="TBL-2-8-2" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmr-10">training input matrix (</span><!-- l. 30 --><math display="inline"><mrow><mi>n</mi><mo>×</mo><mi>m</mi></mrow></math><span class="ec-lmr-10">,
+  one row per laboratory result) and target vector</span> </p></td>
+</tr><tr id="TBL-2-9-"><td class="td01" id="TBL-2-9-1" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><!-- l. 31 --><math display="inline"><mrow><mi>n</mi></mrow></math><span class="ec-lmr-10">,</span>
+<!-- l. 31 --><math display="inline"><mrow><mi>m</mi></mrow></math> </p></td><td class="td10" id="TBL-2-9-2" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><span class="ec-lmr-10">number of training samples and of inputs</span> </p></td>
+</tr><tr id="TBL-2-10-"><td class="td01" id="TBL-2-10-1" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><!-- l. 32 --><math display="inline"><mrow><msub><mrow><mi>t</mi></mrow><mrow><mi>s</mi></mrow></msub></mrow></math><span class="ec-lmr-10">,</span>
+<!-- l. 32 --><math display="inline"><mrow><msub><mrow><mi>t</mi></mrow><mrow><mi>r</mi></mrow></msub></mrow></math> </p></td><td class="td10" id="TBL-2-10-2" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmr-10">sampling time and result time of a laboratory result</span> </p></td>
+</tr><tr id="TBL-2-11-"><td class="td01" id="TBL-2-11-1" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"><!-- l. 33 --><math display="inline"><mrow><msub><mrow><mi>d</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math><span class="ec-lmr-10">,</span>
+<!-- l. 33 --><math display="inline"><mrow><mi>w</mi></mrow></math> </p></td><td class="td10" id="TBL-2-11-2" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"><span class="ec-lmr-10">delay                                of                                input</span>
+<!-- l. 33 --><math display="inline"><mrow><mi>j</mi></mrow></math>
+<span class="ec-lmr-10">and length of the averaging window</span> </p></td>
+</tr><tr id="TBL-2-12-"><td class="td01" id="TBL-2-12-1" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"><!-- l. 34 --><math display="inline"><mrow><msub><mrow><mover accent="true"><mrow><mi>x</mi></mrow><mo accent="true">¯</mo></mover></mrow><mrow><mi>j</mi></mrow></msub><mo>(</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>s</mi></mrow></msub><mo>)</mo></mrow></math> </p></td><td class="td10" id="TBL-2-12-2" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"><span class="ec-lmr-10">average                              of                              input</span>
+<!-- l. 34 --><math display="inline"><mrow><mi>j</mi></mrow></math>
+<span class="ec-lmr-10">over its window before the sampling time (eq. (</span><a href="03-data-for-soft-sensors-from.html#x6-37001r2"><span class="ec-lmr-10">3.2</span></a><span class="ec-lmr-10">))</span> </p></td>
+</tr><tr id="TBL-2-13-"><td class="td01" id="TBL-2-13-1" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"><!-- l. 35 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle></mrow></math><span class="ec-lmr-10">,</span>
+<!-- l. 35 --><math display="inline"><mrow><msub><mrow><mi>b</mi></mrow><mrow><mn>0</mn></mrow></msub></mrow></math> </p></td><td class="td10" id="TBL-2-13-2" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"><span class="ec-lmr-10">regression coefficients and intercept</span> </p></td>
+</tr><tr id="TBL-2-14-"><td class="td01" id="TBL-2-14-1" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"><!-- l. 36 --><math display="inline"><mrow><mi>a</mi></mrow></math> </p></td><td class="td10" id="TBL-2-14-2" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"><span class="ec-lmr-10">number of latent variables of a PLS or PCA model</span> </p></td>
+</tr><tr id="TBL-2-15-"><td class="td01" id="TBL-2-15-1" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"><!-- l. 37 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐭</mtext></mstyle></mrow><mrow><mi>a</mi></mrow></msub></mrow></math><span class="ec-lmr-10">,</span>
+<!-- l. 37 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐰</mtext></mstyle></mrow><mrow><mi>a</mi></mrow></msub></mrow></math><span class="ec-lmr-10">,</span>
+<!-- l. 37 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow><mi>a</mi></mrow></msub></mrow></math> </p></td><td class="td10" id="TBL-2-15-2" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">scores,    weights    and    loadings    of    latent    variable</span>
+<!-- l. 37 --><math display="inline"><mrow><mi>a</mi></mrow></math></p></td>
+</tr><tr id="TBL-2-16-"><td class="td01" id="TBL-2-16-1" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><!-- l. 38 --><math display="inline"><mrow><mi>λ</mi></mrow></math> </p></td><td class="td10" id="TBL-2-16-2" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmr-10">penalty  of  ridge  or  Lasso  regression;  forgetting  factor  of
+  recursive estimation; smoothing constant of the EWMA chart
+  (the meaning is stated in each chapter)</span> </p></td>
+</tr><tr id="TBL-2-17-"><td class="td01" id="TBL-2-17-1" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><!-- l. 39 --><math display="inline"><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝜃</mtext></mstyle></mstyle></mrow></math><span class="ec-lmr-10">,</span>
+<!-- l. 39 --><math display="inline"><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛗</mtext></mstyle></mstyle></mrow></math> </p></td><td class="td10" id="TBL-2-17-2" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">parameter  vector  and  regressor  vector  of  a  recursively
+  estimated model</span> </p></td>
+</tr><tr id="TBL-2-18-"><td class="td01" id="TBL-2-18-1" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><!-- l. 40 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow></math> </p></td><td class="td10" id="TBL-2-18-2" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmr-10">covariance matrix of a recursive estimate</span> </p></td>
+</tr><tr id="TBL-2-19-"><td class="td01" id="TBL-2-19-1" style="text-align:left;">
+<!-- l. 41 --><p class="noindent"><!-- l. 41 --><math display="inline"><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow></math><span class="ec-lmr-10">,</span>
+<!-- l. 41 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐑</mtext></mstyle></mrow></math> </p></td><td class="td10" id="TBL-2-19-2" style="text-align:left;">
+<!-- l. 41 --><p class="noindent"><span class="ec-lmr-10">covariance  of  process  variables;  covariance  of  measurement
+  noise</span> </p></td>
+</tr><tr id="TBL-2-20-"><td class="td01" id="TBL-2-20-1" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"><!-- l. 42 --><math display="inline"><mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>t</mi><mo>∣</mo><mi>S</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></math> </p></td><td class="td10" id="TBL-2-20-2" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"><span class="ec-lmr-10">variance of the best estimate of a target from the sensors in set</span>
+<!-- l. 42 --><math display="inline"><mrow><mi>S</mi></mrow></math>
+<span class="ec-lmr-10">(eq. (</span><a href="09-where-to-measure-sensor-placement.html#x12-100001r1"><span class="ec-lmr-10">9.1</span></a><span class="ec-lmr-10">))</span> </p></td>
+</tr><tr id="TBL-2-21-"><td class="td01" id="TBL-2-21-1" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><!-- l. 43 --><math display="inline"><mrow><mi>e</mi></mrow></math><span class="ec-lmr-10">,</span>
+<!-- l. 43 --><math display="inline"><mrow><mi>r</mi></mrow></math> </p></td><td class="td10" id="TBL-2-21-2" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><span class="ec-lmr-10">residual: estimate minus reference (laboratory or analyser)</span> </p></td>
+</tr><tr id="TBL-2-22-"><td class="td01" id="TBL-2-22-1" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"><!-- l. 44 --><math display="inline"><mrow><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></math><span class="ec-lmr-10">,
+SPE</span> </p></td><td class="td10" id="TBL-2-22-2" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"><span class="ec-lmr-10">Hotelling’s  statistic  and  squared  prediction  error  of  the
+  applicability domain</span> </p></td>
+</tr><tr id="TBL-2-23-"><td class="td01" id="TBL-2-23-1" style="text-align:left;">
+<!-- l. 45 --><p class="noindent"><!-- l. 45 --><math display="inline"><mrow><mi>α</mi></mrow></math> </p></td><td class="td10" id="TBL-2-23-2" style="text-align:left;">
+<!-- l. 45 --><p class="noindent"><span class="ec-lmr-10">miscoverage      level      of      a      prediction      interval
+  (</span><!-- l. 45 --><math display="inline"><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow></math>
+<span class="ec-lmr-10">is the nominal coverage)</span> </p></td>
+</tr><tr id="TBL-2-24-"><td class="td01" id="TBL-2-24-1" style="text-align:left;">
+<!-- l. 46 --><p class="noindent"><!-- l. 46 --><math display="inline"><mrow><mi>η</mi></mrow></math> </p></td><td class="td10" id="TBL-2-24-2" style="text-align:left;">
+<!-- l. 46 --><p class="noindent"><span class="ec-lmr-10">modified Harris index (share of removable error)</span> </p></td>
+</tr><tr id="TBL-2-25-"><td class="td01" id="TBL-2-25-1" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"><span class="ec-lmr-10">RMSE, MAE</span> </p></td><td class="td10" id="TBL-2-25-2" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"><span class="ec-lmr-10">root mean square error and mean absolute error</span> </p></td>
+</tr><tr id="TBL-2-26-"><td class="td01" id="TBL-2-26-1" style="text-align:left;">
+<!-- l. 48 --><p class="noindent"><span class="ec-lmr-10">C4, MI</span> </p></td><td class="td10" id="TBL-2-26-2" style="text-align:left;">
+<!-- l. 48 --><p class="noindent"><span class="ec-lmr-10">butane content of the column’s bottom product (mol %); melt
+  index of polyethylene (g/10 min)</span> </p></td>
+</tr><tr id="TBL-2-27-"><td class="td01" colspan="2" id="TBL-2-27-1" style="text-align:left;"></td></tr>
+</table></div>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webli2.html"></a> </p>
+<nav class='pager'><a class='prev' href='preface.html'><small>Previous</small>Preface</a><a class='next' href='01-soft-sensors-closing-the-measurement.html'><small>Next</small>Soft Sensors: Closing the Measurement Gap</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x3-9000'>Notation</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../pysoftsensor-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">pysoftsensor</a> (MIT) · <code>pip install pysoftsensor</code> · DOI <a href='https://doi.org/10.5281/zenodo.25444307' target="_blank" rel="noopener">10.5281/zenodo.25444307</a></footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+﻿pysoftsensor.prep.clean\_spikes
+===============================
+
+.. currentmodule:: pysoftsensor.prep
+
+.. autofunction:: clean_spikes
+
+.. include:: pysoftsensor.prep.clean_spikes.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

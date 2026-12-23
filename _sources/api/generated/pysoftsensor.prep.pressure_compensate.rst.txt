@@ -1,0 +1,12 @@
+﻿pysoftsensor.prep.pressure\_compensate
+======================================
+
+.. currentmodule:: pysoftsensor.prep
+
+.. autofunction:: pressure_compensate
+
+.. include:: pysoftsensor.prep.pressure_compensate.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

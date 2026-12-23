@@ -1,0 +1,12 @@
+﻿pysoftsensor.datasets.make\_machine\_states
+===========================================
+
+.. currentmodule:: pysoftsensor.datasets
+
+.. autofunction:: make_machine_states
+
+.. include:: pysoftsensor.datasets.make_machine_states.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

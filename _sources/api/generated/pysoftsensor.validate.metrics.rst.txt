@@ -1,0 +1,12 @@
+﻿pysoftsensor.validate.metrics
+=============================
+
+.. currentmodule:: pysoftsensor.validate
+
+.. autofunction:: metrics
+
+.. include:: pysoftsensor.validate.metrics.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

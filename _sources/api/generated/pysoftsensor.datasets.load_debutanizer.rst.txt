@@ -1,0 +1,12 @@
+﻿pysoftsensor.datasets.load\_debutanizer
+=======================================
+
+.. currentmodule:: pysoftsensor.datasets
+
+.. autofunction:: load_debutanizer
+
+.. include:: pysoftsensor.datasets.load_debutanizer.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

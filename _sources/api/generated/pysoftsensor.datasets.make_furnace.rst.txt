@@ -1,0 +1,12 @@
+﻿pysoftsensor.datasets.make\_furnace
+===================================
+
+.. currentmodule:: pysoftsensor.datasets
+
+.. autofunction:: make_furnace
+
+.. include:: pysoftsensor.datasets.make_furnace.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

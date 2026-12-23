@@ -1,0 +1,12 @@
+﻿pysoftsensor.plotting.set\_style
+================================
+
+.. currentmodule:: pysoftsensor.plotting
+
+.. autofunction:: set_style
+
+.. include:: pysoftsensor.plotting.set_style.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

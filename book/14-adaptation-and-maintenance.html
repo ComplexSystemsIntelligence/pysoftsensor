@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>14 Adaptation and Maintenance · Soft Sensors in Python</title>
+<meta name="description" content="Monitoring tells us that a soft sensor has drifted; adaptation corrects it. This chapter compares the three levels of adaptation used in industry – the bias update, recursive and moving-window re-estimation of the model, and…" />
+<meta name="author" content="János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/14-adaptation-and-maintenance.html" />
+<meta property="og:title" content="14 Adaptation and Maintenance · Soft Sensors in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/14-adaptation-and-maintenance.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/cover.png" />
+<meta property="og:description" content="Monitoring tells us that a soft sensor has drifted; adaptation corrects it. This chapter compares the three levels of adaptation used in industry – the bias update, recursive and moving-window re-estimation of the model, and…" />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/14-adaptation-and-maintenance.html#chapter","name":"14 Adaptation and Maintenance","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/14-adaptation-and-maintenance.html","description":"Monitoring tells us that a soft sensor has drifted; adaptation corrects it. This chapter compares the three levels of adaptation used in industry – the bias update, recursive and moving-window re-estimation of the model, and…","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/#book","name":"Soft Sensors in Python","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/pysoftsensor/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/14-adaptation-and-maintenance.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Soft Sensors in Python</b><small>A lifecycle methodology with the pysoftsensor toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../pysoftsensor-book.pdf'>PDF</a><a href='../pysoftsensor-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='how-to-read-this-book.html'><span class='num'></span>How to Read This Book</a></li><li><a href='01-soft-sensors-closing-the-measurement.html'><span class='num'>1</span>Soft Sensors: Closing the Measurement Gap</a></li><li><a href='02-the-pysoftsensor-toolbox-and-the.html'><span class='num'>2</span>The pysoftsensor Toolbox and the Lifecycle</a></li><li><a href='03-data-for-soft-sensors-from.html'><span class='num'>3</span>Data for Soft Sensors: From the Historian and the Laboratory to
+a Training Table</a></li><li><a href='04-data-driven-models-from-linear.html'><span class='num'>4</span>Data-Driven Models: From Linear Regression to Local
+Learning</a></li><li><a href='05-hybrid-and-semi-mechanistic-models.html'><span class='num'>5</span>Hybrid and Semi-Mechanistic Models</a></li><li><a href='06-recursive-and-constrained-estimation.html'><span class='num'>6</span>Recursive and Constrained Estimation</a></li><li><a href='07-selecting-inputs.html'><span class='num'>7</span>Selecting Inputs</a></li><li><a href='08-data-reconciliation-and-data-fusion.html'><span class='num'>8</span>Data Reconciliation and Data Fusion</a></li><li><a href='09-where-to-measure-sensor-placement.html'><span class='num'>9</span>Where to Measure: Sensor Placement</a></li><li><a href='10-validation-and-uncertainty.html'><span class='num'>10</span>Validation and Uncertainty</a></li><li><a href='11-interpretable-soft-sensors.html'><span class='num'>11</span>Interpretable Soft Sensors</a></li><li><a href='12-deployment-and-industrial-integration.html'><span class='num'>12</span>Deployment and Industrial Integration</a></li><li><a href='13-monitoring-and-continuous-validation.html'><span class='num'>13</span>Monitoring and Continuous Validation</a></li><li class='current'><a href='14-adaptation-and-maintenance.html'><span class='num'>14</span>Adaptation and Maintenance</a></li><li><a href='15-mlops-and-industrial-practice.html'><span class='num'>15</span>MLOps and Industrial Practice</a></li><li><a href='16-product-quality-in-the-process.html'><span class='num'>16</span>Product Quality in the Process Industries</a></li><li><a href='17-spectroscopic-soft-sensors.html'><span class='num'>17</span>Spectroscopic Soft Sensors</a></li><li><a href='18-energy-monitoring-with-soft-sensors.html'><span class='num'>18</span>Energy Monitoring with Soft Sensors</a></li><li><a href='19-manufacturing-and-beyond.html'><span class='num'>19</span>Manufacturing and Beyond</a></li><li><a href='20-outlook-where-soft-sensing-is.html'><span class='num'>20</span>Outlook: Where Soft Sensing Is Going</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API Reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The Example Gallery</a></li><li><a href='c-the-running-cases.html'><span class='num'>C</span>The Running Cases</a></li><li><a href='d-mathematical-summary.html'><span class='num'>D</span>Mathematical Summary</a></li><li><a href='e-glossary.html'><span class='num'>E</span>Glossary</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesadaptationplotadaptationpy2"></span><span id="examplesadaptationplotadaptationpy1"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="adaptation-and-maintenance"><span class="titlemark">Chapter 14</span><br/> <a id="x17-16300014"></a>Adaptation and Maintenance</h2>
+<div class="box roadmap">
+<!-- l. 7 --><p class="indent">   Monitoring tells us that a soft sensor has drifted; adaptation corrects it.
+This chapter compares the three levels of adaptation used in industry
+– the bias update, recursive and moving-window re-estimation of the
+model, and rule-based retraining – on four months of operation of the
+simulated column. It then turns to the danger that comes with every
+adaptive sensor: adaptation corrects the estimate whatever the cause of the
+error, and so it can hide a fault that should have been repaired. The
+chapter ends with the maintenance tasks that keep a sensor healthy over
+years.
+</p><!-- l. 9 --><p class="indent"> <span class="ec-lmbx-10x-x-109">By the end of the chapter, the reader </span>will be able to implement and
+tune a bias update; explain recursive least squares with forgetting and
+moving-window models and their stability problems; design a retraining rule;
+compare adaptation strategies on replayed operation; recognise when adaptation
+masks a fault; and plan the maintenance of a soft sensor.
+</p>
+</div>
+<!-- l. 13 --><p class="nopar"></p>
+<table class="tabular" id="TBL-84"><colgroup id="TBL-84-1g"><col id="TBL-84-1"/><col id="TBL-84-2"/></colgroup><tr id="TBL-84-1-"><td class="td01" id="TBL-84-1-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
+stage</span> </p></td><td class="td10" id="TBL-84-1-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">Operation:
+  maintenance</span> </p></td>
+</tr><tr id="TBL-84-2-"><td class="td01" id="TBL-84-2-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Good
+practice
+asks</span> </p></td><td class="td10" id="TBL-84-2-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">Controlled
+  updates
+  that
+  follow
+  real
+  changes
+  without
+  hiding
+  faults.</span> </p></td>
+</tr><tr id="TBL-84-3-"><td class="td01" id="TBL-84-3-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-84-3-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">When
+  and
+  how
+  should
+  the
+  model
+  be
+  updated?</span> </p></td>
+</tr><tr id="TBL-84-4-"><td class="td01" id="TBL-84-4-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-84-4-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">Monitoring
+  signals,
+  new
+  laboratory
+  results,
+  the
+  model
+  registry.</span> </p></td>
+</tr><tr id="TBL-84-5-"><td class="td01" id="TBL-84-5-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-84-5-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">An
+  adaptation
+  strategy
+  with
+  its
+  tuning
+  and
+  a
+  retraining
+  policy.</span> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-14-1"><span class="titlemark">14.1   </span> <a id="x17-16400014.1"></a>Why soft sensors drift</h3>
+<!-- l. 18 --><p class="nopar">The relation between the easy-to-measure inputs and the quality variable is not
+constant. Catalysts lose activity, heat exchangers and reboilers foul, feeds change
+                                                                     
+
+                                                                     
+with the crude slate or the supplier, analysers and laboratory methods are
+recalibrated, instruments drift and are replaced, and the plant itself is modified
+[<a id="x17-164001"></a><a id="page.510"></a><a href="#X0-kadlec2011">5</a>]. [<a href="#X0-kadlec2011">5</a>] list adaptation as one of the main open problems of data-driven soft
+sensors, and a large share of later research addresses it – just-in-time and locally
+weighted models (chapter <a href="04-data-driven-models-from-linear.html#datadriven-models-from-linear-regression-to-local-learning">4</a>), recursive and moving-window methods, ensembles
+with adaptive weights.
+</p><!-- l. 20 --><p class="indent">   In the simulated column the operation period holds a new crude, a
+fouling and cleaning cycle, an analyser calibration drift and a drifting
+thermocouple (section <a href="16-product-quality-in-the-process.html#a-debutanizer-from-charter-to-operation">16.2</a>). Without adaptation, the monthly error of the
+log-PLS sensor against the true composition grows tenfold by August
+(table <a href="#monthly-rmse-mol-of-the-column-soft-sensor-against-the-true-composition-for-the-four-adaptation-strategies">14.2</a>).
+   
+</p>
+<h3 class="sectionHead" id="sec-14-2"><span class="titlemark">14.2   </span> <a id="x17-16500014.2"></a>Three levels of adaptation</h3>
+<!-- l. 24 --><p class="nopar">From the lightest to the heaviest intervention:
+</p><!-- l. 27 --><p class="indent">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Bias update. </span>The model is kept, and an offset is added and updated
+     with every laboratory result:
+     <table class="equation"><tr><td>
+<!-- l. 30 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x17-165002r1"></mstyle><!-- endlabel --><msub><mrow><mi>b</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>=</mo><msub><mrow><mi>b</mi></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mi>γ</mi><mspace class="thinspace" width="0.17em"></mspace><mo>(</mo><msub><mrow><mi>y</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">lab</mtext></mstyle><mo>,</mo><mi>k</mi></mrow></msub><mo>−</mo><msub><mrow><mo>ŷ</mo></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">raw</mtext></mstyle></mrow></msub><mo>(</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>s</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>)</mo><mo>−</mo><msub><mrow><mi>b</mi></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo><mo>,</mo><mspace class="qquad" width="2em"></mspace><mo>ŷ</mo><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mrow><mo>ŷ</mo></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">raw</mtext></mstyle></mrow></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>+</mo><msub><mrow><mi>b</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>,</mo></mrow></math></td><td class="eq-no">(14.1)</td></tr></table>
+<!-- l. 34 --><p class="nopar">
+</p><!-- l. 36 --><p class="noindent">with a gain <!-- l. 36 --><math display="inline"><mrow><mn>0</mn><mo>&lt;</mo><mi>γ</mi><mo>≤</mo><mn>1</mn></mrow></math>.
+     The bias update is the workhorse of industrial inferential control: simple,
+     transparent, stable, and able to follow slow drifts and steps of the level –
+     but not changes of the sensitivities.
+                                                                     
+
+                                                                     
+     </p></dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Recursive or moving-window re-estimation. </span>The model parameters
+     are updated with every new laboratory sample. <span class="ec-lmbx-10x-x-109">Recursive least
+     squares </span>with exponential forgetting updates the coefficients
+     <!-- l. 38 --><math display="inline"><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝜃</mtext></mstyle></mstyle></mrow></math> with gain
+     <!-- l. 38 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐊</mtext></mstyle></mrow><mrow><mi>k</mi></mrow></msub><mo>=</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛗</mtext></mstyle></mstyle></mrow><mrow><mi>k</mi></mrow></msub><mo>∕</mo><mo>(</mo><mi>λ</mi><mo>+</mo><msubsup><mrow> <mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛗</mtext></mstyle></mstyle></mrow><mrow><mi>k</mi></mrow><mrow><mo>⊤</mo></mrow></msubsup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛗</mtext></mstyle></mstyle></mrow><mrow><mi>k</mi></mrow></msub><mo>)</mo></mrow></math>, where the forgetting
+     factor <!-- l. 39 --><math display="inline"><mrow><mi>λ</mi><mo>&lt;</mo><mn>1</mn></mrow></math> gives an effective
+     memory of about <!-- l. 39 --><math display="inline"><mrow><mn>1</mn><mo>∕</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>λ</mi><mo>)</mo></mrow></math>
+     samples; recursive PLS variants exist for collinear inputs [<a id="x17-165004"></a><a id="page.511"></a><a href="#X0-qin1998">117</a>].
+     A <span class="ec-lmbx-10x-x-109">moving-window </span>model is simply refitted on the newest
+     <!-- l. 39 --><math display="inline"><mrow><mi>N</mi></mrow></math>
+     samples. Both follow changes of the sensitivities, but both need
+     excitation: when the process sits at one operating point, the data contain
+     no information about the slopes, the covariance matrix of RLS
+     grows without bound (“estimator wind-up”) and the coefficients
+     wander.
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Retraining. </span>The model is rebuilt – automatically or by an engineer – on a
+     new data set, when monitoring shows that the lighter methods are not
+     enough. Retraining is the heaviest intervention: the new model must be
+     validated and released like the first one (chapter <a href="15-mlops-and-industrial-practice.html#mlops-and-industrial-practice">15</a>).</dd></dl>
+<!-- l. 44 --><p class="indent"> <span class="ec-lmtt-10x-x-109">simulate_operation </span>replays the operation period through a fitted
+sensor with any of these strategies: <span class="ec-lmtt-10x-x-109">adapt="bias" </span>(eq. (<a href="#x17-165002r1">14.1</a>)), <span class="ec-lmtt-10x-x-109">"window"</span>
+(moving-window refit after every result), and <span class="ec-lmtt-10x-x-109">"retrain" </span>(bias update plus
+refitting when a <span class="ec-lmtt-10x-x-109">RetrainPolicy </span>fires: by default, three alarms of the residual
+EWMA chart in the last six results, at least 15 results since the last retraining
+and at least 20 new samples).
+<a id="x17-165006r1"></a>
+</p><!-- l. 46 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 14.1 Four adaptation strategies</span>
+</p><!-- l. 47 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Which adaptation strategy keeps the column sensor most accurate
+through four months of operation with a feed change, fouling and a drifting
+thermocouple?
+</p><!-- l. 49 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>The released log-PLS sensor is replayed with no
+adaptation, the bias update, a moving-window refit and rule-based retraining;
+errors against the true composition while the unit runs.
+</p>
+<!-- l. 51 --><pre class="lstinputlisting" id="listing-63"><span class="label"><a id="x17-165007r36"></a></span><span style="color:#000000"><span class="ec-lmtt-9">runs</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x17-165008r37"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">a: pss.simulate_operation(sensor, ops.process, ops.lab, adapt=a)</span> 
+</span><span class="label"><a id="x17-165009r38"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">a</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">none</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bias</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">window</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">retrain</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x17-165010r39"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x17-165011r40"></a></span><span style="color:#000000"><span class="ec-lmtt-9">summary</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame({a: r.summary(truth, running)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">a, r</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">runs.items()}).T</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                          </span><span class="ec-lmtt-8">14_adaptation/plot_14_adaptation</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/14_adaptation/plot_14_adaptation.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 51 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/14_adaptation/plot_14_adaptation.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><div class="table">
+<!-- l. 53 --><p class="indent"> </p><figure class="float" id="x17-165014r1"><span id="four-months-of-operation-of-the-column-soft-sensor-logpls-with-four-adaptation-strategies-scored-against-the-true-composition-while-the-unit-is-running-alarms-laboratory-results-raising-an-ewma-residual-alarm"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 14.1. </span></span><span class="content"><span class="ec-lmr-10">Four months of operation of the column soft sensor (log-PLS) with
+four adaptation strategies, scored against the true composition while the unit is
+running. Alarms: laboratory results raising an EWMA residual alarm.</span> </span></figcaption><!-- tex4ht:label?: x17-165014r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-85"><colgroup id="TBL-85-1g"><col id="TBL-85-1"/><col id="TBL-85-2"/><col id="TBL-85-3"/><col id="TBL-85-4"/><col id="TBL-85-5"/><col id="TBL-85-6"/><col id="TBL-85-7"/></colgroup><tr id="TBL-85-1-"><td class="td11" id="TBL-85-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-85-1-2" style="text-align:right; white-space:nowrap;"> RMSE  </td><td class="td11" id="TBL-85-1-3" style="text-align:right; white-space:nowrap;">   bias  </td><td class="td11" id="TBL-85-1-4" style="text-align:right; white-space:nowrap;">   R2  </td><td class="td11" id="TBL-85-1-5" style="text-align:right; white-space:nowrap;"> max_abs  </td><td class="td11" id="TBL-85-1-6" style="text-align:right; white-space:nowrap;"> alarms  </td><td class="td11" id="TBL-85-1-7" style="text-align:right; white-space:nowrap;"> retrains  </td>
+</tr><tr id="TBL-85-2-"><td class="td11" id="TBL-85-2-1" style="text-align:left; white-space:nowrap;"> none     </td><td class="td11" id="TBL-85-2-2" style="text-align:right; white-space:nowrap;">  0.156  </td><td class="td11" id="TBL-85-2-3" style="text-align:right; white-space:nowrap;">  -0.08  </td><td class="td11" id="TBL-85-2-4" style="text-align:right; white-space:nowrap;"> 0.923  </td><td class="td11" id="TBL-85-2-5" style="text-align:right; white-space:nowrap;">    0.821  </td><td class="td11" id="TBL-85-2-6" style="text-align:right; white-space:nowrap;">    160  </td><td class="td11" id="TBL-85-2-7" style="text-align:right; white-space:nowrap;">      0  </td>
+</tr><tr id="TBL-85-3-"><td class="td11" id="TBL-85-3-1" style="text-align:left; white-space:nowrap;"> bias      </td><td class="td11" id="TBL-85-3-2" style="text-align:right; white-space:nowrap;">  0.062  </td><td class="td11" id="TBL-85-3-3" style="text-align:right; white-space:nowrap;"> -0.008  </td><td class="td11" id="TBL-85-3-4" style="text-align:right; white-space:nowrap;"> 0.988  </td><td class="td11" id="TBL-85-3-5" style="text-align:right; white-space:nowrap;">    0.582  </td><td class="td11" id="TBL-85-3-6" style="text-align:right; white-space:nowrap;">     47  </td><td class="td11" id="TBL-85-3-7" style="text-align:right; white-space:nowrap;">      0  </td>
+</tr><tr id="TBL-85-4-"><td class="td11" id="TBL-85-4-1" style="text-align:left; white-space:nowrap;"> window  </td><td class="td11" id="TBL-85-4-2" style="text-align:right; white-space:nowrap;">  0.074  </td><td class="td11" id="TBL-85-4-3" style="text-align:right; white-space:nowrap;"> -0.032  </td><td class="td11" id="TBL-85-4-4" style="text-align:right; white-space:nowrap;"> 0.982  </td><td class="td11" id="TBL-85-4-5" style="text-align:right; white-space:nowrap;">    0.436  </td><td class="td11" id="TBL-85-4-6" style="text-align:right; white-space:nowrap;">     74  </td><td class="td11" id="TBL-85-4-7" style="text-align:right; white-space:nowrap;">      0  </td>
+</tr><tr id="TBL-85-5-"><td class="td11" id="TBL-85-5-1" style="text-align:left; white-space:nowrap;"> retrain   </td><td class="td11" id="TBL-85-5-2" style="text-align:right; white-space:nowrap;">  0.064  </td><td class="td11" id="TBL-85-5-3" style="text-align:right; white-space:nowrap;"> -0.014  </td><td class="td11" id="TBL-85-5-4" style="text-align:right; white-space:nowrap;"> 0.987  </td><td class="td11" id="TBL-85-5-5" style="text-align:right; white-space:nowrap;">    0.475  </td><td class="td11" id="TBL-85-5-6" style="text-align:right; white-space:nowrap;">     37  </td><td class="td11" id="TBL-85-5-7" style="text-align:right; white-space:nowrap;">      3  </td>
+</tr></table> </div>
+</figure>
+</div>
+<div class="table">
+<!-- l. 55 --><p class="indent"> </p><figure class="float" id="x17-165015r2"><span id="monthly-rmse-mol-of-the-column-soft-sensor-against-the-true-composition-for-the-four-adaptation-strategies"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 14.2. </span></span><span class="content"><span class="ec-lmr-10">Monthly RMSE [mol %] of the column soft sensor against the true
+composition for the four adaptation strategies.</span> </span></figcaption><!-- tex4ht:label?: x17-165015r2  -->
+<div class="tabular">
+<table class="tabular" id="TBL-86"><colgroup id="TBL-86-1g"><col id="TBL-86-1"/><col id="TBL-86-2"/><col id="TBL-86-3"/><col id="TBL-86-4"/><col id="TBL-86-5"/></colgroup><tr id="TBL-86-1-"><td class="td11" id="TBL-86-1-1" style="text-align:left; white-space:nowrap;"> time     </td><td class="td11" id="TBL-86-1-2" style="text-align:right; white-space:nowrap;"> none  </td><td class="td11" id="TBL-86-1-3" style="text-align:right; white-space:nowrap;">  bias  </td><td class="td11" id="TBL-86-1-4" style="text-align:right; white-space:nowrap;"> window  </td><td class="td11" id="TBL-86-1-5" style="text-align:right; white-space:nowrap;"> retrain  </td>
+</tr><tr id="TBL-86-2-"><td class="td11" id="TBL-86-2-1" style="text-align:left; white-space:nowrap;"> 2026-05  </td><td class="td11" id="TBL-86-2-2" style="text-align:right; white-space:nowrap;"> 0.029  </td><td class="td11" id="TBL-86-2-3" style="text-align:right; white-space:nowrap;"> 0.021  </td><td class="td11" id="TBL-86-2-4" style="text-align:right; white-space:nowrap;">   0.031  </td><td class="td11" id="TBL-86-2-5" style="text-align:right; white-space:nowrap;">  0.021  </td>
+</tr><tr id="TBL-86-3-"><td class="td11" id="TBL-86-3-1" style="text-align:left; white-space:nowrap;"> 2026-06  </td><td class="td11" id="TBL-86-3-2" style="text-align:right; white-space:nowrap;"> 0.036  </td><td class="td11" id="TBL-86-3-3" style="text-align:right; white-space:nowrap;"> 0.021  </td><td class="td11" id="TBL-86-3-4" style="text-align:right; white-space:nowrap;">   0.021  </td><td class="td11" id="TBL-86-3-5" style="text-align:right; white-space:nowrap;">  0.021  </td>
+</tr><tr id="TBL-86-4-"><td class="td11" id="TBL-86-4-1" style="text-align:left; white-space:nowrap;"> 2026-07  </td><td class="td11" id="TBL-86-4-2" style="text-align:right; white-space:nowrap;"> 0.061  </td><td class="td11" id="TBL-86-4-3" style="text-align:right; white-space:nowrap;"> 0.043  </td><td class="td11" id="TBL-86-4-4" style="text-align:right; white-space:nowrap;">   0.061  </td><td class="td11" id="TBL-86-4-5" style="text-align:right; white-space:nowrap;">  0.043  </td>
+</tr><tr id="TBL-86-5-"><td class="td11" id="TBL-86-5-1" style="text-align:left; white-space:nowrap;"> 2026-08  </td><td class="td11" id="TBL-86-5-2" style="text-align:right; white-space:nowrap;"> 0.309  </td><td class="td11" id="TBL-86-5-3" style="text-align:right; white-space:nowrap;"> 0.116  </td><td class="td11" id="TBL-86-5-4" style="text-align:right; white-space:nowrap;">   0.133  </td><td class="td11" id="TBL-86-5-5" style="text-align:right; white-space:nowrap;">  0.119  </td>
+</tr></table> </div>
+</figure>
+</div>
+<figure class="figure">
+<!-- l. 57 --><p class="noindent" id="the-column-soft-sensor-in-operation-without-adaptation-top-and-with-the-bias-update-bottom-estimate-laboratory-results-and-the-true-composition-daily-means-with-the-planted-events-shaded"><img alt="Figure 14.1" class="exfig" src="figures/14_adaptation/plot_14_adaptation_1.png"/> <a id="x17-165016r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 14.1.  </span></span><span class="content"><span class="ec-lmr-10">The  column  soft  sensor  in  operation  without  adaptation  (top)
+and  with  the  bias  update  (bottom):  estimate,  laboratory  results  and  the  true
+composition (daily means), with the planted events shaded.</span> </span></figcaption><!-- tex4ht:label?: x17-165016r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/14_adaptation/plot_14_adaptation.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/14_adaptation/plot_14_adaptation.html" target="_blank" rel="noopener">Example <code>plot_14_adaptation.py</code> in the gallery</a></p></figure>
+<!-- l. 59 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>Without adaptation the error grows month by month, to an
+RMSE of 0.156 mol % over the period. The simple bias update brings it to 0.062;
+the moving window to 0.074; rule-based retraining, with three retrainings, to
+0.064 (table <a href="#four-months-of-operation-of-the-column-soft-sensor-logpls-with-four-adaptation-strategies-scored-against-the-true-composition-while-the-unit-is-running-alarms-laboratory-results-raising-an-ewma-residual-alarm">14.1</a>, table <a href="#monthly-rmse-mol-of-the-column-soft-sensor-against-the-true-composition-for-the-four-adaptation-strategies">14.2</a>, fig. <a href="#the-column-soft-sensor-in-operation-without-adaptation-top-and-with-the-bias-update-bottom-estimate-laboratory-results-and-the-true-composition-daily-means-with-the-planted-events-shaded">14.1</a>).
+</p><!-- l. 61 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>The simple bias update removes most of the error: for this sensor the
+slow changes – the heavier crude, the fouling, the analyser calibration –
+act mainly on the level of the estimate, which an offset can follow. The
+moving-window model follows them too, but its estimates are noisier: a refit on
+the last 120 laboratory samples, which span only a narrow range of operating
+points, re-estimates the sensitivities from little information. Rule-based retraining
+is no better than the bias update on average – and it retrains at the wrong
+moment, as <span class="ec-lmbx-10x-x-109">??</span> 14.3 shows.
+   
+</p>
+<h3 class="sectionHead" id="sec-14-3"><span class="titlemark">14.3   </span> <a id="x17-16600014.3"></a>Tuning the bias update</h3>
+<!-- l. 66 --><p class="nopar">The gain <!-- l. 66 --><math display="inline"><mrow><mi>γ</mi></mrow></math>
+trades tracking against noise. A small gain averages out laboratory error but
+follows changes slowly; a gain of one copies the last residual – including its
+laboratory error and, after a step change, the dead time of the laboratory – into
+every estimate until the next result.
+<a id="x17-166001r2"></a>
+</p><!-- l. 68 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 14.2 Choosing the gain</span>
+</p><!-- l. 69 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>How sensitive is the column sensor to the gain of its bias update?
+</p><!-- l. 71 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>The operation period is replayed with gains from 0 (no
+adaptation) to 1.
+</p>
+<!-- l. 73 --><pre class="lstinputlisting" id="listing-64"><span class="label"><a id="x17-166002r110"></a></span><span style="color:#000000"><span class="ec-lmtt-9">gains</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [0, 0.1, 0.3, 0.5, 0.8, 1.0]</span> 
+</span><span class="label"><a id="x17-166003r111"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rmse</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.Series(</span> 
+</span><span class="label"><a id="x17-166004r112"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">{</span> 
+</span><span class="label"><a id="x17-166005r113"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">g: pss.simulate_operation(</span> 
+</span><span class="label"><a id="x17-166006r114"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">sensor, ops.process, ops.lab, adapt=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bias</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">gain=g</span> 
+</span><span class="label"><a id="x17-166007r115"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">).score(truth, mask=running)[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x17-166008r116"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">g</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">gains</span> 
+</span><span class="label"><a id="x17-166009r117"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">},</span> 
+</span><span class="label"><a id="x17-166010r118"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">name=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x17-166011r119"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                          </span><span class="ec-lmtt-8">14_adaptation/plot_14_adaptation</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/14_adaptation/plot_14_adaptation.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 73 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/14_adaptation/plot_14_adaptation.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><div class="table">
+<!-- l. 75 --><p class="indent"> </p><figure class="float" id="x17-166014r3"><span id="rmse-mol-of-the-simulated-column-soft-sensor-in-operation-against-the-true-composition-as-a-function-of-the-gain-of-the-bias-update"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 14.3.  </span></span><span class="content"><span class="ec-lmr-10">RMSE  [mol %]  of  the  simulated  column  soft  sensor  in  operation
+against the true composition, as a function of the gain of the bias update.</span> </span></figcaption><!-- tex4ht:label?: x17-166014r3  -->
+<div class="tabular">
+<table class="tabular" id="TBL-87"><colgroup id="TBL-87-1g"><col id="TBL-87-1"/><col id="TBL-87-2"/><col id="TBL-87-3"/><col id="TBL-87-4"/><col id="TBL-87-5"/><col id="TBL-87-6"/><col id="TBL-87-7"/></colgroup><tr id="TBL-87-1-"><td class="td11" id="TBL-87-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-87-1-2" style="text-align:right; white-space:nowrap;">   0.0  </td><td class="td11" id="TBL-87-1-3" style="text-align:right; white-space:nowrap;">    0.1  </td><td class="td11" id="TBL-87-1-4" style="text-align:right; white-space:nowrap;">    0.3  </td><td class="td11" id="TBL-87-1-5" style="text-align:right; white-space:nowrap;">    0.5  </td><td class="td11" id="TBL-87-1-6" style="text-align:right; white-space:nowrap;">    0.8  </td><td class="td11" id="TBL-87-1-7" style="text-align:right; white-space:nowrap;">    1.0  </td>
+</tr><tr id="TBL-87-2-"><td class="td11" id="TBL-87-2-1" style="text-align:left; white-space:nowrap;"> RMSE  </td><td class="td11" id="TBL-87-2-2" style="text-align:right; white-space:nowrap;"> 0.156  </td><td class="td11" id="TBL-87-2-3" style="text-align:right; white-space:nowrap;"> 0.0884  </td><td class="td11" id="TBL-87-2-4" style="text-align:right; white-space:nowrap;"> 0.0622  </td><td class="td11" id="TBL-87-2-5" style="text-align:right; white-space:nowrap;"> 0.0574  </td><td class="td11" id="TBL-87-2-6" style="text-align:right; white-space:nowrap;"> 0.0605  </td><td class="td11" id="TBL-87-2-7" style="text-align:right; white-space:nowrap;"> 0.0666  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 77 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The error falls from 0.156 without adaptation to 0.088 with a
+gain of 0.1 and 0.057 with 0.5, and rises again to 0.067 with a gain of 1
+(table <a href="#rmse-mol-of-the-simulated-column-soft-sensor-in-operation-against-the-true-composition-as-a-function-of-the-gain-of-the-bias-update">14.3</a>).
+</p><!-- l. 79 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>The error is flat between gains of about 0.3 and 0.8 – the usual
+situation, and the reason why practitioners choose a moderate gain and leave
+it.
+</p><!-- l. 82 --><p class="indent">   Two safeguards matter more than the exact value: a <span class="ec-lmbx-10x-x-109">limit on the step </span>of a
+single update, so that an undetected laboratory gross error cannot move the
+estimate by much, and the <span class="ec-lmbx-10x-x-109">gross-error rule </span>of table <a href="#x16-152016r13.4">13.3</a>. The timing must also
+be right: the residual is computed with the estimate at the <span class="ec-lmri-10x-x-109">sampling </span>time of the
+laboratory sample, not at the time the result arrives (section <a href="03-data-for-soft-sensors-from.html#aligning-laboratory-results">3.7</a>). Comparing
+the laboratory value with the current estimate – a common implementation
+error – adds the process change during the laboratory delay to every
+update.
+</p>
+<div class="box hintbox">
+<!-- l. 84 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Try it in the browser</span>
+</p><!-- l. 84 --><p class="indent">   The interactive app <span class="ec-lmri-10x-x-109">Bias update: gain, laboratory noise and step changes</span>:
+<a class="url" href="\fcdocs /apps/bias-update.html" target="_blank" rel="noopener"><span class="ec-lmtt-10x-x-109">\fcdocs/apps/bias-update.html</span></a>
+</p>
+</div>
+<h3 class="sectionHead" id="sec-14-4"><span class="titlemark">14.4   </span> <a id="x17-16700014.4"></a>When adaptation hides a fault</h3>
+<!-- l. 88 --><p class="nopar">Adaptation corrects the estimate whatever the reason for the error. Most of the
+time the reason is a genuine process change and the correction is right. But when
+the reason is a <span class="ec-lmbx-10x-x-109">faulty input </span>– here the bottom thermocouple, which drifts by
+0.35 <!-- l. 88 --><math display="inline"><mo>∘</mo></math>C
+a day from the end of July until it is replaced twelve days later – the
+bias update compensates the fault in the estimate, and the fault stays
+unnoticed.
+<a id="x17-167001r3"></a>
+</p><!-- l. 90 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 14.3 Adaptation and a drifting thermocouple</span>
+</p><!-- l. 91 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>What do the bias update and rule-based retraining do when the
+bottom thermocouple drifts?
+</p><!-- l. 93 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>The error during the fault and after the replacement,
+the bias accumulated by the bias update, the share of estimates outside the
+applicability domain, and the retraining times.
+</p>
+<!-- l. 95 --><pre class="lstinputlisting" id="listing-65"><span class="label"><a id="x17-167002r126"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {}</span> 
+</span><span class="label"><a id="x17-167003r127"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">a</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">none</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bias</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">retrain</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]:</span></span> 
+<span class="label"><a id="x17-167004r128"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">e = (runs[a].timeline.yhat - truth).where(running)</span> 
+</span><span class="label"><a id="x17-167005r129"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">tl = runs[a].timeline.loc[fault.start : fault.end]</span> 
+</span><span class="label"><a id="x17-167006r130"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows[a] = {</span> 
+</span><span class="label"><a id="x17-167007r131"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"> <span class="ec-lmtt-9">error during fault"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">e.loc[fault.start : fault.end].mean(),</span> 
+</span><span class="label"><a id="x17-167008r132"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"> <span class="ec-lmtt-9">error after replacement"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">e.loc[fault.end :].mean(),</span> 
+</span><span class="label"><a id="x17-167009r133"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bias</span></span><span style="color:#008662"> <span class="ec-lmtt-9">at end of fault"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">tl.bias.iloc[-1],</span> 
+</span><span class="label"><a id="x17-167010r134"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">outside</span></span><span style="color:#008662"> <span class="ec-lmtt-9">domain during fault"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">1 - tl.inside.mean(),</span> 
+</span><span class="label"><a id="x17-167011r135"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">}</span> 
+</span><span class="label"><a id="x17-167012r136"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x17-167013r137"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">retraining</span></span><span style="color:#008662"> <span class="ec-lmtt-9">times:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[t.strftime(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">%</span></span><span style="color:#008662"><span class="ec-lmtt-9">d</span></span><span style="color:#008662"> <span class="ec-lmtt-9">%b %H:%M"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">t</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">runs[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">retrain</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">retrains</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x17-167014r138"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                          </span><span class="ec-lmtt-8">14_adaptation/plot_14_adaptation</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/14_adaptation/plot_14_adaptation.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 95 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/14_adaptation/plot_14_adaptation.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><div class="table">
+<!-- l. 97 --><p class="indent"> </p><figure class="float" id="x17-167017r4"><span id="the-drifting-bottom-thermocouple-mean-error-of-the-soft-sensor-against-the-true-composition-during-the-fault-and-in-the-weeks-after-the-replacement-the-bias-accumulated-by-the-bias-update-and-the-share-of-estimates-outside-the-applicability-domain-during-the-fault"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 14.4. </span></span><span class="content"><span class="ec-lmr-10">The drifting bottom thermocouple: mean error of the soft sensor
+against the true composition during the fault and in the weeks after the replacement,
+the bias accumulated by the bias update, and the share of estimates outside the
+applicability domain during the fault.</span> </span></figcaption><!-- tex4ht:label?: x17-167017r4  -->
+<div class="tabular">
+<table class="tabular" id="TBL-88"><colgroup id="TBL-88-1g"><col id="TBL-88-1"/><col id="TBL-88-2"/><col id="TBL-88-3"/><col id="TBL-88-4"/><col id="TBL-88-5"/></colgroup><tr id="TBL-88-1-"><td class="td11" id="TBL-88-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-88-1-2" style="text-align:right; white-space:nowrap;"> mean error during fault  </td><td class="td11" id="TBL-88-1-3" style="text-align:right; white-space:nowrap;"> mean error after replacement  </td><td class="td11" id="TBL-88-1-4" style="text-align:right; white-space:nowrap;"> bias at end of fault  </td><td class="td11" id="TBL-88-1-5" style="text-align:right; white-space:nowrap;"> outside domain during fault  </td>
+</tr><tr id="TBL-88-2-"><td class="td11" id="TBL-88-2-1" style="text-align:left; white-space:nowrap;"> none    </td><td class="td11" id="TBL-88-2-2" style="text-align:right; white-space:nowrap;">                -0.416  </td><td class="td11" id="TBL-88-2-3" style="text-align:right; white-space:nowrap;">                    -0.086  </td><td class="td11" id="TBL-88-2-4" style="text-align:right; white-space:nowrap;">                0  </td><td class="td11" id="TBL-88-2-5" style="text-align:right; white-space:nowrap;">                    0.579  </td>
+</tr><tr id="TBL-88-3-"><td class="td11" id="TBL-88-3-1" style="text-align:left; white-space:nowrap;"> bias     </td><td class="td11" id="TBL-88-3-2" style="text-align:right; white-space:nowrap;">                -0.071  </td><td class="td11" id="TBL-88-3-3" style="text-align:right; white-space:nowrap;">                     0.033  </td><td class="td11" id="TBL-88-3-4" style="text-align:right; white-space:nowrap;">              0.62  </td><td class="td11" id="TBL-88-3-5" style="text-align:right; white-space:nowrap;">                    0.579  </td>
+</tr><tr id="TBL-88-4-"><td class="td11" id="TBL-88-4-1" style="text-align:left; white-space:nowrap;"> retrain  </td><td class="td11" id="TBL-88-4-2" style="text-align:right; white-space:nowrap;">                -0.097  </td><td class="td11" id="TBL-88-4-3" style="text-align:right; white-space:nowrap;">                      0.01  </td><td class="td11" id="TBL-88-4-4" style="text-align:right; white-space:nowrap;">             0.385  </td><td class="td11" id="TBL-88-4-5" style="text-align:right; white-space:nowrap;">                    0.536  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 99 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>Without adaptation the mean error during the fault is
+<!-- l. 99 --><math display="inline"><mrow><mo>−</mo><mn>0.42</mn></mrow></math> mol %; the bias
+update reduces it to <!-- l. 99 --><math display="inline"><mrow><mo>−</mo><mn>0.07</mn></mrow></math>
+by accumulating an offset of 0.62, and 58 % of the estimates are outside the
+applicability domain. Retraining fires on 1, 7 and 13 August – during the drift
+and after the replacement (table <a href="#the-drifting-bottom-thermocouple-mean-error-of-the-soft-sensor-against-the-true-composition-during-the-fault-and-in-the-weeks-after-the-replacement-the-bias-accumulated-by-the-bias-update-and-the-share-of-estimates-outside-the-applicability-domain-during-the-fault">14.4</a>).
+</p><!-- l. 101 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>The bias update keeps the error small during the fault by
+accumulating a large offset; when the thermocouple is replaced, the offset is
+suddenly wrong and has to be unlearnt from the next laboratory results.
+Retraining is worse in an instructive way: the retraining rule fires during the drift
+and again after the replacement, so the sensor learns the faulty thermocouple as
+if it were the process and then has to be retrained again.
+</p><!-- l. 104 --><p class="indent">   The defence is to look at the input side before adapting. During the fault, a
+large share of the estimates are outside the applicability domain, and the
+SPE contributions point to the bottom temperature (section <a href="13-monitoring-and-continuous-validation.html#the-applicability-domain">13.2</a>). A
+sensible policy therefore suspends retraining – and flags, rather than
+silently absorbs, a growing bias – when the inputs break their correlation
+structure, and asks the instrument technicians to check the suspect input. A
+large or growing accumulated bias is itself a diagnostic signal: it says
+that the model and the process disagree, and someone should find out
+why.
+   
+</p>
+<h3 class="sectionHead" id="sec-14-5"><span class="titlemark">14.5   </span> <a id="x17-16800014.5"></a>Maintenance</h3>
+<!-- l. 108 --><p class="nopar">Adaptation handles the routine. Over years, a soft sensor also needs maintenance
+by people:
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Periodic  review.  </span>Monthly  or  quarterly,  the  owner  looks  at  the
+     residual charts, the accumulated bias, the share of estimates outside
+     the domain and the alarm log, and records the review in the card.
+                                                                     
+
+                                                                     
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Instrument changes. </span>Every replaced, recalibrated or relocated input
+     instrument  is  a  potential  step  change  for  the  sensor;  maintenance
+     orders on input tags should notify the sensor owner.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Process changes. </span>New catalysts, feeds, products and modifications
+     of the flowsheet are evaluated before they happen: will the sensor still
+     be valid, and what data will be needed to revalidate it?
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Laboratory changes. </span>A new method or instrument in the laboratory
+     changes the reference itself.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Retirement. </span>A sensor that is no longer used or can no longer be
+     validated is retired, documented and removed from the control system,
+     rather than left running unowned.</li></ul>
+<!-- l. 123 --><p class="nopar"><span class="ec-lmbx-10x-x-109">The method in brief</span>
+</p><!-- l. 125 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Adapting a soft sensor.</span>
+</p><!-- l. 128 --><p class="indent">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem">Start  with  a  bias  update  computed  against  the  estimate  at  the
+     sampling time; choose a moderate gain (0.3–0.5), limit the step and
+     reject isolated gross errors.
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">Use   recursive   or   moving-window   re-estimation   only   when   the
+     sensitivities change and the data contain enough excitation; watch for
+     wind-up.
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem">Retrain  by  rule  –  persistent  residual  alarms,  enough  new  data,  a
+     cooling-off period – and validate the retrained model before release.
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem">Before adapting, check the input side: suspend retraining and flag the
+     bias when the inputs leave the applicability domain; investigate a large
+     accumulated bias.
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem">Review the sensor periodically and connect it to the maintenance of
+                                                                     
+
+                                                                     
+     its instruments, the process and the laboratory.</dd></dl>
+<!-- l. 142 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Sample prompts for an AI assistant</span>
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmri-10x-x-109">“Implement  recursive  least  squares  with  a  forgetting  factor  and  a
+     covariance reset in Python, and show on simulated data with a step
+     change of one coefficient how the forgetting factor trades tracking speed
+     against noise.”</span>
+</li>
+<li class="itemize"><span class="ec-lmri-10x-x-109">“Our soft sensor’s bias has grown steadily for three weeks while its
+     residual chart stays in control. What could cause this, and what should
+     we check before accepting it?”</span></li></ul>
+<!-- l. 153 --><p class="indent">   Adaptive soft sensors are reviewed by [<a id="x17-168006"></a><a id="page.532"></a><a href="#X0-kadlec2011">5</a>], and concept drift adaptation in
+machine learning by [<a id="x17-168007"></a><a href="#X0-gama2014">108</a>]; bias updates are standard industrial practice [<a id="x17-168008"></a><a href="#X0-fortuna2007">14</a>]. The
+chapter <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/18-adaptive-soft-sensors-and-their.html"><span class="ec-lmri-10x-x-109">Adaptive soft sensors and their lifecycle</span></a> of the data reconciliation
+book [<a id="x17-168009"></a><a href="#X0-datarecbook">13</a>] discusses adaptation when the balances of the plant are also
+available.
+   
+</p>
+<h3 class="sectionHead" id="sec-14-6"><span class="titlemark">14.6   </span> <a id="x17-16900014.6"></a>Summary</h3>
+<ul class="itemize1">
+<li class="itemize">Soft  sensors  drift  with  catalysts,  fouling,  feeds,  instruments  and
+     laboratory methods; adaptation is part of every long-lived sensor.
+     </li>
+<li class="itemize">The  bias  update  is  simple,  stable  and  often  sufficient;  recursive
+     and moving-window methods follow changing sensitivities but need
+     excitation; retraining is the heaviest step and needs validation.
+     </li>
+<li class="itemize">The  bias-update  gain  is  uncritical  over  a  wide  range;  step  limits,
+     gross-error rules and correct timing matter more.
+     </li>
+<li class="itemize">Adaptation corrects errors whatever their cause and can mask a faulty
+     input; the input-side monitoring must gate adaptation, and a growing
+     bias is a diagnostic signal.
+     </li>
+<li class="itemize">Maintenance connects the sensor to its owner, its instruments, the
+     process and the laboratory.</li></ul>
+<!-- l. 170 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Next. </span>Adaptation and maintenance are recurring work for many people over
+many years. Chapter <a href="15-mlops-and-industrial-practice.html#mlops-and-industrial-practice">15</a> organises this work into a lifecycle and places it in
+industrial practice.
+   
+</p>
+<h3 class="likesectionHead" id="review-questions24"> <a id="x17-170000"></a>Review questions</h3>
+<p id="review-questions25"><a id="Q1-17-376"></a>
+<!-- l. 176 --></p><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem">What kinds of change can a bias update follow, and what kinds can it
+     not?
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">What is estimator wind-up in recursive least squares, and when does
+     it happen?
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem">Why must the residual of the bias update be computed at the sampling
+     time of the laboratory sample?
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem">How can an adaptive soft sensor hide a faulty instrument? How can
+     this be prevented?
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem">What should happen to a soft sensor when its bottom thermocouple
+     is replaced?</dd></dl>
+<h3 class="likesectionHead" id="exercises26"> <a id="x17-171000"></a>Exercises</h3>
+<p id="exercises27"><a id="Q1-17-378"></a>
+<!-- l. 192 --></p><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Gated retraining. </span>Modify the retraining strategy so that retraining
+     is suspended while more than half of the estimates of the last day are
+     outside the applicability domain. Does it avoid the retraining during
+     the thermocouple drift?
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Recursive  least  squares.  </span>Fit  <span class="ec-lmtt-10x-x-109">pss.adapt.RLSRegressor </span>on  the
+     development data and update it with every laboratory result of the
+     operation period (<span class="ec-lmtt-10x-x-109">partial_fit</span>). Compare forgetting factors 0.95, 0.98
+     and 0.995.
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Wrong  timing.  </span>Implement  the  bias  update  with  the  residual
+     computed at the arrival time of the result instead of the sampling time.
+     How much does the error grow?
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Bias as a signal. </span>Plot the accumulated bias of the operation period
+     and mark the planted events. Which events could have been diagnosed
+     from it?</dd></dl>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch14.html"></a> </p>
+<nav class='pager'><a class='prev' href='13-monitoring-and-continuous-validation.html'><small>Previous</small>Monitoring and Continuous Validation</a><a class='next' href='15-mlops-and-industrial-practice.html'><small>Next</small>MLOps and Industrial Practice</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x17-16400014.1'>14.1 Why soft sensors drift</a></li><li><a href='#x17-16500014.2'>14.2 Three levels of adaptation</a></li><li><a href='#x17-16600014.3'>14.3 Tuning the bias update</a></li><li><a href='#x17-16700014.4'>14.4 When adaptation hides a fault</a></li><li><a href='#x17-16800014.5'>14.5 Maintenance</a></li><li><a href='#x17-16900014.6'>14.6 Summary</a></li><li><a href='#x17-170000'>Review questions</a></li><li><a href='#x17-171000'>Exercises</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../pysoftsensor-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">pysoftsensor</a> (MIT) · <code>pip install pysoftsensor</code> · DOI <a href='https://doi.org/10.5281/zenodo.25444307' target="_blank" rel="noopener">10.5281/zenodo.25444307</a></footer>
+</body>
+</html>

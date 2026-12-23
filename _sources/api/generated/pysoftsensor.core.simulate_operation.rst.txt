@@ -1,0 +1,12 @@
+﻿pysoftsensor.core.simulate\_operation
+=====================================
+
+.. currentmodule:: pysoftsensor.core
+
+.. autofunction:: simulate_operation
+
+.. include:: pysoftsensor.core.simulate_operation.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

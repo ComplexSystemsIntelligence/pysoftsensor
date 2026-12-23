@@ -1,0 +1,12 @@
+﻿pysoftsensor.select.rank\_inputs
+================================
+
+.. currentmodule:: pysoftsensor.select
+
+.. autofunction:: rank_inputs
+
+.. include:: pysoftsensor.select.rank_inputs.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

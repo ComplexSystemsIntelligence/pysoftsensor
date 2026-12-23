@@ -1,0 +1,12 @@
+﻿pysoftsensor.datasets.make\_assembly\_line
+==========================================
+
+.. currentmodule:: pysoftsensor.datasets
+
+.. autofunction:: make_assembly_line
+
+.. include:: pysoftsensor.datasets.make_assembly_line.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

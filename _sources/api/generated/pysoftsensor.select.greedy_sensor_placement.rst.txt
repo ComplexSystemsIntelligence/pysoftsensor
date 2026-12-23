@@ -1,0 +1,12 @@
+﻿pysoftsensor.select.greedy\_sensor\_placement
+=============================================
+
+.. currentmodule:: pysoftsensor.select
+
+.. autofunction:: greedy_sensor_placement
+
+.. include:: pysoftsensor.select.greedy_sensor_placement.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,50 @@
+
+
+.. _sphx_glr_auto_examples_09_placement:
+
+Sensor Placement
+----------------
+
+Examples of the chapter *Where to Measure: Sensor Placement*.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Choosing measurement locations that make an unmeasured quantity estimable: the conditional variance criterion and greedy placement, first for the average temperature of a corridor, then for the bottom composition of the simulated debutanizer column, over operating regimes and with tolerance to sensor failures.">
+
+.. only:: html
+
+  .. image:: /auto_examples/09_placement/images/thumb/sphx_glr_plot_09_placement_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/09_placement/plot_09_placement`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Where to Measure: Sensor Placement</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/09_placement/plot_09_placement
+

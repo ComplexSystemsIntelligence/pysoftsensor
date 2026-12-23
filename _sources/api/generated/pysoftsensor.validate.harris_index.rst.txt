@@ -1,0 +1,12 @@
+﻿pysoftsensor.validate.harris\_index
+===================================
+
+.. currentmodule:: pysoftsensor.validate
+
+.. autofunction:: harris_index
+
+.. include:: pysoftsensor.validate.harris_index.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

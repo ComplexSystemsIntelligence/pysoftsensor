@@ -1,0 +1,12 @@
+﻿pysoftsensor.prep.band\_powers
+==============================
+
+.. currentmodule:: pysoftsensor.prep
+
+.. autofunction:: band_powers
+
+.. include:: pysoftsensor.prep.band_powers.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

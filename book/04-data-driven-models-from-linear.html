@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>4 Data-Driven Models: From Linear Regression to Local
+Learning · Soft Sensors in Python</title>
+<meta name="description" content="A soft sensor model maps a few input summaries to an estimate of the quality. This chapter builds the model families used for that purpose from the simplest upwards, and at every step asks what the more complex model buys and…" />
+<meta name="author" content="János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/04-data-driven-models-from-linear.html" />
+<meta property="og:title" content="4 Data-Driven Models: From Linear Regression to Local
+Learning · Soft Sensors in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/04-data-driven-models-from-linear.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/cover.png" />
+<meta property="og:description" content="A soft sensor model maps a few input summaries to an estimate of the quality. This chapter builds the model families used for that purpose from the simplest upwards, and at every step asks what the more complex model buys and…" />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/04-data-driven-models-from-linear.html#chapter","name":"4 Data-Driven Models: From Linear Regression to Local Learning","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/04-data-driven-models-from-linear.html","description":"A soft sensor model maps a few input summaries to an estimate of the quality. This chapter builds the model families used for that purpose from the simplest upwards, and at every step asks what the more complex model buys and…","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/#book","name":"Soft Sensors in Python","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/pysoftsensor/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/04-data-driven-models-from-linear.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Soft Sensors in Python</b><small>A lifecycle methodology with the pysoftsensor toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../pysoftsensor-book.pdf'>PDF</a><a href='../pysoftsensor-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='how-to-read-this-book.html'><span class='num'></span>How to Read This Book</a></li><li><a href='01-soft-sensors-closing-the-measurement.html'><span class='num'>1</span>Soft Sensors: Closing the Measurement Gap</a></li><li><a href='02-the-pysoftsensor-toolbox-and-the.html'><span class='num'>2</span>The pysoftsensor Toolbox and the Lifecycle</a></li><li><a href='03-data-for-soft-sensors-from.html'><span class='num'>3</span>Data for Soft Sensors: From the Historian and the Laboratory to
+a Training Table</a></li><li class='current'><a href='04-data-driven-models-from-linear.html'><span class='num'>4</span>Data-Driven Models: From Linear Regression to Local
+Learning</a></li><li><a href='05-hybrid-and-semi-mechanistic-models.html'><span class='num'>5</span>Hybrid and Semi-Mechanistic Models</a></li><li><a href='06-recursive-and-constrained-estimation.html'><span class='num'>6</span>Recursive and Constrained Estimation</a></li><li><a href='07-selecting-inputs.html'><span class='num'>7</span>Selecting Inputs</a></li><li><a href='08-data-reconciliation-and-data-fusion.html'><span class='num'>8</span>Data Reconciliation and Data Fusion</a></li><li><a href='09-where-to-measure-sensor-placement.html'><span class='num'>9</span>Where to Measure: Sensor Placement</a></li><li><a href='10-validation-and-uncertainty.html'><span class='num'>10</span>Validation and Uncertainty</a></li><li><a href='11-interpretable-soft-sensors.html'><span class='num'>11</span>Interpretable Soft Sensors</a></li><li><a href='12-deployment-and-industrial-integration.html'><span class='num'>12</span>Deployment and Industrial Integration</a></li><li><a href='13-monitoring-and-continuous-validation.html'><span class='num'>13</span>Monitoring and Continuous Validation</a></li><li><a href='14-adaptation-and-maintenance.html'><span class='num'>14</span>Adaptation and Maintenance</a></li><li><a href='15-mlops-and-industrial-practice.html'><span class='num'>15</span>MLOps and Industrial Practice</a></li><li><a href='16-product-quality-in-the-process.html'><span class='num'>16</span>Product Quality in the Process Industries</a></li><li><a href='17-spectroscopic-soft-sensors.html'><span class='num'>17</span>Spectroscopic Soft Sensors</a></li><li><a href='18-energy-monitoring-with-soft-sensors.html'><span class='num'>18</span>Energy Monitoring with Soft Sensors</a></li><li><a href='19-manufacturing-and-beyond.html'><span class='num'>19</span>Manufacturing and Beyond</a></li><li><a href='20-outlook-where-soft-sensing-is.html'><span class='num'>20</span>Outlook: Where Soft Sensing Is Going</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API Reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The Example Gallery</a></li><li><a href='c-the-running-cases.html'><span class='num'>C</span>The Running Cases</a></li><li><a href='d-mathematical-summary.html'><span class='num'>D</span>Mathematical Summary</a></li><li><a href='e-glossary.html'><span class='num'>E</span>Glossary</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesmodelsplotmodelspy4"></span><span id="examplesmodelsplotmodelspy3"></span><span id="examplesmodelsplotmodelspy2"></span><span id="examplesmodelsplotmodelspy1"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="datadriven-models-from-linear-regression-to-local-learning"><span class="titlemark">Chapter 4</span><br/> <a id="x7-440004"></a>Data-Driven Models: From Linear Regression to Local
+Learning</h2>
+<div class="box roadmap">
+<!-- l. 5 --><p class="indent">   A soft sensor model maps a few input summaries to an estimate of the
+quality. This chapter builds the model families used for that purpose from the
+simplest upwards, and at every step asks what the more complex model buys and
+what it costs on process data. It starts with linear regression and the problem
+that breaks it on plant data – correlated inputs; it introduces ridge regression
+and partial least squares (PLS), which dominate industrial practice, and dynamic
+extensions for slowly responding qualities; it then turns to nonlinear global
+models (Gaussian processes, tree ensembles, neural networks), to local and
+just-in-time models and to additive models. A comparison on the simulated
+plants with interpolating and extrapolating validation closes the chapter and
+leads to its practical conclusion: on process data the ability to extrapolate
+sensibly matters more than flexibility. The choice of the inputs themselves
+follows in chapter <a href="07-selecting-inputs.html#selecting-inputs">7</a>; models that build on physical knowledge follow in
+chapter <a href="05-hybrid-and-semi-mechanistic-models.html#hybrid-and-semimechanistic-models">5</a>.
+</p><!-- l. 7 --><p class="indent"> <span class="ec-lmbx-10x-x-109">By the end of the chapter, the reader </span>will be able to explain why least
+squares fails with correlated inputs and how ridge regression and PLS repair it;
+choose the number of PLS latent variables; build a dynamic (FIR) soft sensor
+from lagged inputs; describe the behaviour of nonlinear, local and additive
+models inside and outside the training data; compare model families with
+time-ordered validation; and choose a model family for a given soft sensor
+task.
+</p>
+</div>
+<!-- l. 11 --><p class="noindent"></p>
+<table class="tabular" id="TBL-22"><colgroup id="TBL-22-1g"><col id="TBL-22-1"/><col id="TBL-22-2"/></colgroup><tr id="TBL-22-1-"><td class="td01" id="TBL-22-1-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
+stage</span> </p></td><td class="td10" id="TBL-22-1-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Model
+  development:
+  model
+  family</span> </p></td>
+</tr><tr id="TBL-22-2-"><td class="td01" id="TBL-22-2-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Good
+practice
+asks</span> </p></td><td class="td10" id="TBL-22-2-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">The
+  simplest
+  model
+  that
+  meets
+  the
+  requirement,
+  compared
+  fairly
+  with
+  alternatives.</span> </p></td>
+</tr><tr id="TBL-22-3-"><td class="td01" id="TBL-22-3-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-22-3-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Which
+  model
+  family
+  suits
+  the
+  data,
+  the
+  nonlinearity
+  and
+  the
+  dynamics
+  of
+  the
+  task?</span> </p></td>
+</tr><tr id="TBL-22-4-"><td class="td01" id="TBL-22-4-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-22-4-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Aligned
+  training
+  table
+  (chapter </span><a href="03-data-for-soft-sensors-from.html#data-for-soft-sensors-from-the-historian-and-the-laboratory-to-a-training-table"><span class="ec-lmr-10">3</span></a><span class="ec-lmr-10">).</span> </p></td>
+</tr><tr id="TBL-22-5-"><td class="td01" id="TBL-22-5-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-22-5-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">A
+  compared
+  set
+  of
+  models
+  with
+  time-ordered
+  validation
+  errors
+  and
+  a
+  justified
+  choice.</span> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-4-1"><span class="titlemark">4.1   </span> <a id="x7-450004.1"></a>What a soft sensor model has to do</h3>
+<!-- l. 15 --><p class="noindent">A soft sensor model maps a vector of input summaries
+<!-- l. 15 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow></math> – window
+averages of temperatures, pressures and flows, possibly transformed as in section <a href="03-data-for-soft-sensors-from.html#features-from-process-knowledge">3.10</a> – to
+an estimate <!-- l. 15 --><math display="inline"><mrow><mo>ŷ</mo></mrow></math>
+of the quality. In a machine learning course this is a standard regression problem.
+The data it learns from, however, have the properties of chapter <a href="03-data-for-soft-sensors-from.html#data-for-soft-sensors-from-the-historian-and-the-laboratory-to-a-training-table">3</a>: a few
+hundred labelled samples, strongly correlated inputs, noise in the target,
+nonlinear but smooth relations, slow drifts and – decisively – a future that will
+visit conditions the past did not contain. A useful soft sensor model therefore has
+to
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">cope   with   correlated   inputs   </span>without   producing   unstable
+     coefficients;
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">use few parameters </span>relative to the number of laboratory results;
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">extrapolate  sensibly</span>,  degrading  gracefully  rather  than  abruptly
+     when the inputs leave the training range;
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">be maintainable</span>: cheap to retrain, easy to check, possible to explain
+     to the engineers who rely on it.</li></ul>
+<!-- l. 24 --><p class="indent">   Flexibility – the ability to represent arbitrary nonlinear relations – is the
+property that machine learning research optimises. It is valuable when the data
+cover the operating space densely, which for soft sensors is the exception.
+Reviews of the field confirm the pattern: linear latent-variable models have been
+the workhorse of industrial soft sensors for three decades, while the much larger
+body of research on neural and deep models has reached industry far more slowly
+[<a id="x7-45001"></a><a id="page.147"></a><a href="#X0-kadlec2009">3</a>, <a id="x7-45002"></a><a href="#X0-lawrence2024">4</a>, <a id="x7-45003"></a><a href="#X0-souza2016">17</a>, <a id="x7-45004"></a><a href="#X0-sun2021">27</a>]. The chapter therefore climbs the ladder of complexity one rung at a
+time.
+                                                                     
+
+                                                                     
+</p><!-- l. 26 --><p class="indent">   Throughout the chapter, the simulated debutanizer column of section <a href="01-soft-sensors-closing-the-measurement.html#a-first-soft-sensor-and-why-it-is-not-enough">1.8</a>
+(bottom butane content, inputs: two tray temperatures, the bottom temperature
+and the top pressure, target transformed to its logarithm as in <span class="ec-lmbx-10x-x-109">??</span> 3.11) and the
+simulated polyethylene reactor described in chapter <a href="c-the-running-cases.html#the-running-cases">C</a> (melt index of the
+product) serve as test beds. Both are simulations whose true quality is known at
+every instant, so every error can be measured against the truth rather than
+against noisy laboratory values.
+   
+</p>
+<h3 class="sectionHead" id="sec-4-2"><span class="titlemark">4.2   </span> <a id="x7-460004.2"></a>Linear regression and correlated inputs</h3>
+<!-- l. 30 --><p class="noindent">The simplest soft sensor is a linear combination of the inputs,
+</p>
+<table class="equation"><tr><td>
+<!-- l. 32 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x7-46001r1"></mstyle><!-- endlabel --><mo>ŷ</mo><mo>=</mo><msub><mrow><mi>b</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>+</mo><munderover accent="false" accentunder="false"><mrow><mo>∑</mo></mrow><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>m</mi></mrow></munderover><msub><mrow><mi>b</mi></mrow><mrow><mi>j</mi></mrow></msub><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>=</mo><msub><mrow><mi>b</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>+</mo><msup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mo>⊤</mo></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle><mo>,</mo></mrow></math></td><td class="eq-no">(4.1)</td></tr></table>
+<!-- l. 35 --><p class="noindent">
+</p><!-- l. 37 --><p class="indent">   whose coefficients are estimated by <span class="ec-lmbx-10x-x-109">ordinary least squares </span>(OLS) from the
+<!-- l. 37 --><math display="inline"><mrow><mi>n</mi></mrow></math>
+rows of the training table, collected in the matrix
+<!-- l. 37 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow></math>
+(<!-- l. 37 --><math display="inline"><mrow><mi>n</mi><mo>×</mo><mi>m</mi></mrow></math>, inputs centred)
+and the vector <!-- l. 37 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle></mrow></math>:
+</p>
+<table class="equation"><tr><td>
+<!-- l. 39 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x7-46002r2"></mstyle><!-- endlabel --><mover accent="true"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle></mrow><mo accent="true">^</mo></mover><mo>=</mo><msup><mrow><mo>(</mo><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mo>⊤</mo></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mo>⊤</mo></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle><mo>,</mo><mspace class="qquad" width="2em"></mspace><mi>Cov</mi><!-- nolimits --><mo>(</mo><mover accent="true"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle></mrow><mo accent="true">^</mo></mover><mo>)</mo><mo>=</mo><msup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow></msup><msup><mrow><mo>(</mo><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mo>⊤</mo></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>.</mo></mrow></math></td><td class="eq-no">(4.2)</td></tr></table>
+<!-- l. 44 --><p class="noindent">
+</p><!-- l. 46 --><p class="indent">   The second expression is the source of the trouble. When two inputs carry nearly the same
+information, <!-- l. 46 --><math display="inline"><mrow><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mo>⊤</mo></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow></math>
+is nearly singular: one of its eigenvalues is close to zero, and the variance of
+the coefficients along the corresponding direction – the <span class="ec-lmri-10x-x-109">difference </span>of the
+two coefficients – becomes huge. The model still predicts well inside the
+data, because errors in the two coefficients cancel, but the coefficients
+themselves are meaningless and the predictions become erratic as soon as the
+two inputs stop moving together, for example when one of the sensors
+drifts.
+<a id="x7-46003r1"></a>
+</p><!-- l. 48 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 4.1 Correlated inputs make least squares unstable</span>
+</p><!-- l. 49 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Two thermocouples in the bottom of the column measure almost the
+same temperature. What happens to the coefficients of a linear soft sensor that
+uses both?
+</p><!-- l. 51 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>We add a second bottom temperature – the first plus
+0.05 K of independent noise – to the tray-12 temperature, fit ln C4 by
+least squares, ridge regression and a one-component PLS model on 200
+bootstrap resamples of the training table, and look at the spread of the two
+bottom-temperature coefficients.
+</p>
+<!-- l. 53 --><pre class="lstinputlisting" id="listing-18"><span class="label"><a id="x7-46004r50"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">from</span></span><span style="color:#000000"> <span class="ec-lmtt-9">sklearn.linear_model</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">import</span></span><span style="color:#000000"> <span class="ec-lmtt-9">LinearRegression, Ridge</span> 
+</span><span class="label"><a id="x7-46005r51"></a></span> 
+<span class="label"><a id="x7-46006r52"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rng</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.random.default_rng(3)</span> 
+</span><span class="label"><a id="x7-46007r53"></a></span><span style="color:#000000"><span class="ec-lmtt-9">X2</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= table[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_tray12</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_bottom</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#000000"><span class="ec-lmtt-9">copy</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span> 
+<span class="label"><a id="x7-46008r54"></a></span><span style="color:#000000"><span class="ec-lmtt-9">X2</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_bottom_2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= X2.T_bottom + rng.normal(</span> 
+</span><span class="label"><a id="x7-46009r55"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">0, 0.05,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">X2</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-46010r56"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">a second, redundant sensor</span> 
+</span><span class="label"><a id="x7-46011r57"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ylog</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.log(table.y)</span> 
+</span><span class="label"><a id="x7-46012r58"></a></span><span style="color:#000000"><span class="ec-lmtt-9">coefs</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">least</span></span><span style="color:#008662"> <span class="ec-lmtt-9">squares"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[],</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ridge</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[],</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">PLS</span></span><span style="color:#008662"> <span class="ec-lmtt-9">(1 latent variable)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[]}</span> 
+</span><span class="label"><a id="x7-46013r59"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">b</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(200)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000">  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">bootstrap resamples</span> 
+</span><span class="label"><a id="x7-46014r60"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">i = rng.integers(0,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">X2</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">X2</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-46015r61"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">coefs[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">least</span></span><span style="color:#008662"> <span class="ec-lmtt-9">squares"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">append</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x7-46016r62"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">LinearRegression().fit(X2.iloc[i], ylog.iloc[i]).coef_</span> 
+</span><span class="label"><a id="x7-46017r63"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x7-46018r64"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">coefs[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ridge</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">append</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x7-46019r65"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">make_pipeline(StandardScaler(), Ridge(alpha=5.0))</span> 
+</span><span class="label"><a id="x7-46020r66"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">.fit(X2.iloc[i], ylog.iloc[i])[-1]</span> 
+</span><span class="label"><a id="x7-46021r67"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">.coef_</span> 
+</span><span class="label"><a id="x7-46022r68"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">/ X2.std().to_numpy()</span> 
+</span><span class="label"><a id="x7-46023r69"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x7-46024r70"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">coefs[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">PLS</span></span><span style="color:#008662"> <span class="ec-lmtt-9">(1 latent variable)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">append</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x7-46025r71"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">pss.models.PLSRegressor(1).fit(X2.iloc[i], ylog.iloc[i]).coef_</span> 
+</span><span class="label"><a id="x7-46026r72"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                                 </span><span class="ec-lmtt-8">04_models/plot_04_models</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/04_models/plot_04_models.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 53 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/04_models/plot_04_models.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 55 --><p class="noindent" id="coefficients-of-two-nearly-identical-bottom-temperatures-in-bootstrap-fits-of-a-linear-soft-sensor-of-the-simulated-column-least-squares-left-gives-coefficients-of-opposite-sign-that-change-from-resample-to-resample-ridge-regression-and-pls-share-the-effect-equally-between-the-two-sensors-and-give-almost-the-same-coefficients-every-time"><img alt="Figure 4.1" class="exfig" src="figures/04_models/plot_04_models_1.png"/> <a id="x7-46029r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.1.  </span></span><span class="content"><span class="ec-lmr-10">Coefficients  of  two  nearly  identical  bottom  temperatures  in  200
+bootstrap fits of a linear soft sensor of the simulated column. Least squares (left)
+gives coefficients of opposite sign that change from resample to resample; ridge
+regression and PLS share the effect equally between the two sensors and give almost
+the same coefficients every time.</span> </span></figcaption><!-- tex4ht:label?: x7-46029r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/04_models/plot_04_models.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_models/plot_04_models.html" target="_blank" rel="noopener">Example <code>plot_04_models.py</code> in the gallery</a></p></figure>
+<!-- l. 57 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The two temperatures correlate with
+<!-- l. 57 --><math display="inline"><mrow><mi>r</mi><mo>=</mo><mn>0.9999</mn></mrow></math>.
+The least-squares coefficient of the first varies around
+<!-- l. 57 --><math display="inline"><mrow><mo>−</mo><mn>0.50</mn></mrow></math> <!-- l. 57 --><math display="inline"><mrow><msup><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">K</mtext></mstyle></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>
+with a bootstrap standard deviation of 0.15, the second around
+<!-- l. 57 --><math display="inline"><mrow><mo>+</mo><mn>0.04</mn></mrow></math>
+with the same spread; individual fits even give the second
+sensor the larger weight. Ridge regression gives both sensors
+<!-- l. 57 --><math display="inline"><mrow><mo>−</mo><mn>0.088</mn><mo>±</mo><mn>0.004</mn></mrow></math>, PLS
+<!-- l. 57 --><math display="inline"><mrow><mo>−</mo><mn>0.050</mn><mo>±</mo><mn>0.001</mn></mrow></math>
+(fig. <a href="#coefficients-of-two-nearly-identical-bottom-temperatures-in-bootstrap-fits-of-a-linear-soft-sensor-of-the-simulated-column-least-squares-left-gives-coefficients-of-opposite-sign-that-change-from-resample-to-resample-ridge-regression-and-pls-share-the-effect-equally-between-the-two-sensors-and-give-almost-the-same-coefficients-every-time">4.1</a>).
+</p><!-- l. 59 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>Least squares divides the effect between redundant inputs
+arbitrarily, and the division changes with every new data set. A model whose
+coefficients flip with each retraining cannot be checked by an engineer
+and fails when one sensor drifts. Regularised and latent-variable models
+spread the effect over correlated inputs and give stable, interpretable
+coefficients.
+</p><!-- l. 62 --><p class="indent">   Two classic remedies follow from eq. (<a href="#x7-46002r2">4.2</a>). <span class="ec-lmbx-10x-x-109">Ridge regression </span>adds a penalty
+<!-- l. 62 --><math display="inline"><mrow><mi>λ</mi><mo>∥</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle><msup><mrow><mo>∥</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math> to the least-squares
+criterion, which replaces <!-- l. 62 --><math display="inline"><mrow><msup><mrow><mo>(</mo><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mo>⊤</mo></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>
+by <!-- l. 62 --><math display="inline"><mrow><msup><mrow><mo>(</mo><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mo>⊤</mo></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><mo>+</mo><mi>λ</mi><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐈</mtext></mstyle><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>:
+directions with small input variance are shrunk, those with large variance are almost
+untouched. <span class="ec-lmbx-10x-x-109">Principal component regression </span>(PCR) regresses the target on the
+first <!-- l. 62 --><math display="inline"><mrow><mi>a</mi></mrow></math>
+principal components of the inputs – the directions of largest input variance –
+and discards the rest [<a id="x7-46030"></a><a id="page.152"></a><a href="#X0-jolliffe2002">45</a>]. Both trade a small bias for a large reduction in
+variance [<a id="x7-46031"></a><a href="#X0-hastie2009">46</a>]. Their common weakness is that they decide which directions to
+keep from the inputs alone, regardless of whether those directions matter for the
+target.
+   
+</p>
+<h3 class="sectionHead" id="sec-4-3"><span class="titlemark">4.3   </span> <a id="x7-470004.3"></a>Partial least squares</h3>
+<!-- l. 66 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Partial least squares </span>(PLS) regression also projects the inputs
+onto a few <span class="ec-lmri-10x-x-109">latent variables</span>, but chooses the projection directions by
+                                                                     
+
+                                                                     
+their covariance with the target [<a id="x7-47001"></a><a href="#X0-wold2001">26</a>, <a id="x7-47002"></a><a href="#X0-geladi1986">47</a>]. The algorithm proceeds
+one latent variable at a time (fig. <a href="#pls-regression-each-latent-variable-is-a-weighted-combination-of-the-autoscaled-inputs-the-weights-maximise-its-covariance-with-the-target-after-each-component-the-explained-part-is-removed-from-the-inputs-deflation-the-target-is-regressed-on-the-scores">4.2</a>). It finds the weight vector
+<!-- l. 66 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐰</mtext></mstyle></mrow><mrow><mi>a</mi></mrow></msub></mrow></math> whose
+score <!-- l. 66 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐭</mtext></mstyle></mrow><mrow><mi>a</mi></mrow></msub><mo>=</mo><msub><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mi>a</mi></mrow></msub><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐰</mtext></mstyle></mrow><mrow><mi>a</mi></mrow></msub></mrow></math>
+has the largest covariance with the target, removes from the inputs what this
+score explains (<span class="ec-lmri-10x-x-109">deflation</span>), and repeats with the residual inputs:
+</p>
+<table class="equation"><tr><td>
+<!-- l. 68 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x7-47003r3"></mstyle><!-- endlabel --><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐰</mtext></mstyle></mrow><mrow><mi>a</mi></mrow></msub><mo>=</mo><mi class="loglike">arg</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><munder class="msub"><mrow><mi>max</mi></mrow><mrow><mo>∥</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐰</mtext></mstyle><mo>∥</mo><mo>=</mo><mn>1</mn></mrow></munder><mi>cov</mi><!-- nolimits --><msup><mrow><mo>(</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mi>a</mi></mrow></msub><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐰</mtext></mstyle><mo>,</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐭</mtext></mstyle></mrow><mrow><mi>a</mi></mrow></msub><mo>=</mo><msub><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mi>a</mi></mrow></msub><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐰</mtext></mstyle></mrow><mrow><mi>a</mi></mrow></msub><mo>,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mi>a</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mi>a</mi></mrow></msub><mo>−</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐭</mtext></mstyle></mrow><mrow><mi>a</mi></mrow></msub><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow><mi>a</mi></mrow><mrow><mo>⊤</mo></mrow></msubsup><mo>.</mo></mrow></math></td><td class="eq-no">(4.3)</td></tr></table>
+<!-- l. 73 --><p class="noindent">
+</p><!-- l. 75 --><p class="indent">   Here <!-- l. 75 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mn>1</mn></mrow></msub></mrow></math> is the autoscaled
+input matrix and <!-- l. 75 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐩</mtext></mstyle></mrow><mrow><mi>a</mi></mrow></msub><mo>=</mo><msubsup><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle></mrow><mrow><mi>a</mi></mrow><mrow><mo>⊤</mo></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐭</mtext></mstyle></mrow><mrow><mi>a</mi></mrow></msub><mo>∕</mo><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐭</mtext></mstyle></mrow><mrow><mi>a</mi></mrow><mrow><mo>⊤</mo></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐭</mtext></mstyle></mrow><mrow><mi>a</mi></mrow></msub></mrow></math> the
+loading vector of the <!-- l. 75 --><math display="inline"><mrow><mi>a</mi></mrow></math>-th
+latent variable. The target is regressed on the scores, and the result can be
+written back as an ordinary linear model of the inputs, eq. (<a href="#x7-46001r1">4.1</a>). With one latent
+variable, PLS gives every input a weight proportional to its covariance with the
+target – which is why, in <span class="ec-lmbx-10x-x-109">??</span> 4.1, the two redundant sensors receive identical
+coefficients.
+</p>
+<figure class="figure">
+<!-- l. 77 --><p class="noindent" id="pls-regression-each-latent-variable-is-a-weighted-combination-of-the-autoscaled-inputs-the-weights-maximise-its-covariance-with-the-target-after-each-component-the-explained-part-is-removed-from-the-inputs-deflation-the-target-is-regressed-on-the-scores"><img alt="Figure 4.2" class="exfig" src="figures/concepts/05-pls.png"/> <a id="x7-47004r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.2. </span></span><span class="content"><span class="ec-lmr-10">PLS regression. Each latent variable is a weighted combination of the
+autoscaled inputs; the weights maximise its covariance with the target. After each
+component the explained part is removed from the inputs (deflation); the target is
+regressed on the scores.</span> </span></figcaption><!-- tex4ht:label?: x7-47004r2  -->
+</figure>
+<!-- l. 79 --><p class="indent">   PLS became the standard method of industrial soft sensors because it handles
+correlated inputs, works even with fewer samples than inputs, produces scores
+and loadings that engineers can inspect, and shares its latent space with
+multivariate statistical process monitoring, so that the same model both
+estimates the quality and checks whether the inputs are still normal
+(chapter <a href="13-monitoring-and-continuous-validation.html#monitoring-and-continuous-validation">13</a>) [<a id="x7-47005"></a><a id="page.156"></a><a href="#X0-kresta1994">16</a>, <a id="x7-47006"></a><a href="#X0-macgregor1995">48</a>]. Its one hyperparameter is the number of latent variables
+<!-- l. 79 --><math display="inline"><mrow><mi>a</mi></mrow></math>. Too
+few leave information unused; too many fit the noise of the laboratory results.
+<span class="ec-lmtt-10x-x-109">pss.models.PLSRegressor </span>autoscales the inputs, estimates the error for each
+<!-- l. 79 --><math display="inline"><mrow><mi>a</mi></mrow></math>
+by time-ordered (forward-chaining) cross-validation, and applies the
+<span class="ec-lmbx-10x-x-109">one-standard-error rule</span>: it takes the smallest model whose error is within one
+standard error of the best [<a id="x7-47007"></a><a href="#X0-hastie2009">46</a>].
+<a id="x7-47008r2"></a>
+</p><!-- l. 81 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 4.2 How many latent variables?</span>
+</p><!-- l. 82 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Choose the number of latent variables of the PLS model of ln C4 on
+the four inputs of the column.
+</p><!-- l. 84 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>The cross-validation curve of <span class="ec-lmtt-10x-x-109">PLSRegressor </span>for one to
+four latent variables.
+</p>
+<!-- l. 86 --><pre class="lstinputlisting" id="listing-19"><span class="label"><a id="x7-47009r92"></a></span><span style="color:#000000"><span class="ec-lmtt-9">pls</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.models.PLSRegressor(max_components=4).fit(table[INPUTS], np.log(table.y))</span> 
+</span><span class="label"><a id="x7-47010r93"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cc</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pls.cv_curve_</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">time-ordered CV error for 1..4 latent variables</span> 
+</span><span class="label"><a id="x7-47011r94"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">cc</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">\</span></span><span style="color:#008662"><span class="ec-lmtt-9">nchosen</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">pls.n_components_)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                                 </span><span class="ec-lmtt-8">04_models/plot_04_models</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/04_models/plot_04_models.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 86 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/04_models/plot_04_models.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 88 --><p class="noindent" id="choosing-the-number-of-pls-latent-variables-for-the-simulated-column-target-ln-c-forwardchaining-crossvalidation-error-bars-one-standard-error-the-error-falls-sharply-up-to-three-latent-variables-the-onestandarderror-rule-dashed-line-selects-the-smallest-model-close-to-the-minimum"><img alt="Figure 4.3" class="exfig" src="figures/04_models/plot_04_models_2.png"/> <a id="x7-47014r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.3. </span></span><span class="content"><span class="ec-lmr-10">Choosing the number of PLS latent variables for the simulated column
+(target ln C4, forward-chaining cross-validation, error bars: one standard error).
+The error falls sharply up to three latent variables; the one-standard-error rule
+(dashed line) selects the smallest model close to the minimum.</span> </span></figcaption><!-- tex4ht:label?: x7-47014r3  -->
+</figure>
+<!-- l. 90 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>One latent variable leaves a cross-validated error of 0.26 (in ln
+C4), two reduce it to 0.070, three to 0.058; a fourth adds nothing (fig. <a href="#choosing-the-number-of-pls-latent-variables-for-the-simulated-column-target-ln-c-forwardchaining-crossvalidation-error-bars-one-standard-error-the-error-falls-sharply-up-to-three-latent-variables-the-onestandarderror-rule-dashed-line-selects-the-smallest-model-close-to-the-minimum">4.3</a>). The
+rule selects three.
+</p><!-- l. 92 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>The curve flattens at the number of independent effects in the data –
+here the composition, the pressure and the operating mode. A model with more
+latent variables than effects does not improve the estimate but makes it more
+sensitive to noise and drift.
+</p>
+<div class="box hintbox">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Try it in the browser</span>
+</p><!-- l. 95 --><p class="indent">   The interactive app <span class="ec-lmri-10x-x-109">PLS: latent variables, collinearity and the bias–variance
+trade-off</span>: <a class="url" href="\fcdocs /apps/pls-components.html" target="_blank" rel="noopener"><span class="ec-lmtt-10x-x-109">\fcdocs/apps/pls-components.html</span></a>
+</p>
+</div>
+<h3 class="sectionHead" id="sec-4-4"><span class="titlemark">4.4   </span> <a id="x7-480004.4"></a>Dynamic models</h3>
+<!-- l. 99 --><p class="noindent">A static model relates the target to the current window averages of the inputs.
+When the target responds to the inputs with delays and time constants that are
+long compared with the averaging window, past inputs carry information that
+the current ones do not. A typical case is a well-mixed reactor: the product
+leaving it is a blend of everything produced during the last few residence times,
+so its quality depends on the history of the recipe, not on its present
+value.
+</p><!-- l. 101 --><p class="indent">   The simplest dynamic extension is the <span class="ec-lmbx-10x-x-109">finite impulse response </span>(FIR)
+structure: the input vector is augmented with lagged copies of the inputs, and a
+linear model is fitted on the augmented vector [<a id="x7-48001"></a><a id="page.159"></a><a href="#X0-ku1995">49</a>]:
+</p>
+<table class="equation"><tr><td>
+<!-- l. 103 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x7-48002r4"></mstyle><!-- endlabel --><mo>ŷ</mo><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mrow><mi>b</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>+</mo><munder class="msub"><mrow><mo>∑</mo></mrow><mrow><mi>j</mi></mrow></munder><munderover accent="false" accentunder="false"><mrow><mo>∑</mo></mrow><mrow><mi>ℓ</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>L</mi></mrow></munderover><msub><mrow><mi>b</mi></mrow><mrow><mi>j</mi><mi>ℓ</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mover accent="true"><mrow><mi>x</mi></mrow><mo accent="true">¯</mo></mover></mrow><mrow><mi>j</mi></mrow></msub><mo>(</mo><mi>t</mi><mo>−</mo><mi>ℓ</mi><mspace class="thinspace" width="0.17em"></mspace><mi mathvariant="normal">Δ</mi><mo>)</mo><mo>.</mo></mrow></math></td><td class="eq-no">(4.4)</td></tr></table>
+<!-- l. 106 --><p class="noindent">
+</p><!-- l. 108 --><p class="indent">   Here <!-- l. 108 --><math display="inline"><mrow><msub><mrow><mover accent="true"><mrow><mi>x</mi></mrow><mo accent="true">¯</mo></mover></mrow><mrow><mi>j</mi></mrow></msub><mo>(</mo><mi>t</mi><mo>−</mo><mi>ℓ</mi><mi mathvariant="normal">Δ</mi><mo>)</mo></mrow></math> is the window
+average of input <!-- l. 108 --><math display="inline"><mrow><mi>j</mi></mrow></math>
+<!-- l. 108 --><math display="inline"><mrow><mi>ℓ</mi></mrow></math> steps of length
+<!-- l. 108 --><math display="inline"><mrow><mi mathvariant="normal">Δ</mi></mrow></math> back, and the
+coefficients <!-- l. 108 --><math display="inline"><mrow><msub><mrow><mi>b</mi></mrow><mrow><mi>j</mi><mn>0</mn></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>b</mi></mrow><mrow><mi>jL</mi></mrow></msub></mrow></math>
+of each input form its impulse response: how strongly an input change
+<!-- l. 108 --><math display="inline"><mrow><mi>ℓ</mi></mrow></math> steps
+ago still affects the quality. The lagged copies of an input are strongly correlated
+with each other, so the FIR model is fitted with PLS. Recurrent, convolutional
+and attention-based neural networks generalise the idea to nonlinear
+dynamics [<a id="x7-48003"></a><a id="page.160"></a><a href="#X0-sun2021">27</a>, <a id="x7-48004"></a><a href="#X0-yuan2020">50</a>], at the price of many more parameters and much more
+data.
+<a id="x7-48005r3"></a>
+</p><!-- l. 110 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 4.3 A dynamic soft sensor for a mixing reactor</span>
+</p><!-- l. 111 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>In the simulated polyethylene reactor, the melt index (MI) of the
+product depends on the hydrogen-to-ethylene ratio, the comonomer ratio
+and the temperature of the last several hours. Does a dynamic model
+help?
+</p><!-- l. 113 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>A static PLS model of ln MI on 30-minute averages of
+ln(<!-- l. 113 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">H</mtext></mstyle></mrow><mrow><mn>2</mn></mrow></msub></mrow></math>/<!-- l. 113 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">C</mtext></mstyle></mrow><mrow><mn>2</mn></mrow></msub></mrow></math>),
+<!-- l. 113 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">C</mtext></mstyle></mrow><mrow><mn>4</mn></mrow></msub></mrow></math>/<!-- l. 113 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">C</mtext></mstyle></mrow><mrow><mn>2</mn></mrow></msub></mrow></math>
+and the reactor temperature is compared with an FIR model that adds
+hourly means of the same variables lagged by 1, 2, 3, 4, 6 and 8 hours;
+both are evaluated by forward-chaining cross-validation against the true
+MI.
+</p>
+<!-- l. 115 --><pre class="lstinputlisting" id="listing-20"><span class="label"><a id="x7-48006r123"></a></span><span style="color:#000000"><span class="ec-lmtt-9">PR</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= recipe(pdev.process)</span> 
+</span><span class="label"><a id="x7-48007r124"></a></span><span style="color:#000000"><span class="ec-lmtt-9">static</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnH2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">C4_C2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_reactor</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x7-48008r125"></a></span><span style="color:#000000"><span class="ec-lmtt-9">dynamic</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= static + [f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">c</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"><span class="ec-lmtt-9">_lag</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">L</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"><span class="ec-lmtt-9">h</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">L</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">LAGS</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">c</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">static]</span> 
+</span><span class="label"><a id="x7-48009r126"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x7-48010r127"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, inp</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">static</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">30-min window"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">static), (</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">FIR</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">lags up to 8 h"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">dynamic)]:</span> 
+</span><span class="label"><a id="x7-48011r128"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">t = pss.prep.align_lab(PR, pdev.lab, inputs=inp)</span> 
+</span><span class="label"><a id="x7-48012r129"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">tt = pss.prep.align_lab(PR, pdev.lab, inputs=inp, value_col=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">true</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-48013r130"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">p = pss.validate.cross_val_predictions(</span> 
+</span><span class="label"><a id="x7-48014r131"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">logged(pss.models.PLSRegressor()), t[inp], t.y</span> 
+</span><span class="label"><a id="x7-48015r132"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x7-48016r133"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">r = pss.validate.metrics(tt.y, p)</span> 
+</span><span class="label"><a id="x7-48017r134"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows.append((name,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">inp</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">r[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">r[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                                 </span><span class="ec-lmtt-8">04_models/plot_04_models</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/04_models/plot_04_models.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 115 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/04_models/plot_04_models.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><div class="table">
+<!-- l. 117 --><p class="indent"> </p><figure class="float" id="x7-48020r1"><span id="static-versus-dynamic-fir-soft-sensors-for-the-melt-index-of-the-simulated-polyethylene-reactor-pls-on-ln-mi-forwardchaining-crossvalidation-on-the-development-period-error-against-the-true-mi-at-the-sampling-times-the-lagged-inputs-approximate-the-residencetime-mixing-of-the-reactor"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 4.1. </span></span><span class="content"><span class="ec-lmr-10">Static versus dynamic (FIR) soft sensors for the melt index of the
+simulated polyethylene reactor (PLS on ln MI, forward-chaining cross-validation
+on the development period, error against the true MI at the sampling times). The
+lagged inputs approximate the residence-time mixing of the reactor.</span> </span></figcaption><!-- tex4ht:label?: x7-48020r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-23"><colgroup id="TBL-23-1g"><col id="TBL-23-1"/><col id="TBL-23-2"/><col id="TBL-23-3"/><col id="TBL-23-4"/></colgroup><tr id="TBL-23-1-"><td class="td11" id="TBL-23-1-1" style="text-align:left; white-space:nowrap;"> model                      </td><td class="td11" id="TBL-23-1-2" style="text-align:right; white-space:nowrap;"> inputs  </td><td class="td11" id="TBL-23-1-3" style="text-align:right; white-space:nowrap;"> RMSE [g/10 min]  </td><td class="td11" id="TBL-23-1-4" style="text-align:right; white-space:nowrap;">   R2  </td>
+</tr><tr id="TBL-23-2-"><td class="td11" id="TBL-23-2-1" style="text-align:left; white-space:nowrap;"> static, 30-min window  </td><td class="td11" id="TBL-23-2-2" style="text-align:right; white-space:nowrap;">     3  </td><td class="td11" id="TBL-23-2-3" style="text-align:right; white-space:nowrap;">            0.443  </td><td class="td11" id="TBL-23-2-4" style="text-align:right; white-space:nowrap;"> 0.944  </td>
+</tr><tr id="TBL-23-3-"><td class="td11" id="TBL-23-3-1" style="text-align:left; white-space:nowrap;"> FIR, lags up to 8 h     </td><td class="td11" id="TBL-23-3-2" style="text-align:right; white-space:nowrap;">    21  </td><td class="td11" id="TBL-23-3-3" style="text-align:right; white-space:nowrap;">            0.346  </td><td class="td11" id="TBL-23-3-4" style="text-align:right; white-space:nowrap;"> 0.966  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 119 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The FIR model reduces the error from 0.44 to 0.35 g/10 min and
+raises <!-- l. 119 --><math display="inline"><mrow><msup><mrow><mi>R</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>
+from 0.944 to 0.966 (table <a href="#static-versus-dynamic-fir-soft-sensors-for-the-melt-index-of-the-simulated-polyethylene-reactor-pls-on-ln-mi-forwardchaining-crossvalidation-on-the-development-period-error-against-the-true-mi-at-the-sampling-times-the-lagged-inputs-approximate-the-residencetime-mixing-of-the-reactor">4.1</a>).
+</p><!-- l. 121 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>The lagged inputs let the model learn the mixing of the reactor from
+data – with 21 correlated inputs where three would do. Chapter <a href="05-hybrid-and-semi-mechanistic-models.html#hybrid-and-semimechanistic-models">5</a> captures the
+same effect with a single input computed from a mixing model, which needs fewer
+data and extrapolates better.
+   
+</p>
+<h3 class="sectionHead" id="sec-4-5"><span class="titlemark">4.5   </span> <a id="x7-490004.5"></a>Nonlinear global models</h3>
+<!-- l. 126 --><p class="noindent">When the relation between inputs and target is markedly nonlinear and the data
+cover the operating space well, nonlinear regression can improve on linear models.
+Four families are common in the soft sensor literature.
+</p><!-- l. 128 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Gaussian process regression </span>(GPR) places a prior distribution over
+functions, defined by a covariance kernel that states how similar the outputs of
+two input points are expected to be [<a id="x7-49001"></a><a id="page.164"></a><a href="#X0-rasmussen2006">51</a>]. Conditioning on the data gives a
+predictive mean and a predictive variance. With a radial-basis kernel the mean
+reverts to the training average far from the data, and the variance grows
+there – a useful warning that the model is extrapolating. GPR works well
+with a few hundred samples, which matches the size of laboratory data
+sets.
+</p><!-- l. 130 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Tree ensembles </span>– random forests [<a id="x7-49002"></a><a href="#X0-breiman2001">52</a>] and gradient boosting – combine
+many regression trees, each of which partitions the input space into boxes with a
+constant prediction. They are robust, need little tuning and handle interactions
+automatically, but their predictions are piecewise constant, and outside the
+training range every tree returns the value of its outermost box: the ensemble is
+<span class="ec-lmri-10x-x-109">flat</span>.
+</p><!-- l. 132 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Neural networks </span>– multilayer perceptrons and recurrent, convolutional and
+attention-based architectures – are universal approximators with many
+parameters. They dominate the research literature on soft sensors [<a id="x7-49003"></a><a href="#X0-sun2021">27</a>], but a
+recent practical survey notes their limited industrial success [<a id="x7-49004"></a><a href="#X0-lawrence2024">4</a>]: they need large
+data sets, careful regularisation and expertise to maintain, and their behaviour
+outside the data is unpredictable. <span class="ec-lmbx-10x-x-109">Kolmogorov–Arnold networks </span>(KAN)
+                                                                     
+
+                                                                     
+place learnable univariate functions on the edges of the network [<a id="x7-49005"></a><a href="#X0-liu2024kan">53</a>]; their
+components can be inspected and, through symbolic regression, turned into
+formulas. [<a id="x7-49006"></a><a href="#X0-fricz2026">54</a>] applied them to industrial product quality prediction and analysed
+their interpretability.
+</p><!-- l. 134 --><p class="indent">   The behaviour of these families is easiest to see in one dimension.
+<a id="x7-49007r4"></a>
+</p><!-- l. 136 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 4.4 Inside and outside the data</span>
+</p><!-- l. 137 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>A smooth, saturating relation
+<!-- l. 137 --><math display="inline"><mrow><mi>y</mi><mo>=</mo><mn>1.5</mn><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><mn>1</mn><mo>+</mo><mi>x</mi><mo>)</mo></mrow></math> is
+observed with noise for inputs between 0 and 6. How do four model families
+predict it, inside this range and beyond it, up to 9?
+</p><!-- l. 139 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>A linear model, a Gaussian process, a random forest
+and a small neural network are fitted to 60 noisy points; their errors against the
+true relation are computed inside and outside the data.
+</p>
+<!-- l. 141 --><pre class="lstinputlisting" id="listing-21"><span class="label"><a id="x7-49008r147"></a></span><span style="color:#000000"><span class="ec-lmtt-9">xs</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.sort(rng.uniform(0, 6, 60))[:,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x7-49009r148"></a></span><span style="color:#000000"><span class="ec-lmtt-9">f_true</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">lambda</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x: 1.5 * np.log1p(x)</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">noqa: E731</span> 
+</span><span class="label"><a id="x7-49010r149"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ys</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= f_true(xs).ravel() + rng.normal(0, 0.08, 60)</span> 
+</span><span class="label"><a id="x7-49011r150"></a></span><span style="color:#000000"><span class="ec-lmtt-9">xg</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.linspace(0, 9, 300)[:,</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x7-49012r151"></a></span><span style="color:#000000"><span class="ec-lmtt-9">toy</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x7-49013r152"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">linear</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">LinearRegression(),</span> 
+</span><span class="label"><a id="x7-49014r153"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Gaussian</span></span><span style="color:#008662"> <span class="ec-lmtt-9">process"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">GaussianProcessRegressor(</span> 
+</span><span class="label"><a id="x7-49015r154"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">ConstantKernel() * RBF(1.0) + WhiteKernel(0.01), normalize_y=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span> 
+<span class="label"><a id="x7-49016r155"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">),</span> 
+</span><span class="label"><a id="x7-49017r156"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">random</span></span><span style="color:#008662"> <span class="ec-lmtt-9">forest"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">RandomForestRegressor(300, min_samples_leaf=3, random_state=0),</span> 
+</span><span class="label"><a id="x7-49018r157"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">neural</span></span><span style="color:#008662"> <span class="ec-lmtt-9">network"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">make_pipeline(</span> 
+</span><span class="label"><a id="x7-49019r158"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">StandardScaler(),</span> 
+</span><span class="label"><a id="x7-49020r159"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">MLPRegressor(</span> 
+</span><span class="label"><a id="x7-49021r160"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">hidden_layer_sizes=(32, 16), alpha=1e-3, max_iter=5000, random_state=0</span> 
+</span><span class="label"><a id="x7-49022r161"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">),</span> 
+</span><span class="label"><a id="x7-49023r162"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">),</span> 
+</span><span class="label"><a id="x7-49024r163"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x7-49025r164"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fits</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {name: m.fit(xs, ys).predict(xg)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, m</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">toy.items()}</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                                 </span><span class="ec-lmtt-8">04_models/plot_04_models</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/04_models/plot_04_models.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 141 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/04_models/plot_04_models.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 143 --><p class="noindent" id="four-model-families-fitted-to-noisy-samples-of-a-saturating-relation-between-and-simulated-data-inside-the-data-the-gaussian-process-follows-the-curve-the-random-forest-is-a-staircase-the-linear-model-misses-the-curvature-outside-the-data-shaded-the-forest-is-flat-the-neural-network-keeps-rising-the-gaussian-process-bends-towards-the-training-mean"><img alt="Figure 4.4" class="exfig" src="figures/04_models/plot_04_models_3.png"/> <a id="x7-49028r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.4. </span></span><span class="content"><span class="ec-lmr-10">Four model families fitted to 60 noisy samples of a saturating relation
+between 0 and 6 (simulated data). Inside the data the Gaussian process follows
+the curve; the random forest is a staircase; the linear model misses the curvature.
+Outside the data (shaded) the forest is flat, the neural network keeps rising, the
+Gaussian process bends towards the training mean.</span> </span></figcaption><!-- tex4ht:label?: x7-49028r4  -->
+</figure>
+<div class="table">
+<!-- l. 145 --><p class="indent"> </p><figure class="float" id="x7-49029r2"><span id="error-of-the-four-models-of-figfigtoy-against-the-true-relation-inside-and-outside-the-training-data"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 4.2. </span></span><span class="content"><span class="ec-lmr-10">Error of the four models of fig. </span><a href="#four-model-families-fitted-to-noisy-samples-of-a-saturating-relation-between-and-simulated-data-inside-the-data-the-gaussian-process-follows-the-curve-the-random-forest-is-a-staircase-the-linear-model-misses-the-curvature-outside-the-data-shaded-the-forest-is-flat-the-neural-network-keeps-rising-the-gaussian-process-bends-towards-the-training-mean"><span class="ec-lmr-10">4.4</span></a> <span class="ec-lmr-10">against the true relation, inside
+(0–6) and outside (6–9) the training data.</span> </span></figcaption><!-- tex4ht:label?: x7-49029r2  -->
+<div class="tabular">
+<table class="tabular" id="TBL-24"><colgroup id="TBL-24-1g"><col id="TBL-24-1"/><col id="TBL-24-2"/><col id="TBL-24-3"/></colgroup><tr id="TBL-24-1-"><td class="td11" id="TBL-24-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-24-1-2" style="text-align:right; white-space:nowrap;"> RMSE inside  </td><td class="td11" id="TBL-24-1-3" style="text-align:right; white-space:nowrap;"> RMSE outside  </td>
+</tr><tr id="TBL-24-2-"><td class="td11" id="TBL-24-2-1" style="text-align:left; white-space:nowrap;"> linear                 </td><td class="td11" id="TBL-24-2-2" style="text-align:right; white-space:nowrap;">        0.202  </td><td class="td11" id="TBL-24-2-3" style="text-align:right; white-space:nowrap;">         0.514  </td></tr><tr id="TBL-24-3-"><td class="td11" id="TBL-24-3-1" style="text-align:left; white-space:nowrap;"> Gaussian process </td><td class="td11" id="TBL-24-3-2" style="text-align:right; white-space:nowrap;"> 0.049 </td><td class="td11" id="TBL-24-3-3" style="text-align:right; white-space:nowrap;"> 0.069</td>
+</tr><tr id="TBL-24-4-"><td class="td11" id="TBL-24-4-1" style="text-align:left; white-space:nowrap;"> random forest      </td><td class="td11" id="TBL-24-4-2" style="text-align:right; white-space:nowrap;">        0.147  </td><td class="td11" id="TBL-24-4-3" style="text-align:right; white-space:nowrap;">         0.391  </td>
+</tr><tr id="TBL-24-5-"><td class="td11" id="TBL-24-5-1" style="text-align:left; white-space:nowrap;"> neural network    </td><td class="td11" id="TBL-24-5-2" style="text-align:right; white-space:nowrap;">        0.117  </td><td class="td11" id="TBL-24-5-3" style="text-align:right; white-space:nowrap;">         0.879  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 147 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>Inside the data the Gaussian process is best (RMSE 0.049),
+the neural network and the random forest follow with 0.12 and 0.15, and the
+linear model, which cannot bend, is worst with 0.20. Outside the data the
+ranking changes: the Gaussian process stays good (0.069), the forest’s flat line
+gives 0.39, the linear model 0.51, and the neural network, which keeps the slope
+of its last units, 0.88 (table <a href="#error-of-the-four-models-of-figfigtoy-against-the-true-relation-inside-and-outside-the-training-data">4.2</a>).
+</p><!-- l. 149 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>Fitting well inside the data says little about behaviour outside it,
+and each family has its characteristic way of extrapolating. Because a soft sensor
+will meet new operating conditions, this behaviour must be checked explicitly
+(section <a href="#comparing-the-families">4.8</a>), not inferred from the fit.
+   
+</p>
+<h3 class="sectionHead" id="sec-4-6"><span class="titlemark">4.6   </span> <a id="x7-500004.6"></a>Local and just-in-time models</h3>
+<!-- l. 154 --><p class="noindent">Local models take a different route to nonlinearity. Instead of one
+global model, they build a new simple model for every query from the
+training samples most similar to it. <span class="ec-lmbx-10x-x-109">Locally weighted PLS </span>(LW-PLS)
+weights all training samples by their similarity to the query and fits a
+weighted PLS model [<a id="x7-50001"></a><a id="page.171"></a><a href="#X0-kim2011">55</a>]; <span class="ec-lmbx-10x-x-109">just-in-time </span>(JIT) learning selects the
+<!-- l. 154 --><math display="inline"><mrow><mi>k</mi></mrow></math> nearest
+samples and fits any local model to them [<a id="x7-50002"></a><a href="#X0-cheng2004">56</a>]. The mechanics are simple (fig. <a href="#justintime-and-locally-weighted-modelling-training-samples-are-weighted-by-their-similarity-to-the-query-marker-size-a-local-linear-model-built-for-the-query-follows-the-nonlinear-relationship-dashed-that-a-global-linear-model-misses">4.5</a>). For
+a query <!-- l. 154 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>q</mi></mrow></msub></mrow></math>,
+every training sample receives a similarity weight, for example
+</p>
+<table class="equation"><tr><td>
+<!-- l. 156 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x7-50003r5"></mstyle><!-- endlabel --><msub><mrow><mi>w</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><mi class="loglike">exp</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mspace class="negthinspace" width="-0.17em"></mspace> <mrow><mo fence="true" form="prefix">(</mo><mrow><mo>−</mo><mfrac><mrow><mi>d</mi><msup><mrow><mo>(</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo>,</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>q</mi></mrow></msub><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow>
+<mrow><mn>2</mn><mspace class="thinspace" width="0.17em"></mspace><msup><mrow><mi>h</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac> </mrow><mo fence="true" form="postfix">)</mo></mrow><mo>,</mo></mrow></math></td><td class="eq-no">(4.5)</td></tr></table>
+<!-- l. 159 --><p class="noindent">
+</p><!-- l. 161 --><p class="indent">   where <!-- l. 161 --><math display="inline"><mrow><mi>d</mi></mrow></math>
+is the Euclidean or Mahalanobis distance and
+<!-- l. 161 --><math display="inline"><mrow><mi>h</mi></mrow></math> a bandwidth; JIT
+learning keeps only the <!-- l. 161 --><math display="inline"><mrow><mi>k</mi></mrow></math>
+samples with the largest weights. A weighted linear or PLS model fitted to these samples gives
+the estimate for <!-- l. 161 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>q</mi></mrow></msub></mrow></math>
+and is then discarded. The bandwidth plays the role in input space that the
+forgetting factor of recursive estimation plays in time (section <a href="06-recursive-and-constrained-estimation.html#recursive-least-squares-with-forgetting">6.2</a>): a small
+<!-- l. 161 --><math display="inline"><mrow><mi>h</mi></mrow></math>
+follows local curvature but rests on few samples, a large
+<!-- l. 161 --><math display="inline"><mrow><mi>h</mi></mrow></math>
+approaches the global model.
+</p>
+<figure class="figure">
+<!-- l. 163 --><p class="noindent" id="justintime-and-locally-weighted-modelling-training-samples-are-weighted-by-their-similarity-to-the-query-marker-size-a-local-linear-model-built-for-the-query-follows-the-nonlinear-relationship-dashed-that-a-global-linear-model-misses"><img alt="Figure 4.5" class="exfig" src="figures/concepts/05-jit.png"/> <a id="x7-50004r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.5. </span></span><span class="content"><span class="ec-lmr-10">Just-in-time and locally weighted modelling. Training samples are
+weighted by their similarity to the query (marker size); a local linear model built
+for the query follows the nonlinear relationship (dashed) that a global linear model
+misses.</span> </span></figcaption><!-- tex4ht:label?: x7-50004r5  -->
+</figure>
+<!-- l. 165 --><p class="indent">   Local models capture nonlinearity and multiple operating regimes with
+simple, well-understood building blocks, and they adapt naturally: a new
+laboratory result is simply added to the database and influences the estimates of
+similar future states. Long-term industrial applications of JIT-based inferential
+control have been reported [<a id="x7-50005"></a><a id="page.175"></a><a href="#X0-kim2013">21</a>]. Their costs are computation at prediction time,
+the choice of the similarity measure and the neighbourhood size, and the
+weakness shared by every data-driven model: a query far from all training
+samples has no good neighbours.
+   
+</p>
+<h3 class="sectionHead" id="sec-4-7"><span class="titlemark">4.7   </span> <a id="x7-510004.7"></a>Additive models</h3>
+<!-- l. 169 --><p class="noindent">A <span class="ec-lmbx-10x-x-109">generalised additive model </span>(GAM) writes the estimate as a sum of smooth
+univariate functions,
+</p>
+<table class="equation"><tr><td>
+<!-- l. 171 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x7-51001r6"></mstyle><!-- endlabel --><mo>ŷ</mo><mo>=</mo><msub><mrow><mi>b</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>+</mo><munderover accent="false" accentunder="false"><mrow><mo>∑</mo></mrow><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>m</mi></mrow></munderover><msub><mrow><mi>s</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>(</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>)</mo><mo>,</mo></mrow></math></td><td class="eq-no">(4.6)</td></tr></table>
+<!-- l. 174 --><p class="noindent">
+</p><!-- l. 176 --><p class="indent">   one shape function per input [<a id="x7-51002"></a><a href="#X0-hastie1986">57</a>]. Each shape function can be plotted and
+checked against physical expectations – monotonicity, saturation, plausible slopes
+– which makes additive models a middle ground between linear models and black
+boxes [<a id="x7-51003"></a><a href="#X0-caruana2015">58</a>]. Interactions between inputs are excluded unless added explicitly, which
+keeps the number of parameters moderate. <span class="ec-lmtt-10x-x-109">pss.models.SplineGAM </span>represents
+each <!-- l. 176 --><math display="inline"><mrow><msub><mrow><mi>s</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math>
+with cubic B-splines and a ridge penalty chosen by cross-validation; outside the
+training range each spline continues with its edge slope. Chapter <a href="11-interpretable-soft-sensors.html#interpretable-soft-sensors">11</a> uses additive
+                                                                     
+
+                                                                     
+models for interpretation.
+   
+</p>
+<h3 class="sectionHead" id="sec-4-8"><span class="titlemark">4.8   </span> <a id="x7-520004.8"></a>Comparing the families</h3>
+<!-- l. 180 --><p class="noindent">A fair comparison of model families needs the same inputs, the same target
+transformation and, above all, a validation scheme that matches how the soft
+sensor will be used. Two schemes answer different questions. <span class="ec-lmbx-10x-x-109">Random</span>
+<!-- l. 180 --><math display="inline"><mrow><mi>K</mi></mrow></math><span class="ec-lmbx-10x-x-109">-fold
+cross-validation </span>mixes the samples of all periods, so every test sample
+has training neighbours from the same weeks: it measures <span class="ec-lmri-10x-x-109">interpolation</span>.
+<span class="ec-lmbx-10x-x-109">Forward-chaining validation </span>trains on the past and tests on the next block of
+time, as in operation: it measures <span class="ec-lmri-10x-x-109">extrapolation </span>to conditions that come later
+(chapter <a href="10-validation-and-uncertainty.html#validation-and-uncertainty">10</a>).
+<a id="x7-52001r5"></a>
+</p><!-- l. 182 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 4.5 Nine models, two validation schemes</span>
+</p><!-- l. 183 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Compare nine model families on the column and the reactor.
+</p><!-- l. 185 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>PLS, ridge, an additive model, a Gaussian process, a
+random forest, gradient boosting, a neural network, LW-PLS and JIT learning,
+all predicting the logarithm of the target from the same inputs, are evaluated by
+random five-fold and by forward-chaining cross-validation; the errors are
+measured against the truth.
+</p>
+<!-- l. 187 --><pre class="lstinputlisting" id="listing-22"><span class="label"><a id="x7-52002r231"></a></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {}</span> 
+</span><span class="label"><a id="x7-52003r232"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">case, (t, inp, tr)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cases.items():</span> 
+</span><span class="label"><a id="x7-52004r233"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">sname, cv</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">schemes.items():</span> 
+</span><span class="label"><a id="x7-52005r234"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">res[(case, sname)] = {</span> 
+</span><span class="label"><a id="x7-52006r235"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">name: pss.validate.metrics(</span> 
+</span><span class="label"><a id="x7-52007r236"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">tr, pss.validate.cross_val_predictions(logged(m), t[inp], t.y, cv)</span> 
+</span><span class="label"><a id="x7-52008r237"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">)[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x7-52009r238"></a></span><span style="color:#000000">            </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, m</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">models.items()</span> 
+</span><span class="label"><a id="x7-52010r239"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">}</span> 
+</span><span class="label"><a id="x7-52011r240"></a></span><span style="color:#000000"><span class="ec-lmtt-9">comparison</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame(res).</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                                 </span><span class="ec-lmtt-8">04_models/plot_04_models</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/04_models/plot_04_models.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 187 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/04_models/plot_04_models.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><div class="table">
+<!-- l. 189 --><p class="indent"> </p><figure class="float" id="x7-52014r3"><span id="error-rmse-against-the-truth-at-the-sampling-times-of-nine-model-families-on-the-simulated-column-c-mol-and-the-simulated-polyethylene-reactor-mi-gmin-static-inputs-with-random-fold-crossvalidation-interpolation-and-forwardchaining-validation-extrapolation-to-later-conditions-all-models-predict-the-logarithm-of-the-target"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 4.3. </span></span><span class="content"><span class="ec-lmr-10">Error (RMSE against the truth at the sampling times) of nine model
+families  on  the  simulated  column  (C4,  mol %)  and  the  simulated  polyethylene
+reactor  (MI,  g/10 min,  static  inputs),  with  random  5-fold  cross-validation
+(interpolation) and forward-chaining validation (extrapolation to later conditions).
+All models predict the logarithm of the target.</span> </span></figcaption><!-- tex4ht:label?: x7-52014r3  -->
+<div class="tabular">
+<table class="tabular" id="TBL-25"><colgroup id="TBL-25-1g"><col id="TBL-25-1"/><col id="TBL-25-2"/><col id="TBL-25-3"/><col id="TBL-25-4"/><col id="TBL-25-5"/></colgroup><tr id="TBL-25-1-"><td class="td11" id="TBL-25-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-25-1-2" style="text-align:right; white-space:nowrap;"> (’column’, ’random K-fold’)  </td><td class="td11" id="TBL-25-1-3" style="text-align:right; white-space:nowrap;"> (’column’, ’forward-chaining’)  </td><td class="td11" id="TBL-25-1-4" style="text-align:right; white-space:nowrap;"> (’polymer’, ’random K-fold’)  </td><td class="td11" id="TBL-25-1-5" style="text-align:right; white-space:nowrap;"> (’polymer’, ’forward-chaining’)  </td>
+</tr><tr id="TBL-25-2-"><td class="td11" id="TBL-25-2-1" style="text-align:left; white-space:nowrap;"> PLS                          </td><td class="td11" id="TBL-25-2-2" style="text-align:right; white-space:nowrap;">                    0.025  </td><td class="td11" id="TBL-25-2-3" style="text-align:right; white-space:nowrap;">                     0.027  </td><td class="td11" id="TBL-25-2-4" style="text-align:right; white-space:nowrap;">                    0.329  </td><td class="td11" id="TBL-25-2-5" style="text-align:right; white-space:nowrap;">                      0.462  </td></tr><tr id="TBL-25-3-"><td class="td11" id="TBL-25-3-1" style="text-align:left; white-space:nowrap;"> ridge </td><td class="td11" id="TBL-25-3-2" style="text-align:right; white-space:nowrap;"> 0.026 </td><td class="td11" id="TBL-25-3-3" style="text-align:right; white-space:nowrap;"> 0.026 </td><td class="td11" id="TBL-25-3-4" style="text-align:right; white-space:nowrap;"> 0.307 </td><td class="td11" id="TBL-25-3-5" style="text-align:right; white-space:nowrap;"> 0.419</td>
+</tr><tr id="TBL-25-4-"><td class="td11" id="TBL-25-4-1" style="text-align:left; white-space:nowrap;"> additive (GAM)          </td><td class="td11" id="TBL-25-4-2" style="text-align:right; white-space:nowrap;">                    0.029  </td><td class="td11" id="TBL-25-4-3" style="text-align:right; white-space:nowrap;">                     0.083  </td><td class="td11" id="TBL-25-4-4" style="text-align:right; white-space:nowrap;">                    0.317  </td><td class="td11" id="TBL-25-4-5" style="text-align:right; white-space:nowrap;">                       1.84  </td>
+</tr><tr id="TBL-25-5-"><td class="td11" id="TBL-25-5-1" style="text-align:left; white-space:nowrap;"> Gaussian process         </td><td class="td11" id="TBL-25-5-2" style="text-align:right; white-space:nowrap;">                    0.026  </td><td class="td11" id="TBL-25-5-3" style="text-align:right; white-space:nowrap;">                     0.042  </td><td class="td11" id="TBL-25-5-4" style="text-align:right; white-space:nowrap;">                      0.3  </td><td class="td11" id="TBL-25-5-5" style="text-align:right; white-space:nowrap;">                      0.478  </td>
+</tr><tr id="TBL-25-6-"><td class="td11" id="TBL-25-6-1" style="text-align:left; white-space:nowrap;"> random forest             </td><td class="td11" id="TBL-25-6-2" style="text-align:right; white-space:nowrap;">                    0.061  </td><td class="td11" id="TBL-25-6-3" style="text-align:right; white-space:nowrap;">                     0.166  </td><td class="td11" id="TBL-25-6-4" style="text-align:right; white-space:nowrap;">                    0.309  </td><td class="td11" id="TBL-25-6-5" style="text-align:right; white-space:nowrap;">                       1.01  </td>
+</tr><tr id="TBL-25-7-"><td class="td11" id="TBL-25-7-1" style="text-align:left; white-space:nowrap;"> gradient boosting        </td><td class="td11" id="TBL-25-7-2" style="text-align:right; white-space:nowrap;">                    0.067  </td><td class="td11" id="TBL-25-7-3" style="text-align:right; white-space:nowrap;">                     0.157  </td><td class="td11" id="TBL-25-7-4" style="text-align:right; white-space:nowrap;">                    0.322  </td><td class="td11" id="TBL-25-7-5" style="text-align:right; white-space:nowrap;">                      0.934  </td>
+</tr><tr id="TBL-25-8-"><td class="td11" id="TBL-25-8-1" style="text-align:left; white-space:nowrap;"> neural network (MLP)  </td><td class="td11" id="TBL-25-8-2" style="text-align:right; white-space:nowrap;">                    0.071  </td><td class="td11" id="TBL-25-8-3" style="text-align:right; white-space:nowrap;">                     0.345  </td><td class="td11" id="TBL-25-8-4" style="text-align:right; white-space:nowrap;">                    0.412  </td><td class="td11" id="TBL-25-8-5" style="text-align:right; white-space:nowrap;">                      0.997  </td>
+</tr><tr id="TBL-25-9-"><td class="td11" id="TBL-25-9-1" style="text-align:left; white-space:nowrap;"> LW-PLS                    </td><td class="td11" id="TBL-25-9-2" style="text-align:right; white-space:nowrap;">                    0.024  </td><td class="td11" id="TBL-25-9-3" style="text-align:right; white-space:nowrap;">                     0.048  </td><td class="td11" id="TBL-25-9-4" style="text-align:right; white-space:nowrap;">                    0.306  </td><td class="td11" id="TBL-25-9-5" style="text-align:right; white-space:nowrap;">                       0.49  </td>
+</tr><tr id="TBL-25-10-"><td class="td11" id="TBL-25-10-1" style="text-align:left; white-space:nowrap;"> just-in-time (k = 40)    </td><td class="td11" id="TBL-25-10-2" style="text-align:right; white-space:nowrap;">                     0.03  </td><td class="td11" id="TBL-25-10-3" style="text-align:right; white-space:nowrap;">                     0.041  </td><td class="td11" id="TBL-25-10-4" style="text-align:right; white-space:nowrap;">                    0.299  </td><td class="td11" id="TBL-25-10-5" style="text-align:right; white-space:nowrap;">                      0.519  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 191 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>Under random cross-validation the families differ
+moderately: on the reactor all lie between 0.30 and 0.41 g/10 min, and on the
+column the linear and local models reach 0.024–0.030 mol % while the
+tree ensembles and the neural network, which wiggle with the noise of a
+few hundred laboratory results, are two to three times worse. Under
+forward-chaining validation the ranking changes sharply (table <a href="#error-rmse-against-the-truth-at-the-sampling-times-of-nine-model-families-on-the-simulated-column-c-mol-and-the-simulated-polyethylene-reactor-mi-gmin-static-inputs-with-random-fold-crossvalidation-interpolation-and-forwardchaining-validation-extrapolation-to-later-conditions-all-models-predict-the-logarithm-of-the-target">4.3</a>). PLS and
+ridge degrade least (column 0.026–0.027, reactor 0.42–0.46). The tree
+ensembles and the neural network degrade most: on the column their error
+grows to 0.16–0.35, on the reactor to 0.93–1.0; the additive model fails
+on the reactor (1.84). The Gaussian process and the local models lie in
+between.
+</p><!-- l. 194 --><p class="indent">   The later folds contain operating conditions – the summer specification of the
+column, new grade combinations of the reactor – that lie outside the range of the
+earlier training data. <span class="ec-lmbx-10x-x-109">??</span> 4.6 makes the effect visible.
+<a id="x7-52015r6"></a>
+</p><!-- l. 196 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 4.6 From winter to summer</span>
+</p><!-- l. 197 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Train on the winter operation of the column only and estimate the
+butane content in summer, when the bottom temperature is higher.
+</p><!-- l. 199 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>A linear model of ln C4, a random forest and an
+additive model, each on the bottom temperature alone.
+</p>
+<figure class="figure">
+<!-- l. 201 --><p class="noindent" id="extrapolation-from-winter-to-summer-operation-of-the-simulated-column-models-of-ln-c-are-trained-on-winter-laboratory-results-only-blue-and-predict-the-summer-orange-whose-bottom-temperatures-lie-outside-the-training-range-the-linear-model-of-the-logarithm-continues-the-trend-the-random-forest-stays-at-the-value-of-its-last-leaf-the-additive-model-continues-its-edge-slope"><img alt="Figure 4.6" class="exfig" src="figures/04_models/plot_04_models_4.png"/> <a id="x7-52016r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.6.  </span></span><span class="content"><span class="ec-lmr-10">Extrapolation  from  winter  to  summer  operation  of  the  simulated
+column. Models of ln C4 are trained on winter laboratory results only (blue) and
+predict the summer (orange), whose bottom temperatures lie outside the training
+range. The linear model of the logarithm continues the trend; the random forest
+stays at the value of its last leaf; the additive model continues its edge slope.</span> </span></figcaption><!-- tex4ht:label?: x7-52016r6  -->
+</figure>
+<!-- l. 203 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>Beyond 125 <!-- l. 203 --><math display="inline"><mo>∘</mo></math>C
+the random forest returns a constant 1.0 mol %, twice the true summer values.
+The linear model of the logarithm continues downwards and stays closest to the
+summer data, though still somewhat high; the additive model lies in between
+(fig. <a href="#extrapolation-from-winter-to-summer-operation-of-the-simulated-column-models-of-ln-c-are-trained-on-winter-laboratory-results-only-blue-and-predict-the-summer-orange-whose-bottom-temperatures-lie-outside-the-training-range-the-linear-model-of-the-logarithm-continues-the-trend-the-random-forest-stays-at-the-value-of-its-last-leaf-the-additive-model-continues-its-edge-slope">4.6</a>).
+</p><!-- l. 205 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>The lesson is not that flexible models are useless – the simulated
+plants are deliberately close to the linear-in-the-right-variables physics of real
+columns and reactors, and processes with strong, well-sampled nonlinearities do
+benefit from flexible models – but that <span class="ec-lmbx-10x-x-109">the validation scheme decides the
+ranking</span>, and the scheme that matches operation is the extrapolating one. A soft
+sensor should be judged by how it degrades outside its training data, not only by
+how well it fits inside.
+   
+</p>
+<h3 class="sectionHead" id="sec-4-9"><span class="titlemark">4.9   </span> <a id="x7-530004.9"></a>Choosing a model family</h3>
+<!-- l. 210 --><p class="noindent">Table <a href="#a-practical-comparison-of-model-families-for-soft-sensors">4.4</a> collects the practical properties of the families, and fig. <a href="#a-map-of-model-families-moving-right-adds-flexibility-moving-up-increases-the-data-needed-for-the-model-to-stay-reliable-outside-the-training-range-hybrid-and-local-models-occupy-the-lower-right-flexible-but-anchored-in-physics-or-in-the-nearest-data">4.7</a> places
+them on a map of flexibility against the data needed to remain reliable outside
+the training range.
+</p><!-- l. 212 --><p class="indent" id="a-practical-comparison-of-model-families-for-soft-sensors">
+<a id="x7-53001r4"></a>
+</p> <!-- l. 218 --><div class="longtable"> <table class="longtable" id="TBL-26"><colgroup id="TBL-26-1g"><col id="TBL-26-1"/><col id="TBL-26-2"/><col id="TBL-26-3"/><col id="TBL-26-4"/><col id="TBL-26-5"/></colgroup>
+<caption class="longtable"><span class="id">Table 4.4: </span><span class="content">A practical comparison of model families for soft sensors.</span></caption>
+<tr id="TBL-26-2-"><td class="td01" colspan="3" id="TBL-26-2-1" style="text-align:left;"></td><span class="cmidrule"><!--  enable post-processing of cmidrule --></span>
+</tr><tr id="TBL-26-5-"><td class="td01" id="TBL-26-5-1" style="text-align:left;">
+<div class="minipage"><!-- l. 221 --><p class="noindent">Family           </p></div> </td><td class="td11" id="TBL-26-5-2" style="text-align:left;">
+<div class="minipage"><!-- l. 223 --><p class="noindent">Data
+needed           </p></div> </td><td class="td11" id="TBL-26-5-3" style="text-align:left;">
+<div class="minipage"><!-- l. 225 --><p class="noindent">Outside
+the
+training
+range             </p></div> </td><td class="td11" id="TBL-26-5-4" style="text-align:left;">
+<div class="minipage"><!-- l. 227 --><p class="noindent">Interpretability </p> </div> </td><td class="td10" id="TBL-26-5-5" style="text-align:left;">
+<div class="minipage"><!-- l. 229 --><p class="noindent">Maintenance   </p></div></td>
+</tr><tr id="TBL-26-6-"><td class="td01" colspan="3" id="TBL-26-6-1" style="text-align:left;"></td><span class="cmidrule"><!--  enable post-processing of cmidrule --></span>
+</tr><tr id="TBL-26-10-"><td class="td01" id="TBL-26-10-1" style="text-align:left;"> </td><td class="td11" id="TBL-26-10-2" style="text-align:left;"> </td><td class="td11" id="TBL-26-10-3" style="text-align:left;"> </td><td class="td11" id="TBL-26-10-4" style="text-align:left;"> </td><td class="td10" id="TBL-26-10-5" style="text-align:left;"></td></tr>
+<tr id="TBL-26-25-"><td class="td01" id="TBL-26-25-1" style="text-align:left;">
+<!-- l. 249 --><p class="noindent">PLS,
+PCR,
+ridge               </p></td><td class="td11" id="TBL-26-25-2" style="text-align:left;">
+<!-- l. 249 --><p class="noindent">small               </p></td><td class="td11" id="TBL-26-25-3" style="text-align:left;">
+<!-- l. 249 --><p class="noindent">continues
+  linearly            </p></td><td class="td11" id="TBL-26-25-4" style="text-align:left;">
+<!-- l. 249 --><p class="noindent">coefficients,
+  scores,
+  loadings           </p></td><td class="td10" id="TBL-26-25-5" style="text-align:left;">
+<!-- l. 249 --><p class="noindent">cheap;
+  recursive
+  updates
+  exist              </p></td>
+</tr><tr id="TBL-26-26-"><td class="td01" id="TBL-26-26-1" style="text-align:left;">
+<!-- l. 250 --><p class="noindent">dynamic
+PLS
+/
+FIR                </p></td><td class="td11" id="TBL-26-26-2" style="text-align:left;">
+<!-- l. 250 --><p class="noindent">moderate         </p></td><td class="td11" id="TBL-26-26-3" style="text-align:left;">
+<!-- l. 250 --><p class="noindent">continues
+  linearly            </p></td><td class="td11" id="TBL-26-26-4" style="text-align:left;">
+<!-- l. 250 --><p class="noindent">impulse
+  responses         </p></td><td class="td10" id="TBL-26-26-5" style="text-align:left;">
+<!-- l. 250 --><p class="noindent">cheap            </p></td>
+</tr><tr id="TBL-26-27-"><td class="td01" id="TBL-26-27-1" style="text-align:left;">
+<!-- l. 251 --><p class="noindent">hybrid
+(chapter <a href="05-hybrid-and-semi-mechanistic-models.html#hybrid-and-semimechanistic-models">5</a>)      </p></td><td class="td11" id="TBL-26-27-2" style="text-align:left;">
+<!-- l. 251 --><p class="noindent">small               </p></td><td class="td11" id="TBL-26-27-3" style="text-align:left;">
+<!-- l. 251 --><p class="noindent">follows
+  the
+  physics            </p></td><td class="td11" id="TBL-26-27-4" style="text-align:left;">
+<!-- l. 251 --><p class="noindent">physical
+  parameters       </p></td><td class="td10" id="TBL-26-27-5" style="text-align:left;">
+<!-- l. 251 --><p class="noindent">needs
+  process
+  knowledge      </p></td>
+</tr><tr id="TBL-26-28-"><td class="td01" id="TBL-26-28-1" style="text-align:left;">
+<!-- l. 252 --><p class="noindent">additive
+(GAM)            </p></td><td class="td11" id="TBL-26-28-2" style="text-align:left;">
+<!-- l. 252 --><p class="noindent">moderate         </p></td><td class="td11" id="TBL-26-28-3" style="text-align:left;">
+<!-- l. 252 --><p class="noindent">edge
+  slope
+  or
+  constant          </p></td><td class="td11" id="TBL-26-28-4" style="text-align:left;">
+<!-- l. 252 --><p class="noindent">shape
+  functions         </p></td><td class="td10" id="TBL-26-28-5" style="text-align:left;">
+<!-- l. 252 --><p class="noindent">cheap            </p></td>
+</tr><tr id="TBL-26-29-"><td class="td01" id="TBL-26-29-1" style="text-align:left;">
+<!-- l. 253 --><p class="noindent">Gaussian
+process            </p></td><td class="td11" id="TBL-26-29-2" style="text-align:left;">
+<!-- l. 253 --><p class="noindent">small–moderate </p></td><td class="td11" id="TBL-26-29-3" style="text-align:left;">
+<!-- l. 253 --><p class="noindent">reverts
+  to
+  the
+  mean,
+  wide
+  intervals          </p></td><td class="td11" id="TBL-26-29-4" style="text-align:left;">
+<!-- l. 253 --><p class="noindent">kernel,
+  uncertainty      </p></td><td class="td10" id="TBL-26-29-5" style="text-align:left;">
+<!-- l. 253 --><p class="noindent">moderate       </p></td>
+</tr><tr id="TBL-26-30-"><td class="td01" id="TBL-26-30-1" style="text-align:left;">
+<!-- l. 254 --><p class="noindent">LW-PLS,
+just-in-time      </p></td><td class="td11" id="TBL-26-30-2" style="text-align:left;">
+<!-- l. 254 --><p class="noindent">moderate–large </p></td><td class="td11" id="TBL-26-30-3" style="text-align:left;">
+<!-- l. 254 --><p class="noindent">nearest
+  neighbours
+  only                </p></td><td class="td11" id="TBL-26-30-4" style="text-align:left;">
+<!-- l. 254 --><p class="noindent">local
+  coefficients       </p></td><td class="td10" id="TBL-26-30-5" style="text-align:left;">
+<!-- l. 254 --><p class="noindent">database
+  grows
+  by
+  itself             </p></td>
+</tr><tr id="TBL-26-31-"><td class="td01" id="TBL-26-31-1" style="text-align:left;">
+<!-- l. 255 --><p class="noindent">tree
+ensembles        </p></td><td class="td11" id="TBL-26-31-2" style="text-align:left;">
+<!-- l. 255 --><p class="noindent">large               </p></td><td class="td11" id="TBL-26-31-3" style="text-align:left;">
+<!-- l. 255 --><p class="noindent">flat                 </p></td><td class="td11" id="TBL-26-31-4" style="text-align:left;">
+<!-- l. 255 --><p class="noindent">importances
+  only                </p></td><td class="td10" id="TBL-26-31-5" style="text-align:left;">
+<!-- l. 255 --><p class="noindent">cheap
+  to
+  retrain           </p></td>
+</tr><tr id="TBL-26-32-"><td class="td01" id="TBL-26-32-1" style="text-align:left;">
+<!-- l. 256 --><p class="noindent">neural
+networks,
+KAN               </p></td><td class="td11" id="TBL-26-32-2" style="text-align:left;">
+<!-- l. 256 --><p class="noindent">large               </p></td><td class="td11" id="TBL-26-32-3" style="text-align:left;">
+<!-- l. 256 --><p class="noindent">unpredictable    </p></td><td class="td11" id="TBL-26-32-4" style="text-align:left;">
+<!-- l. 256 --><p class="noindent">low
+  (KAN:
+  edge
+  functions)        </p></td><td class="td10" id="TBL-26-32-5" style="text-align:left;">
+<!-- l. 256 --><p class="noindent">expensive       </p></td>
+</tr>
+</table></div>
+<figure class="figure">
+<!-- l. 258 --><p class="noindent" id="a-map-of-model-families-moving-right-adds-flexibility-moving-up-increases-the-data-needed-for-the-model-to-stay-reliable-outside-the-training-range-hybrid-and-local-models-occupy-the-lower-right-flexible-but-anchored-in-physics-or-in-the-nearest-data"><img alt="Figure 4.7" class="exfig" src="figures/concepts/05-families.png"/> <a id="x7-53002r7"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.7. </span></span><span class="content"><span class="ec-lmr-10">A map of model families. Moving right adds flexibility; moving up
+increases the data needed for the model to stay reliable outside the training range.
+Hybrid and local models occupy the lower right: flexible, but anchored in physics
+or in the nearest data.</span> </span></figcaption><!-- tex4ht:label?: x7-53002r7  -->
+</figure>
+<!-- l. 260 --><p class="indent">   A sensible default sequence follows. Start with a linear latent-variable model
+on physically meaningful inputs and target transformations; add dynamics if the
+delays demand them; consider a hybrid structure if the physics is known
+(chapter <a href="05-hybrid-and-semi-mechanistic-models.html#hybrid-and-semimechanistic-models">5</a>); try local models when there are several regimes with different
+relations; use flexible global models only when the data are rich, the relation is
+demonstrably nonlinear and the extrapolation behaviour has been tested. The
+model families used here are introduced in more depth in the <a href="https://complexsystemsintelligence.github.io/data-mining/chapters/08-regression.html"><span class="ec-lmri-10x-x-109">regression</span></a> and
+<a href="https://complexsystemsintelligence.github.io/data-mining/chapters/10-deep-learning.html"><span class="ec-lmri-10x-x-109">neural network</span></a> chapters of the <span class="ec-lmri-10x-x-109">Data Science </span>textbook [<a id="x7-53003"></a><a id="page.187"></a><a href="#X0-datasciencebook">11</a>]; the chapter
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/book/14-data-driven-soft-sensors.html"><span class="ec-lmri-10x-x-109">Data-driven soft sensors</span></a> of the data reconciliation book [<a id="x7-53004"></a><a href="#X0-datarecbook">13</a>] builds the same
+models on reconciled data; [<a id="x7-53005"></a><a href="#X0-hastie2009">46</a>] is the standard reference for ridge regression,
+additive models and tree ensembles, and [<a id="x7-53006"></a><a href="#X0-souza2016">17</a>] review regression methods for soft
+sensors.
+</p><!-- l. 262 --><p class="nopar"><span class="ec-lmbx-10x-x-109">The method in brief</span>
+</p><!-- l. 263 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Choosing and fitting a soft sensor model.</span>
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem">Fix  the  validation  scheme  first:  forward-chaining  (time-ordered),
+     judged against the laboratory or, in simulation, the truth.
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">Fit a linear latent-variable model (PLS) on the selected inputs, with
+     the target in the variable in which the physics is simple; choose the
+     number of latent variables with the one-standard-error rule.
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem">If the target responds slowly, add lagged inputs (FIR) or a mixing
+     model.
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem">Compare with a small set of alternatives – hybrid, local, Gaussian
+     process, a tree ensemble – under the same scheme, and look at their
+     behaviour outside the training range.
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem">Prefer  the  simplest  model  whose  extrapolating  error  is  within  one
+     standard error of the best.</dd></dl>
+<!-- l. 273 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Sample prompts for an AI assistant</span>
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmri-10x-x-109">“I have 400 laboratory results and 6 correlated inputs for a soft sensor.
+     Compare PLS, Gaussian process regression and gradient boosting for
+                                                                     
+
+                                                                     
+     this setting, focusing on behaviour outside the training range. Do not
+     invent benchmark numbers.”</span>
+</li>
+<li class="itemize"><span class="ec-lmri-10x-x-109">“Write  scikit-learn  code  that  compares  several  regressors  with
+     forward-chaining (expanding window) validation and reports RMSE
+     and bias per fold.”</span></li></ul>
+<h3 class="sectionHead" id="sec-4-10"><span class="titlemark">4.10   </span> <a id="x7-540004.10"></a>Summary</h3>
+<ul class="itemize1">
+<li class="itemize">A  soft  sensor  model  must  cope  with  correlated  inputs,  use  few
+     parameters,  extrapolate  sensibly  and  be  maintainable;  flexibility  is
+     secondary.
+     </li>
+<li class="itemize">Least squares divides the effect of correlated inputs arbitrarily; ridge
+     regression  and  PCR  shrink  or  drop  low-variance  directions,  PLS
+     chooses latent variables by their covariance with the target.
+     </li>
+<li class="itemize">The  number  of  PLS  latent  variables  is  chosen  by  time-ordered
+     validation and the one-standard-error rule.
+     </li>
+<li class="itemize">Dynamic (FIR) models use lagged inputs when the target responds
+     slowly.
+     </li>
+<li class="itemize">Gaussian  processes,  tree  ensembles  and  neural  networks  capture
+     nonlinearity  but  need  dense  data;  trees  are  flat  and  networks
+     unpredictable outside the training range, Gaussian processes revert to
+     the mean and widen their intervals.
+     </li>
+<li class="itemize">Local (LW-PLS, JIT) models handle regimes and adapt by adding
+     data; additive models are interpretable nonlinear models.
+     </li>
+<li class="itemize">Random  cross-validation  hides  the  differences  between  families;
+     forward-chaining  validation  reveals  them  and  favours  models  that
+     extrapolate along the physics.</li></ul>
+<!-- l. 292 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Next. </span>The best-extrapolating models of this chapter owe their success to inputs
+and targets chosen with physical insight. Chapter <a href="05-hybrid-and-semi-mechanistic-models.html#hybrid-and-semimechanistic-models">5</a> makes this insight
+explicit: it builds models from first principles and combines them with
+data.
+   
+</p>
+<h3 class="likesectionHead" id="review-questions4"> <a id="x7-55000"></a>Review questions</h3>
+<p id="review-questions5"><a id="Q1-7-124"></a>
+<!-- l. 298 --></p><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem">Why  do  correlated  inputs  make  least-squares  coefficients  unstable,
+     even when the predictions remain good?
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">How do ridge regression, PCR and PLS deal with correlated inputs
+     differently?
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem">What does the one-standard-error rule do, and why is it useful with
+     noisy laboratory data?
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem">When does a soft sensor need a dynamic model?
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem">Why do tree ensembles predict a constant outside the range of the
+     training data?
+     </dd><dt class="enumerate-enumitem">
+   6. </dt><dd class="enumerate-enumitem">What are the costs of just-in-time models?
+     </dd><dt class="enumerate-enumitem">
+   7. </dt><dd class="enumerate-enumitem">Why  does  random  cross-validation  fail  to  distinguish  the  model
+     families in table <a href="#error-rmse-against-the-truth-at-the-sampling-times-of-nine-model-families-on-the-simulated-column-c-mol-and-the-simulated-polyethylene-reactor-mi-gmin-static-inputs-with-random-fold-crossvalidation-interpolation-and-forwardchaining-validation-extrapolation-to-later-conditions-all-models-predict-the-logarithm-of-the-target">4.3</a>?</dd></dl>
+<h3 class="likesectionHead" id="exercises6"> <a id="x7-56000"></a>Exercises</h3>
+<p id="exercises7"><a id="Q1-7-126"></a>
+<!-- l. 311 --></p><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">A  drifting  twin.  </span>In  <span class="ec-lmbx-10x-x-109">??</span> 4.1,  add  a  slow  drift  of  1 K  to  the
+     second bottom temperature in the operation period and compare the
+     predictions of the least-squares, ridge and PLS models.
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">PCR versus PLS. </span>Implement principal component regression with
+     scikit-learn and compare its cross-validation curve with that of PLS
+     on the column. How many components does each need?
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">LW-PLS locality. </span>Vary the locality parameter of LW-PLS from 0.1
+     to 10 on the reactor. Plot the forward-chaining error against it and
+     explain the shape.
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Gaussian  process  intervals.  </span>Fit  a  Gaussian  process  on  winter
+     data  and  plot  its  predictive  standard  deviation  along  the  bottom
+     temperature. Does the interval widen where the model is wrong?
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">A recurrent network. </span>If PyTorch is available, train a small LSTM
+     on the reactor data with the hourly recipe history as input sequence
+     and compare it with the FIR model of <span class="ec-lmbx-10x-x-109">??</span> 4.3.</dd></dl>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch4.html"></a> </p>
+<nav class='pager'><a class='prev' href='03-data-for-soft-sensors-from.html'><small>Previous</small>Data for Soft Sensors: From the Historian and the Laboratory to
+a Training Table</a><a class='next' href='05-hybrid-and-semi-mechanistic-models.html'><small>Next</small>Hybrid and Semi-Mechanistic Models</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x7-450004.1'>4.1 What a soft sensor model has to do</a></li><li><a href='#x7-460004.2'>4.2 Linear regression and correlated inputs</a></li><li><a href='#x7-470004.3'>4.3 Partial least squares</a></li><li><a href='#x7-480004.4'>4.4 Dynamic models</a></li><li><a href='#x7-490004.5'>4.5 Nonlinear global models</a></li><li><a href='#x7-500004.6'>4.6 Local and just-in-time models</a></li><li><a href='#x7-510004.7'>4.7 Additive models</a></li><li><a href='#x7-520004.8'>4.8 Comparing the families</a></li><li><a href='#x7-530004.9'>4.9 Choosing a model family</a></li><li><a href='#x7-540004.10'>4.10 Summary</a></li><li><a href='#x7-55000'>Review questions</a></li><li><a href='#x7-56000'>Exercises</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../pysoftsensor-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">pysoftsensor</a> (MIT) · <code>pip install pysoftsensor</code> · DOI <a href='https://doi.org/10.5281/zenodo.25444307' target="_blank" rel="noopener">10.5281/zenodo.25444307</a></footer>
+</body>
+</html>

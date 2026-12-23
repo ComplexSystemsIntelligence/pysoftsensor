@@ -1,0 +1,12 @@
+﻿pysoftsensor.deploy.make\_api
+=============================
+
+.. currentmodule:: pysoftsensor.deploy
+
+.. autofunction:: make_api
+
+.. include:: pysoftsensor.deploy.make_api.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

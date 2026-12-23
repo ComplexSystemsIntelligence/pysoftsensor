@@ -1,0 +1,12 @@
+﻿pysoftsensor.datasets.make\_spectra
+===================================
+
+.. currentmodule:: pysoftsensor.datasets
+
+.. autofunction:: make_spectra
+
+.. include:: pysoftsensor.datasets.make_spectra.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿pysoftsensor.monitor.psi
+========================
+
+.. currentmodule:: pysoftsensor.monitor
+
+.. autofunction:: psi
+
+.. include:: pysoftsensor.monitor.psi.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

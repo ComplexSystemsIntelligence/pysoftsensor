@@ -1,0 +1,12 @@
+﻿pysoftsensor.explain.importance
+===============================
+
+.. currentmodule:: pysoftsensor.explain
+
+.. autofunction:: importance
+
+.. include:: pysoftsensor.explain.importance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

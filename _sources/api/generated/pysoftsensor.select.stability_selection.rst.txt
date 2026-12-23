@@ -1,0 +1,12 @@
+﻿pysoftsensor.select.stability\_selection
+========================================
+
+.. currentmodule:: pysoftsensor.select
+
+.. autofunction:: stability_selection
+
+.. include:: pysoftsensor.select.stability_selection.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿pysoftsensor.prep.flatline
+==========================
+
+.. currentmodule:: pysoftsensor.prep
+
+.. autofunction:: flatline
+
+.. include:: pysoftsensor.prep.flatline.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

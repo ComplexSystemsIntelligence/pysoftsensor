@@ -1,0 +1,12 @@
+﻿pysoftsensor.datasets.load\_sru
+===============================
+
+.. currentmodule:: pysoftsensor.datasets
+
+.. autofunction:: load_sru
+
+.. include:: pysoftsensor.datasets.load_sru.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

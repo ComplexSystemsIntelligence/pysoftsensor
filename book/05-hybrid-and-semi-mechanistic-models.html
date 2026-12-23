@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>5 Hybrid and Semi-Mechanistic Models · Soft Sensors in Python</title>
+<meta name="description" content="Purely data-driven soft sensors know only the conditions they have seen; first-principles models are expensive and need parameters that are themselves uncertain." />
+<meta name="author" content="János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/05-hybrid-and-semi-mechanistic-models.html" />
+<meta property="og:title" content="5 Hybrid and Semi-Mechanistic Models · Soft Sensors in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/05-hybrid-and-semi-mechanistic-models.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/cover.png" />
+<meta property="og:description" content="Purely data-driven soft sensors know only the conditions they have seen; first-principles models are expensive and need parameters that are themselves uncertain." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/05-hybrid-and-semi-mechanistic-models.html#chapter","name":"5 Hybrid and Semi-Mechanistic Models","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/05-hybrid-and-semi-mechanistic-models.html","description":"Purely data-driven soft sensors know only the conditions they have seen; first-principles models are expensive and need parameters that are themselves uncertain.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/#book","name":"Soft Sensors in Python","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/pysoftsensor/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/05-hybrid-and-semi-mechanistic-models.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Soft Sensors in Python</b><small>A lifecycle methodology with the pysoftsensor toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../pysoftsensor-book.pdf'>PDF</a><a href='../pysoftsensor-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='how-to-read-this-book.html'><span class='num'></span>How to Read This Book</a></li><li><a href='01-soft-sensors-closing-the-measurement.html'><span class='num'>1</span>Soft Sensors: Closing the Measurement Gap</a></li><li><a href='02-the-pysoftsensor-toolbox-and-the.html'><span class='num'>2</span>The pysoftsensor Toolbox and the Lifecycle</a></li><li><a href='03-data-for-soft-sensors-from.html'><span class='num'>3</span>Data for Soft Sensors: From the Historian and the Laboratory to
+a Training Table</a></li><li><a href='04-data-driven-models-from-linear.html'><span class='num'>4</span>Data-Driven Models: From Linear Regression to Local
+Learning</a></li><li class='current'><a href='05-hybrid-and-semi-mechanistic-models.html'><span class='num'>5</span>Hybrid and Semi-Mechanistic Models</a></li><li><a href='06-recursive-and-constrained-estimation.html'><span class='num'>6</span>Recursive and Constrained Estimation</a></li><li><a href='07-selecting-inputs.html'><span class='num'>7</span>Selecting Inputs</a></li><li><a href='08-data-reconciliation-and-data-fusion.html'><span class='num'>8</span>Data Reconciliation and Data Fusion</a></li><li><a href='09-where-to-measure-sensor-placement.html'><span class='num'>9</span>Where to Measure: Sensor Placement</a></li><li><a href='10-validation-and-uncertainty.html'><span class='num'>10</span>Validation and Uncertainty</a></li><li><a href='11-interpretable-soft-sensors.html'><span class='num'>11</span>Interpretable Soft Sensors</a></li><li><a href='12-deployment-and-industrial-integration.html'><span class='num'>12</span>Deployment and Industrial Integration</a></li><li><a href='13-monitoring-and-continuous-validation.html'><span class='num'>13</span>Monitoring and Continuous Validation</a></li><li><a href='14-adaptation-and-maintenance.html'><span class='num'>14</span>Adaptation and Maintenance</a></li><li><a href='15-mlops-and-industrial-practice.html'><span class='num'>15</span>MLOps and Industrial Practice</a></li><li><a href='16-product-quality-in-the-process.html'><span class='num'>16</span>Product Quality in the Process Industries</a></li><li><a href='17-spectroscopic-soft-sensors.html'><span class='num'>17</span>Spectroscopic Soft Sensors</a></li><li><a href='18-energy-monitoring-with-soft-sensors.html'><span class='num'>18</span>Energy Monitoring with Soft Sensors</a></li><li><a href='19-manufacturing-and-beyond.html'><span class='num'>19</span>Manufacturing and Beyond</a></li><li><a href='20-outlook-where-soft-sensing-is.html'><span class='num'>20</span>Outlook: Where Soft Sensing Is Going</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API Reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The Example Gallery</a></li><li><a href='c-the-running-cases.html'><span class='num'>C</span>The Running Cases</a></li><li><a href='d-mathematical-summary.html'><span class='num'>D</span>Mathematical Summary</a></li><li><a href='e-glossary.html'><span class='num'>E</span>Glossary</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="exampleshybridplothybridpy2"></span><span id="exampleshybridplothybridpy1"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="hybrid-and-semimechanistic-models"><span class="titlemark">Chapter 5</span><br/> <a id="x8-570005"></a>Hybrid and Semi-Mechanistic Models</h2>
+<div class="box roadmap">
+<!-- l. 7 --><p class="indent">   Purely data-driven soft sensors know only the conditions they have seen;
+first-principles models are expensive and need parameters that are themselves
+uncertain. Hybrid models combine the two: physics provides the structure that
+holds everywhere, data provide the parameters and the corrections. This chapter
+introduces the main hybrid structures, develops a semi-mechanistic soft
+sensor for the melt index of a simulated polyethylene reactor – where
+physics turns three recipe variables into inputs that a linear model can use,
+and the fitted coefficients become kinetic parameters – and connects
+hybrid soft sensors with state estimation and physics-informed machine
+learning.
+</p><!-- l. 9 --><p class="indent"> <span class="ec-lmbx-10x-x-109">By the end of the chapter, the reader </span>will be able to distinguish
+parallel, serial and semi-mechanistic hybrid structures; derive the residence-time
+mixing model of a well-mixed reactor and use it as a feature transformation; fit a
+hybrid soft sensor whose parameters have physical meaning; compare hybrid and
+data-driven soft sensors in extrapolation and in operation; and place
+hybrid soft sensors in the context of state observers and physics-informed
+learning.
+</p>
+</div>
+<!-- l. 13 --><p class="nopar"></p>
+<table class="tabular" id="TBL-29"><colgroup id="TBL-29-1g"><col id="TBL-29-1"/><col id="TBL-29-2"/></colgroup><tr id="TBL-29-1-"><td class="td01" id="TBL-29-1-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
+stage</span> </p></td><td class="td10" id="TBL-29-1-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">Model
+  development:
+  process
+  knowledge</span> </p></td>
+</tr><tr id="TBL-29-2-"><td class="td01" id="TBL-29-2-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Good
+practice
+asks</span> </p></td><td class="td10" id="TBL-29-2-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">Physical
+  consistency,
+  extrapolation
+  where
+  the
+  data
+  are
+  sparse.</span> </p></td>
+</tr><tr id="TBL-29-3-"><td class="td01" id="TBL-29-3-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-29-3-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">Which
+  parts
+  of
+  the
+  process
+  are
+  known
+  from
+  first
+  principles,
+  and
+  which
+  must
+  be
+  learned?</span> </p></td>
+</tr><tr id="TBL-29-4-"><td class="td01" id="TBL-29-4-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-29-4-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">Balances,
+  kinetics
+  or
+  residence-time
+  models;
+  plant
+  data.</span> </p></td>
+</tr><tr id="TBL-29-5-"><td class="td01" id="TBL-29-5-1" style="text-align:left;"><!-- l. 13 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-29-5-2" style="text-align:left;"> <!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">A
+  hybrid
+  or
+  semi-mechanistic
+  model
+  and
+  its
+  comparison
+  with
+  black-box
+  models.</span> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-5-1"><span class="titlemark">5.1   </span> <a id="x8-580005.1"></a>Why hybrid models</h3>
+<!-- l. 18 --><p class="nopar">Every process engineer knows more about a process than its data show:
+mass and energy balances, the form of a rate expression, the mixing
+behaviour of a vessel, the direction of an effect. A purely data-driven
+model ignores this knowledge and has to rediscover it from a few hundred
+laboratory results – which it can do only within the conditions the results
+cover. A full first-principles model uses the knowledge but also needs
+everything that is <span class="ec-lmri-10x-x-109">not </span>known: kinetic constants, catalyst activity, heat transfer
+coefficients, impurities. Hybrid (grey-box, semi-parametric) models take
+what is certain from physics and what is uncertain from data [<a id="x8-58001"></a><a id="page.193"></a><a href="#X0-psichogios1992">28</a>, <a id="x8-58002"></a><a href="#X0-thompson1994">29</a>,
+<a id="x8-58003"></a><a href="#X0-vonstosch2014">30</a>].
+</p><!-- l. 20 --><p class="indent">   Three structures cover most applications (fig. <a href="#three-hybrid-model-structures-a-a-datadriven-model-corrects-a-firstprinciples-model-b-a-datadriven-model-provides-the-parameters-of-a-firstprinciples-model-c-physics-transforms-the-inputs-and-a-simple-model-estimates-the-parameters">5.1</a>):
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Parallel. </span>A first-principles model <!-- l. 24 --><math display="inline"><mrow><mi>f</mi><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>)</mo></mrow></math>
+     makes a prediction; a data-driven model <!-- l. 24 --><math display="inline"><mrow><mi>g</mi><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>)</mo></mrow></math>
+     learns its residual, <!-- l. 24 --><math display="inline"><mrow><mo>ŷ</mo><mo>=</mo><mi>f</mi><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>)</mo><mo>+</mo><mi>g</mi><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>)</mo></mrow></math>
+     (or  multiplicatively,  or  in  logarithms).  The  physics  carries  the
+     extrapolation, the data correct its systematic errors.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Serial.  </span>A  data-driven  model  estimates  the  uncertain  parameters
+     <!-- l. 26 --><math display="inline"><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝜃</mtext></mstyle></mstyle></mrow></math>
+     of a first-principles model, <!-- l. 26 --><math display="inline"><mrow><mo>ŷ</mo><mo>=</mo><mi>f</mi><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>;</mo><mi>g</mi><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>)</mo><mo>)</mo></mrow></math>
+     – for example a neural network that estimates a reaction rate inside
+     balance equations [<a href="#X0-psichogios1992">28</a>].
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Semi-mechanistic. </span>Physics transforms the inputs, <!-- l. 28 --><math display="inline"><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛟</mtext></mstyle></mstyle><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>)</mo></mrow></math>,
+     and  a  simple  –  often  linear  –  model  is  fitted  on  the  transformed
+     inputs. When the structure is right, the fitted coefficients are physical
+     parameters.</li></ul>
+<figure class="figure">
+<!-- l. 31 --><p class="noindent" id="three-hybrid-model-structures-a-a-datadriven-model-corrects-a-firstprinciples-model-b-a-datadriven-model-provides-the-parameters-of-a-firstprinciples-model-c-physics-transforms-the-inputs-and-a-simple-model-estimates-the-parameters"><img alt="Figure 5.1" class="exfig" src="figures/concepts/06-structures.png"/> <a id="x8-58004r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.1.  </span></span><span class="content"><span class="ec-lmr-10">Three  hybrid  model  structures.  (a)  A  data-driven  model  corrects
+a  first-principles  model;  (b)  a  data-driven  model  provides  the  parameters  of  a
+first-principles  model;  (c)  physics  transforms  the  inputs  and  a  simple  model
+estimates the parameters.</span> </span></figcaption><!-- tex4ht:label?: x8-58004r1  -->
+</figure>
+<h3 class="sectionHead" id="sec-5-2"><span class="titlemark">5.2   </span> <a id="x8-590005.2"></a>The melt index of a polyethylene reactor</h3>
+<!-- l. 35 --><p class="nopar">The <span class="ec-lmbx-10x-x-109">melt index </span>(MI) – the mass of polymer extruded through a standard die in
+ten minutes under a standard load – is the main quality specification of
+polyethylene grades and is inversely related to the molecular weight. In a
+gas-phase fluidised-bed reactor it is controlled through the hydrogen/ethylene
+ratio (hydrogen terminates chains), the comonomer ratio and the bed
+temperature, and measured in the laboratory every few hours. [<a id="x8-59001"></a><a id="page.196"></a><a href="#X0-mcauley1991">59</a>] developed a
+soft sensor for an industrial reactor whose structure we follow. Figure <a href="#the-simulated-gasphase-polyethylene-reactor-with-its-measured-tags-ethylene-hydrogen-and-comonomer-enter-with-the-recycle-gas-whose-composition-is-measured-by-a-gas-analyser-the-bed-temperature-the-bed-mass-and-the-production-rate-are-measured-continuously-the-melt-index-of-the-product-is-measured-in-the-laboratory-every-four-hours">5.2</a> shows
+the simulated reactor used in this book with its measurements.
+</p>
+<figure class="figure">
+<!-- l. 37 --><p class="noindent" id="the-simulated-gasphase-polyethylene-reactor-with-its-measured-tags-ethylene-hydrogen-and-comonomer-enter-with-the-recycle-gas-whose-composition-is-measured-by-a-gas-analyser-the-bed-temperature-the-bed-mass-and-the-production-rate-are-measured-continuously-the-melt-index-of-the-product-is-measured-in-the-laboratory-every-four-hours"><img alt="Figure 5.2" class="exfig" src="figures/concepts/05-reactor.png"/> <a id="x8-59002r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.2. </span></span><span class="content"><span class="ec-lmr-10">The simulated gas-phase polyethylene reactor with its measured tags.
+Ethylene, hydrogen and comonomer enter with the recycle gas, whose composition is
+measured by a gas analyser; the bed temperature, the bed mass and the production
+rate are measured continuously; the melt index of the product is measured in the
+laboratory every four hours.</span> </span></figcaption><!-- tex4ht:label?: x8-59002r2  -->
+</figure>
+<!-- l. 39 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Instantaneous melt index. </span>The polymer produced at time
+<!-- l. 39 --><math display="inline"><mrow><mi>t</mi></mrow></math> has a
+melt index that depends on the current conditions through a log-linear kinetic
+relation:
+</p>
+<table class="equation"><tr><td>
+<!-- l. 41 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x8-59003r1"></mstyle><!-- endlabel --><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">MI</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mrow><mi>a</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>+</mo><msub><mrow><mi>a</mi></mrow><mrow><mn>1</mn></mrow></msub> <mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --> <mfrac><mrow><mo>[</mo><mstyle mathvariant="normal"><msub><mrow><mi>H</mi></mrow><mrow><mn>2</mn></mrow></msub></mstyle><mo>]</mo></mrow>
+<mrow><mo>[</mo><mstyle mathvariant="normal"><msub><mrow><mi>C</mi></mrow><mrow><mn>2</mn></mrow></msub></mstyle><mo>]</mo></mrow></mfrac><mo>+</mo><msub><mrow><mi>a</mi></mrow><mrow><mn>2</mn></mrow></msub><mfrac><mrow><mo>[</mo><mstyle mathvariant="normal"><msub><mrow><mi>C</mi></mrow><mrow><mn>4</mn></mrow></msub></mstyle><mo>]</mo></mrow>
+<mrow><mo>[</mo><mstyle mathvariant="normal"><msub><mrow><mi>C</mi></mrow><mrow><mn>2</mn></mrow></msub></mstyle><mo>]</mo></mrow></mfrac><mo>+</mo><msub><mrow><mi>a</mi></mrow><mrow><mn>3</mn></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><mo>(</mo><mi>T</mi><mo>−</mo><msub><mrow><mi>T</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>)</mo><mo>,</mo></mrow></math></td><td class="eq-no">(5.1)</td></tr></table>
+<!-- l. 44 --><p class="nopar">
+</p><!-- l. 46 --><p class="indent">   where the constants depend on the catalyst and drift with its activity.
+</p><!-- l. 48 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Mixing in the bed. </span>The fluidised bed is well mixed. The product leaving
+the reactor is a mixture of polymer produced over the last hours, with a residence
+time <!-- l. 48 --><math display="inline"><mrow><mi>τ</mi><mo>=</mo><msub><mrow><mi>M</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">bed</mtext></mstyle></mrow></msub><mo>∕</mo><msub><mrow><mi>F</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">prod</mtext></mstyle></mrow></msub></mrow></math>
+(bed mass over production rate). For a perfectly mixed vessel, the logarithm of
+the melt index of the bed (to a good approximation for the usual mixing rules)
+obeys a first-order equation:
+</p>
+<table class="equation"><tr><td>
+<!-- l. 50 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x8-59004r2"></mstyle><!-- endlabel --><mi>τ</mi><mo>(</mo><mi>t</mi><mo>)</mo><mspace class="thinspace" width="0.17em"></mspace><mfrac><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">d</mtext></mstyle><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mstyle mathvariant="normal"><mtext mathvariant="normal">MI</mtext></mstyle><mo>(</mo><mi>t</mi><mo>)</mo></mrow>
+<mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">d</mtext></mstyle><mi>t</mi></mrow></mfrac><mo>=</mo><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">MI</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>−</mo><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mstyle mathvariant="normal"><mtext mathvariant="normal">MI</mtext></mstyle><mo>(</mo><mi>t</mi><mo>)</mo><mo>.</mo></mrow></math></td><td class="eq-no">(5.2)</td></tr></table>
+<!-- l. 53 --><p class="nopar">
+</p><!-- l. 55 --><p class="indent">   Equations eq. (<a href="#x8-59003r1">5.1</a>) and eq. (<a href="#x8-59004r2">5.2</a>) are the semi-mechanistic structure: a
+known dynamic filter with a time-varying, <span class="ec-lmri-10x-x-109">measured </span>time constant, applied to a
+kinetic expression whose form is known but whose constants are not. The effect
+of catalyst activity on the operation of an industrial polymerisation reactor was
+studied by [<a id="x8-59005"></a><a id="page.200"></a><a href="#X0-nemeth2006">60</a>]. The polymer reactor simulator of the package follows this
+structure, with a slow decline of catalyst activity and a catalyst batch change
+that shifts the constants (chapter <a href="c-the-running-cases.html#the-running-cases">C</a>).
+   
+</p>
+<h3 class="sectionHead" id="sec-5-3"><span class="titlemark">5.3   </span> <a id="x8-600005.3"></a>A semi-mechanistic soft sensor</h3>
+<!-- l. 59 --><p class="nopar">Because the mixing filter eq. (<a href="#x8-59004r2">5.2</a>) is linear in
+<!-- l. 59 --><math display="inline"><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mstyle mathvariant="normal"><mtext mathvariant="normal">MI</mtext></mstyle></mrow></math>, it
+can be applied to each term of eq. (<a href="#x8-59003r1">5.1</a>) separately. Filtering each recipe variable
+with the measured residence time,
+</p>
+<table class="equation"><tr><td>
+<!-- l. 61 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x8-60001r3"></mstyle><!-- endlabel --><mi>τ</mi><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mover accent="true"><mrow><mi>ϕ</mi></mrow><mo accent="true">˙</mo></mover></mrow><mrow><mi>j</mi></mrow></msub><mo>=</mo><msub><mrow><mi>u</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>−</mo><msub><mrow><mi>ϕ</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>,</mo><mspace class="qquad" width="2em"></mspace><mi>u</mi><mo>∈</mo><mo>{</mo><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mstyle displaystyle="false"><mfrac><mrow><mo>[</mo><mstyle mathvariant="normal"><msub><mrow><mi>H</mi></mrow><mrow><mn>2</mn></mrow></msub></mstyle><mo>]</mo></mrow><mrow><mo>[</mo><mstyle mathvariant="normal"><msub><mrow><mi>C</mi></mrow><mrow><mn>2</mn></mrow></msub></mstyle><mo>]</mo></mrow></mfrac></mstyle><mo>,</mo><mspace class="nbsp" width="0.33em"></mspace><mstyle displaystyle="false"><mfrac><mrow><mo>[</mo><mstyle mathvariant="normal"><msub><mrow><mi>C</mi></mrow><mrow><mn>4</mn></mrow></msub></mstyle><mo>]</mo></mrow><mrow><mo>[</mo><mstyle mathvariant="normal"><msub><mrow><mi>C</mi></mrow><mrow><mn>2</mn></mrow></msub></mstyle><mo>]</mo></mrow></mfrac></mstyle><mo>,</mo><mspace class="nbsp" width="0.33em"></mspace><mi>T</mi><mo>}</mo><mo>,</mo></mrow></math></td><td class="eq-no">(5.3)</td></tr></table>
+<!-- l. 64 --><p class="nopar">
+</p><!-- l. 66 --><p class="indent">   gives three <span class="ec-lmbx-10x-x-109">mixed inputs </span><!-- l. 66 --><math display="inline"><mrow><msub><mrow><mi>ϕ</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math>,
+and the logarithm of the product melt index is <span class="ec-lmri-10x-x-109">linear </span>in them, with the kinetic constants as
+coefficients: <!-- l. 66 --><math display="inline"><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mstyle mathvariant="normal"><mtext mathvariant="normal">MI</mtext></mstyle><mo>=</mo><msub><mrow><mi>a</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>+</mo><msub><mrow><mi>a</mi></mrow><mrow><mn>1</mn></mrow></msub><msub><mrow><mi>ϕ</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>+</mo><msub><mrow><mi>a</mi></mrow><mrow><mn>2</mn></mrow></msub><msub><mrow><mi>ϕ</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>+</mo><msub><mrow><mi>a</mi></mrow><mrow><mn>3</mn></mrow></msub><mo>(</mo><msub><mrow><mi>ϕ</mi></mrow><mrow><mn>3</mn></mrow></msub><mo>−</mo><msub><mrow><mi>T</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>)</mo></mrow></math>.
+The physics turned a nonlinear dynamic problem into a static linear regression.
+<span class="ec-lmtt-10x-x-109">pss.prep.mixing_filter </span>implements eq. (<a href="#x8-60001r3">5.3</a>) with a time-varying time
+constant; the transformation is passed to the <span class="ec-lmtt-10x-x-109">SoftSensor </span>as a feature function,
+so it is applied identically in training and operation.
+<a id="x8-60002r1"></a>
+</p><!-- l. 68 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 5.1 A semi-mechanistic melt index sensor</span>
+</p><!-- l. 69 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Build the semi-mechanistic soft sensor of the simulated polyethylene
+reactor and compare its coefficients with the kinetic constants of the
+simulator.
+</p><!-- l. 71 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>The three recipe variables are filtered with the
+measured residence time; ordinary least squares fits ln MI on the mixed inputs at
+the laboratory sampling times of the development period.
+</p>
+<!-- l. 73 --><pre class="lstinputlisting" id="listing-23"><span class="label"><a id="x8-60003r39"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">def</span></span><span style="color:#000000"> <span class="ec-lmtt-9">mixed_inputs(df):</span> 
+</span><span class="label"><a id="x8-60004r40"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">df = df.copy()</span> 
+</span><span class="label"><a id="x8-60005r41"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">df[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnH2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.log(df.H2_C2)</span> 
+</span><span class="label"><a id="x8-60006r42"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">tau = (</span> 
+</span><span class="label"><a id="x8-60007r43"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">(df.bed_mass / df.prod_rate.clip(lower=1)).rolling(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">1</span></span><span style="color:#008662"><span class="ec-lmtt-9">h</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">mean</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span> 
+<span class="label"><a id="x8-60008r44"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">residence time [h]</span> 
+</span><span class="label"><a id="x8-60009r45"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">c</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnH2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">C4_C2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_reactor</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]:</span></span> 
+<span class="label"><a id="x8-60010r46"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">df[c +</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">_mix</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.prep.mixing_filter(df[c], tau)</span> 
+</span><span class="label"><a id="x8-60011r47"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">return</span></span><span style="color:#000000"> <span class="ec-lmtt-9">df</span> 
+</span><span class="label"><a id="x8-60012r48"></a></span> 
+<span class="label"><a id="x8-60013r49"></a></span> 
+<span class="label"><a id="x8-60014r50"></a></span><span style="color:#000000"><span class="ec-lmtt-9">MIXED</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnH2_mix</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">C4_C2_mix</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_reactor_mix</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x8-60015r51"></a></span><span style="color:#000000"><span class="ec-lmtt-9">STATIC</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnH2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">C4_C2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_reactor</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x8-60016r52"></a></span><span style="color:#000000"><span class="ec-lmtt-9">PR</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= mixed_inputs(pdev.process)</span> 
+</span><span class="label"><a id="x8-60017r53"></a></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.prep.align_lab(PR, pdev.lab, inputs=MIXED + STATIC, window=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">10</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x8-60018r54"></a></span><span style="color:#000000"><span class="ec-lmtt-9">truth</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.prep.align_lab(</span> 
+</span><span class="label"><a id="x8-60019r55"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">PR, pdev.lab, inputs=MIXED + STATIC, window=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">10</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">value_col=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">true</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span> 
+<span class="label"><a id="x8-60020r56"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span> 
+<span class="label"><a id="x8-60021r57"></a></span><span style="color:#000000"><span class="ec-lmtt-9">hyb</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= LinearRegression().fit(table[MIXED], np.log(table.y))</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                                 </span><span class="ec-lmtt-8">05_hybrid/plot_05_hybrid</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/05_hybrid/plot_05_hybrid.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 73 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/05_hybrid/plot_05_hybrid.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><div class="table">
+<!-- l. 75 --><p class="indent"> </p><figure class="float" id="x8-60024r1"><span id="coefficients-of-the-semimechanistic-soft-sensor-least-squares-on-the-mixed-inputs-development-period-and-the-kinetic-constants-of-the-simulator-the-hydrogen-exponent-and-the-temperature-coefficient-are-recovered-closely-the-comonomer-coefficient-is-less-certain-because-the-comonomer-ratio-varies-little"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 5.1. </span></span><span class="content"><span class="ec-lmr-10">Coefficients of the semi-mechanistic soft sensor (least squares on the
+mixed  inputs,  development  period)  and  the  kinetic  constants  of  the  simulator.
+The hydrogen exponent and the temperature coefficient are recovered closely; the
+comonomer coefficient is less certain because the comonomer ratio varies little.</span> </span></figcaption><!-- tex4ht:label?: x8-60024r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-30"><colgroup id="TBL-30-1g"><col id="TBL-30-1"/><col id="TBL-30-2"/><col id="TBL-30-3"/></colgroup><tr id="TBL-30-1-"><td class="td11" id="TBL-30-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-30-1-2" style="text-align:right; white-space:nowrap;"> estimated  </td><td class="td11" id="TBL-30-1-3" style="text-align:right; white-space:nowrap;"> simulator  </td>
+</tr><tr id="TBL-30-2-"><td class="td11" id="TBL-30-2-1" style="text-align:left; white-space:nowrap;"> a1: ln(H2/C2)  </td><td class="td11" id="TBL-30-2-2" style="text-align:right; white-space:nowrap;">      1.08  </td><td class="td11" id="TBL-30-2-3" style="text-align:right; white-space:nowrap;">     1.05  </td>
+</tr><tr id="TBL-30-3-"><td class="td11" id="TBL-30-3-1" style="text-align:left; white-space:nowrap;"> a2: C4/C2       </td><td class="td11" id="TBL-30-3-2" style="text-align:right; white-space:nowrap;">      2.74  </td><td class="td11" id="TBL-30-3-3" style="text-align:right; white-space:nowrap;">      3.5  </td>
+</tr><tr id="TBL-30-4-"><td class="td11" id="TBL-30-4-1" style="text-align:left; white-space:nowrap;"> a3: T             </td><td class="td11" id="TBL-30-4-2" style="text-align:right; white-space:nowrap;">     0.037  </td><td class="td11" id="TBL-30-4-3" style="text-align:right; white-space:nowrap;">    0.045  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 77 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The hydrogen exponent is estimated as 1.08 (simulator: 1.05)
+and the temperature coefficient as 0.037 (0.045); the comonomer coefficient comes
+out at 2.74 against 3.5 (table <a href="#coefficients-of-the-semimechanistic-soft-sensor-least-squares-on-the-mixed-inputs-development-period-and-the-kinetic-constants-of-the-simulator-the-hydrogen-exponent-and-the-temperature-coefficient-are-recovered-closely-the-comonomer-coefficient-is-less-certain-because-the-comonomer-ratio-varies-little">5.1</a>).
+</p><!-- l. 79 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>The comonomer ratio varies over a narrow range in the development
+period, so the data contain little information about its coefficient. This is a
+strength of the semi-mechanistic form, not a weakness: the poorly determined
+parameter is visible, and an engineer can fix it from laboratory kinetics or plant
+tests instead of letting the model guess – a comparison that is impossible for a
+black-box model.
+   
+</p>
+<h3 class="sectionHead" id="sec-5-4"><span class="titlemark">5.4   </span> <a id="x8-610005.4"></a>Comparison with data-driven soft sensors</h3>
+<!-- l. 84 --><p class="nopar">A semi-mechanistic model should be judged by the same standard as any other:
+time-ordered validation and, above all, behaviour outside the training data. The
+most demanding test for a polymer sensor is a product grade it has never
+seen.
+<a id="x8-61001r2"></a>
+</p><!-- l. 86 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 5.2 Forward chaining and an unseen grade</span>
+</p><!-- l. 87 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Compare the semi-mechanistic sensor with a static PLS model and a
+random forest on the recipe variables, under forward chaining and on a grade
+that was left out of training.
+</p><!-- l. 89 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>Forward-chaining validation on the development
+period; then each model is trained without grade D – the highest-melt-index
+grade – and tested on the grade-D samples. Errors are measured against the true
+melt index.
+</p>
+<!-- l. 91 --><pre class="lstinputlisting" id="listing-24"><span class="label"><a id="x8-61002r73"></a></span><span style="color:#000000"><span class="ec-lmtt-9">grade</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pdev.process.grade.reindex(</span> 
+</span><span class="label"><a id="x8-61003r74"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">pd.DatetimeIndex(table.sample_time), method=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">pad</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span> 
+<span class="label"><a id="x8-61004r75"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_numpy</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span> 
+<span class="label"><a id="x8-61005r76"></a></span><span style="color:#000000"><span class="ec-lmtt-9">seen</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">unseen = grade !=</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">D</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">grade ==</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">D</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span> 
+<span class="label"><a id="x8-61006r77"></a></span><span style="color:#000000"><span class="ec-lmtt-9">candidates</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x8-61007r78"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">static</span></span><span style="color:#008662"> <span class="ec-lmtt-9">PLS (recipe)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(STATIC, logged(pss.models.PLSRegressor())),</span> 
+</span><span class="label"><a id="x8-61008r79"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">random</span></span><span style="color:#008662"> <span class="ec-lmtt-9">forest (recipe)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span> 
+</span><span class="label"><a id="x8-61009r80"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">STATIC,</span> 
+</span><span class="label"><a id="x8-61010r81"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">logged(RandomForestRegressor(300, min_samples_leaf=3, random_state=0)),</span> 
+</span><span class="label"><a id="x8-61011r82"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">),</span> 
+</span><span class="label"><a id="x8-61012r83"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">semi</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">mechanistic</span></span><span style="color:#008662"> <span class="ec-lmtt-9">(mixed inputs)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(MIXED, logged(LinearRegression())),</span> 
+</span><span class="label"><a id="x8-61013r84"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x8-61014r85"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x8-61015r86"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, (inp, m)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">candidates.items():</span> 
+</span><span class="label"><a id="x8-61016r87"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">p = pss.validate.cross_val_predictions(m, table[inp], table.y)</span> 
+</span><span class="label"><a id="x8-61017r88"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">fc = pss.validate.metrics(truth, p)[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x8-61018r89"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f = m.fit(table[inp][seen], table.y[seen])</span> 
+</span><span class="label"><a id="x8-61019r90"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">ex = pss.validate.metrics(truth[unseen], f.predict(table[inp][unseen]))[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x8-61020r91"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows.append((name, fc, ex))</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                                 </span><span class="ec-lmtt-8">05_hybrid/plot_05_hybrid</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/05_hybrid/plot_05_hybrid.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 91 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/05_hybrid/plot_05_hybrid.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><div class="table">
+<!-- l. 93 --><p class="indent"> </p><figure class="float" id="x8-61023r2"><span id="melt-index-soft-sensors-of-the-simulated-polyethylene-reactor-forwardchaining-validation-on-the-development-period-and-extrapolation-to-an-unseen-grade-trained-without-grade-d-tested-on-grade-d-rmse-against-the-true-mi-gmin"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 5.2.  </span></span><span class="content"><span class="ec-lmr-10">Melt  index  soft  sensors  of  the  simulated  polyethylene  reactor:
+forward-chaining validation on the development period, and extrapolation to an
+unseen grade (trained without grade D, tested on grade D). RMSE against the true
+MI [g/10 min].</span> </span></figcaption><!-- tex4ht:label?: x8-61023r2  -->
+<div class="tabular">
+<table class="tabular" id="TBL-31"><colgroup id="TBL-31-1g"><col id="TBL-31-1"/><col id="TBL-31-2"/><col id="TBL-31-3"/></colgroup><tr id="TBL-31-1-"><td class="td11" id="TBL-31-1-1" style="text-align:left; white-space:nowrap;"> model                                   </td><td class="td11" id="TBL-31-1-2" style="text-align:right; white-space:nowrap;"> forward-chaining  </td><td class="td11" id="TBL-31-1-3" style="text-align:right; white-space:nowrap;"> unseen grade D  </td>
+</tr><tr id="TBL-31-2-"><td class="td11" id="TBL-31-2-1" style="text-align:left; white-space:nowrap;"> static PLS (recipe)                   </td><td class="td11" id="TBL-31-2-2" style="text-align:right; white-space:nowrap;">           0.448  </td><td class="td11" id="TBL-31-2-3" style="text-align:right; white-space:nowrap;">          0.623  </td>
+</tr><tr id="TBL-31-3-"><td class="td11" id="TBL-31-3-1" style="text-align:left; white-space:nowrap;"> random forest (recipe)               </td><td class="td11" id="TBL-31-3-2" style="text-align:right; white-space:nowrap;">              1  </td><td class="td11" id="TBL-31-3-3" style="text-align:right; white-space:nowrap;">          0.796  </td>
+</tr><tr id="TBL-31-4-"><td class="td11" id="TBL-31-4-1" style="text-align:left; white-space:nowrap;"> semi-mechanistic (mixed inputs)  </td><td class="td11" id="TBL-31-4-2" style="text-align:right; white-space:nowrap;">           0.303  </td><td class="td11" id="TBL-31-4-3" style="text-align:right; white-space:nowrap;">           0.46  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 95 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The semi-mechanistic model is the most accurate in both
+tests (0.30 and 0.46 g/10 min), with three parameters; the static PLS model
+follows (0.45 and 0.62), and the random forest is the least accurate (1.0 and 0.80)
+(table <a href="#melt-index-soft-sensors-of-the-simulated-polyethylene-reactor-forwardchaining-validation-on-the-development-period-and-extrapolation-to-an-unseen-grade-trained-without-grade-d-tested-on-grade-d-rmse-against-the-true-mi-gmin">5.2</a>).
+</p><!-- l. 97 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>The mixing structure and the log-linear kinetics hold for grade D as
+for the others, so only the range of the inputs is new to the semi-mechanistic
+model. A model that has to learn the dynamics and the nonlinearity from data
+has nothing to carry it into the new grade.
+</p><!-- l. 100 --><p class="indent">   The decisive test is operation, which brings grade transitions and a change of
+catalyst batch that the development data did not contain.
+<a id="x8-61024r3"></a>
+</p><!-- l. 102 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 5.3 Two months of operation</span>
+</p><!-- l. 103 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Replay the two months after the development period through the static and
+the semi-mechanistic sensors, including a catalyst batch change that shifts the kinetic
+constant <!-- l. 103 --><math display="inline"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mn>0</mn></mrow></msub></mrow></math>.
+</p><!-- l. 105 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span><span class="ec-lmtt-10x-x-109">simulate_operation </span>with and without a bias update
+after each laboratory result (chapter <a href="14-adaptation-and-maintenance.html#adaptation-and-maintenance">14</a>).
+</p>
+<!-- l. 107 --><pre class="lstinputlisting" id="listing-25"><span class="label"><a id="x8-61025r103"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sensors</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x8-61026r104"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">static</span></span><span style="color:#008662"> <span class="ec-lmtt-9">PLS"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">pss.SoftSensor(</span> 
+</span><span class="label"><a id="x8-61027r105"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">logged(pss.models.PLSRegressor()), STATIC, window=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">30</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">features=mixed_inputs</span> 
+</span><span class="label"><a id="x8-61028r106"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">).fit(pdev.process, pdev.lab),</span> 
+</span><span class="label"><a id="x8-61029r107"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">semi</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">mechanistic</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">pss.SoftSensor(</span> 
+</span><span class="label"><a id="x8-61030r108"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">logged(LinearRegression()), MIXED, window=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">10</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">features=mixed_inputs</span> 
+</span><span class="label"><a id="x8-61031r109"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">).fit(pdev.process, pdev.lab),</span> 
+</span><span class="label"><a id="x8-61032r110"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x8-61033r111"></a></span><span style="color:#000000"><span class="ec-lmtt-9">runs</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x8-61034r112"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">k: pss.simulate_operation(s, pops.process, pops.lab, adapt=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bias</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x8-61035r113"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k, s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">sensors.items()</span> 
+</span><span class="label"><a id="x8-61036r114"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                                 </span><span class="ec-lmtt-8">05_hybrid/plot_05_hybrid</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/05_hybrid/plot_05_hybrid.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 107 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/05_hybrid/plot_05_hybrid.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 109 --><p class="noindent" id="operation-of-melt-index-soft-sensors-of-the-simulated-reactor-over-two-grade-transitions-bias-update-after-each-laboratory-result-the-semimechanistic-model-follows-the-residencetime-mixing-of-the-reactor-the-static-model-jumps-with-the-recipe-and-lags-behind-the-product"><img alt="Figure 5.3" class="exfig" src="figures/05_hybrid/plot_05_hybrid_1.png"/> <a id="x8-61039r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.3. </span></span><span class="content"><span class="ec-lmr-10">Operation of melt index soft sensors of the simulated reactor over two
+grade transitions (bias update after each laboratory result). The semi-mechanistic
+model follows the residence-time mixing of the reactor; the static model jumps with
+the recipe and lags behind the product.</span> </span></figcaption><!-- tex4ht:label?: x8-61039r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/05_hybrid/plot_05_hybrid.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/05_hybrid/plot_05_hybrid.html" target="_blank" rel="noopener">Example <code>plot_05_hybrid.py</code> in the gallery</a></p></figure>
+<div class="table">
+<!-- l. 111 --><p class="indent"> </p><figure class="float" id="x8-61040r3"><span id="two-months-of-operation-of-the-melt-index-soft-sensors-after-the-development-period-without-and-with-the-bias-update-error-against-the-true-mi"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 5.3.  </span></span><span class="content"><span class="ec-lmr-10">Two  months  of  operation  of  the  melt  index  soft  sensors  after  the
+development period, without and with the bias update, error against the true MI.</span></span></figcaption><!-- tex4ht:label?: x8-61040r3  -->
+<div class="tabular">
+<table class="tabular" id="TBL-32"><colgroup id="TBL-32-1g"><col id="TBL-32-1"/><col id="TBL-32-2"/><col id="TBL-32-3"/><col id="TBL-32-4"/><col id="TBL-32-5"/></colgroup><tr id="TBL-32-1-"><td class="td11" id="TBL-32-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-32-1-2" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-32-1-3" style="text-align:right; white-space:nowrap;"> RMSE  </td><td class="td11" id="TBL-32-1-4" style="text-align:right; white-space:nowrap;">   bias  </td><td class="td11" id="TBL-32-1-5" style="text-align:right; white-space:nowrap;">   R2  </td>
+</tr><tr id="TBL-32-2-"><td class="td11" id="TBL-32-2-1" style="text-align:left; white-space:nowrap;"> static PLS          </td><td class="td11" id="TBL-32-2-2" style="text-align:left; white-space:nowrap;"> none  </td><td class="td11" id="TBL-32-2-3" style="text-align:right; white-space:nowrap;">  0.387  </td><td class="td11" id="TBL-32-2-4" style="text-align:right; white-space:nowrap;"> -0.143  </td><td class="td11" id="TBL-32-2-5" style="text-align:right; white-space:nowrap;"> 0.964  </td>
+</tr><tr id="TBL-32-3-"><td class="td11" id="TBL-32-3-1" style="text-align:left; white-space:nowrap;"> static PLS          </td><td class="td11" id="TBL-32-3-2" style="text-align:left; white-space:nowrap;"> bias   </td><td class="td11" id="TBL-32-3-3" style="text-align:right; white-space:nowrap;">  0.272  </td><td class="td11" id="TBL-32-3-4" style="text-align:right; white-space:nowrap;">  0.005  </td><td class="td11" id="TBL-32-3-5" style="text-align:right; white-space:nowrap;"> 0.982  </td>
+</tr><tr id="TBL-32-4-"><td class="td11" id="TBL-32-4-1" style="text-align:left; white-space:nowrap;"> semi-mechanistic  </td><td class="td11" id="TBL-32-4-2" style="text-align:left; white-space:nowrap;"> none  </td><td class="td11" id="TBL-32-4-3" style="text-align:right; white-space:nowrap;">  0.292  </td><td class="td11" id="TBL-32-4-4" style="text-align:right; white-space:nowrap;"> -0.152  </td><td class="td11" id="TBL-32-4-5" style="text-align:right; white-space:nowrap;"> 0.979  </td>
+</tr><tr id="TBL-32-5-"><td class="td11" id="TBL-32-5-1" style="text-align:left; white-space:nowrap;"> semi-mechanistic  </td><td class="td11" id="TBL-32-5-2" style="text-align:left; white-space:nowrap;"> bias   </td><td class="td11" id="TBL-32-5-3" style="text-align:right; white-space:nowrap;">  0.102  </td><td class="td11" id="TBL-32-5-4" style="text-align:right; white-space:nowrap;">  0.007  </td><td class="td11" id="TBL-32-5-5" style="text-align:right; white-space:nowrap;"> 0.997  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 113 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>Without adaptation both sensors are biased by the catalyst change
+(<!-- l. 113 --><math display="inline"><mrow><mo>−</mo><mn>0.14</mn></mrow></math> and
+<!-- l. 113 --><math display="inline"><mrow><mo>−</mo><mn>0.15</mn></mrow></math> g/10 min).
+With the bias update the semi-mechanistic sensor reaches an RMSE of
+0.10 g/10 min, the static model 0.27; in the transitions the static estimate jumps
+with the recipe while the product follows with the residence time (fig. <a href="#operation-of-melt-index-soft-sensors-of-the-simulated-reactor-over-two-grade-transitions-bias-update-after-each-laboratory-result-the-semimechanistic-model-follows-the-residencetime-mixing-of-the-reactor-the-static-model-jumps-with-the-recipe-and-lags-behind-the-product">5.3</a>,
+table <a href="#two-months-of-operation-of-the-melt-index-soft-sensors-after-the-development-period-without-and-with-the-bias-update-error-against-the-true-mi">5.3</a>).
+</p><!-- l. 115 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>The bias update removes what the catalyst change shifted; the
+structure decides whether the dynamics are right. Physics and adaptation are
+complementary: physics carries the transitions, adaptation the slow changes that
+physics does not model.
+   
+</p>
+<h3 class="sectionHead" id="sec-5-5"><span class="titlemark">5.5   </span> <a id="x8-620005.5"></a>Observers and physics-informed learning</h3>
+<!-- l. 120 --><p class="nopar">The semi-mechanistic soft sensor above is an open-loop simulation of the mixing,
+corrected by a bias. A <span class="ec-lmbx-10x-x-109">state observer </span>closes the loop: it runs a dynamic model
+in parallel with the process and corrects its states with every new measurement,
+in proportion to the confidence in the model and in the measurement. The
+Kalman filter is the optimal linear observer under Gaussian noise; its extensions
+(extended and unscented Kalman filters, moving horizon estimation) handle
+nonlinear models and constraints. For soft sensors, the “measurement” that
+corrects the model is often the laboratory result, arriving rarely and late; the
+observer must then update a state in the past and propagate the correction to
+the present.
+</p><!-- l. 122 --><p class="indent">   Observers and soft sensors meet in two ways. A soft sensor can be an observer
+of a hybrid model – the semi-mechanistic melt index model of [<a id="x8-62001"></a><a id="page.214"></a><a href="#X0-feil2004">31</a>] combined a
+first-principles reactor model with data-driven components and state
+estimation. And observers can estimate unmeasured <span class="ec-lmri-10x-x-109">inputs </span>– for example the
+composition of a feed from blending and mixing measurements, under the
+constraints of mass balances [<a id="x8-62002"></a><a href="#X0-abonyi2019">61</a>]. The tools of chapter <a href="08-data-reconciliation-and-data-fusion.html#data-reconciliation-and-data-fusion">8</a>, which reconcile
+measurements with balance equations, are the steady-state counterpart of such
+estimators.
+</p><!-- l. 124 --><p class="indent">   The machine learning community has rediscovered hybrid modelling under
+                                                                     
+
+                                                                     
+the name of <span class="ec-lmbx-10x-x-109">physics-informed machine learning </span>[<a id="x8-62003"></a><a href="#X0-karniadakis2021">62</a>]. Physics enters through
+the data (simulated samples augment the measured ones), through the
+architecture (layers that respect conservation laws, symmetries or monotonicity)
+or through the loss function (physics-informed neural networks penalise the
+residual of the governing equations, [<a id="x8-62004"></a><a href="#X0-raissi2019">63</a>]). For soft sensors the simplest forms are
+often the most useful: transformations of inputs and targets that follow the
+physics (section <a href="03-data-for-soft-sensors-from.html#features-from-process-knowledge">3.10</a>), known dynamic filters (this chapter), monotonicity
+constraints on additive models (chapter <a href="11-interpretable-soft-sensors.html#interpretable-soft-sensors">11</a>) and penalties that keep the estimate
+consistent with balances (chapter <a href="08-data-reconciliation-and-data-fusion.html#data-reconciliation-and-data-fusion">8</a>).
+</p><!-- l. 126 --><p class="nopar"><span class="ec-lmbx-10x-x-109">The method in brief</span>
+</p><!-- l. 128 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Building a semi-mechanistic soft sensor.</span>
+</p><!-- l. 131 --><p class="indent">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem">Write down what is certain: balances, the form of rate expressions,
+     mixing  and  transport  (residence  times,  delays),  thermodynamic
+     relations.
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">Choose  the  structure:  parallel  (physics  +  correction),  serial  (data
+     <!-- l. 134 --><math display="inline"><mo>→</mo></math>
+     parameters) or semi-mechanistic (physics <!-- l. 134 --><math display="inline"><mo>→</mo></math>
+     transformed inputs <!-- l. 134 --><math display="inline"><mo>→</mo></math>
+     simple model).
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem">Implement  the  physical  part  as  a  feature  function  and  apply  it
+     identically in training and operation.
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem">Fit  the  data-driven  part  with  few  parameters;  compare  the  fitted
+     parameters with physical expectations and fix poorly determined ones
+     from other knowledge.
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem">Test  extrapolation  explicitly:  unseen  grades,  operating  regions  or
+     seasons.</dd></dl>
+<!-- l. 145 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Sample prompts for an AI assistant</span>
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmri-10x-x-109">“Our reactor is a [type]. Derive the residence-time distribution and
+                                                                     
+
+                                                                     
+     the first-order mixing equation for a product property, and state the
+     assumptions under which the logarithm of the property can be mixed
+     linearly. Point out where the assumption may fail.”</span>
+</li>
+<li class="itemize"><span class="ec-lmri-10x-x-109">“Propose a hybrid structure for a soft sensor of [target] given that
+     we  know  [physics]  but  not  [unknowns].  Compare  a  parallel  and  a
+     semi-mechanistic version.”</span></li></ul>
+<div class="box hintbox">
+<!-- l. 156 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Try it in the browser</span>
+</p><!-- l. 156 --><p class="indent">   The interactive app <span class="ec-lmri-10x-x-109">Residence-time mixing: why the product lags behind the
+recipe</span>: <a class="url" href="\fcdocs /apps/hybrid-mixing.html" target="_blank" rel="noopener"><span class="ec-lmtt-10x-x-109">\fcdocs/apps/hybrid-mixing.html</span></a>
+</p>
+</div>
+<!-- l. 158 --><p class="indent">   The chapters <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/16-hybrid-soft-sensors.html"><span class="ec-lmri-10x-x-109">Hybrid soft sensors</span></a> and <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/10-reconciliation-and-parameter-estimation.html"><span class="ec-lmri-10x-x-109">Reconciliation and parameter
+estimation</span></a> of the data reconciliation book [<a id="x8-62010"></a><a id="page.216"></a><a href="#X0-datarecbook">13</a>] combine balances, first-principles
+models and data in the same spirit.
+   
+</p>
+<h3 class="sectionHead" id="sec-5-6"><span class="titlemark">5.6   </span> <a id="x8-630005.6"></a>Summary</h3>
+<ul class="itemize1">
+<li class="itemize">Hybrid  models  take  what  is  certain  from  physics  and  what  is
+     uncertain  from  data;  the  main  structures  are  parallel,  serial  and
+     semi-mechanistic.
+     </li>
+<li class="itemize">The melt index of a fluidised-bed reactor follows log-linear kinetics
+     filtered by the residence time of the bed; filtering each recipe variable
+     with the measured residence time makes the logarithm of the melt
+     index linear in the mixed inputs.
+     </li>
+<li class="itemize">The coefficients of a semi-mechanistic model are physical parameters;
+                                                                     
+
+                                                                     
+     poorly  determined  ones  are  visible  and  can  be  fixed  from  other
+     knowledge.
+     </li>
+<li class="itemize">The  semi-mechanistic  soft  sensor  is  more  accurate  with  fewer
+     parameters,   extrapolates   to   unseen   grades   and   follows   grade
+     transitions that static models miss.
+     </li>
+<li class="itemize">State  observers  close  the  loop  between  a  dynamic  model  and
+     measurements; physics-informed machine learning generalises hybrid
+     modelling.</li></ul>
+<!-- l. 175 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Next. </span>The semi-mechanistic sensor corrects its intercept with a simple bias
+update. Chapter <a href="06-recursive-and-constrained-estimation.html#recursive-and-constrained-estimation">6</a> treats the estimation of slowly changing parameters and
+unmeasured inputs systematically, with recursive estimators that use prior
+knowledge as constraints.
+   
+</p>
+<h3 class="likesectionHead" id="review-questions6"> <a id="x8-64000"></a>Review questions</h3>
+<p id="review-questions7"><a id="Q1-8-144"></a>
+<!-- l. 181 --></p><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem">What are the parallel, serial and semi-mechanistic hybrid structures,
+     and when is each appropriate?
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">Why does the product of a fluidised-bed reactor lag behind changes in
+     the recipe?
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem">Why can the mixing filter be applied to each recipe variable separately?
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem">What does it mean that the comonomer coefficient of table <a href="#coefficients-of-the-semimechanistic-soft-sensor-least-squares-on-the-mixed-inputs-development-period-and-the-kinetic-constants-of-the-simulator-the-hydrogen-exponent-and-the-temperature-coefficient-are-recovered-closely-the-comonomer-coefficient-is-less-certain-because-the-comonomer-ratio-varies-little">5.1</a> is
+     poorly determined, and what would you do about it?
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem">Why does the semi-mechanistic model extrapolate better to an unseen
+     grade than a random forest?
+     </dd><dt class="enumerate-enumitem">
+                                                                     
+
+                                                                     
+   6. </dt><dd class="enumerate-enumitem">How does a state observer differ from an open-loop hybrid model with
+     a bias update?</dd></dl>
+<h3 class="likesectionHead" id="exercises8"> <a id="x8-65000"></a>Exercises</h3>
+<p id="exercises9"><a id="Q1-8-146"></a>
+<!-- l. 199 --></p><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Parallel hybrid. </span>Implement the instantaneous kinetics eq. (<a href="#x8-59003r1">5.1</a>) with
+     nominal constants and the mixing filter as a first-principles model,
+     and fit a <span class="ec-lmtt-10x-x-109">pss.models.HybridRegressor </span>with a ridge correction in log
+     space on the static recipe inputs. Compare it with the semi-mechanistic
+     model.
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Wrong residence time. </span>Replace the measured residence time by a
+     constant of 2, 4 and 8 hours. How sensitive is the soft sensor to the
+     residence time?
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Catalyst change. </span>Fit the semi-mechanistic model separately before
+     and after the catalyst batch change and compare the intercepts. What
+     would a recursive estimator of <!-- l. 204 --><math display="inline"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mn>0</mn></mrow></msub></mrow></math>
+     look like?
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Fixing a parameter. </span>Fix the comonomer coefficient at the simulator
+     value and refit the others. Does the forward-chaining error change?</dd></dl>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch5.html"></a> </p>
+<nav class='pager'><a class='prev' href='04-data-driven-models-from-linear.html'><small>Previous</small>Data-Driven Models: From Linear Regression to Local
+Learning</a><a class='next' href='06-recursive-and-constrained-estimation.html'><small>Next</small>Recursive and Constrained Estimation</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x8-580005.1'>5.1 Why hybrid models</a></li><li><a href='#x8-590005.2'>5.2 The melt index of a polyethylene reactor</a></li><li><a href='#x8-600005.3'>5.3 A semi-mechanistic soft sensor</a></li><li><a href='#x8-610005.4'>5.4 Comparison with data-driven soft sensors</a></li><li><a href='#x8-620005.5'>5.5 Observers and physics-informed learning</a></li><li><a href='#x8-630005.6'>5.6 Summary</a></li><li><a href='#x8-64000'>Review questions</a></li><li><a href='#x8-65000'>Exercises</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../pysoftsensor-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">pysoftsensor</a> (MIT) · <code>pip install pysoftsensor</code> · DOI <a href='https://doi.org/10.5281/zenodo.25444307' target="_blank" rel="noopener">10.5281/zenodo.25444307</a></footer>
+</body>
+</html>

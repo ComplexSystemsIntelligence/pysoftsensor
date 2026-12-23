@@ -1,0 +1,12 @@
+﻿pysoftsensor.plotting.plot\_estimate
+====================================
+
+.. currentmodule:: pysoftsensor.plotting
+
+.. autofunction:: plot_estimate
+
+.. include:: pysoftsensor.plotting.plot_estimate.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

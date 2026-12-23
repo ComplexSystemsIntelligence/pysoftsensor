@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>19 Manufacturing and Beyond · Soft Sensors in Python</title>
+<meta name="description" content="The soft sensor idea – estimate what you cannot measure from what you can, with a model – reaches far beyond the process industries." />
+<meta name="author" content="János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/19-manufacturing-and-beyond.html" />
+<meta property="og:title" content="19 Manufacturing and Beyond · Soft Sensors in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/19-manufacturing-and-beyond.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/cover.png" />
+<meta property="og:description" content="The soft sensor idea – estimate what you cannot measure from what you can, with a model – reaches far beyond the process industries." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/19-manufacturing-and-beyond.html#chapter","name":"19 Manufacturing and Beyond","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/19-manufacturing-and-beyond.html","description":"The soft sensor idea – estimate what you cannot measure from what you can, with a model – reaches far beyond the process industries.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/#book","name":"Soft Sensors in Python","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/pysoftsensor/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/19-manufacturing-and-beyond.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Soft Sensors in Python</b><small>A lifecycle methodology with the pysoftsensor toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../pysoftsensor-book.pdf'>PDF</a><a href='../pysoftsensor-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='how-to-read-this-book.html'><span class='num'></span>How to Read This Book</a></li><li><a href='01-soft-sensors-closing-the-measurement.html'><span class='num'>1</span>Soft Sensors: Closing the Measurement Gap</a></li><li><a href='02-the-pysoftsensor-toolbox-and-the.html'><span class='num'>2</span>The pysoftsensor Toolbox and the Lifecycle</a></li><li><a href='03-data-for-soft-sensors-from.html'><span class='num'>3</span>Data for Soft Sensors: From the Historian and the Laboratory to
+a Training Table</a></li><li><a href='04-data-driven-models-from-linear.html'><span class='num'>4</span>Data-Driven Models: From Linear Regression to Local
+Learning</a></li><li><a href='05-hybrid-and-semi-mechanistic-models.html'><span class='num'>5</span>Hybrid and Semi-Mechanistic Models</a></li><li><a href='06-recursive-and-constrained-estimation.html'><span class='num'>6</span>Recursive and Constrained Estimation</a></li><li><a href='07-selecting-inputs.html'><span class='num'>7</span>Selecting Inputs</a></li><li><a href='08-data-reconciliation-and-data-fusion.html'><span class='num'>8</span>Data Reconciliation and Data Fusion</a></li><li><a href='09-where-to-measure-sensor-placement.html'><span class='num'>9</span>Where to Measure: Sensor Placement</a></li><li><a href='10-validation-and-uncertainty.html'><span class='num'>10</span>Validation and Uncertainty</a></li><li><a href='11-interpretable-soft-sensors.html'><span class='num'>11</span>Interpretable Soft Sensors</a></li><li><a href='12-deployment-and-industrial-integration.html'><span class='num'>12</span>Deployment and Industrial Integration</a></li><li><a href='13-monitoring-and-continuous-validation.html'><span class='num'>13</span>Monitoring and Continuous Validation</a></li><li><a href='14-adaptation-and-maintenance.html'><span class='num'>14</span>Adaptation and Maintenance</a></li><li><a href='15-mlops-and-industrial-practice.html'><span class='num'>15</span>MLOps and Industrial Practice</a></li><li><a href='16-product-quality-in-the-process.html'><span class='num'>16</span>Product Quality in the Process Industries</a></li><li><a href='17-spectroscopic-soft-sensors.html'><span class='num'>17</span>Spectroscopic Soft Sensors</a></li><li><a href='18-energy-monitoring-with-soft-sensors.html'><span class='num'>18</span>Energy Monitoring with Soft Sensors</a></li><li class='current'><a href='19-manufacturing-and-beyond.html'><span class='num'>19</span>Manufacturing and Beyond</a></li><li><a href='20-outlook-where-soft-sensing-is.html'><span class='num'>20</span>Outlook: Where Soft Sensing Is Going</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API Reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The Example Gallery</a></li><li><a href='c-the-running-cases.html'><span class='num'>C</span>The Running Cases</a></li><li><a href='d-mathematical-summary.html'><span class='num'>D</span>Mathematical Summary</a></li><li><a href='e-glossary.html'><span class='num'>E</span>Glossary</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesmanufacturingplotmanufacturingpy3"></span><span id="examplesmanufacturingplotmanufacturingpy2"></span><span id="examplesmanufacturingplotmanufacturingpy1"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="manufacturing-and-beyond"><span class="titlemark">Chapter 19</span><br/> <a id="x22-21600019"></a>Manufacturing and Beyond</h2>
+<div class="box roadmap">
+<!-- l. 5 --><p class="indent">   The soft sensor idea – estimate what you cannot measure from what
+you can, with a model – reaches far beyond the process industries. This
+chapter shows how the methodology of the book carries over to discrete
+manufacturing, where the quantities of interest are times, states and
+faults rather than compositions, and surveys other fields where it applies
+with small changes. Two manufacturing soft sensors are worked out in
+detail. On a wire-harness assembly line, fixture sensors record how long
+each product spends at each workstation; compared with the standard
+times of the bill of activities, these station times reveal slower activities
+and slower operators, and a recursive estimator separates the two. On a
+machine tool, a retrofitted vibration sensor tells the operating state, a
+classification problem with very unequal class frequencies that is solved with
+Borderline-SMOTE. The chapter then turns to vehicles, buildings and utilities
+and bioprocesses, and ends with the edge devices on which many of these sensors
+run.
+</p><!-- l. 7 --><p class="indent"> <span class="ec-lmbx-10x-x-109">By the end of the chapter, the reader </span>will be able to recognise soft
+sensor problems outside process plants; describe how event data, vibration signals
+and building data differ from process historian data; build an activity-time soft
+sensor and use its residuals for fault detection; build a classifier-type soft
+sensor for imbalanced machine states and validate it without leaking
+synthetic data; and transfer the lifecycle methodology of the book to such
+applications.
+</p>
+</div>
+<!-- l. 11 --><p class="nopar"></p>
+<table class="tabular" id="TBL-119"><colgroup id="TBL-119-1g"><col id="TBL-119-1"/><col id="TBL-119-2"/></colgroup><tr id="TBL-119-1-"><td class="td01" id="TBL-119-1-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
+stage</span> </p></td><td class="td10" id="TBL-119-1-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Transfer
+  to
+  manufacturing
+  and
+  other
+  domains</span> </p></td>
+</tr><tr id="TBL-119-2-"><td class="td01" id="TBL-119-2-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Good
+practice
+asks</span> </p></td><td class="td10" id="TBL-119-2-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">The
+  same
+  lifecycle
+  discipline
+  wherever
+  a
+  model
+  replaces
+  a
+  measurement.</span> </p></td>
+</tr><tr id="TBL-119-3-"><td class="td01" id="TBL-119-3-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-119-3-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Which
+  soft
+  sensors
+  does
+  discrete
+  manufacturing
+  need,
+  and
+  what
+  changes
+  in
+  other
+  fields?</span> </p></td>
+</tr><tr id="TBL-119-4-"><td class="td01" id="TBL-119-4-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-119-4-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Simulated
+  assembly-line
+  and
+  machine-tool
+  data;
+  examples
+  from
+  vehicles,
+  buildings
+  and
+  bioprocesses.</span> </p></td>
+</tr><tr id="TBL-119-5-"><td class="td01" id="TBL-119-5-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-119-5-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Activity-time
+  and
+  machine-state
+  sensors,
+  and
+  a
+  map
+  of
+  what
+  carries
+  over.</span> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-19-1"><span class="titlemark">19.1   </span> <a id="x22-21700019.1"></a>What carries over</h3>
+<!-- l. 15 --><p class="nopar">Every soft sensor in this book has the same anatomy: an inexpensive, frequent,
+indirect measurement; an expensive, rare or impossible reference; and a model in
+between, which must be validated on later data, deployed with the same
+computations it was trained with, monitored against the reference when it is
+available and maintained as conditions change. None of this is specific to
+distillation columns or reactors. What changes from field to field is the nature of
+the signals – events instead of slowly varying measurements, vibrations sampled
+at kilohertz, building data with weekly and seasonal patterns, biological
+variability – and therefore the feature engineering, the dynamics and the
+reference.
+</p><!-- l. 17 --><p class="indent" id="soft-sensors-outside-the-process-industries">
+<a id="x22-217001r1"></a>
+</p> <!-- l. 23 --><div class="longtable"> <table class="longtable" id="TBL-120"><colgroup id="TBL-120-1g"><col id="TBL-120-1"/><col id="TBL-120-2"/><col id="TBL-120-3"/><col id="TBL-120-4"/><col id="TBL-120-5"/></colgroup>
+<caption class="longtable"><span class="id">Table 19.1: </span><span class="content">Soft sensors outside the process industries.</span></caption>
+<tr id="TBL-120-2-"><td class="td01" colspan="3" id="TBL-120-2-1" style="text-align:left;"></td><span class="cmidrule"><!--  enable post-processing of cmidrule --></span>
+</tr><tr id="TBL-120-5-"><td class="td01" id="TBL-120-5-1" style="text-align:left;">
+<div class="minipage"><!-- l. 26 --><p class="noindent">Field             </p></div> </td><td class="td11" id="TBL-120-5-2" style="text-align:left;">
+<div class="minipage"><!-- l. 28 --><p class="noindent">Estimated
+quantity         </p></div> </td><td class="td11" id="TBL-120-5-3" style="text-align:left;">
+<div class="minipage"><!-- l. 30 --><p class="noindent">Inputs           </p></div> </td><td class="td11" id="TBL-120-5-4" style="text-align:left;">
+<div class="minipage"><!-- l. 32 --><p class="noindent">Reference       </p></div> </td><td class="td10" id="TBL-120-5-5" style="text-align:left;">
+<div class="minipage"><!-- l. 34 --><p class="noindent">What
+differs            </p></div></td>
+</tr><tr id="TBL-120-6-"><td class="td01" colspan="3" id="TBL-120-6-1" style="text-align:left;"></td><span class="cmidrule"><!--  enable post-processing of cmidrule --></span>
+</tr><tr id="TBL-120-10-"><td class="td01" id="TBL-120-10-1" style="text-align:left;"> </td><td class="td11" id="TBL-120-10-2" style="text-align:left;"> </td><td class="td11" id="TBL-120-10-3" style="text-align:left;"> </td><td class="td11" id="TBL-120-10-4" style="text-align:left;"> </td><td class="td10" id="TBL-120-10-5" style="text-align:left;"></td></tr>
+<tr id="TBL-120-25-"><td class="td01" id="TBL-120-25-1" style="text-align:left;">
+<!-- l. 54 --><p class="noindent">manufacturing
+lines                </p></td><td class="td11" id="TBL-120-25-2" style="text-align:left;">
+<!-- l. 54 --><p class="noindent">activity
+  times,
+  operator
+  performance,
+  faults              </p></td><td class="td11" id="TBL-120-25-3" style="text-align:left;">
+<!-- l. 54 --><p class="noindent">fixture
+  sensors,
+  positions,
+  PLC
+  events             </p></td><td class="td11" id="TBL-120-25-4" style="text-align:left;">
+<!-- l. 54 --><p class="noindent">time
+  studies,
+  product
+  records            </p></td><td class="td10" id="TBL-120-25-5" style="text-align:left;">
+<!-- l. 54 --><p class="noindent">event
+  data,
+  human
+  variability      </p></td>
+</tr><tr id="TBL-120-26-"><td class="td01" id="TBL-120-26-1" style="text-align:left;">
+<!-- l. 55 --><p class="noindent">vehicles           </p></td><td class="td11" id="TBL-120-26-2" style="text-align:left;">
+<!-- l. 55 --><p class="noindent">road
+  quality,
+  loads,
+  tyre
+  forces              </p></td><td class="td11" id="TBL-120-26-3" style="text-align:left;">
+<!-- l. 55 --><p class="noindent">accelerometers,
+  gyroscopes,
+  CAN
+  bus                 </p></td><td class="td11" id="TBL-120-26-4" style="text-align:left;">
+<!-- l. 55 --><p class="noindent">expert
+  labels,
+  instrumented
+  tests               </p></td><td class="td10" id="TBL-120-26-5" style="text-align:left;">
+<!-- l. 55 --><p class="noindent">high-frequency
+  signals,
+  classification   </p></td>
+</tr><tr id="TBL-120-27-"><td class="td01" id="TBL-120-27-1" style="text-align:left;">
+<!-- l. 56 --><p class="noindent">buildings
+and
+utilities            </p></td><td class="td11" id="TBL-120-27-2" style="text-align:left;">
+<!-- l. 56 --><p class="noindent">flows,
+  energy
+  use,
+  sensor
+  faults              </p></td><td class="td11" id="TBL-120-27-3" style="text-align:left;">
+<!-- l. 56 --><p class="noindent">temperatures,
+  valve
+  positions,
+  meters             </p></td><td class="td11" id="TBL-120-27-4" style="text-align:left;">
+<!-- l. 56 --><p class="noindent">portable
+  meters,
+  metering
+  campaigns        </p></td><td class="td10" id="TBL-120-27-5" style="text-align:left;">
+<!-- l. 56 --><p class="noindent">weather,
+  occupancy,
+  seasonality      </p></td>
+</tr><tr id="TBL-120-28-"><td class="td01" id="TBL-120-28-1" style="text-align:left;">
+<!-- l. 57 --><p class="noindent">bioprocesses     </p></td><td class="td11" id="TBL-120-28-2" style="text-align:left;">
+<!-- l. 57 --><p class="noindent">biomass,
+  substrate,
+  product
+  titre                </p></td><td class="td11" id="TBL-120-28-3" style="text-align:left;">
+<!-- l. 57 --><p class="noindent">off-gas,
+  pH,
+  dissolved
+  oxygen,
+  feeds,
+  spectra            </p></td><td class="td11" id="TBL-120-28-4" style="text-align:left;">
+<!-- l. 57 --><p class="noindent">off-line
+  assays             </p></td><td class="td10" id="TBL-120-28-5" style="text-align:left;">
+<!-- l. 57 --><p class="noindent">batch
+  dynamics,
+  biological
+  variability      </p></td>
+</tr>
+</table></div>
+<h3 class="sectionHead" id="sec-19-2"><span class="titlemark">19.2   </span> <a id="x22-21800019.2"></a>Activity times in wire-harness assembly</h3>
+<!-- l. 62 --><p class="nopar">Wire harnesses – the bundles of cables, connectors and clips that carry power and
+signals through a car – are still assembled largely by hand. Products of many
+variants move on a paced conveyor through a series of workstations, where
+operators lay wires on an assembly board, tape them, mount clips and fit
+connectors. The quantities that matter for running such a line are times: how
+long each activity takes, how fast each operator works, and whether a station is
+slowing down. They decide the balancing of the line, the standard times behind
+wages, and the response to faults, yet no instrument measures them. Time
+studies with a stopwatch are expensive, rare and disturb the work they
+measure.
+</p><!-- l. 64 --><p class="indent">   [<a id="x22-218001"></a><a id="page.662"></a><a href="#X0-ruppert2018">23</a>] built a software sensor for this problem (fig. <a href="#an-activitytime-soft-sensor-on-a-wireharness-assembly-line-after-ruppert-fixture-sensors-fs-and-indoor-positioning-ips-record-events-at-every-station-with-the-variant-and-bill-of-activities-from-the-mes-the-soft-sensor-turns-station-times-into-activity-times-and-operator-speeds-which-serve-line-balancing-fault-detection-and-performance-indicators">19.1</a>). Fixture sensors on the
+assembly boards record when a product enters and leaves each station, and an
+                                                                     
+
+                                                                     
+indoor positioning system records where operators and products are; the
+manufacturing execution system provides the variant of each product and its bill
+of activities – how many activities of each type are done at each station. Merged,
+these data give for every product and station a measured time and a list
+of activities, from which the activity times and the operators’ speeds
+can be estimated recursively, with constraints that keep the estimates
+physically meaningful. The estimated parameters serve as performance
+indicators, as standard times for line balancing, and as fault signals;
+the study also used them to design informative product sequences. The
+recursive estimator is developed in section <a href="06-recursive-and-constrained-estimation.html#activity-times-on-an-assembly-line">6.5</a>; here we look at the simplest
+use of the same data, fault detection, and at what each approach can
+tell.
+</p>
+<figure class="figure">
+<!-- l. 66 --><p class="noindent" id="an-activitytime-soft-sensor-on-a-wireharness-assembly-line-after-ruppert-fixture-sensors-fs-and-indoor-positioning-ips-record-events-at-every-station-with-the-variant-and-bill-of-activities-from-the-mes-the-soft-sensor-turns-station-times-into-activity-times-and-operator-speeds-which-serve-line-balancing-fault-detection-and-performance-indicators"><img alt="Figure 19.1" class="exfig" src="figures/concepts/19-harness.png"/> <a id="x22-218002r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 19.1. </span></span><span class="content"><span class="ec-lmr-10">An activity-time soft sensor on a wire-harness assembly line, after
+[</span><a href="#X0-ruppert2018"><span class="ec-lmr-10">23</span></a><span class="ec-lmr-10">].  Fixture  sensors  (FS)  and  indoor  positioning  (IPS)  record  events  at  every
+station; with the variant and bill of activities from the MES, the soft sensor turns
+station times into activity times and operator speeds, which serve line balancing,
+fault detection and performance indicators.</span> </span></figcaption><!-- tex4ht:label?: x22-218002r1  -->
+</figure>
+<p><a id="x22-218004r1"></a>
+<!-- l. 68 --></p><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 19.1 Station times as a fault signal</span>
+</p><!-- l. 69 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>On a simulated six-station line producing 1000 products of 24 variants,
+three changes are hidden: activity <span class="ec-lmtt-10x-x-109">a2 </span>becomes 15 % slower from product 200, the
+operator of station 2 slows down by 10 % from product 250, and activity <span class="ec-lmtt-10x-x-109">a5</span>
+becomes 20 % slower from product 300. Which stations reveal the changes, and
+when?
+</p><!-- l. 71 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>For every product and station, the measured time is
+divided by the standard time computed from the bill of activities and the nominal
+activity times. The logarithm of this ratio is charted per station with an EWMA
+chart (<!-- l. 71 --><math display="inline"><mrow><mi>λ</mi><mo>=</mo><mn>0.1</mn></mrow></math>,
+limits at <!-- l. 71 --><math display="inline"><mrow><mn>4</mn><mi>σ</mi></mrow></math>
+because six charts run in parallel), whose centre and
+<!-- l. 71 --><math display="inline"><mrow><mi>σ</mi></mrow></math> are
+set on the first 150 products (simulated data).
+</p>
+<!-- l. 73 --><pre class="lstinputlisting" id="listing-83"><span class="label"><a id="x22-218005r36"></a></span><span style="color:#000000"><span class="ec-lmtt-9">line</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.datasets.make_assembly_line()</span> 
+</span><span class="label"><a id="x22-218006r37"></a></span><span style="color:#000000"><span class="ec-lmtt-9">R</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= line[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">records</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">copy</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span> 
+<span class="label"><a id="x22-218007r38"></a></span><span style="color:#000000"><span class="ec-lmtt-9">acts</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= line[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">activities</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x22-218008r39"></a></span><span style="color:#000000"><span class="ec-lmtt-9">std_times</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.datasets.ACTIVITY_NOMINAL[acts].to_numpy()</span> 
+</span><span class="label"><a id="x22-218009r40"></a></span><span style="color:#000000"><span class="ec-lmtt-9">R</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">expected</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= R[acts].to_numpy(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">float</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> <span class="ec-lmtt-9">@ std_times</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">standard time of the station work</span> 
+</span><span class="label"><a id="x22-218010r41"></a></span><span style="color:#000000"><span class="ec-lmtt-9">R</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ratio</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.log(R[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">time</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">/ R[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">expected</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000">  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">&gt; 0: slower than standard</span> 
+</span><span class="label"><a id="x22-218011r42"></a></span><span style="color:#000000"><span class="ec-lmtt-9">charts</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">first, late = {}, {}, {}</span> 
+</span><span class="label"><a id="x22-218012r43"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s, g</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">R.groupby(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">station</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x22-218013r44"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">g = g.set_index(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">product</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">ratio</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x22-218014r45"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">chart = pss.monitor.EWMA(lam=0.1, L=4.0).fit(</span> 
+</span><span class="label"><a id="x22-218015r46"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">g.loc[:149]</span> 
+</span><span class="label"><a id="x22-218016r47"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">reference: first 150 products</span> 
+</span><span class="label"><a id="x22-218017r48"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">charts[s] = chart.run(g)</span> 
+</span><span class="label"><a id="x22-218018r49"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">hit = charts[s].index[(charts[s].alarm) &amp; (charts[s].index &gt;= 150)]</span> 
+</span><span class="label"><a id="x22-218019r50"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">first[s] =</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">hit</span></span><span style="color:#000000"><span class="ec-lmtt-9">[0])</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">hit</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">else</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">none</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span> 
+<span class="label"><a id="x22-218020r51"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">late[s] =</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x22-218021r52"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">100 *</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">float</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">np</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">exp</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">g</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">loc</span></span><span style="color:#000000"><span class="ec-lmtt-9">[400:].</span></span><span style="color:#000000"><span class="ec-lmtt-9">mean</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> <span class="ec-lmtt-9">- 1), 1</span> 
+</span><span class="label"><a id="x22-218022r53"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">slower than standard [%]</span> 
+</span><span class="label"><a id="x22-218023r54"></a></span><span style="color:#000000"><span class="ec-lmtt-9">alarms</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame(</span> 
+</span><span class="label"><a id="x22-218024r55"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">{</span> 
+</span><span class="label"><a id="x22-218025r56"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">activities</span></span><span style="color:#008662"> <span class="ec-lmtt-9">at station"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{s:</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">join</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">a</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s, a</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">line[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">stations</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">items</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">},</span></span> 
+<span class="label"><a id="x22-218026r57"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">first</span></span><span style="color:#008662"> <span class="ec-lmtt-9">alarm (product)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">first,</span> 
+</span><span class="label"><a id="x22-218027r58"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">time</span></span><span style="color:#008662"> <span class="ec-lmtt-9">above standard after product 400 [%]"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">late,</span> 
+</span><span class="label"><a id="x22-218028r59"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">}</span> 
+</span><span class="label"><a id="x22-218029r60"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">rename_axis</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">station</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x22-218030r61"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">alarms</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                     </span><span class="ec-lmtt-8">19_manufacturing/plot_19_manufacturing</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/19_manufacturing/plot_19_manufacturing.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 73 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/19_manufacturing/plot_19_manufacturing.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 75 --><p class="noindent" id="ewma-charts-of-the-log-ratio-of-measured-to-standard-station-time-on-the-simulated-wireharness-line-one-per-station-dashed-control-limits-vertical-lines-products-and-where-the-planted-changes-start-stations-whose-work-contains-a-slower-activity-or-whose-operator-slows-down-leave-the-limits"><img alt="Figure 19.2" class="exfig" src="figures/19_manufacturing/plot_19_manufacturing_1.png"/> <a id="x22-218033r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 19.2. </span></span><span class="content"><span class="ec-lmr-10">EWMA charts of the log ratio of measured to standard station time
+on the simulated wire-harness line, one per station (dashed: control limits; vertical
+lines: products 200, 250 and 300, where the planted changes start). Stations whose
+work contains a slower activity, or whose operator slows down, leave the limits.</span> </span></figcaption><!-- tex4ht:label?: x22-218033r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/19_manufacturing/plot_19_manufacturing.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/19_manufacturing/plot_19_manufacturing.html" target="_blank" rel="noopener">Example <code>plot_19_manufacturing.py</code> in the gallery</a></p></figure>
+<div class="table">
+<!-- l. 77 --><p class="indent"> </p><figure class="float" id="x22-218034r2"><span id="first-alarm-of-the-stationtime-ewma-charts-on-the-simulated-wireharness-line-and-the-mean-time-above-standard-after-product-"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 19.2.  </span></span><span class="content"><span class="ec-lmr-10">First  alarm  of  the  station-time  EWMA  charts  on  the  simulated
+wire-harness line and the mean time above standard after product 400.</span> </span></figcaption><!-- tex4ht:label?: x22-218034r2  -->
+<div class="tabular">
+<table class="tabular" id="TBL-121"><colgroup id="TBL-121-1g"><col id="TBL-121-1"/><col id="TBL-121-2"/><col id="TBL-121-3"/><col id="TBL-121-4"/></colgroup><tr id="TBL-121-1-"><td class="td11" id="TBL-121-1-1" style="text-align:left; white-space:nowrap;"> station  </td><td class="td11" id="TBL-121-1-2" style="text-align:left; white-space:nowrap;"> activities at station  </td><td class="td11" id="TBL-121-1-3" style="text-align:left; white-space:nowrap;"> first alarm (product)  </td><td class="td11" id="TBL-121-1-4" style="text-align:right; white-space:nowrap;"> time above standard after product 400 [%]  </td>
+</tr><tr id="TBL-121-2-"><td class="td11" id="TBL-121-2-1" style="text-align:left; white-space:nowrap;"> 1          </td><td class="td11" id="TBL-121-2-2" style="text-align:left; white-space:nowrap;"> a1, a2, a3              </td><td class="td11" id="TBL-121-2-3" style="text-align:left; white-space:nowrap;"> 205                        </td><td class="td11" id="TBL-121-2-4" style="text-align:right; white-space:nowrap;">                                  7.1  </td>
+</tr><tr id="TBL-121-3-"><td class="td11" id="TBL-121-3-1" style="text-align:left; white-space:nowrap;"> 2          </td><td class="td11" id="TBL-121-3-2" style="text-align:left; white-space:nowrap;"> a2, a3, a4, a5          </td><td class="td11" id="TBL-121-3-3" style="text-align:left; white-space:nowrap;"> 207                        </td><td class="td11" id="TBL-121-3-4" style="text-align:right; white-space:nowrap;">                                 19.9  </td>
+</tr><tr id="TBL-121-4-"><td class="td11" id="TBL-121-4-1" style="text-align:left; white-space:nowrap;"> 3          </td><td class="td11" id="TBL-121-4-2" style="text-align:left; white-space:nowrap;"> a1, a5, a6              </td><td class="td11" id="TBL-121-4-3" style="text-align:left; white-space:nowrap;"> 308                        </td><td class="td11" id="TBL-121-4-4" style="text-align:right; white-space:nowrap;">                                  5.8  </td>
+</tr><tr id="TBL-121-5-"><td class="td11" id="TBL-121-5-1" style="text-align:left; white-space:nowrap;"> 4          </td><td class="td11" id="TBL-121-5-2" style="text-align:left; white-space:nowrap;"> a4, a6, a7              </td><td class="td11" id="TBL-121-5-3" style="text-align:left; white-space:nowrap;"> none                       </td><td class="td11" id="TBL-121-5-4" style="text-align:right; white-space:nowrap;">                                 -0.1  </td>
+</tr><tr id="TBL-121-6-"><td class="td11" id="TBL-121-6-1" style="text-align:left; white-space:nowrap;"> 5          </td><td class="td11" id="TBL-121-6-2" style="text-align:left; white-space:nowrap;"> a3, a7, a8              </td><td class="td11" id="TBL-121-6-3" style="text-align:left; white-space:nowrap;"> none                       </td><td class="td11" id="TBL-121-6-4" style="text-align:right; white-space:nowrap;">                                  0.1  </td>
+</tr><tr id="TBL-121-7-"><td class="td11" id="TBL-121-7-1" style="text-align:left; white-space:nowrap;"> 6          </td><td class="td11" id="TBL-121-7-2" style="text-align:left; white-space:nowrap;"> a1, a2, a8              </td><td class="td11" id="TBL-121-7-3" style="text-align:left; white-space:nowrap;"> 209                        </td><td class="td11" id="TBL-121-7-4" style="text-align:right; white-space:nowrap;">                                  5.6  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 79 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>Stations 1, 2 and 6, where activity <span class="ec-lmtt-10x-x-109">a2 </span>is done, alarm
+within ten products of the first change (products 205, 207, 209); station 3,
+where <span class="ec-lmtt-10x-x-109">a5 </span>is done, alarms at product 308. Stations 4 and 5, untouched
+by the changes, never alarm. After product 400 station 2 works 20 %
+above its standard time – the sum of the slower <span class="ec-lmtt-10x-x-109">a2</span>, the slower <span class="ec-lmtt-10x-x-109">a5 </span>and
+the slower operator – and the other affected stations 6–7 % (fig. <a href="#ewma-charts-of-the-log-ratio-of-measured-to-standard-station-time-on-the-simulated-wireharness-line-one-per-station-dashed-control-limits-vertical-lines-products-and-where-the-planted-changes-start-stations-whose-work-contains-a-slower-activity-or-whose-operator-slows-down-leave-the-limits">19.2</a>,
+table <a href="#first-alarm-of-the-stationtime-ewma-charts-on-the-simulated-wireharness-line-and-the-mean-time-above-standard-after-product-">19.2</a>).
+</p><!-- l. 81 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>Residuals against standard times detect changes quickly and point
+to the stations concerned, but they cannot say <span class="ec-lmri-10x-x-109">why </span>a station is slower. Station 2
+is affected by three causes at once; the pattern across stations – which stations
+share which activities – carries the information that separates them. The
+constrained recursive estimator of section <a href="06-recursive-and-constrained-estimation.html#activity-times-on-an-assembly-line">6.5</a> exploits exactly this pattern to
+estimate the activity times and the operator speeds separately, and the
+separation is possible only when the same activity is done at several
+stations.
+</p><!-- l. 84 --><p class="indent">   What differs from a process plant is the data: <span class="ec-lmbx-10x-x-109">events </span>(a fixture closed, a
+product entered a station) rather than sampled signals, and the variability of
+human work. Feature engineering turns event streams into durations and counts;
+validation must respect the grouping of data by operator and product variant,
+much as the column’s data were split by time (section <a href="10-validation-and-uncertainty.html#splitting-timeordered-data">10.2</a>). And the people
+whose work is measured must be part of the design: activity-time sensors are
+accepted when they are used to balance the line and remove obstacles, not to
+watch individuals.
+   
+</p>
+<h3 class="sectionHead" id="sec-19-3"><span class="titlemark">19.3   </span> <a id="x22-21900019.3"></a>Machine states from a retrofitted vibration sensor</h3>
+<!-- l. 88 --><p class="nopar">Older machine tools rarely report what they are doing. <span class="ec-lmri-10x-x-109">Smart retrofitting </span>adds a
+cheap sensor to such a machine and a model that turns the sensor signal into the
+information a modern production system expects. In the study of [<a id="x22-219001"></a><a id="page.672"></a><a href="#X0-kummer2022smote">24</a>], a low-cost
+three-axis MEMS accelerometer, sampled at 24 Hz and placed on top of a CNC
+machine of a small manufacturing company, was turned into a soft sensor of
+the machine’s operating state: production, downtime, localisation of the
+part, part replacement, tool replacement and transition. The target is a
+                                                                     
+
+                                                                     
+class, not a number, but the lifecycle is the same: logged states serve as
+the laboratory, spectral features as the inputs, and a classifier as the
+model.
+   
+</p>
+<!-- l. 90 --><p class="nopar"><span class="paragraphHead" id="spectral-fingerprints"> <a id="x22-220000"></a><span class="ec-lmbx-10x-x-109">Spectral fingerprints.</span></span>
+   Every state moves the machine in its own way and leaves its own
+fingerprint in the frequency domain. The power spectral density of a window
+of the acceleration signal, estimated by Welch’s method, is averaged
+in five bands of 1 Hz between 0 and 5 Hz for each of the three axes;
+the fifteen band powers (on a logarithmic scale) are the inputs of the
+classifier.
+<a id="x22-220001r2"></a>
+</p><!-- l. 90 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 19.2 The fingerprints of machine states</span>
+</p><!-- l. 91 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>What distinguishes the operating states of a machine tool in the signal
+of a retrofitted accelerometer?
+</p><!-- l. 93 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span><span class="ec-lmtt-10x-x-109">datasets.make_machine_states </span>simulates
+vibration windows with the class sizes of the original study (1185 production
+windows, 20 tool replacements) and with a few per cent of mislabelled
+windows, as manual logging produces; the band powers of each window are
+computed.
+</p>
+<!-- l. 95 --><pre class="lstinputlisting" id="listing-84"><span class="label"><a id="x22-220002r80"></a></span><span style="color:#000000"><span class="ec-lmtt-9">machine</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.datasets.make_machine_states()</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">10 s windows, 3 axes, 24 Hz</span> 
+</span><span class="label"><a id="x22-220003r81"></a></span><span style="color:#000000"><span class="ec-lmtt-9">features</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= machine[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">features</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000">  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">mean PSD in five 1-Hz bands per axis</span> 
+</span><span class="label"><a id="x22-220004r82"></a></span><span style="color:#000000"><span class="ec-lmtt-9">labels</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= machine[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">labels</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000">  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">states as logged by the operators</span> 
+</span><span class="label"><a id="x22-220005r83"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">pd</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">Series</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">labels</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">value_counts</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                     </span><span class="ec-lmtt-8">19_manufacturing/plot_19_manufacturing</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/19_manufacturing/plot_19_manufacturing.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 95 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/19_manufacturing/plot_19_manufacturing.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 97 --><p class="noindent" id="vertical-acceleration-of-a-simulated-cnc-machine-in-three-states-left-and-the-median-power-spectral-density-of-each-state-right-the-states-differ-in-the-frequency-and-strength-of-their-characteristic-tones-the-five-hz-bands-between-the-grey-lines-give-the-inputs-of-the-classifier"><img alt="Figure 19.3" class="exfig" src="figures/19_manufacturing/plot_19_manufacturing_2.png"/> <a id="x22-220008r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 19.3. </span></span><span class="content"><span class="ec-lmr-10">Vertical acceleration of a simulated CNC machine in three states
+(left) and the median power spectral density of each state (right). The states differ
+in the frequency and strength of their characteristic tones; the five 1-Hz bands
+between the grey lines give the inputs of the classifier.</span> </span></figcaption><!-- tex4ht:label?: x22-220008r3  -->
+</figure>
+<!-- l. 99 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The states differ in the frequency and strength of
+their characteristic tones (fig. <a href="#vertical-acceleration-of-a-simulated-cnc-machine-in-three-states-left-and-the-median-power-spectral-density-of-each-state-right-the-states-differ-in-the-frequency-and-strength-of-their-characteristic-tones-the-five-hz-bands-between-the-grey-lines-give-the-inputs-of-the-classifier">19.3</a>); the class sizes differ by a factor of
+sixty.
+</p><!-- l. 101 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>Spectral band powers are compact, physically interpretable inputs
+for vibration soft sensors; the imbalance of the classes, not the features, is the
+main difficulty.
+   
+</p>
+<!-- l. 104 --><p class="nopar"><span class="paragraphHead" id="an-imbalanced-problem"> <a id="x22-221000"></a><span class="ec-lmbx-10x-x-109">An imbalanced problem.</span></span>
+   The machine produces most of the time and is idle much of the rest; tool
+replacement happens a few dozen times. A classifier trained on such data
+minimises its overall error by predicting the frequent states and largely ignoring
+the rare ones – which are exactly the ones a production manager wants to count.
+Four kinds of remedies exist: adapting the classifier, ensembles, cost-sensitive
+learning, and resampling the training data [<a id="x22-221001"></a><a id="page.676"></a><a href="#X0-kummer2022smote">24</a>]. Resampling is the most common:
+undersampling removes samples of the majority classes, oversampling adds
+samples to the minority classes.
+   
+</p>
+<!-- l. 106 --><p class="nopar"><span class="paragraphHead" id="smote"> <a id="x22-222000"></a><span class="ec-lmbx-10x-x-109">SMOTE.</span></span>
+   Copying minority samples adds no information and invites
+overfitting. The <span class="ec-lmbx-10x-x-109">Synthetic Minority Oversampling Technique</span>
+(SMOTE) creates new samples instead [<a id="x22-222001"></a><a href="#X0-chawla2002">138</a>]. It takes a minority sample
+<!-- l. 106 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>, finds
+its <!-- l. 106 --><math display="inline"><mrow><mi>k</mi></mrow></math>
+nearest neighbours <span class="ec-lmri-10x-x-109">within the same class</span>, picks one of them,
+<!-- l. 106 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">nn</mtext></mstyle></mrow></msub></mrow></math>, and
+places a synthetic sample at a random point of the segment between the
+two,
+</p>
+<table class="equation"><tr><td>
+<!-- l. 108 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x22-222002r1"></mstyle><!-- endlabel --><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">new</mtext></mstyle></mrow></msub><mo>=</mo><msub><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo>+</mo><mi>g</mi><mspace class="thinspace" width="0.17em"></mspace><mo>(</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">nn</mtext></mstyle></mrow></msub><mo>−</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo>)</mo><mo>,</mo><mspace class="qquad" width="2em"></mspace><mi>g</mi><mo>∼</mo><mi>U</mi><mo>(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>)</mo><mo>,</mo></mrow></math></td><td class="eq-no">(19.1)</td></tr></table>
+<!-- l. 111 --><p class="nopar">
+</p><!-- l. 113 --><p class="indent">   until the class reaches the size of the largest one (fig. <a href="#smote-creates-synthetic-samples-on-segments-between-a-minority-sample-and-one-of-its-nearest-minority-neighbours-left-borderlinesmote-first-sorts-the-minority-samples-by-their-neighbourhood-in-the-whole-data-set-and-creates-new-samples-only-from-the-borderline-danger-samples-never-from-isolated-ones-that-look-like-mislabelled-noise-right">19.4</a>, left). The
+synthetic samples fill the region spanned by the class rather than piling up on
+existing points. Because neighbours are found by Euclidean distance, the inputs
+must be on comparable scales.
+</p>
+<figure class="figure">
+<!-- l. 115 --><p class="noindent" id="smote-creates-synthetic-samples-on-segments-between-a-minority-sample-and-one-of-its-nearest-minority-neighbours-left-borderlinesmote-first-sorts-the-minority-samples-by-their-neighbourhood-in-the-whole-data-set-and-creates-new-samples-only-from-the-borderline-danger-samples-never-from-isolated-ones-that-look-like-mislabelled-noise-right"><img alt="Figure 19.4" class="exfig" src="figures/concepts/20-smote.png"/> <a id="x22-222003r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 19.4. </span></span><span class="content"><span class="ec-lmr-10">SMOTE creates synthetic samples on segments between a minority
+sample and one of its nearest minority neighbours (left). Borderline-SMOTE first
+sorts the minority samples by their neighbourhood in the whole data set and creates
+new samples only from the borderline (DANGER) samples, never from isolated
+ones that look like mislabelled noise (right).</span> </span></figcaption><!-- tex4ht:label?: x22-222003r4  -->
+</figure>
+<!-- l. 117 --><p class="nopar"><span class="paragraphHead" id="borderlinesmote"> <a id="x22-223000"></a><span class="ec-lmbx-10x-x-109">Borderline-SMOTE.</span></span>
+   Not every minority sample needs reinforcement. Samples deep inside their
+own class are classified correctly anyway; isolated samples surrounded by another
+class are often mislabelled. <span class="ec-lmbx-10x-x-109">Borderline-SMOTE </span>[<a id="x22-223001"></a><a id="page.680"></a><a href="#X0-han2005">139</a>] therefore looks at the
+<!-- l. 117 --><math display="inline"><mrow><mi>m</mi></mrow></math>
+nearest neighbours of each minority sample in the <span class="ec-lmri-10x-x-109">whole </span>data set: if all of them
+belong to other classes, the sample is NOISE; if at least half do, it is in
+DANGER – on the border, where misclassification happens; otherwise it is
+SAFE. Synthetic samples are created only from the DANGER samples (fig. <a href="#smote-creates-synthetic-samples-on-segments-between-a-minority-sample-and-one-of-its-nearest-minority-neighbours-left-borderlinesmote-first-sorts-the-minority-samples-by-their-neighbourhood-in-the-whole-data-set-and-creates-new-samples-only-from-the-borderline-danger-samples-never-from-isolated-ones-that-look-like-mislabelled-noise-right">19.4</a>,
+right). This was the method of the original study, which used the implementation
+of the <span class="ec-lmtt-10x-x-109">imbalanced-learn </span>package [<a id="x22-223002"></a><a href="#X0-lemaitre2017">140</a>]; <span class="ec-lmtt-10x-x-109">pss.prep.borderline_smote</span>
+implements it with scikit-learn alone and also returns the group of every
+sample.
+<a id="x22-223003r3"></a>
+</p><!-- l. 119 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 19.3 Borderline-SMOTE on the machine states</span>
+</p><!-- l. 120 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Where does Borderline-SMOTE place the synthetic windows of the
+rare transition state?
+</p><!-- l. 122 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span><span class="ec-lmtt-10x-x-109">pss.prep.borderline_smote </span>on the scaled band
+powers; the result is shown on the first two principal components.
+</p>
+<!-- l. 124 --><pre class="lstinputlisting" id="listing-85"><span class="label"><a id="x22-223004r118"></a></span><span style="color:#000000"><span class="ec-lmtt-9">X_res</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y_res, synthetic, groups = pss.prep.borderline_smote(</span> 
+</span><span class="label"><a id="x22-223005r119"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">X, labels, k=5, m=10, return_groups=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span> 
+<span class="label"><a id="x22-223006r120"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                     </span><span class="ec-lmtt-8">19_manufacturing/plot_19_manufacturing</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/19_manufacturing/plot_19_manufacturing.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 124 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/19_manufacturing/plot_19_manufacturing.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 126 --><p class="noindent" id="the-simulated-vibration-features-projected-onto-their-first-two-principal-components-the-rare-transition-state-lies-between-production-and-downtime-borderlinesmote-marks-of-its-windows-as-borderline-and-as-noise-and-places-the-synthetic-windows-dark-along-the-border"><img alt="Figure 19.5" class="exfig" src="figures/19_manufacturing/plot_19_manufacturing_3.png"/> <a id="x22-223009r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 19.5.  </span></span><span class="content"><span class="ec-lmr-10">The  simulated  vibration  features  projected  onto  their  first  two
+principal  components.  The  rare  transition  state  lies  between  production  and
+downtime; Borderline-SMOTE marks 39 of its 52 windows as borderline and 13 as
+noise, and places the synthetic windows (dark) along the border.</span> </span></figcaption><!-- tex4ht:label?: x22-223009r5  -->
+</figure>
+<!-- l. 128 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The transition state lies between production and downtime;
+39 of its 52 windows are borderline and 13 noise, and the synthetic windows fill
+the border region (fig. <a href="#the-simulated-vibration-features-projected-onto-their-first-two-principal-components-the-rare-transition-state-lies-between-production-and-downtime-borderlinesmote-marks-of-its-windows-as-borderline-and-as-noise-and-places-the-synthetic-windows-dark-along-the-border">19.5</a>).
+</p><!-- l. 130 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>Oversampling from the border reinforces the samples that the
+classifier would otherwise get wrong, and ignoring isolated samples protects
+against amplifying mislabelled windows.
+   
+</p>
+<!-- l. 133 --><p class="nopar"><span class="paragraphHead" id="validation-with-synthetic-data"> <a id="x22-224000"></a><span class="ec-lmbx-10x-x-109">Validation with synthetic data.</span></span>
+   Oversampling changes the training data, and it is easy to let it change the
+test data as well. If the whole data set is oversampled before it is split into
+folds, synthetic samples interpolated from a real sample end up in other
+folds than that sample, and the model is tested on points that are, in
+effect, mixtures of its own training data. The correct scheme oversamples
+<span class="ec-lmri-10x-x-109">inside each training fold </span>and scores the model on the untouched, real
+samples of the test fold only. <span class="ec-lmtt-10x-x-109">pss.validate.oversampled_cv </span>runs both
+schemes and the baseline without oversampling, with stratified ten-fold
+cross-validation.
+<a id="x22-224001r4"></a>
+</p><!-- l. 135 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 19.4 Honest validation with synthetic data</span>
+</p><!-- l. 136 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Does oversampling help the classifiers of the machine state, and how
+much does a leaky validation exaggerate the benefit?
+</p><!-- l. 138 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span><span class="ec-lmtt-10x-x-109">pss.validate.oversampled_cv </span>with stratified
+ten-fold cross-validation for three classifiers: without oversampling, with
+Borderline-SMOTE inside the training folds, and with Borderline-SMOTE before
+splitting.
+</p>
+<!-- l. 140 --><pre class="lstinputlisting" id="listing-86"><span class="label"><a id="x22-224002r158"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sampler</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">lambda</span></span><span style="color:#000000"> <span class="ec-lmtt-9">X, y: pss.prep.borderline_smote(X, y, k=5, m=10)</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">noqa: E731</span> 
+</span><span class="label"><a id="x22-224003r159"></a></span><span style="color:#000000"><span class="ec-lmtt-9">models</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x22-224004r160"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">decision</span></span><span style="color:#008662"> <span class="ec-lmtt-9">tree"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">DecisionTreeClassifier(max_depth=6, random_state=0),</span> 
+</span><span class="label"><a id="x22-224005r161"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">random</span></span><span style="color:#008662"> <span class="ec-lmtt-9">forest"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">RandomForestClassifier(200, max_depth=8, random_state=0),</span> 
+</span><span class="label"><a id="x22-224006r162"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">k</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">NN</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">KNeighborsClassifier(7),</span> 
+</span><span class="label"><a id="x22-224007r163"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x22-224008r164"></a></span><span style="color:#000000"><span class="ec-lmtt-9">results</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x22-224009r165"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">(name, scheme): pss.validate.oversampled_cv(</span> 
+</span><span class="label"><a id="x22-224010r166"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">model, X, labels, sampler, scheme=scheme</span> 
+</span><span class="label"><a id="x22-224011r167"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x22-224012r168"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, model</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">models.items()</span> 
+</span><span class="label"><a id="x22-224013r169"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">scheme</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">none</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">inside</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">before</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x22-224014r170"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                     </span><span class="ec-lmtt-8">19_manufacturing/plot_19_manufacturing</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/19_manufacturing/plot_19_manufacturing.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 140 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/19_manufacturing/plot_19_manufacturing.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><div class="table">
+<!-- l. 142 --><p class="indent"> </p><figure class="float" id="x22-224017r3"><span id="stratified-tenfold-crossvalidation-of-three-classifiers-of-the-machine-state-macroaveraged-precision-recall-and-f-on-the-real-windows-without-oversampling-with-borderlinesmote-inside-the-training-folds-and-with-borderlinesmote-applied-before-splitting-last-column-scored-on-real-and-synthetic-windows-together"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 19.3. </span></span><span class="content"><span class="ec-lmr-10">Stratified ten-fold cross-validation of three classifiers of the machine
+state:  macro-averaged  precision,  recall  and  F1  on  the  real  windows,  without
+oversampling,  with  Borderline-SMOTE  inside  the  training  folds,  and  with
+Borderline-SMOTE  applied  before  splitting  (last  column:  scored  on  real  and
+synthetic windows together).</span> </span></figcaption><!-- tex4ht:label?: x22-224017r3  -->
+<div class="tabular">
+<table class="tabular" id="TBL-122"><colgroup id="TBL-122-1g"><col id="TBL-122-1"/><col id="TBL-122-2"/><col id="TBL-122-3"/><col id="TBL-122-4"/><col id="TBL-122-5"/></colgroup><tr id="TBL-122-1-"><td class="td11" id="TBL-122-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-122-1-2" style="text-align:right; white-space:nowrap;"> macro precision  </td><td class="td11" id="TBL-122-1-3" style="text-align:right; white-space:nowrap;"> macro recall  </td><td class="td11" id="TBL-122-1-4" style="text-align:right; white-space:nowrap;"> macro F1  </td><td class="td11" id="TBL-122-1-5" style="text-align:right; white-space:nowrap;"> macro precision incl. synthetic  </td>
+</tr><tr id="TBL-122-2-"><td class="td11" id="TBL-122-2-1" style="text-align:left; white-space:nowrap;"> decision tree, no oversampling                    </td><td class="td11" id="TBL-122-2-2" style="text-align:right; white-space:nowrap;">           0.64  </td><td class="td11" id="TBL-122-2-3" style="text-align:right; white-space:nowrap;">        0.61  </td><td class="td11" id="TBL-122-2-4" style="text-align:right; white-space:nowrap;">      0.62  </td><td class="td11" id="TBL-122-2-5" style="text-align:right; white-space:nowrap;">                         –  </td>
+</tr><tr id="TBL-122-3-"><td class="td11" id="TBL-122-3-1" style="text-align:left; white-space:nowrap;"> decision tree, SMOTE inside training folds    </td><td class="td11" id="TBL-122-3-2" style="text-align:right; white-space:nowrap;">           0.51  </td><td class="td11" id="TBL-122-3-3" style="text-align:right; white-space:nowrap;">        0.61  </td><td class="td11" id="TBL-122-3-4" style="text-align:right; white-space:nowrap;">      0.54  </td><td class="td11" id="TBL-122-3-5" style="text-align:right; white-space:nowrap;">                         –  </td>
+</tr><tr id="TBL-122-4-"><td class="td11" id="TBL-122-4-1" style="text-align:left; white-space:nowrap;"> decision tree, SMOTE before splitting          </td><td class="td11" id="TBL-122-4-2" style="text-align:right; white-space:nowrap;">           0.65  </td><td class="td11" id="TBL-122-4-3" style="text-align:right; white-space:nowrap;">        0.77  </td><td class="td11" id="TBL-122-4-4" style="text-align:right; white-space:nowrap;">      0.68  </td><td class="td11" id="TBL-122-4-5" style="text-align:right; white-space:nowrap;">                       0.81  </td>
+</tr><tr id="TBL-122-5-"><td class="td11" id="TBL-122-5-1" style="text-align:left; white-space:nowrap;"> random forest, no oversampling                  </td><td class="td11" id="TBL-122-5-2" style="text-align:right; white-space:nowrap;">            0.7  </td><td class="td11" id="TBL-122-5-3" style="text-align:right; white-space:nowrap;">        0.58  </td><td class="td11" id="TBL-122-5-4" style="text-align:right; white-space:nowrap;">      0.61  </td><td class="td11" id="TBL-122-5-5" style="text-align:right; white-space:nowrap;">                         –  </td>
+</tr><tr id="TBL-122-6-"><td class="td11" id="TBL-122-6-1" style="text-align:left; white-space:nowrap;"> random forest, SMOTE inside training folds  </td><td class="td11" id="TBL-122-6-2" style="text-align:right; white-space:nowrap;">           0.66  </td><td class="td11" id="TBL-122-6-3" style="text-align:right; white-space:nowrap;">        0.68  </td><td class="td11" id="TBL-122-6-4" style="text-align:right; white-space:nowrap;">      0.66  </td><td class="td11" id="TBL-122-6-5" style="text-align:right; white-space:nowrap;">                         –  </td>
+</tr><tr id="TBL-122-7-"><td class="td11" id="TBL-122-7-1" style="text-align:left; white-space:nowrap;"> random forest, SMOTE before splitting        </td><td class="td11" id="TBL-122-7-2" style="text-align:right; white-space:nowrap;">           0.77  </td><td class="td11" id="TBL-122-7-3" style="text-align:right; white-space:nowrap;">        0.88  </td><td class="td11" id="TBL-122-7-4" style="text-align:right; white-space:nowrap;">      0.81  </td><td class="td11" id="TBL-122-7-5" style="text-align:right; white-space:nowrap;">                       0.91  </td>
+</tr><tr id="TBL-122-8-"><td class="td11" id="TBL-122-8-1" style="text-align:left; white-space:nowrap;"> k-NN, no oversampling                             </td><td class="td11" id="TBL-122-8-2" style="text-align:right; white-space:nowrap;">           0.66  </td><td class="td11" id="TBL-122-8-3" style="text-align:right; white-space:nowrap;">        0.54  </td><td class="td11" id="TBL-122-8-4" style="text-align:right; white-space:nowrap;">      0.57  </td><td class="td11" id="TBL-122-8-5" style="text-align:right; white-space:nowrap;">                         –  </td>
+</tr><tr id="TBL-122-9-"><td class="td11" id="TBL-122-9-1" style="text-align:left; white-space:nowrap;"> k-NN, SMOTE inside training folds             </td><td class="td11" id="TBL-122-9-2" style="text-align:right; white-space:nowrap;">           0.54  </td><td class="td11" id="TBL-122-9-3" style="text-align:right; white-space:nowrap;">        0.64  </td><td class="td11" id="TBL-122-9-4" style="text-align:right; white-space:nowrap;">      0.57  </td><td class="td11" id="TBL-122-9-5" style="text-align:right; white-space:nowrap;">                         –  </td>
+</tr><tr id="TBL-122-10-"><td class="td11" id="TBL-122-10-1" style="text-align:left; white-space:nowrap;"> k-NN, SMOTE before splitting                   </td><td class="td11" id="TBL-122-10-2" style="text-align:right; white-space:nowrap;">           0.69  </td><td class="td11" id="TBL-122-10-3" style="text-align:right; white-space:nowrap;">        0.88  </td><td class="td11" id="TBL-122-10-4" style="text-align:right; white-space:nowrap;">      0.74  </td><td class="td11" id="TBL-122-10-5" style="text-align:right; white-space:nowrap;">                       0.92  </td>
+</tr></table> </div>
+</figure>
+</div>
+<figure class="figure">
+<!-- l. 144 --><p class="noindent" id="recall-of-each-machine-state-with-a-random-forest-without-oversampling-and-with-borderlinesmote-inside-the-training-folds-oversampling-lifts-the-rare-states-tool-replacement-from-to-transition-from-to-at-a-small-cost-for-the-frequent-ones"><img alt="Figure 19.6" class="exfig" src="figures/19_manufacturing/plot_19_manufacturing_4.png"/> <a id="x22-224018r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 19.6.  </span></span><span class="content"><span class="ec-lmr-10">Recall  of  each  machine  state  with  a  random  forest,  without
+oversampling and with Borderline-SMOTE inside the training folds. Oversampling
+lifts the rare states – tool replacement from 0.30 to 0.60, transition from 0 to 0.31
+– at a small cost for the frequent ones.</span> </span></figcaption><!-- tex4ht:label?: x22-224018r6  -->
+</figure>
+<!-- l. 146 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>Without oversampling the classifiers recognise the frequent
+states and miss the rare ones: the random forest never predicts a transition
+(table <a href="#stratified-tenfold-crossvalidation-of-three-classifiers-of-the-machine-state-macroaveraged-precision-recall-and-f-on-the-real-windows-without-oversampling-with-borderlinesmote-inside-the-training-folds-and-with-borderlinesmote-applied-before-splitting-last-column-scored-on-real-and-synthetic-windows-together">19.3</a>, fig. <a href="#recall-of-each-machine-state-with-a-random-forest-without-oversampling-and-with-borderlinesmote-inside-the-training-folds-oversampling-lifts-the-rare-states-tool-replacement-from-to-transition-from-to-at-a-small-cost-for-the-frequent-ones">19.6</a>). Oversampling inside the folds raises the macro-averaged
+recall of the random forest from 0.58 to 0.68 – every state now counts equally in
+training – while its macro precision falls slightly, because the boundaries move
+towards the majority classes and some production windows are now called
+something else. Whether this trade is worth it depends on the purpose: counting
+tool changes needs recall, a utilisation report needs precision. In the
+original study, with its own data and the macro average precision as
+criterion, Borderline-SMOTE improved the models by about 50 % and made
+the rare states recognisable at all [<a id="x22-224019"></a><a id="page.689"></a><a href="#X0-kummer2022smote">24</a>]. Oversampling before splitting
+looks much better than it is: 0.91 macro precision on real and synthetic
+test windows, and still 0.77 on the real ones, against 0.66 for the honest
+scheme.
+</p><!-- l. 148 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>Synthetic data must never reach the test folds. And, as always, the
+logged labels are not the truth: the mislabelled production and downtime
+windows set a ceiling for the precision of these two states, as the laboratory error
+does for a quality soft sensor (section <a href="10-validation-and-uncertainty.html#the-laboratory-is-not-the-truth">10.3</a>).
+</p><!-- l. 151 --><p class="nopar"><span class="ec-lmbx-10x-x-109">The method in brief</span>
+</p><!-- l. 152 --><p class="indent"> <span class="ec-lmbx-10x-x-109">A state soft sensor from a retrofitted sensor. </span>(1) Log the states for a
+representative period and attach an inexpensive sensor – vibration, current,
+sound – to the machine. (2) Cut the signal into windows and describe each
+window by band powers of its spectrum or other time- and frequency-domain
+features. (3) Inspect the class frequencies; plan for imbalance from the start. (4)
+Oversample the rare states with Borderline-SMOTE <span class="ec-lmri-10x-x-109">inside the training
+folds only</span>, and score on real samples. (5) Compare several classifiers by
+macro-averaged precision and recall and by the recall of the states that matter.
+(6) Deploy, and monitor the predicted state distribution and new labelled periods
+as for any soft sensor (chapter <a href="13-monitoring-and-continuous-validation.html#monitoring-and-continuous-validation">13</a>).
+   
+</p>
+<h3 class="sectionHead" id="sec-19-4"><span class="titlemark">19.4   </span> <a id="x22-22500019.4"></a>Vehicles, buildings and bioprocesses</h3>
+<!-- l. 157 --><p class="nopar">Three more fields show how far the soft sensor anatomy reaches, and what
+changes in each: the nature of the signals, the reference and the unit of
+                                                                     
+
+                                                                     
+validation.
+</p><!-- l. 159 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Vehicles and mobile machines. </span>Vehicles are full of soft sensors – estimates
+of slip, tyre forces, loads, battery state – and their vibrations carry information
+about the road. [<a id="x22-225001"></a><a href="#X0-nagy2023">25</a>] developed a low-cost, multi-sensor road quality monitoring
+system for passenger cars: accelerometers and gyroscopes at several points of the
+vehicle, signals resampled by spatial frequency to remove the dependence on
+speed, features from the power spectrum and principal component analysis, and a
+decision-tree classifier assigning road sections to four quality classes, tested on
+real roads. The study also examined how much the sensors on the axle add to
+those in the cabin – the sensor placement question of chapter <a href="09-where-to-measure-sensor-placement.html#where-to-measure-sensor-placement">9</a> in a new
+setting.
+</p><!-- l. 161 --><p class="indent">   Vibration soft sensors share a toolbox: windowing, spectral and wavelet
+features, order tracking, and increasingly deep networks trained on raw signals.
+The Python package of Bosch Research for vibrational soft sensors is an example
+of tooling specific to this domain [<a id="x22-225002"></a><a id="page.690"></a><a href="#X0-softsensorbosch">141</a>]. The lifecycle steps of this book – forward
+validation, deployment with identical feature code, monitoring of the input
+distribution – apply unchanged; the applicability domain is computed on the
+spectral features.
+</p><!-- l. 163 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Buildings and utilities. </span>Building automation systems measure
+temperatures and valve positions everywhere but flows and energies rarely.
+<span class="ec-lmbx-10x-x-109">Virtual sensors </span>estimate the missing quantities – a water flow from a valve
+position and a pressure difference, a cooling load from temperatures – and serve
+as back-ups for faulty physical sensors. [<a id="x22-225003"></a><a href="#X0-li2011virtual">142</a>] reviewed virtual sensing in building
+systems, from physical to data-driven models. Wastewater treatment is a similar
+field with a longer tradition of soft sensors: [<a id="x22-225004"></a><a href="#X0-haimi2013">143</a>] survey data-derived soft sensors
+for biological treatment plants, where nutrients, sludge properties and effluent
+quality are estimated from online measurements of flows, oxygen and redox
+potential.
+</p><!-- l. 165 --><p class="indent">   The data of buildings and utilities are dominated by <span class="ec-lmbx-10x-x-109">weather and use</span>: daily
+and weekly patterns, seasons, holidays. A validation that does not span a full
+season is optimistic (fig. <a href="#x6-33006r3.3">3.3</a>), and a sensor trained in winter needs an
+applicability domain that warns in summer. Energy baselines of buildings and
+plants are soft sensors of the same kind; chapter <a href="18-energy-monitoring-with-soft-sensors.html#energy-monitoring-with-soft-sensors">18</a> develops them for a process
+furnace.
+</p><!-- l. 167 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Bioprocesses. </span>Fermentations and cell cultures were among the first
+applications of soft sensors: biomass, substrate and product concentrations are
+measured off-line, hours apart, while off-gas composition, oxygen uptake, base
+addition and increasingly spectra are measured online. [<a id="x22-225005"></a><a href="#X0-luttmann2012">144</a>] give a status report
+                                                                     
+
+                                                                     
+and recommendations for soft sensors in bioprocessing, and simulated
+industrial-scale benchmarks such as that of [<a id="x22-225006"></a><a href="#X0-goldrick2019">145</a>] allow methods to be compared
+on realistic data. A recent fermentation soft sensor combined drift-triggered
+retraining with an MLOps pipeline [<a id="x22-225007"></a><a href="#X0-mlopssoft2025">110</a>].
+</p><!-- l. 169 --><p class="indent">   Bioprocess data come in <span class="ec-lmbx-10x-x-109">batches</span>: each run is a short trajectory from
+inoculation to harvest, and the natural unit of validation is the batch, not the
+sample – leave-batch-out validation instead of forward chaining within a
+run. Hybrid models built on mass balances (chapter <a href="05-hybrid-and-semi-mechanistic-models.html#hybrid-and-semimechanistic-models">5</a>) are especially
+effective, because the balances hold in every batch while the kinetics
+vary.
+   
+</p>
+<h3 class="sectionHead" id="sec-19-5"><span class="titlemark">19.5   </span> <a id="x22-22600019.5"></a>At the edge</h3>
+<!-- l. 173 --><p class="nopar">Many of these sensors run where the data are produced: on a vehicle’s control
+unit, a building controller or an industrial edge computer [<a id="x22-226001"></a><a id="page.691"></a><a href="#X0-shi2016">105</a>]. Edge deployment
+brings constraints – memory, computing power, intermittent connectivity – and
+benefits: low latency, local operation when the network is down, and no need to
+move raw high-frequency data. [<a id="x22-226002"></a><a href="#X0-hanzelik2022">32</a>] described an edge-computing framework for
+the whole lifecycle of industrial software sensors, with model development and
+version control in the cloud and estimation at the edge. The deployment
+chapter’s rules (chapter <a href="12-deployment-and-industrial-integration.html#deployment-and-industrial-integration">12</a>) apply with more force: one definition of the
+features for training and operation, a replay test, defined fail-safe behaviour
+– and, for fleets of devices, a registry that knows which version runs
+where.
+</p><!-- l. 175 --><p class="nopar"><span class="ec-lmbx-10x-x-109">The method in brief</span>
+</p><!-- l. 177 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Transferring the methodology to a new field.</span>
+</p><!-- l. 180 --><p class="indent">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem">Identify the reference: what is measured rarely, expensively or not at
+     all, and how it is labelled.
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">Characterise the inputs: sampled or event data, frequency, dynamics,
+     patterns of use and weather.
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem">Choose the validation unit: time blocks, batches, operators, vehicles
+                                                                     
+
+                                                                     
+     or buildings – whatever the sensor must generalise across.
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem">Keep   the   lifecycle:   one   feature   definition,   validated   intervals,
+     monitoring of inputs and residuals, versioning and ownership.</dd></dl>
+<!-- l. 192 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Sample prompts for an AI assistant</span>
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmri-10x-x-109">“We  want  to  estimate  [quantity]  in  [machine  or  building]  from
+     [available signals]. Map this to a soft sensor problem: reference, inputs,
+     features, validation unit, and the main risks.”</span>
+</li>
+<li class="itemize"><span class="ec-lmri-10x-x-109">“Write  Python  code  that  resamples  vehicle  acceleration  signals  by
+     distance  travelled  instead  of  time  and  computes  power-spectrum
+     features for a road-quality classifier.”</span></li></ul>
+<!-- l. 203 --><p class="indent">   The classifiers and the evaluation of imbalanced problems used in the
+machine-state example are introduced in the <a href="https://complexsystemsintelligence.github.io/data-mining/chapters/09-classification.html"><span class="ec-lmri-10x-x-109">Classification</span></a> chapter of the <span class="ec-lmri-10x-x-109">Data
+Science </span>textbook [<a id="x22-226007"></a><a id="page.692"></a><a href="#X0-datasciencebook">11</a>].
+   
+</p>
+<h3 class="sectionHead" id="sec-19-6"><span class="titlemark">19.6   </span> <a id="x22-22700019.6"></a>Summary</h3>
+<ul class="itemize1">
+<li class="itemize">The  soft  sensor  anatomy  –  indirect  measurement,  rare  reference,
+     validated  model  –  appears  in  manufacturing,  vehicles,  buildings,
+     utilities and bioprocesses.
+     </li>
+<li class="itemize">Event data, high-frequency vibrations, weather-driven building data
+     and batch bioprocesses need their own features and validation units.
+     </li>
+<li class="itemize">On  an  assembly  line,  station  times  compared  with  standard  times
+     detect slower activities and operators within a few products; separating
+     the causes needs the recursive estimator and activities shared between
+     stations.
+     </li>
+<li class="itemize">Machine states can be recognised from a retrofitted vibration sensor;
+     rare states need oversampling inside the training folds only.
+     </li>
+<li class="itemize">Edge  deployment  makes  the  rules  of  deployment  and  versioning
+     stricter, not looser.</li></ul>
+<!-- l. 220 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Next. </span>The last chapter looks ahead: which developments are changing soft
+sensing, and which problems remain open.
+   
+</p>
+<h3 class="likesectionHead" id="review-questions34"> <a id="x22-228000"></a>Review questions</h3>
+<p id="review-questions35"><a id="Q1-22-500"></a>
+<!-- l. 226 --></p><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem">Why  can  station-time  residuals  detect  a  slower  activity  but  not
+     separate it from a slower operator?
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">What are the inputs and the reference of a road-quality soft sensor?
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem">Why must a bioprocess soft sensor be validated by leaving out whole
+     batches?
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem">What makes building data different from process historian data?
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem">Which steps of the soft sensor lifecycle are the same on an edge device
+     as on a server?</dd></dl>
+<h3 class="likesectionHead" id="exercises36"> <a id="x22-229000"></a>Exercises</h3>
+<p id="exercises37"><a id="Q1-22-502"></a>
+<!-- l. 242 --></p><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Detection delay. </span>Repeat <span class="ec-lmbx-10x-x-109">??</span> 19.1 with <!-- l. 243 --><math display="inline"><mrow><mi>λ</mi><mo>=</mo><mn>0.05</mn></mrow></math>
+     and <!-- l. 243 --><math display="inline"><mrow><mn>0.3</mn></mrow></math>
+     and with limits at <!-- l. 243 --><math display="inline"><mrow><mn>3</mn><mi>σ</mi></mrow></math>.
+     How do the detection delays and the false alarms of stations 4 and 5
+     change?
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">A soft sensor charter. </span>Write a charter (section <a href="16-product-quality-in-the-process.html#a-debutanizer-from-charter-to-operation">16.2</a>) for a virtual
+     flow sensor in a building’s heating system.
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Batch validation. </span>Explain how <span class="ec-lmtt-10x-x-109">BlockedTimeSplit </span>would have to be
+     replaced for a fermentation soft sensor, and write a grouped splitter
+     for scikit-learn.
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Speed independence. </span>Simulate a road profile and a vehicle as a
+     mass–spring–damper  system  driven  at  two  speeds,  and  show  that
+     spectra over spatial frequency coincide while spectra over time do not.</dd></dl>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch19.html"></a> </p>
+<nav class='pager'><a class='prev' href='18-energy-monitoring-with-soft-sensors.html'><small>Previous</small>Energy Monitoring with Soft Sensors</a><a class='next' href='20-outlook-where-soft-sensing-is.html'><small>Next</small>Outlook: Where Soft Sensing Is Going</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x22-21700019.1'>19.1 What carries over</a></li><li><a href='#x22-21800019.2'>19.2 Activity times in wire-harness assembly</a></li><li><a href='#x22-21900019.3'>19.3 Machine states from a retrofitted vibration sensor</a></li><li><a href='#x22-22500019.4'>19.4 Vehicles, buildings and bioprocesses</a></li><li><a href='#x22-22600019.5'>19.5 At the edge</a></li><li><a href='#x22-22700019.6'>19.6 Summary</a></li><li><a href='#x22-228000'>Review questions</a></li><li><a href='#x22-229000'>Exercises</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../pysoftsensor-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">pysoftsensor</a> (MIT) · <code>pip install pysoftsensor</code> · DOI <a href='https://doi.org/10.5281/zenodo.25444307' target="_blank" rel="noopener">10.5281/zenodo.25444307</a></footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+﻿pysoftsensor.prep.align\_lab
+============================
+
+.. currentmodule:: pysoftsensor.prep
+
+.. autofunction:: align_lab
+
+.. include:: pysoftsensor.prep.align_lab.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

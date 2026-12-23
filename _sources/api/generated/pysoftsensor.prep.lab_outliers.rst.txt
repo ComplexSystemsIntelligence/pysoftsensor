@@ -1,0 +1,12 @@
+﻿pysoftsensor.prep.lab\_outliers
+===============================
+
+.. currentmodule:: pysoftsensor.prep
+
+.. autofunction:: lab_outliers
+
+.. include:: pysoftsensor.prep.lab_outliers.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

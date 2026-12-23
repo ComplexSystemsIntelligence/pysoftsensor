@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>2 The pysoftsensor Toolbox and the Lifecycle · Soft Sensors in Python</title>
+<meta name="description" content="A book about soft sensors could stop at the methods. This one does not, because a soft sensor is only useful when it runs, and because modern automation systems have made it easy to run software written in Python next to a plant." />
+<meta name="author" content="János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/02-the-pysoftsensor-toolbox-and-the.html" />
+<meta property="og:title" content="2 The pysoftsensor Toolbox and the Lifecycle · Soft Sensors in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/02-the-pysoftsensor-toolbox-and-the.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/cover.png" />
+<meta property="og:description" content="A book about soft sensors could stop at the methods. This one does not, because a soft sensor is only useful when it runs, and because modern automation systems have made it easy to run software written in Python next to a plant." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/02-the-pysoftsensor-toolbox-and-the.html#chapter","name":"2 The pysoftsensor Toolbox and the Lifecycle","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/02-the-pysoftsensor-toolbox-and-the.html","description":"A book about soft sensors could stop at the methods. This one does not, because a soft sensor is only useful when it runs, and because modern automation systems have made it easy to run software written in Python next to a plant.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/#book","name":"Soft Sensors in Python","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/pysoftsensor/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/02-the-pysoftsensor-toolbox-and-the.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Soft Sensors in Python</b><small>A lifecycle methodology with the pysoftsensor toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../pysoftsensor-book.pdf'>PDF</a><a href='../pysoftsensor-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='how-to-read-this-book.html'><span class='num'></span>How to Read This Book</a></li><li><a href='01-soft-sensors-closing-the-measurement.html'><span class='num'>1</span>Soft Sensors: Closing the Measurement Gap</a></li><li class='current'><a href='02-the-pysoftsensor-toolbox-and-the.html'><span class='num'>2</span>The pysoftsensor Toolbox and the Lifecycle</a></li><li><a href='03-data-for-soft-sensors-from.html'><span class='num'>3</span>Data for Soft Sensors: From the Historian and the Laboratory to
+a Training Table</a></li><li><a href='04-data-driven-models-from-linear.html'><span class='num'>4</span>Data-Driven Models: From Linear Regression to Local
+Learning</a></li><li><a href='05-hybrid-and-semi-mechanistic-models.html'><span class='num'>5</span>Hybrid and Semi-Mechanistic Models</a></li><li><a href='06-recursive-and-constrained-estimation.html'><span class='num'>6</span>Recursive and Constrained Estimation</a></li><li><a href='07-selecting-inputs.html'><span class='num'>7</span>Selecting Inputs</a></li><li><a href='08-data-reconciliation-and-data-fusion.html'><span class='num'>8</span>Data Reconciliation and Data Fusion</a></li><li><a href='09-where-to-measure-sensor-placement.html'><span class='num'>9</span>Where to Measure: Sensor Placement</a></li><li><a href='10-validation-and-uncertainty.html'><span class='num'>10</span>Validation and Uncertainty</a></li><li><a href='11-interpretable-soft-sensors.html'><span class='num'>11</span>Interpretable Soft Sensors</a></li><li><a href='12-deployment-and-industrial-integration.html'><span class='num'>12</span>Deployment and Industrial Integration</a></li><li><a href='13-monitoring-and-continuous-validation.html'><span class='num'>13</span>Monitoring and Continuous Validation</a></li><li><a href='14-adaptation-and-maintenance.html'><span class='num'>14</span>Adaptation and Maintenance</a></li><li><a href='15-mlops-and-industrial-practice.html'><span class='num'>15</span>MLOps and Industrial Practice</a></li><li><a href='16-product-quality-in-the-process.html'><span class='num'>16</span>Product Quality in the Process Industries</a></li><li><a href='17-spectroscopic-soft-sensors.html'><span class='num'>17</span>Spectroscopic Soft Sensors</a></li><li><a href='18-energy-monitoring-with-soft-sensors.html'><span class='num'>18</span>Energy Monitoring with Soft Sensors</a></li><li><a href='19-manufacturing-and-beyond.html'><span class='num'>19</span>Manufacturing and Beyond</a></li><li><a href='20-outlook-where-soft-sensing-is.html'><span class='num'>20</span>Outlook: Where Soft Sensing Is Going</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API Reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The Example Gallery</a></li><li><a href='c-the-running-cases.html'><span class='num'>C</span>The Running Cases</a></li><li><a href='d-mathematical-summary.html'><span class='num'>D</span>Mathematical Summary</a></li><li><a href='e-glossary.html'><span class='num'>E</span>Glossary</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplestoolboxplottoolboxpy3"></span><span id="examplestoolboxplottoolboxpy2"></span><span id="examplestoolboxplottoolboxpy1"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="the-pysoftsensor-toolbox-and-the-lifecycle"><span class="titlemark">Chapter 2</span><br/> <a id="x5-220002"></a>The pysoftsensor Toolbox and the Lifecycle</h2>
+<div class="box roadmap">
+<!-- l. 5 --><p class="indent">   A book about soft sensors could stop at the methods. This one does not,
+because a soft sensor is only useful when it runs, and because modern automation
+systems have made it easy to run software written in Python next to a plant.
+Every method of the book is therefore implemented in an open Python package,
+<span class="ec-lmtt-10x-x-109">pysoftsensor</span>, and every number and figure of the book is computed with it.
+This chapter explains how the package is built and why: which part of the
+package serves which stage of the lifecycle, which objects carry a soft
+sensor from the first data to operation, and how a sensor written with the
+package reaches the automation system of a plant. It introduces the
+package through four worked examples that the later chapters build
+on.
+</p><!-- l. 7 --><p class="indent"> <span class="ec-lmbx-10x-x-109">By the end of the chapter, the reader </span>will be able to install
+the package and find their way among its modules; build, replay and
+inspect a soft sensor with the <span class="ec-lmtt-10x-x-109">SoftSensor </span>object; exchange its model
+like any scikit-learn estimator; run it sample by sample as on an edge
+device; and explain how the package can serve as the basis of an industrial
+integration.
+</p>
+</div>
+<!-- l. 11 --><p class="noindent"></p>
+<table class="tabular" id="TBL-9"><colgroup id="TBL-9-1g"><col id="TBL-9-1"/><col id="TBL-9-2"/></colgroup><tr id="TBL-9-1-"><td class="td01" id="TBL-9-1-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
+stage</span> </p></td><td class="td10" id="TBL-9-1-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">All
+  stages:
+  the
+  tools
+  of
+  the
+  lifecycle</span> </p></td>
+</tr><tr id="TBL-9-2-"><td class="td01" id="TBL-9-2-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Good
+practice
+asks</span> </p></td><td class="td10" id="TBL-9-2-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Reproducible
+  development,
+  a
+  single
+  object
+  from
+  training
+  to
+  operation,
+  standard
+  interfaces.</span> </p></td>
+</tr><tr id="TBL-9-3-"><td class="td01" id="TBL-9-3-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-9-3-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">How
+  do
+  the
+  methods
+  of
+  the
+  book
+  become
+  a
+  soft
+  sensor
+  that
+  runs
+  in
+  a
+  plant?</span> </p></td>
+</tr><tr id="TBL-9-4-"><td class="td01" id="TBL-9-4-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-9-4-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">A
+  historian
+  export
+  or
+  a
+  simulator,
+  laboratory
+  results.</span> </p></td>
+</tr><tr id="TBL-9-5-"><td class="td01" id="TBL-9-5-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-9-5-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">A
+  fitted,
+  documented
+  sensor
+  object
+  that
+  can
+  be
+  replayed,
+  saved
+  and
+  run
+  online.</span> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-2-1"><span class="titlemark">2.1   </span> <a id="x5-230002.1"></a>Why a package</h3>
+<!-- l. 15 --><p class="noindent">Soft sensor projects tend to fail in the gap between the analysis and the plant. A
+model is developed in a notebook on an export of the historian; it looks good;
+and then it has to be rewritten for the advanced control package or the
+control system, with its preprocessing reimplemented by somebody else, its
+averaging window guessed from a slide and its range of validity forgotten.
+The model that runs is no longer the model that was validated. The
+“hidden technical debt” of machine learning systems lies exactly here,
+in the data handling, configuration and monitoring around the model
+[<a id="x5-23001"></a><a id="page.69"></a><a href="#X0-sculley2015">33</a>].
+</p><!-- l. 17 --><p class="indent"> <span class="ec-lmtt-10x-x-109">pysoftsensor </span>is designed to close this gap. A soft sensor is one Python
+object that holds everything needed to compute an estimate from raw historian
+data – the inputs, the averaging window, the delays, the features, the model, the
+prediction interval and the applicability domain – and the same object is used
+for development, for the replay of historical operation and for online
+operation. The package follows the conventions of scikit-learn [<a id="x5-23002"></a><a href="#X0-pedregosa2011">12</a>], the most
+widely used machine learning library in Python, so that any of its models
+– or any model that follows its interface – can be the model of a soft
+sensor. It depends only on NumPy, pandas, SciPy and scikit-learn, so
+that it can be installed on an industrial edge computer as easily as on a
+laptop.
+</p><!-- l. 19 --><p class="indent">   The choice of Python is deliberate. Python has become the common language
+of data analysis in engineering and science, and modern automation systems give
+programs written in it a place to run: industrial edge devices host Python
+applications next to the instruments, historians and control systems expose their
+data through OPC UA and other standard interfaces, and the monitoring and
+optimisation domain of the NAMUR Open Architecture is open to such software
+by design (section <a href="01-soft-sensors-closing-the-measurement.html#how-soft-sensors-are-built-into-a-plant">1.6</a>). A method that is available as a tested Python function
+can be evaluated on a plant’s own data in an afternoon and built into its
+automation in weeks rather than months. The package is meant to serve as the
+basis of such integrations: its code is open under the MIT licence, its behaviour is
+documented in this book, and its examples show the complete path from data to
+operation.
+   
+                                                                     
+
+                                                                     
+</p>
+<h3 class="sectionHead" id="sec-2-2"><span class="titlemark">2.2   </span> <a id="x5-240002.2"></a>How the package is built</h3>
+<figure class="figure">
+<!-- l. 23 --><p class="noindent" id="the-structure-of-pysoftsensor-the-modules-are-grouped-by-the-stage-of-the-lifecycle-they-serve-the-softsensor-object-assembles-the-result-of-the-development-stages-into-one-deployable-sensor-and-the-lifecycle-module-records-its-released-versions"><img alt="Figure 2.1" class="exfig" src="figures/concepts/02-package.png"/> <a id="x5-24001r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.1. </span></span><span class="content"><span class="ec-lmr-10">The structure of </span><span class="ec-lmtt-10">pysoftsensor</span><span class="ec-lmr-10">. The modules are grouped by the
+stage of the lifecycle they serve; the </span><span class="ec-lmtt-10">SoftSensor </span><span class="ec-lmr-10">object assembles the result of the
+development stages into one deployable sensor, and the </span><span class="ec-lmtt-10">lifecycle </span><span class="ec-lmr-10">module records
+its released versions.</span> </span></figcaption><!-- tex4ht:label?: x5-24001r1  -->
+</figure>
+<!-- l. 25 --><p class="indent">   The modules of the package follow the lifecycle of fig. <a href="01-soft-sensors-closing-the-measurement.html#the-lifecycle-of-a-soft-sensor-followed-in-this-book-development-parts-ii-and-iii-ends-with-a-release-check-in-operation-part-iv-monitoring-compares-the-estimate-with-laboratory-results-and-with-the-conditions-the-model-was-trained-on-and-adaptation-ranges-from-a-bias-update-to-retraining">1.6</a> (fig. <a href="#the-structure-of-pysoftsensor-the-modules-are-grouped-by-the-stage-of-the-lifecycle-they-serve-the-softsensor-object-assembles-the-result-of-the-development-stages-into-one-deployable-sensor-and-the-lifecycle-module-records-its-released-versions">2.1</a>).
+</p><!-- l. 27 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Data. </span><span class="ec-lmtt-10x-x-109">datasets </span>provides the simulated plants of this book, each returning
+the data a plant engineer would see – historian, laboratory table, analyser
+readings – together with the true quality and the planted events, as well as
+loaders for classic open benchmarks. <span class="ec-lmtt-10x-x-109">prep </span>cleans historian data, estimates
+delays, aligns each laboratory result with the process state of its sample,
+detects steady states and operating regimes, and preprocesses spectra
+(chapter <a href="03-data-for-soft-sensors-from.html#data-for-soft-sensors-from-the-historian-and-the-laboratory-to-a-training-table">3</a>).
+</p><!-- l. 29 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Model and inputs. </span><span class="ec-lmtt-10x-x-109">models </span>contains the regression models of soft sensing
+that scikit-learn does not provide or provides in a less suitable form: PLS with
+automatic choice of components, locally weighted and just-in-time models,
+dynamic models with lagged inputs, hybrid models with a mixing structure
+(chapters <a href="04-data-driven-models-from-linear.html#datadriven-models-from-linear-regression-to-local-learning">4</a> and <a href="05-hybrid-and-semi-mechanistic-models.html#hybrid-and-semimechanistic-models">5</a>). <span class="ec-lmtt-10x-x-109">estimation </span>contains recursive estimators – recursive least
+squares with constraints, Kalman filters and the extended Kalman filter
+(chapter <a href="06-recursive-and-constrained-estimation.html#recursive-and-constrained-estimation">6</a>). <span class="ec-lmtt-10x-x-109">select </span>ranks and selects inputs and places sensors (chapters <a href="07-selecting-inputs.html#selecting-inputs">7</a>
+and <a href="09-where-to-measure-sensor-placement.html#where-to-measure-sensor-placement">9</a>).
+</p><!-- l. 31 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Validation and trust. </span><span class="ec-lmtt-10x-x-109">reconcile </span>reconciles measurements with balances
+and fuses estimates (chapter <a href="08-data-reconciliation-and-data-fusion.html#data-reconciliation-and-data-fusion">8</a>); <span class="ec-lmtt-10x-x-109">validate </span>provides time-ordered splits, error
+measures, conformal prediction intervals and the tools of continuous validation
+(chapters <a href="10-validation-and-uncertainty.html#validation-and-uncertainty">10</a> and <a href="13-monitoring-and-continuous-validation.html#monitoring-and-continuous-validation">13</a>); <span class="ec-lmtt-10x-x-109">explain </span>computes contributions, importances and
+Shapley values (chapter <a href="11-interpretable-soft-sensors.html#interpretable-soft-sensors">11</a>).
+</p><!-- l. 33 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Operation. </span><span class="ec-lmtt-10x-x-109">deploy </span>saves and loads sensors and runs them sample by sample
+(chapter <a href="12-deployment-and-industrial-integration.html#deployment-and-industrial-integration">12</a>); <span class="ec-lmtt-10x-x-109">monitor </span>implements the applicability domain, control charts and
+drift tests (chapter <a href="13-monitoring-and-continuous-validation.html#monitoring-and-continuous-validation">13</a>); <span class="ec-lmtt-10x-x-109">adapt </span>implements bias updates, recursive and
+moving-window adaptation and retraining rules (chapter <a href="14-adaptation-and-maintenance.html#adaptation-and-maintenance">14</a>); <span class="ec-lmtt-10x-x-109">lifecycle </span>keeps
+the soft sensor card and a model registry (chapter <a href="15-mlops-and-industrial-practice.html#mlops-and-industrial-practice">15</a>).
+</p><!-- l. 35 --><p class="indent">   Two objects connect the modules. <span class="ec-lmtt-10x-x-109">ProcessData </span>holds the data of a plant: the
+historian as a time-indexed table, the laboratory table with sampling and
+reporting times, the analyser readings and, for simulated plants, the truth
+and the events. <span class="ec-lmtt-10x-x-109">SoftSensor </span>is the soft sensor itself. A third function,
+<span class="ec-lmtt-10x-x-109">simulate_operation</span>, replays a period of operation with a fitted sensor: it
+computes the estimate as it would have been computed online, feeds back each
+laboratory result at the moment it was reported, monitors the sensor and adapts
+it according to a chosen strategy. Because the simulated plants know
+the truth, a replay measures the true error of a sensor over months of
+operation.
+   
+                                                                     
+
+                                                                     
+</p>
+<h3 class="sectionHead" id="sec-2-3"><span class="titlemark">2.3   </span> <a id="x5-250002.3"></a>From data to a running sensor</h3>
+<p><a id="x5-25001r1"></a>
+<!-- l. 39 --></p><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 2.1 A soft sensor in a dozen lines</span>
+</p><!-- l. 40 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Build a soft sensor for the butane content of the simulated debutanizer
+of section <a href="01-soft-sensors-closing-the-measurement.html#a-first-soft-sensor-and-why-it-is-not-enough">1.8</a>, and replay four months of operation with the laboratory results
+fed back.
+</p><!-- l. 42 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>We remove gross errors from the laboratory table,
+model the logarithm of the butane content with PLS – the logarithm keeps the
+estimate positive and makes the relation with the temperatures more linear – and
+fit the sensor. Fitting aligns every laboratory result with the 30-minute input
+average before its sampling time, trains the model, calibrates a prediction
+interval on the most recent part of the data and builds the applicability
+domain. The replay uses a filtered bias update with every new laboratory
+result.
+</p>
+<!-- l. 44 --><pre class="lstinputlisting" id="listing-6"><span class="label"><a id="x5-25002r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">data</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.datasets.make_column()</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">simulated debutanizer</span> 
+</span><span class="label"><a id="x5-25003r30"></a></span><span style="color:#000000"><span class="ec-lmtt-9">dev</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ops = data.split(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2026-05-01</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">develop | operate</span> 
+</span><span class="label"><a id="x5-25004r31"></a></span><span style="color:#000000"><span class="ec-lmtt-9">lab</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= dev.lab[~pss.prep.lab_outliers(dev.lab, n_sigmas=5)]</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">drop gross lab errors</span> 
+</span><span class="label"><a id="x5-25005r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">model</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= TransformedTargetRegressor(</span> 
+</span><span class="label"><a id="x5-25006r33"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">pss.models.PLSRegressor(), func=np.log, inverse_func=np.exp</span> 
+</span><span class="label"><a id="x5-25007r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-25008r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sensor</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.SoftSensor(</span> 
+</span><span class="label"><a id="x5-25009r36"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">model,</span> 
+</span><span class="label"><a id="x5-25010r37"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">inputs=[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_tray6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_tray12</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_bottom</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P_top</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x5-25011r38"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">window=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">30</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x5-25012r39"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">name=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">DC</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">C4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x5-25013r40"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">target=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">C4_bottom</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x5-25014r41"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">unit=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mol</span></span><span style="color:#008662"> <span class="ec-lmtt-9">%"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x5-25015r42"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-25016r43"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sensor</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">dev</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">process</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">lab)</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">align, fit, calibrate</span> 
+</span><span class="label"><a id="x5-25017r44"></a></span><span style="color:#000000"><span class="ec-lmtt-9">run</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.simulate_operation(sensor, ops.process, ops.lab, adapt=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bias</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-25018r45"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">run</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">summary</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ops</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">truth</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">C4_bottom</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ops.truth[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">running</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                               </span><span class="ec-lmtt-8">02_toolbox/plot_02_toolbox</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/02_toolbox/plot_02_toolbox.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 44 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/02_toolbox/plot_02_toolbox.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 46 --></p><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>Over four months of operation, the estimate has an RMSE of 0.062 mol %
+and a bias of <!-- l. 46 --><math display="inline"><mo>−</mo><mn>0.008</mn></math>
+mol % against the true composition – four times better than the naive sensor of
+<span class="ec-lmbx-10x-x-109">??</span> 1.3 in its last month. Three changes made the difference: the gross
+laboratory errors no longer distort the model, the logarithmic target suits the
+physics, and the bias update corrects the slow drift with every laboratory
+result.
+</p><!-- l. 48 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>With the right object, the whole path from data to operation is a
+few lines of code, and every step of it is explicit and repeatable. Each of the three
+improvements is the subject of a later chapter.
+<a id="x5-25021r2"></a>
+</p><!-- l. 51 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 2.2 What the sensor object keeps</span>
+</p><!-- l. 52 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Look inside the fitted sensor: what does it know about itself, and what
+                                                                     
+
+                                                                     
+does it return?
+</p><!-- l. 54 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>We print the attributes that the fit has stored and ask
+for the estimates of twenty minutes of operation.
+</p>
+<!-- l. 56 --><pre class="lstinputlisting" id="listing-7"><span class="label"><a id="x5-25022r51"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x5-25023r52"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">trained</span></span><span style="color:#008662"> <span class="ec-lmtt-9">on {sensor.n_train_} laboratory results, {sensor.period_[0]:%Y-%m-%d} "</span> 
+</span><span class="label"><a id="x5-25024r53"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">to</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{sensor.period_[1]:%Y-%m-%d}"</span> 
+</span><span class="label"><a id="x5-25025r54"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-25026r55"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">90</span></span><span style="color:#008662"> <span class="ec-lmtt-9">% interval half-width q = {sensor.q_:.3f} mol %"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-25027r56"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x5-25028r57"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">input</span></span><span style="color:#008662"> <span class="ec-lmtt-9">ranges:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x5-25029r58"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">{k:</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">tuple</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">v</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">1)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">r)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k, r</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">sensor.ranges_.items()},</span> 
+</span><span class="label"><a id="x5-25030r59"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-25031r60"></a></span><span style="color:#000000"><span class="ec-lmtt-9">estimate</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sensor.predict(ops.process.loc[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2026-05-03</span></span><span style="color:#008662"> <span class="ec-lmtt-9">06:00"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2026-05-03</span></span><span style="color:#008662"> <span class="ec-lmtt-9">06:20"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x5-25032r61"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">estimate</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                               </span><span class="ec-lmtt-8">02_toolbox/plot_02_toolbox</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/02_toolbox/plot_02_toolbox.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 56 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/02_toolbox/plot_02_toolbox.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><div class="table">
+<!-- l. 58 --><p class="indent"> </p><figure class="float" id="x5-25035r1"><span id="what-the-fitted-soft-sensor-of-exquickstart-keeps-about-itself-its-training-data-its-prediction-interval-its-inputs-and-preprocessing-and-the-model-of-its-applicability-domain"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 2.1. </span></span><span class="content"><span class="ec-lmr-10">What the fitted soft sensor of </span><span class="ec-lmbx-10">??</span><span class="ec-lmr-10"> 2.1 keeps about itself: its training
+data, its prediction interval, its inputs and preprocessing, and the model of its
+applicability domain.</span> </span></figcaption><!-- tex4ht:label?: x5-25035r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-10"><colgroup id="TBL-10-1g"><col id="TBL-10-1"/><col id="TBL-10-2"/></colgroup><tr id="TBL-10-1-"><td class="td11" id="TBL-10-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-10-1-2" style="text-align:left; white-space:nowrap;"> value                                                                                                                                                       </td>
+</tr><tr id="TBL-10-2-"><td class="td11" id="TBL-10-2-1" style="text-align:left; white-space:nowrap;"> laboratory results used         </td><td class="td11" id="TBL-10-2-2" style="text-align:left; white-space:nowrap;"> 332                                                                                                                                                         </td>
+</tr><tr id="TBL-10-3-"><td class="td11" id="TBL-10-3-1" style="text-align:left; white-space:nowrap;"> training period                    </td><td class="td11" id="TBL-10-3-2" style="text-align:left; white-space:nowrap;"> 2026-01-01 to 2026-04-30                                                                                                                             </td>
+</tr><tr id="TBL-10-4-"><td class="td11" id="TBL-10-4-1" style="text-align:left; white-space:nowrap;"> interval half-width q [mol %]  </td><td class="td11" id="TBL-10-4-2" style="text-align:left; white-space:nowrap;"> 0.066                                                                                                                                                       </td>
+</tr><tr id="TBL-10-5-"><td class="td11" id="TBL-10-5-1" style="text-align:left; white-space:nowrap;"> inputs                               </td><td class="td11" id="TBL-10-5-2" style="text-align:left; white-space:nowrap;"> T_tray6, T_tray12, T_bottom, P_top                                                                                                          </td>
+</tr><tr id="TBL-10-6-"><td class="td11" id="TBL-10-6-1" style="text-align:left; white-space:nowrap;"> averaging window                </td><td class="td11" id="TBL-10-6-2" style="text-align:left; white-space:nowrap;"> 30min                                                                                                                                                      </td>
+</tr><tr id="TBL-10-7-"><td class="td11" id="TBL-10-7-1" style="text-align:left; white-space:nowrap;"> applicability domain             </td><td class="td11" id="TBL-10-7-2" style="text-align:left; white-space:nowrap;"> PCA model of the training inputs (T<!-- l. 10 --><math display="inline"><msup><mrow></mrow><mrow><mn>2</mn></mrow></msup></math>, SPE)  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 60 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The sensor knows how many laboratory results it was trained
+on and from which period, the half-width of its 90 % prediction interval
+(0.066 mol %), the range of each input and a model of the input region it
+has seen (table <a href="#what-the-fitted-soft-sensor-of-exquickstart-keeps-about-itself-its-training-data-its-prediction-interval-its-inputs-and-preprocessing-and-the-model-of-its-applicability-domain">2.1</a>). Each estimate comes with its interval and with
+two statistics, <span class="ec-lmtt-10x-x-109">T2_ratio </span>and <span class="ec-lmtt-10x-x-109">SPE_ratio</span>, that say how far the current
+inputs are from the training data; <span class="ec-lmtt-10x-x-109">inside </span>is false when either exceeds its
+limit.
+</p><!-- l. 62 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>A soft sensor is more than a regression model. It carries its
+preprocessing, its uncertainty and the limits of its validity, and these travel with
+it from development into operation. The soft sensor card of chapter <a href="15-mlops-and-industrial-practice.html#mlops-and-industrial-practice">15</a> is
+generated from exactly these attributes.
+   
+</p>
+<h3 class="sectionHead" id="sec-2-4"><span class="titlemark">2.4   </span> <a id="x5-260002.4"></a>The model is a replaceable part</h3>
+<!-- l. 67 --><p class="noindent">Because the sensor accepts any estimator with the scikit-learn interface – an
+object with <span class="ec-lmtt-10x-x-109">fit </span>and <span class="ec-lmtt-10x-x-109">predict </span>methods – the model can be exchanged without
+touching the rest. This matters in development, where model families are
+compared on the same footing, and in operation, where a model may be
+replaced by a better one without changing the data handling around
+it.
+<a id="x5-26001r3"></a>
+</p><!-- l. 69 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 2.3 Exchanging the model</span>
+</p><!-- l. 70 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Compare the PLS sensor with a random forest, everything else being
+equal.
+</p><!-- l. 72 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>The same inputs, window, laboratory data and bias
+update are used; only the model changes. Each sensor is replayed over the four
+months of operation.
+</p>
+<!-- l. 74 --><pre class="lstinputlisting" id="listing-8"><span class="label"><a id="x5-26002r78"></a></span><span style="color:#000000"><span class="ec-lmtt-9">candidates</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x5-26003r79"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">PLS</span></span><span style="color:#008662"> <span class="ec-lmtt-9">on ln C4"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">model,</span> 
+</span><span class="label"><a id="x5-26004r80"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">random</span></span><span style="color:#008662"> <span class="ec-lmtt-9">forest"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">RandomForestRegressor(200, min_samples_leaf=5, random_state=0),</span> 
+</span><span class="label"><a id="x5-26005r81"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x5-26006r82"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {}</span> 
+</span><span class="label"><a id="x5-26007r83"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, m</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">candidates.items():</span> 
+</span><span class="label"><a id="x5-26008r84"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">s = pss.SoftSensor(m, sensor.inputs, window=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">30</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">dev</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">process</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">lab)</span> 
+</span><span class="label"><a id="x5-26009r85"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">r = pss.simulate_operation(s, ops.process, ops.lab, adapt=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bias</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-26010r86"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows[name] = r.summary(ops.truth[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">C4_bottom</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ops.truth[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">running</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span> 
+<span class="label"><a id="x5-26011r87"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bias</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">R2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x5-26012r88"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">]</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                               </span><span class="ec-lmtt-8">02_toolbox/plot_02_toolbox</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/02_toolbox/plot_02_toolbox.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 74 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/02_toolbox/plot_02_toolbox.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><div class="table">
+<!-- l. 76 --><p class="indent"> </p><figure class="float" id="x5-26015r2"><span id="the-same-soft-sensor-with-two-different-models-replayed-over-four-months-of-operation-with-bias-update-error-against-the-true-composition-mol"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 2.2. </span></span><span class="content"><span class="ec-lmr-10">The same soft sensor with two different models, replayed over four
+months of operation with bias update: error against the true composition [mol %].</span></span></figcaption><!-- tex4ht:label?: x5-26015r2  -->
+<div class="tabular">
+<table class="tabular" id="TBL-11"><colgroup id="TBL-11-1g"><col id="TBL-11-1"/><col id="TBL-11-2"/><col id="TBL-11-3"/><col id="TBL-11-4"/></colgroup><tr id="TBL-11-1-"><td class="td11" id="TBL-11-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-11-1-2" style="text-align:right; white-space:nowrap;"> RMSE  </td><td class="td11" id="TBL-11-1-3" style="text-align:right; white-space:nowrap;">   bias  </td><td class="td11" id="TBL-11-1-4" style="text-align:right; white-space:nowrap;">   R2  </td>
+</tr><tr id="TBL-11-2-"><td class="td11" id="TBL-11-2-1" style="text-align:left; white-space:nowrap;"> PLS on ln C4  </td><td class="td11" id="TBL-11-2-2" style="text-align:right; white-space:nowrap;">  0.062  </td><td class="td11" id="TBL-11-2-3" style="text-align:right; white-space:nowrap;"> -0.008  </td><td class="td11" id="TBL-11-2-4" style="text-align:right; white-space:nowrap;"> 0.988  </td>
+</tr><tr id="TBL-11-3-"><td class="td11" id="TBL-11-3-1" style="text-align:left; white-space:nowrap;"> random forest  </td><td class="td11" id="TBL-11-3-2" style="text-align:right; white-space:nowrap;">  0.128  </td><td class="td11" id="TBL-11-3-3" style="text-align:right; white-space:nowrap;"> -0.017  </td><td class="td11" id="TBL-11-3-4" style="text-align:right; white-space:nowrap;"> 0.948  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 78 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The random forest is twice as far from the truth as PLS
+(RMSE 0.128 against 0.062 mol %; table <a href="#the-same-soft-sensor-with-two-different-models-replayed-over-four-months-of-operation-with-bias-update-error-against-the-true-composition-mol">2.2</a>). The reason is not that forests are
+poor models, but that operation leaves the range of the training data – a new
+feed, a fouling reboiler – and a forest cannot extrapolate: outside its training
+region it repeats the values of its outermost leaves, while the linear PLS model
+follows the temperatures.
+</p><!-- l. 80 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>Model families must be compared on the conditions of operation, not
+only on the development data; chapter <a href="04-data-driven-models-from-linear.html#datadriven-models-from-linear-regression-to-local-learning">4</a> explains why, and chapter <a href="10-validation-and-uncertainty.html#validation-and-uncertainty">10</a>
+how.
+   
+</p>
+<h3 class="sectionHead" id="sec-2-5"><span class="titlemark">2.5   </span> <a id="x5-270002.5"></a>Running online and integrating into a plant</h3>
+<!-- l. 85 --><p class="noindent">In a plant, the sensor does not receive months of data at once. It receives the
+newest values of its input tags every minute or every few seconds, and a
+laboratory result whenever one is reported. <span class="ec-lmtt-10x-x-109">deploy.OnlineRunner </span>runs a fitted
+sensor in this way: it keeps a buffer long enough for the averaging window and
+the delays, returns an estimate with its interval and its applicability flag at each
+step, and applies the bias update when a laboratory result is fed back with its
+sampling time.
+<a id="x5-27001r4"></a>
+</p><!-- l. 87 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Example 2.4 One sample at a time, as on an edge device</span>
+</p><!-- l. 88 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Run the sensor online for two days of operation, feeding back the
+laboratory results when they are reported.
+</p><!-- l. 90 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>A loop stands in for the plant interface: it passes the
+input tags to the runner every five minutes and, when a laboratory result is
+reported, passes it back with its sampling time. In a plant, the same loop reads
+the tags from OPC UA or from the historian and writes the returned estimate,
+its interval and its flag back as tags.
+</p>
+<!-- l. 92 --><pre class="lstinputlisting" id="listing-9"><span class="label"><a id="x5-27002r100"></a></span><span style="color:#000000"><span class="ec-lmtt-9">runner</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.deploy.OnlineRunner(sensor, gain=0.3)</span> 
+</span><span class="label"><a id="x5-27003r101"></a></span><span style="color:#000000"><span class="ec-lmtt-9">day</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ops.process.loc[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2026-05-10</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2026-05-11</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">sensor.inputs]</span> 
+</span><span class="label"><a id="x5-27004r102"></a></span><span style="color:#000000"><span class="ec-lmtt-9">reports</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ops.lab[</span> 
+</span><span class="label"><a id="x5-27005r103"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">(ops.lab.result_time &gt;= day.index[0]) &amp; (ops.lab.result_time &lt;= day.index[-1])</span> 
+</span><span class="label"><a id="x5-27006r104"></a></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x5-27007r105"></a></span><span style="color:#000000"><span class="ec-lmtt-9">pending</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= reports.sort_values(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">result_time</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">itertuples</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span> 
+<span class="label"><a id="x5-27008r106"></a></span><span style="color:#000000"><span class="ec-lmtt-9">nxt</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">next</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">pending</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-27009r107"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">t, row</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">day.iterrows():</span> 
+</span><span class="label"><a id="x5-27010r108"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">out = runner.step(t, row.to_dict())</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">estimate written back as a tag</span> 
+</span><span class="label"><a id="x5-27011r109"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">while</span></span><span style="color:#000000"> <span class="ec-lmtt-9">nxt</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">is</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">not</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">and</span></span><span style="color:#000000"> <span class="ec-lmtt-9">nxt.result_time &lt;= t:</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">a laboratory result is reported</span> 
+</span><span class="label"><a id="x5-27012r110"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">runner.lab(nxt.sample_time, nxt.value)</span> 
+</span><span class="label"><a id="x5-27013r111"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">nxt =</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">next</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">pending</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x5-27014r112"></a></span><span style="color:#000000"><span class="ec-lmtt-9">history</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= runner.history()</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                               </span><span class="ec-lmtt-8">02_toolbox/plot_02_toolbox</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/02_toolbox/plot_02_toolbox.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 92 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/02_toolbox/plot_02_toolbox.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 94 --><p class="noindent" id="two-days-of-online-operation-of-the-soft-sensor-simulated-plant-the-estimate-and-its-interval-follow-the-true-butane-content-each-laboratory-result-is-drawn-at-its-sampling-time-with-an-arrow-to-the-time-it-was-reported-and-fed-back-to-the-sensor"><img alt="Figure 2.2" class="exfig" src="figures/02_toolbox/plot_02_toolbox_1.png"/> <a id="x5-27017r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.2. </span></span><span class="content"><span class="ec-lmr-10">Two days of online operation of the soft sensor (simulated plant). The
+estimate and its 90 % interval follow the true butane content; each laboratory result
+is drawn at its sampling time, with an arrow to the time it was reported and fed
+back to the sensor.</span> </span></figcaption><!-- tex4ht:label?: x5-27017r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/02_toolbox/plot_02_toolbox.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_toolbox/plot_02_toolbox.html" target="_blank" rel="noopener">Example <code>plot_02_toolbox.py</code> in the gallery</a></p></figure>
+<!-- l. 96 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The online estimate follows the true composition within its
+interval (fig. <a href="#two-days-of-online-operation-of-the-soft-sensor-simulated-plant-the-estimate-and-its-interval-follow-the-true-butane-content-each-laboratory-result-is-drawn-at-its-sampling-time-with-an-arrow-to-the-time-it-was-reported-and-fed-back-to-the-sensor">2.2</a>). Each laboratory result arrives hours after its sample
+was taken; the runner compares it with the estimate it had made <span class="ec-lmri-10x-x-109">at the
+sampling time</span>, not with the current one, and corrects its bias by a fraction
+of the difference. The five results of these two days moved the bias to
+<!-- l. 96 --><math display="inline"><mo>−</mo><mn>0.024</mn></math>
+mol %.
+</p><!-- l. 98 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>The online runner and the replay of <span class="ec-lmbx-10x-x-109">??</span> 2.1 give the same estimates,
+because they use the same sensor object. What remains for a real installation is
+the connection to the plant’s interfaces and the organisation around it, treated in
+chapter <a href="12-deployment-and-industrial-integration.html#deployment-and-industrial-integration">12</a>.
+</p><!-- l. 101 --><p class="indent">   A sensor can be saved with <span class="ec-lmtt-10x-x-109">deploy.save </span>and loaded with <span class="ec-lmtt-10x-x-109">deploy.load </span>on
+the target machine; <span class="ec-lmtt-10x-x-109">deploy.make_api </span>wraps it in a small web service for systems
+that prefer to call a model over HTTP; and <span class="ec-lmtt-10x-x-109">deploy.to_onnx </span>exports suitable
+models to the ONNX format for runtimes that cannot run Python. The
+edge–cloud framework of section <a href="12-deployment-and-industrial-integration.html#an-edge-framework-for-development-and-operation">12.3</a> and the compact open-source monitoring
+stack ObServML [<a id="x5-27018"></a><a id="page.86"></a><a href="#X0-ipkovich2026">35</a>] show two complete industrial integrations built on the same
+principles.
+</p><!-- l. 103 --><p class="noindent"><span class="ec-lmbx-10x-x-109">The method in brief</span>
+</p><!-- l. 104 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Building and running a soft sensor with pysoftsensor. </span>(1) Load the
+historian and the laboratory table into a <span class="ec-lmtt-10x-x-109">ProcessData </span>object, or use a simulator.
+(2) Prepare the data: clean, estimate delays, align every laboratory result
+with the input history before its sampling time. (3) Choose a model and
+inputs; validate in time order and calibrate the prediction interval. (4)
+Wrap everything in a <span class="ec-lmtt-10x-x-109">SoftSensor </span>and fit it. (5) Replay operation with
+<span class="ec-lmtt-10x-x-109">simulate_operation </span>– estimate, monitoring, adaptation – and release the sensor
+with its card. (6) Deploy the saved sensor with the online runner, a web
+service or an exported model, connected to the plant through its standard
+interfaces.
+   
+</p>
+<h3 class="sectionHead" id="sec-2-6"><span class="titlemark">2.6   </span> <a id="x5-280002.6"></a>Summary</h3>
+<ul class="itemize1">
+<li class="itemize">Soft  sensor  projects  often  fail  between  the  analysis  and  the  plant;
+     <span class="ec-lmtt-10x-x-109">pysoftsensor </span>keeps the whole sensor – preprocessing, model, interval
+     and validity – in one object used from development to operation.
+     </li>
+<li class="itemize">Its modules follow the lifecycle: data, model and inputs, validation and
+     trust, operation; it builds on NumPy, pandas, SciPy and scikit-learn
+     and accepts any scikit-learn model.
+     </li>
+<li class="itemize"><span class="ec-lmtt-10x-x-109">simulate_operation </span>replays  months  of  operation  with  laboratory
+     feedback,  monitoring  and  adaptation;  with  simulated  plants  it
+     measures the true error.
+     </li>
+<li class="itemize">The online runner computes estimates sample by sample, as on an
+     edge device, and applies the laboratory feedback at the sampling time
+     of each result.
+     </li>
+<li class="itemize">Python and standard interfaces such as OPC UA make the package a
+     practical basis for industrial integration.</li></ul>
+<!-- l. 117 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Next. </span>Part II begins with the data: chapter <a href="03-data-for-soft-sensors-from.html#data-for-soft-sensors-from-the-historian-and-the-laboratory-to-a-training-table">3</a> explains how the historian and the
+laboratory record a process, what makes their data difficult, and how they are
+cleaned and aligned before any model is fitted.
+   
+</p>
+<h3 class="likesectionHead" id="exercises2"> <a id="x5-29000"></a>Exercises</h3>
+<p id="exercises3"><a id="Q1-5-57"></a>
+<!-- l. 123 --></p><p class="noindent">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Without the logarithm. </span>Repeat <span class="ec-lmbx-10x-x-109">??</span> 2.1 with a plain PLS model on
+     the butane content. How do the error and the interval change?
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">A    third    model.    </span>Add    a    Gaussian    process    regressor
+                                                                     
+
+                                                                     
+     (<span class="ec-lmtt-10x-x-109">sklearn.gaussian_process</span>) to <span class="ec-lmbx-10x-x-109">??</span> 2.3. How does it behave outside
+     the training range?
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Online  without  feedback.  </span>Run  <span class="ec-lmbx-10x-x-109">??</span> 2.4  without  passing  the
+     laboratory results to the runner and compare the two estimates over
+     a month.
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Save and load. </span>Save the sensor, load it in a new Python session and
+     check that it returns the same estimates.</dd></dl>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch2.html"></a> </p>
+<nav class='pager'><a class='prev' href='01-soft-sensors-closing-the-measurement.html'><small>Previous</small>Soft Sensors: Closing the Measurement Gap</a><a class='next' href='03-data-for-soft-sensors-from.html'><small>Next</small>Data for Soft Sensors: From the Historian and the Laboratory to
+a Training Table</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x5-230002.1'>2.1 Why a package</a></li><li><a href='#x5-240002.2'>2.2 How the package is built</a></li><li><a href='#x5-250002.3'>2.3 From data to a running sensor</a></li><li><a href='#x5-260002.4'>2.4 The model is a replaceable part</a></li><li><a href='#x5-270002.5'>2.5 Running online and integrating into a plant</a></li><li><a href='#x5-280002.6'>2.6 Summary</a></li><li><a href='#x5-29000'>Exercises</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../pysoftsensor-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">pysoftsensor</a> (MIT) · <code>pip install pysoftsensor</code> · DOI <a href='https://doi.org/10.5281/zenodo.25444307' target="_blank" rel="noopener">10.5281/zenodo.25444307</a></footer>
+</body>
+</html>

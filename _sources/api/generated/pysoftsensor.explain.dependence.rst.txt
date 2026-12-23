@@ -1,0 +1,12 @@
+﻿pysoftsensor.explain.dependence
+===============================
+
+.. currentmodule:: pysoftsensor.explain
+
+.. autofunction:: dependence
+
+.. include:: pysoftsensor.explain.dependence.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>7 Selecting Inputs · Soft Sensors in Python</title>
+<meta name="description" content="A historian offers hundreds of candidate inputs; a good soft sensor uses a handful." />
+<meta name="author" content="János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/07-selecting-inputs.html" />
+<meta property="og:title" content="7 Selecting Inputs · Soft Sensors in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/07-selecting-inputs.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/cover.png" />
+<meta property="og:description" content="A historian offers hundreds of candidate inputs; a good soft sensor uses a handful." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/07-selecting-inputs.html#chapter","name":"7 Selecting Inputs","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/07-selecting-inputs.html","description":"A historian offers hundreds of candidate inputs; a good soft sensor uses a handful.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/#book","name":"Soft Sensors in Python","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/pysoftsensor/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/07-selecting-inputs.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Soft Sensors in Python</b><small>A lifecycle methodology with the pysoftsensor toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../pysoftsensor-book.pdf'>PDF</a><a href='../pysoftsensor-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='how-to-read-this-book.html'><span class='num'></span>How to Read This Book</a></li><li><a href='01-soft-sensors-closing-the-measurement.html'><span class='num'>1</span>Soft Sensors: Closing the Measurement Gap</a></li><li><a href='02-the-pysoftsensor-toolbox-and-the.html'><span class='num'>2</span>The pysoftsensor Toolbox and the Lifecycle</a></li><li><a href='03-data-for-soft-sensors-from.html'><span class='num'>3</span>Data for Soft Sensors: From the Historian and the Laboratory to
+a Training Table</a></li><li><a href='04-data-driven-models-from-linear.html'><span class='num'>4</span>Data-Driven Models: From Linear Regression to Local
+Learning</a></li><li><a href='05-hybrid-and-semi-mechanistic-models.html'><span class='num'>5</span>Hybrid and Semi-Mechanistic Models</a></li><li><a href='06-recursive-and-constrained-estimation.html'><span class='num'>6</span>Recursive and Constrained Estimation</a></li><li class='current'><a href='07-selecting-inputs.html'><span class='num'>7</span>Selecting Inputs</a></li><li><a href='08-data-reconciliation-and-data-fusion.html'><span class='num'>8</span>Data Reconciliation and Data Fusion</a></li><li><a href='09-where-to-measure-sensor-placement.html'><span class='num'>9</span>Where to Measure: Sensor Placement</a></li><li><a href='10-validation-and-uncertainty.html'><span class='num'>10</span>Validation and Uncertainty</a></li><li><a href='11-interpretable-soft-sensors.html'><span class='num'>11</span>Interpretable Soft Sensors</a></li><li><a href='12-deployment-and-industrial-integration.html'><span class='num'>12</span>Deployment and Industrial Integration</a></li><li><a href='13-monitoring-and-continuous-validation.html'><span class='num'>13</span>Monitoring and Continuous Validation</a></li><li><a href='14-adaptation-and-maintenance.html'><span class='num'>14</span>Adaptation and Maintenance</a></li><li><a href='15-mlops-and-industrial-practice.html'><span class='num'>15</span>MLOps and Industrial Practice</a></li><li><a href='16-product-quality-in-the-process.html'><span class='num'>16</span>Product Quality in the Process Industries</a></li><li><a href='17-spectroscopic-soft-sensors.html'><span class='num'>17</span>Spectroscopic Soft Sensors</a></li><li><a href='18-energy-monitoring-with-soft-sensors.html'><span class='num'>18</span>Energy Monitoring with Soft Sensors</a></li><li><a href='19-manufacturing-and-beyond.html'><span class='num'>19</span>Manufacturing and Beyond</a></li><li><a href='20-outlook-where-soft-sensing-is.html'><span class='num'>20</span>Outlook: Where Soft Sensing Is Going</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API Reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The Example Gallery</a></li><li><a href='c-the-running-cases.html'><span class='num'>C</span>The Running Cases</a></li><li><a href='d-mathematical-summary.html'><span class='num'>D</span>Mathematical Summary</a></li><li><a href='e-glossary.html'><span class='num'>E</span>Glossary</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesinputsplotinputspy5"></span><span id="examplesinputsplotinputspy4"></span><span id="examplesinputsplotinputspy3"></span><span id="examplesinputsplotinputspy2"></span><span id="examplesinputsplotinputspy1"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="selecting-inputs"><span class="titlemark">Chapter 7</span><br/> <a id="x10-770007"></a>Selecting Inputs</h2>
+<div class="box roadmap">
+<!-- l. 5 --><p class="indent">   A historian offers hundreds of candidate inputs; a good soft sensor uses a
+handful. The models of chapter <a href="04-data-driven-models-from-linear.html#datadriven-models-from-linear-regression-to-local-learning">4</a> work with whatever inputs they are given, and
+with correlated, noisy process data the choice of the inputs often matters more
+than the choice of the model. This chapter first shows why fewer inputs
+usually mean a better and more maintainable soft sensor, then gives a
+map of the selection methods – process knowledge, filter, wrapper and
+embedded methods, stability analysis and projection – and works through
+each on the simulated debutanizer column. It closes with the test that
+matters: do the selected inputs still work months later, when the process has
+changed? Where to install <span class="ec-lmri-10x-x-109">new </span>measurements is a related but different
+question, treated in chapter <a href="09-where-to-measure-sensor-placement.html#where-to-measure-sensor-placement">9</a> after the data reconciliation methods it builds
+on.
+</p><!-- l. 7 --><p class="indent"> <span class="ec-lmbx-10x-x-109">By the end of the chapter, the reader </span>will be able to explain the
+statistical and practical cost of irrelevant inputs; screen candidates with process
+knowledge; rank inputs by correlation, mutual information, VIP scores and Lasso
+coefficients and recognise the redundancy trap of filter methods; run a
+time-ordered forward selection and an orthogonal least squares ranking; read a
+Lasso path; assess the stability of a selection; and compare candidate input sets
+on later operating data.
+</p>
+</div>
+<!-- l. 11 --><p class="nopar"></p>
+<table class="tabular" id="TBL-40"><colgroup id="TBL-40-1g"><col id="TBL-40-1"/><col id="TBL-40-2"/></colgroup><tr id="TBL-40-1-"><td class="td01" id="TBL-40-1-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
+stage</span> </p></td><td class="td10" id="TBL-40-1-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Model
+  development:
+  inputs</span> </p></td>
+</tr><tr id="TBL-40-2-"><td class="td01" id="TBL-40-2-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Good
+practice
+asks</span> </p></td><td class="td10" id="TBL-40-2-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Inputs
+  justified
+  by
+  process
+  knowledge
+  and
+  by
+  data,
+  stable
+  across
+  periods
+  and
+  operating
+  regimes.</span> </p></td>
+</tr><tr id="TBL-40-3-"><td class="td01" id="TBL-40-3-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-40-3-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Which
+  measurements
+  carry
+  information
+  about
+  the
+  target
+  that
+  will
+  remain
+  valid
+  in
+  future
+  operation?</span> </p></td>
+</tr><tr id="TBL-40-4-"><td class="td01" id="TBL-40-4-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-40-4-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Candidate
+  tags,
+  process
+  knowledge,
+  aligned
+  training
+  table.</span> </p></td>
+</tr><tr id="TBL-40-5-"><td class="td01" id="TBL-40-5-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-40-5-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">A
+  small,
+  physically
+  plausible
+  input
+  set
+  with
+  evidence
+  of
+  its
+  stability.</span> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-7-1"><span class="titlemark">7.1   </span> <a id="x10-780007.1"></a>Why fewer inputs</h3>
+<!-- l. 15 --><p class="nopar">Every input of a soft sensor is an instrument that can fail, drift or be replaced, a
+tag that can be renamed in the historian, a signal whose behaviour changes when
+a controller is retuned. Each additional input therefore adds a maintenance
+obligation as well as information. Statistically, inputs that carry little information
+about the target increase the variance of the model without reducing its bias;
+with a few hundred laboratory results, a model with dozens of inputs starts to
+fit noise. Practically, a soft sensor with five well-understood inputs can
+be explained to operators and checked by an engineer; one with fifty
+cannot.
+<a id="x10-78001r1"></a>
+</p><!-- l. 17 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 7.1 The price of irrelevant inputs</span>
+</p><!-- l. 18 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>How much accuracy do irrelevant inputs cost a soft sensor of the
+column?
+</p><!-- l. 20 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>To the four informative inputs of the column (two tray
+temperatures, the bottom temperature, the top pressure) we add 5 to 80 inputs
+of pure random noise – stand-ins for tags that have nothing to do with the
+bottom composition – and evaluate a least-squares model and a PLS
+model of ln C4 by forward-chaining cross-validation against the true
+composition.
+</p>
+<!-- l. 22 --><pre class="lstinputlisting" id="listing-30"><span class="label"><a id="x10-78002r53"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rng</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.random.default_rng(1)</span> 
+</span><span class="label"><a id="x10-78003r54"></a></span><span style="color:#000000"><span class="ec-lmtt-9">GOOD</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_tray6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_tray12</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_bottom</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P_top</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x10-78004r55"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x10-78005r56"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[0, 5, 10, 20, 40, 80]:</span> 
+</span><span class="label"><a id="x10-78006r57"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">Xk = table[GOOD].copy()</span> 
+</span><span class="label"><a id="x10-78007r58"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">i</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">k</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x10-78008r59"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">Xk[f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">noise_</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">i</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= rng.normal(size=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">Xk</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">tags unrelated to the target</span> 
+</span><span class="label"><a id="x10-78009r60"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, model</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span> 
+</span><span class="label"><a id="x10-78010r61"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">least</span></span><span style="color:#008662"> <span class="ec-lmtt-9">squares"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">LinearRegression()),</span> 
+</span><span class="label"><a id="x10-78011r62"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">PLS</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">pss.models.PLSRegressor()),</span> 
+</span><span class="label"><a id="x10-78012r63"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">]:</span> 
+</span><span class="label"><a id="x10-78013r64"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">pred = pss.validate.cross_val_predictions(pss.models.logged(model), Xk, table.y)</span> 
+</span><span class="label"><a id="x10-78014r65"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">rows.append((k, name, pss.validate.metrics(truth, pred)[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-78015r66"></a></span><span style="color:#000000"><span class="ec-lmtt-9">noise</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame(rows, columns=[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">noise</span></span><span style="color:#008662"> <span class="ec-lmtt-9">inputs"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">model</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">pivot</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span> 
+<span class="label"><a id="x10-78016r67"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">index=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">noise</span></span><span style="color:#008662"> <span class="ec-lmtt-9">inputs"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">columns=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">model</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">values=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span> 
+<span class="label"><a id="x10-78017r68"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-78018r69"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">noise</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                                 </span><span class="ec-lmtt-8">07_inputs/plot_07_inputs</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/07_inputs/plot_07_inputs.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 22 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/07_inputs/plot_07_inputs.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 24 --><p class="noindent" id="error-of-linear-soft-sensors-of-the-simulated-column-when-irrelevant-inputs-random-noise-are-added-to-the-four-informative-ones-forwardchaining-crossvalidation-laboratory-results-error-against-the-true-composition"><img alt="Figure 7.1" class="exfig" src="figures/07_inputs/plot_07_inputs_1.png"/> <a id="x10-78021r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.1. </span></span><span class="content"><span class="ec-lmr-10">Error of linear soft sensors of the simulated column when irrelevant
+inputs (random noise) are added to the four informative ones (forward-chaining
+cross-validation, 332 laboratory results, error against the true composition).</span> </span></figcaption><!-- tex4ht:label?: x10-78021r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/07_inputs/plot_07_inputs.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/07_inputs/plot_07_inputs.html" target="_blank" rel="noopener">Example <code>plot_07_inputs.py</code> in the gallery</a></p></figure>
+<!-- l. 26 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>With the four informative inputs the error is 0.027 mol %. Ten
+irrelevant inputs raise it only slightly, twenty by 40 %; forty irrelevant inputs
+triple it for PLS and more than quadruple it for least squares; with eighty the
+two models are equally poor at 0.12–0.13 mol % (fig. <a href="#error-of-linear-soft-sensors-of-the-simulated-column-when-irrelevant-inputs-random-noise-are-added-to-the-four-informative-ones-forwardchaining-crossvalidation-laboratory-results-error-against-the-true-composition">7.1</a>).
+</p><!-- l. 28 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>With a few hundred laboratory results, every irrelevant input costs
+accuracy, and latent-variable models only delay the damage. A real historian
+holds hundreds of tags, most of them irrelevant for a given quality, so a selection
+step is not optional.
+</p><!-- l. 31 --><p class="indent">   The goal of input selection is therefore not the smallest validation error at
+any price but the smallest set of inputs that is <span class="ec-lmbx-10x-x-109">informative, robust and
+maintainable</span>: informative about the target, robust against the changes the
+process will undergo, and maintainable by the people who will own the sensor.
+General introductions to variable and feature selection are given by [<a id="x10-78022"></a><a id="page.260"></a><a href="#X0-guyon2003">66</a>] and, for
+regression in chemometrics, by [<a id="x10-78023"></a><a href="#X0-andersen2010">67</a>]; [<a id="x10-78024"></a><a href="#X0-mehmood2012">68</a>] review the methods used with PLS, and
+[<a id="x10-78025"></a><a href="#X0-wang2015varsel">69</a>] compare them on soft sensor problems. The <a href="https://complexsystemsintelligence.github.io/data-mining/chapters/04-exploratory-analysis.html"><span class="ec-lmri-10x-x-109">exploratory analysis</span></a> and
+<a href="https://complexsystemsintelligence.github.io/data-mining/chapters/08-regression.html"><span class="ec-lmri-10x-x-109">regression</span></a> chapters of the <span class="ec-lmri-10x-x-109">Data Science </span>textbook [<a id="x10-78026"></a><a href="#X0-datasciencebook">11</a>] introduce correlation
+analysis, dimensionality reduction and regularised regression in a general
+setting.
+   
+</p>
+<h3 class="sectionHead" id="sec-7-2"><span class="titlemark">7.2   </span> <a id="x10-790007.2"></a>A map of the methods</h3>
+<!-- l. 35 --><p class="nopar">The methods differ in what question they answer (fig. <a href="#a-map-of-input-selection-methods-with-the-question-each-answers-in-practice-they-are-combined-process-knowledge-defines-the-candidates-filter-and-wrapper-or-embedded-methods-propose-subsets-stability-analysis-and-a-test-on-later-data-decide">7.2</a>). <span class="ec-lmbx-10x-x-109">Process knowledge</span>
+asks whether there is a reason for an input to carry information. <span class="ec-lmbx-10x-x-109">Filter
+methods </span>score each input separately, without the final model, and answer
+whether it is informative on its own. <span class="ec-lmbx-10x-x-109">Wrapper methods </span>search for the subset
+with which a chosen model predicts best [<a id="x10-79001"></a><a href="#X0-kohavi1997">70</a>]. <span class="ec-lmbx-10x-x-109">Embedded methods </span>select
+inputs as a by-product of fitting a model with a penalty. <span class="ec-lmbx-10x-x-109">Stability analysis</span>
+checks whether a selection would come out the same on other data. Finally,
+<span class="ec-lmbx-10x-x-109">projection </span>methods such as PCA and PLS combine correlated inputs
+into a few latent variables instead of choosing among them; they reduce
+the dimension but not the number of instruments the sensor depends
+on.
+</p>
+<figure class="figure">
+<!-- l. 37 --><p class="noindent" id="a-map-of-input-selection-methods-with-the-question-each-answers-in-practice-they-are-combined-process-knowledge-defines-the-candidates-filter-and-wrapper-or-embedded-methods-propose-subsets-stability-analysis-and-a-test-on-later-data-decide"><img alt="Figure 7.2" class="exfig" src="figures/concepts/07-taxonomy.png"/> <a id="x10-79002r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.2. </span></span><span class="content"><span class="ec-lmr-10">A map of input selection methods, with the question each answers.
+In practice they are combined: process knowledge defines the candidates, filter and
+wrapper or embedded methods propose subsets, stability analysis and a test on
+later data decide.</span> </span></figcaption><!-- tex4ht:label?: x10-79002r2  -->
+</figure>
+<!-- l. 39 --><p class="indent">   The methods are complements, not competitors. A sound procedure uses
+process knowledge to define the candidates, one or two data-driven methods to
+propose subsets, and stability analysis and a test on later data to decide. The
+sections that follow take them in this order.
+   
+</p>
+<h3 class="sectionHead" id="sec-7-3"><span class="titlemark">7.3   </span> <a id="x10-800007.3"></a>Candidates from process knowledge</h3>
+<!-- l. 43 --><p class="nopar">Before any algorithm runs, process knowledge removes most candidates and adds
+a few new ones. Five questions are useful for every candidate.
+</p><!-- l. 45 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Is there a physical path from the input to the target? </span>Temperatures
+near the product draw, flows and compositions of feeds, energy inputs
+and reaction conditions have one. An input without a plausible path
+is likely to be a spurious correlation that will not survive a change of
+operation.
+</p><!-- l. 47 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Is the input a set point or a controller output? </span>Set points describe
+what the operators wanted, not what happened; controller outputs reflect the
+controller’s tuning as much as the process (<span class="ec-lmbx-10x-x-109">??</span> 3.2). Both can be informative in
+historical data and misleading after a retuning or a change of control strategy, so
+they should be used only deliberately.
+</p><!-- l. 49 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Is the input downstream of the target? </span>A variable <span class="ec-lmri-10x-x-109">caused by </span>the quality
+– the temperature of a downstream unit fed by the product – can be an excellent
+input, but it introduces delays and a dependency on the operation of that
+unit.
+</p><!-- l. 51 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Can a combination carry the physics better than the raw tags?</span>
+Pressure-compensated temperatures, temperature differences, ratios of flows,
+energy balances and residence times often condense several tags into one
+meaningful input (section <a href="03-data-for-soft-sensors-from.html#features-from-process-knowledge">3.10</a>).
+</p><!-- l. 53 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Is the input reliable, and with what delay does it act? </span>An instrument
+with frequent faults or a history of replacement is a poor input however
+informative it is. An input that acts with a delay needs a shifted window or
+lagged copies (sections <a href="03-data-for-soft-sensors-from.html#estimating-delays">3.6</a> and <a href="04-data-driven-models-from-linear.html#dynamic-models">4.4</a>); the lag is part of the input’s definition and
+can be selected like the input itself.
+</p><!-- l. 55 --><p class="indent">   For the column, the candidates are the eleven historian tags and
+the three pressure-compensated temperatures constructed in <span class="ec-lmbx-10x-x-109">??</span> 3.11;
+                                                                     
+
+                                                                     
+the target is the logarithm of the butane content. Process knowledge
+already tells us which inputs we expect to matter – the temperatures in the
+stripping section and the bottom, corrected for pressure – and which are
+suspect: the reboiler duty <span class="ec-lmtt-10x-x-109">Q_reb</span>, a controller output, and the flows and the
+sump level, whose relation to the composition depends on the control
+strategy.
+   
+</p>
+<h3 class="sectionHead" id="sec-7-4"><span class="titlemark">7.4   </span> <a id="x10-810007.4"></a>Filter methods: ranking inputs</h3>
+<!-- l. 59 --><p class="nopar">Filter methods score each input separately. They are fast and useful for screening
+hundreds of tags, but they cannot see redundancy – two inputs that carry
+the same information both score high – or interactions. Four scores are
+common.
+</p><!-- l. 61 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Correlation </span>– Pearson’s coefficient, or Spearman’s rank
+correlation for monotone nonlinear relations – measures linear (or
+rank) association with the target. <span class="ec-lmbx-10x-x-109">Mutual information </span>measures
+any statistical dependence, linear or not; for continuous variables the
+<!-- l. 61 --><math display="inline"><mrow><mi>k</mi></mrow></math>-nearest-neighbour
+estimator of [<a id="x10-81001"></a><a id="page.264"></a><a href="#X0-kraskov2004">71</a>] is the usual choice. <span class="ec-lmbx-10x-x-109">VIP scores </span>(variable importance in
+projection) summarise how much each input contributes to the latent variables of
+a PLS model, weighted by the target variance they explain [<a id="x10-81002"></a><a href="#X0-wold2001">26</a>, <a id="x10-81003"></a><a href="#X0-mehmood2012">68</a>]; inputs with
+VIP above one are usually considered important. <span class="ec-lmbx-10x-x-109">Lasso coefficients </span>– the
+absolute standardised coefficients of an L1-penalised regression, introduced in
+section <a href="#embedded-methods-selection-by-penalty">7.6</a> – are zero for inputs that the penalty removes. To counter the
+redundancy problem, the <span class="ec-lmri-10x-x-109">max-relevance, min-redundancy </span>criterion of [<a id="x10-81004"></a><a href="#X0-peng2005">72</a>] ranks
+inputs by their mutual information with the target minus their average mutual
+information with the inputs already chosen.
+<a id="x10-81005r2"></a>
+</p><!-- l. 63 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 7.2 Ranking the candidates of the column</span>
+</p><!-- l. 64 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Rank the fourteen candidates of the column with four filter
+criteria.
+</p><!-- l. 66 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span><span class="ec-lmtt-10x-x-109">select.rank_inputs </span>with absolute correlation,
+mutual information, VIP and Lasso coefficients, target ln C4, development
+period.
+</p>
+<!-- l. 68 --><pre class="lstinputlisting" id="listing-31"><span class="label"><a id="x10-81006r82"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rank</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.concat(</span> 
+</span><span class="label"><a id="x10-81007r83"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">[</span> 
+</span><span class="label"><a id="x10-81008r84"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">pss.select.rank_inputs(table[CAND], y_log, m)</span> 
+</span><span class="label"><a id="x10-81009r85"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">m</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">corr</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mi</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">vip</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lasso</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x10-81010r86"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">],</span> 
+</span><span class="label"><a id="x10-81011r87"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">axis=1,</span> 
+</span><span class="label"><a id="x10-81012r88"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                                 </span><span class="ec-lmtt-8">07_inputs/plot_07_inputs</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/07_inputs/plot_07_inputs.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 68 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/07_inputs/plot_07_inputs.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><div class="table">
+<!-- l. 70 --><p class="indent"> </p><figure class="float" id="x10-81015r1"><span id="ranking-the-candidate-inputs-of-the-simulated-column-with-four-filter-criteria-target-ln-c-development-period-the-criteria-agree-on-the-top-inputs-the-pressurecompensated-bottom-and-tray-temperatures-and-differ-in-the-middle-the-lasso-keeps-only-one-or-two-inputs-of-each-correlated-group"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 7.1. </span></span><span class="content"><span class="ec-lmr-10">Ranking the candidate inputs of the simulated column with four filter
+criteria (target: ln C4, development period). The criteria agree on the top inputs
+– the pressure-compensated bottom and tray-12 temperatures – and differ in the
+middle; the Lasso keeps only one or two inputs of each correlated group.</span> </span></figcaption><!-- tex4ht:label?: x10-81015r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-41"><colgroup id="TBL-41-1g"><col id="TBL-41-1"/><col id="TBL-41-2"/><col id="TBL-41-3"/><col id="TBL-41-4"/><col id="TBL-41-5"/></colgroup><tr id="TBL-41-1-"><td class="td11" id="TBL-41-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-41-1-2" style="text-align:right; white-space:nowrap;">  corr  </td><td class="td11" id="TBL-41-1-3" style="text-align:right; white-space:nowrap;">   mi  </td><td class="td11" id="TBL-41-1-4" style="text-align:right; white-space:nowrap;">   vip  </td><td class="td11" id="TBL-41-1-5" style="text-align:right; white-space:nowrap;"> lasso  </td>
+</tr><tr id="TBL-41-2-"><td class="td11" id="TBL-41-2-1" style="text-align:left; white-space:nowrap;"> T_bottom_pc  </td><td class="td11" id="TBL-41-2-2" style="text-align:right; white-space:nowrap;"> 0.993  </td><td class="td11" id="TBL-41-2-3" style="text-align:right; white-space:nowrap;">  1.83  </td><td class="td11" id="TBL-41-2-4" style="text-align:right; white-space:nowrap;">   1.4  </td><td class="td11" id="TBL-41-2-5" style="text-align:right; white-space:nowrap;">  0.38  </td>
+</tr><tr id="TBL-41-3-"><td class="td11" id="TBL-41-3-1" style="text-align:left; white-space:nowrap;"> T_tray12_pc   </td><td class="td11" id="TBL-41-3-2" style="text-align:right; white-space:nowrap;"> 0.991  </td><td class="td11" id="TBL-41-3-3" style="text-align:right; white-space:nowrap;">  1.84  </td><td class="td11" id="TBL-41-3-4" style="text-align:right; white-space:nowrap;">   1.4  </td><td class="td11" id="TBL-41-3-5" style="text-align:right; white-space:nowrap;">  0.07  </td>
+</tr><tr id="TBL-41-4-"><td class="td11" id="TBL-41-4-1" style="text-align:left; white-space:nowrap;"> T_tray6_pc    </td><td class="td11" id="TBL-41-4-2" style="text-align:right; white-space:nowrap;"> 0.961  </td><td class="td11" id="TBL-41-4-3" style="text-align:right; white-space:nowrap;"> 0.912  </td><td class="td11" id="TBL-41-4-4" style="text-align:right; white-space:nowrap;">  1.34  </td><td class="td11" id="TBL-41-4-5" style="text-align:right; white-space:nowrap;">    0  </td>
+</tr><tr id="TBL-41-5-"><td class="td11" id="TBL-41-5-1" style="text-align:left; white-space:nowrap;"> T_bottom       </td><td class="td11" id="TBL-41-5-2" style="text-align:right; white-space:nowrap;"> 0.955  </td><td class="td11" id="TBL-41-5-3" style="text-align:right; white-space:nowrap;">  1.23  </td><td class="td11" id="TBL-41-5-4" style="text-align:right; white-space:nowrap;">  1.33  </td><td class="td11" id="TBL-41-5-5" style="text-align:right; white-space:nowrap;">    0  </td>
+</tr><tr id="TBL-41-6-"><td class="td11" id="TBL-41-6-1" style="text-align:left; white-space:nowrap;"> T_tray12        </td><td class="td11" id="TBL-41-6-2" style="text-align:right; white-space:nowrap;"> 0.941  </td><td class="td11" id="TBL-41-6-3" style="text-align:right; white-space:nowrap;">  1.14  </td><td class="td11" id="TBL-41-6-4" style="text-align:right; white-space:nowrap;">  1.31  </td><td class="td11" id="TBL-41-6-5" style="text-align:right; white-space:nowrap;">    0  </td>
+</tr><tr id="TBL-41-7-"><td class="td11" id="TBL-41-7-1" style="text-align:left; white-space:nowrap;"> T_tray6          </td><td class="td11" id="TBL-41-7-2" style="text-align:right; white-space:nowrap;"> 0.881  </td><td class="td11" id="TBL-41-7-3" style="text-align:right; white-space:nowrap;"> 0.801  </td><td class="td11" id="TBL-41-7-4" style="text-align:right; white-space:nowrap;">  1.23  </td><td class="td11" id="TBL-41-7-5" style="text-align:right; white-space:nowrap;">    0  </td>
+</tr><tr id="TBL-41-8-"><td class="td11" id="TBL-41-8-1" style="text-align:left; white-space:nowrap;"> Q_reb            </td><td class="td11" id="TBL-41-8-2" style="text-align:right; white-space:nowrap;"> 0.798  </td><td class="td11" id="TBL-41-8-3" style="text-align:right; white-space:nowrap;"> 0.689  </td><td class="td11" id="TBL-41-8-4" style="text-align:right; white-space:nowrap;">  1.11  </td><td class="td11" id="TBL-41-8-5" style="text-align:right; white-space:nowrap;"> 0.015  </td>
+</tr><tr id="TBL-41-9-"><td class="td11" id="TBL-41-9-1" style="text-align:left; white-space:nowrap;"> T_feed           </td><td class="td11" id="TBL-41-9-2" style="text-align:right; white-space:nowrap;"> 0.629  </td><td class="td11" id="TBL-41-9-3" style="text-align:right; white-space:nowrap;"> 0.307  </td><td class="td11" id="TBL-41-9-4" style="text-align:right; white-space:nowrap;"> 0.906  </td><td class="td11" id="TBL-41-9-5" style="text-align:right; white-space:nowrap;"> 0.006  </td>
+</tr><tr id="TBL-41-10-"><td class="td11" id="TBL-41-10-1" style="text-align:left; white-space:nowrap;"> P_top            </td><td class="td11" id="TBL-41-10-2" style="text-align:right; white-space:nowrap;"> 0.436  </td><td class="td11" id="TBL-41-10-3" style="text-align:right; white-space:nowrap;"> 0.256  </td><td class="td11" id="TBL-41-10-4" style="text-align:right; white-space:nowrap;">  0.81  </td><td class="td11" id="TBL-41-10-5" style="text-align:right; white-space:nowrap;">    0  </td>
+</tr><tr id="TBL-41-11-"><td class="td11" id="TBL-41-11-1" style="text-align:left; white-space:nowrap;"> T_top            </td><td class="td11" id="TBL-41-11-2" style="text-align:right; white-space:nowrap;">  0.22  </td><td class="td11" id="TBL-41-11-3" style="text-align:right; white-space:nowrap;"> 0.135  </td><td class="td11" id="TBL-41-11-4" style="text-align:right; white-space:nowrap;"> 0.593  </td><td class="td11" id="TBL-41-11-5" style="text-align:right; white-space:nowrap;">    0  </td>
+</tr><tr id="TBL-41-12-"><td class="td11" id="TBL-41-12-1" style="text-align:left; white-space:nowrap;"> F_bottom       </td><td class="td11" id="TBL-41-12-2" style="text-align:right; white-space:nowrap;"> 0.164  </td><td class="td11" id="TBL-41-12-3" style="text-align:right; white-space:nowrap;"> 0.299  </td><td class="td11" id="TBL-41-12-4" style="text-align:right; white-space:nowrap;"> 0.289  </td><td class="td11" id="TBL-41-12-5" style="text-align:right; white-space:nowrap;"> 0.003  </td>
+</tr><tr id="TBL-41-13-"><td class="td11" id="TBL-41-13-1" style="text-align:left; white-space:nowrap;"> F_reflux         </td><td class="td11" id="TBL-41-13-2" style="text-align:right; white-space:nowrap;"> 0.072  </td><td class="td11" id="TBL-41-13-3" style="text-align:right; white-space:nowrap;"> 0.161  </td><td class="td11" id="TBL-41-13-4" style="text-align:right; white-space:nowrap;">  0.34  </td><td class="td11" id="TBL-41-13-5" style="text-align:right; white-space:nowrap;">    0  </td>
+</tr><tr id="TBL-41-14-"><td class="td11" id="TBL-41-14-1" style="text-align:left; white-space:nowrap;"> F_feed            </td><td class="td11" id="TBL-41-14-2" style="text-align:right; white-space:nowrap;"> 0.033  </td><td class="td11" id="TBL-41-14-3" style="text-align:right; white-space:nowrap;"> 0.231  </td><td class="td11" id="TBL-41-14-4" style="text-align:right; white-space:nowrap;"> 0.186  </td><td class="td11" id="TBL-41-14-5" style="text-align:right; white-space:nowrap;">    0  </td>
+</tr><tr id="TBL-41-15-"><td class="td11" id="TBL-41-15-1" style="text-align:left; white-space:nowrap;"> L_sump          </td><td class="td11" id="TBL-41-15-2" style="text-align:right; white-space:nowrap;"> 0.023  </td><td class="td11" id="TBL-41-15-3" style="text-align:right; white-space:nowrap;">    0  </td><td class="td11" id="TBL-41-15-4" style="text-align:right; white-space:nowrap;"> 0.041  </td><td class="td11" id="TBL-41-15-5" style="text-align:right; white-space:nowrap;"> 0.002  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 72 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>All criteria put the compensated bottom and tray-12 temperatures
+first (<!-- l. 72 --><math display="inline"><mrow><mo>|</mo><mi>r</mi><mo>|</mo><mo>=</mo><mn>0.993</mn></mrow></math> and
+0.991). The next four places go to the other temperatures – all of them correlated
+with the first two. The reboiler duty ranks seventh on correlation and VIP, with
+<!-- l. 72 --><math display="inline"><mrow><mo>|</mo><mi>r</mi><mo>|</mo><mo>=</mo><mn>0.80</mn></mrow></math>. The
+Lasso keeps the compensated bottom temperature with a large coefficient and
+gives small non-zero coefficients to five more inputs, among them <span class="ec-lmtt-10x-x-109">Q_reb</span>
+(table <a href="#ranking-the-candidate-inputs-of-the-simulated-column-with-four-filter-criteria-target-ln-c-development-period-the-criteria-agree-on-the-top-inputs-the-pressurecompensated-bottom-and-tray-temperatures-and-differ-in-the-middle-the-lasso-keeps-only-one-or-two-inputs-of-each-correlated-group">7.1</a>).
+</p><!-- l. 74 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>The ranking confirms the physics, and it also shows the two traps of
+filter methods. First, the top of the list is redundant: the six temperatures carry
+largely the same information, so choosing the top four by correlation gives four
+views of one effect. Second, a controller output ranks high because the controller
+moves it with the composition; its relation to the composition would change with
+a retuning.
+   
+</p>
+<h3 class="sectionHead" id="sec-7-5"><span class="titlemark">7.5   </span> <a id="x10-820007.5"></a>Wrapper methods: selecting subsets</h3>
+<!-- l. 79 --><p class="nopar">Wrapper methods search the space of input subsets, scoring each subset by the
+validated error of the model that will be used [<a id="x10-82001"></a><a id="page.268"></a><a href="#X0-kohavi1997">70</a>]. Exhaustive search is
+impossible beyond a dozen candidates, so greedy strategies are used. <span class="ec-lmbx-10x-x-109">Forward
+selection </span>starts from an empty set and adds, at each step, the input that
+reduces the cross-validated error most; <span class="ec-lmbx-10x-x-109">backward elimination </span>starts from all
+candidates and removes the least useful one; <span class="ec-lmbx-10x-x-109">stepwise </span>methods allow both
+moves. Metaheuristics such as genetic algorithms search more widely
+but multiply the risk of overfitting the validation data. Two rules are
+essential for soft sensors: the validation must be <span class="ec-lmri-10x-x-109">time-ordered</span>, otherwise
+autocorrelated neighbours make every input look useful (chapter <a href="10-validation-and-uncertainty.html#validation-and-uncertainty">10</a>); and the
+search must stop when the improvement is smaller than the uncertainty of
+the validation error, for example with the one-standard-error rule of
+section <a href="04-data-driven-models-from-linear.html#partial-least-squares">4.3</a>.
+</p><!-- l. 81 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Orthogonal least squares </span>(OLS) is a fast forward method from system
+identification [<a id="x10-82002"></a><a href="#X0-chen1989">73</a>]. At each step, the remaining candidates are orthogonalised
+with respect to the inputs already chosen (Gram–Schmidt), and the candidate
+                                                                     
+
+                                                                     
+whose orthogonal part explains the largest share of the target variance – its <span class="ec-lmri-10x-x-109">error
+reduction ratio </span>(ERR) – is added. Because each step measures only the <span class="ec-lmri-10x-x-109">new</span>
+information an input brings, OLS handles redundancy that filter methods
+miss. Chapter <a href="18-energy-monitoring-with-soft-sensors.html#energy-monitoring-with-soft-sensors">18</a> uses it for the root-cause analysis of energy deviations
+[<a id="x10-82003"></a><a href="#X0-kulcsar2014cet">74</a>].
+<a id="x10-82004r3"></a>
+</p><!-- l. 83 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 7.3 Forward selection and orthogonal least squares</span>
+</p><!-- l. 84 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Which inputs do the wrapper methods choose for the column?
+</p><!-- l. 86 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span><span class="ec-lmtt-10x-x-109">select.forward_selection </span>with a three-component
+PLS model and forward-chaining validation, first forced to eight inputs to show
+the full path, then with its stopping rule; <span class="ec-lmtt-10x-x-109">select.ols_ranking </span>with six
+terms.
+</p>
+<!-- l. 88 --><pre class="lstinputlisting" id="listing-32"><span class="label"><a id="x10-82005r95"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sel</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">path = pss.select.forward_selection(</span> 
+</span><span class="label"><a id="x10-82006r96"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">table[CAND], y_log, estimator=PLS3, max_features=8, tol=-1.0</span> 
+</span><span class="label"><a id="x10-82007r97"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-82008r98"></a></span><span style="color:#000000"><span class="ec-lmtt-9">chosen</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">_ = pss.select.forward_selection(</span> 
+</span><span class="label"><a id="x10-82009r99"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">table[CAND], y_log, estimator=PLS3</span> 
+</span><span class="label"><a id="x10-82010r100"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">stops itself</span> 
+</span><span class="label"><a id="x10-82011r101"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ols</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.select.ols_ranking(table[CAND], y_log, max_terms=6)</span> 
+</span><span class="label"><a id="x10-82012r102"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">path</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">\</span></span><span style="color:#008662"><span class="ec-lmtt-9">nchosen</span></span><span style="color:#008662"> <span class="ec-lmtt-9">with the stopping rule:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">chosen)</span> 
+</span><span class="label"><a id="x10-82013r103"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ols</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(4)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                                 </span><span class="ec-lmtt-8">07_inputs/plot_07_inputs</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/07_inputs/plot_07_inputs.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 88 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/07_inputs/plot_07_inputs.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 90 --><p class="noindent" id="forward-selection-on-the-simulated-column-pls-with-up-to-three-latent-variables-target-ln-c-forwardchaining-crossvalidation-after-the-first-input-the-error-changes-by-less-than-further-inputs-fit-the-peculiarities-of-the-period-and-the-differences-are-within-the-uncertainty-of-the-validation"><img alt="Figure 7.3" class="exfig" src="figures/07_inputs/plot_07_inputs_2.png"/> <a id="x10-82016r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.3. </span></span><span class="content"><span class="ec-lmr-10">Forward selection on the simulated column (PLS with up to three
+latent variables, target ln C4, forward-chaining cross-validation). After the first
+input the error changes by less than 3 %: further inputs fit the peculiarities of the
+period, and the differences are within the uncertainty of the validation.</span> </span></figcaption><!-- tex4ht:label?: x10-82016r3  -->
+</figure>
+<div class="table">
+<!-- l. 92 --><p class="indent"> </p><figure class="float" id="x10-82017r2"><span id="orthogonal-least-squares-ranking-for-ln-c-on-the-simulated-column-error-reduction-ratio-err-the-share-of-target-variance-explained-by-the-new-information-of-each-input-and-its-cumulative-sum"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 7.2. </span></span><span class="content"><span class="ec-lmr-10">Orthogonal least squares ranking for ln C4 on the simulated column:
+error reduction ratio (ERR, the share of target variance explained by the new
+information of each input) and its cumulative sum.</span> </span></figcaption><!-- tex4ht:label?: x10-82017r2  -->
+<div class="tabular">
+<table class="tabular" id="TBL-42"><colgroup id="TBL-42-1g"><col id="TBL-42-1"/><col id="TBL-42-2"/><col id="TBL-42-3"/></colgroup><tr id="TBL-42-1-"><td class="td11" id="TBL-42-1-1" style="text-align:left; white-space:nowrap;"> variable          </td><td class="td11" id="TBL-42-1-2" style="text-align:right; white-space:nowrap;">  ERR  </td><td class="td11" id="TBL-42-1-3" style="text-align:right; white-space:nowrap;"> cumulative  </td>
+</tr><tr id="TBL-42-2-"><td class="td11" id="TBL-42-2-1" style="text-align:left; white-space:nowrap;"> T_bottom_pc  </td><td class="td11" id="TBL-42-2-2" style="text-align:right; white-space:nowrap;">  0.986  </td><td class="td11" id="TBL-42-2-3" style="text-align:right; white-space:nowrap;">      0.986  </td>
+</tr><tr id="TBL-42-3-"><td class="td11" id="TBL-42-3-1" style="text-align:left; white-space:nowrap;"> Q_reb            </td><td class="td11" id="TBL-42-3-2" style="text-align:right; white-space:nowrap;"> 0.0005  </td><td class="td11" id="TBL-42-3-3" style="text-align:right; white-space:nowrap;">      0.987  </td>
+</tr><tr id="TBL-42-4-"><td class="td11" id="TBL-42-4-1" style="text-align:left; white-space:nowrap;"> F_bottom       </td><td class="td11" id="TBL-42-4-2" style="text-align:right; white-space:nowrap;"> 0.0003  </td><td class="td11" id="TBL-42-4-3" style="text-align:right; white-space:nowrap;">      0.987  </td>
+</tr><tr id="TBL-42-5-"><td class="td11" id="TBL-42-5-1" style="text-align:left; white-space:nowrap;"> T_feed           </td><td class="td11" id="TBL-42-5-2" style="text-align:right; white-space:nowrap;"> 0.0002  </td><td class="td11" id="TBL-42-5-3" style="text-align:right; white-space:nowrap;">      0.987  </td>
+</tr><tr id="TBL-42-6-"><td class="td11" id="TBL-42-6-1" style="text-align:left; white-space:nowrap;"> T_tray6_pc    </td><td class="td11" id="TBL-42-6-2" style="text-align:right; white-space:nowrap;"> 0.0001  </td><td class="td11" id="TBL-42-6-3" style="text-align:right; white-space:nowrap;">      0.987  </td>
+</tr><tr id="TBL-42-7-"><td class="td11" id="TBL-42-7-1" style="text-align:left; white-space:nowrap;"> T_tray12_pc   </td><td class="td11" id="TBL-42-7-2" style="text-align:right; white-space:nowrap;"> 0.0001  </td><td class="td11" id="TBL-42-7-3" style="text-align:right; white-space:nowrap;">      0.987  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 94 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>Both methods choose the compensated bottom temperature
+first; it alone explains 98.6 % of the variance of ln C4 (table <a href="#orthogonal-least-squares-ranking-for-ln-c-on-the-simulated-column-error-reduction-ratio-err-the-share-of-target-variance-explained-by-the-new-information-of-each-input-and-its-cumulative-sum">7.2</a>). The next
+inputs – <span class="ec-lmtt-10x-x-109">Q_reb</span>, <span class="ec-lmtt-10x-x-109">T_feed</span>, <span class="ec-lmtt-10x-x-109">F_bottom </span>– each add less than 0.05 %, and the
+forward-selection error moves between 0.0554 and 0.0570 without a clear trend
+(fig. <a href="#forward-selection-on-the-simulated-column-pls-with-up-to-three-latent-variables-target-ln-c-forwardchaining-crossvalidation-after-the-first-input-the-error-changes-by-less-than-further-inputs-fit-the-peculiarities-of-the-period-and-the-differences-are-within-the-uncertainty-of-the-validation">7.3</a>). The stopping rule keeps three inputs: the compensated bottom
+temperature, <span class="ec-lmtt-10x-x-109">Q_reb </span>and <span class="ec-lmtt-10x-x-109">T_feed</span>.
+</p><!-- l. 96 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>Once the dominant input is in, the wrapper chooses among inputs
+whose contributions are smaller than the noise of the validation. Its choices there
+are driven by the particular period, and two of the three chosen inputs are
+exactly those that process knowledge flagged as suspect.
+   
+</p>
+<h3 class="sectionHead" id="sec-7-6"><span class="titlemark">7.6   </span> <a id="x10-830007.6"></a>Embedded methods: selection by penalty</h3>
+<!-- l. 101 --><p class="nopar">Embedded methods select inputs while fitting the model. The <span class="ec-lmbx-10x-x-109">Lasso </span>adds an L1
+penalty to the least-squares criterion [<a id="x10-83001"></a><a id="page.275"></a><a href="#X0-tibshirani1996">75</a>],
+</p>
+<table class="equation"><tr><td>
+<!-- l. 103 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x10-83002r1"></mstyle><!-- endlabel --><mover accent="true"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle></mrow><mo accent="true">^</mo></mover><mo>=</mo><mi class="loglike">arg</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><munder class="msub"><mrow><mi>min</mi></mrow><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle></mrow></munder><mspace class="thickpace" width="0.28em"></mspace> <mfrac><mrow><mn>1</mn></mrow>
+<mrow><mn>2</mn><mi>n</mi></mrow></mfrac><mo>∥</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐲</mtext></mstyle><mo>−</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐗</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle><msup><mrow><mo>∥</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><mi>λ</mi><mo>∥</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle><msub><mrow><mo>∥</mo></mrow><mrow><mn>1</mn></mrow></msub><mo>,</mo></mrow></math></td><td class="eq-no">(7.1)</td></tr></table>
+<!-- l. 106 --><p class="nopar">
+</p><!-- l. 108 --><p class="indent">   where the inputs are standardised so that the penalty treats them equally. Unlike
+the ridge penalty of section <a href="04-data-driven-models-from-linear.html#linear-regression-and-correlated-inputs">4.2</a>, the L1 penalty sets coefficients exactly to zero, so a
+large <!-- l. 108 --><math display="inline"><mrow><mi>λ</mi></mrow></math>
+gives a sparse model with few inputs, and decreasing
+                                                                     
+
+                                                                     
+<!-- l. 108 --><math display="inline"><mrow><mi>λ</mi></mrow></math> lets
+inputs enter one by one. The <span class="ec-lmri-10x-x-109">Lasso path </span>– the coefficients as functions of
+<!-- l. 108 --><math display="inline"><mrow><mi>λ</mi></mrow></math> –
+shows the order of entry and the size of each effect. With correlated inputs the
+Lasso tends to keep one input of a group and drop the others, somewhat
+arbitrarily; the <span class="ec-lmbx-10x-x-109">elastic net </span>combines the L1 and L2 penalties and keeps
+correlated inputs together [<a id="x10-83003"></a><a href="#X0-zou2005">76</a>]. Tree ensembles provide another embedded
+measure, the importance of each input in the splits, but it is biased towards
+inputs with many distinct values and is unreliable with correlated inputs;
+chapter <a href="11-interpretable-soft-sensors.html#interpretable-soft-sensors">11</a> discusses better ways of measuring the contribution of an
+input.
+<a id="x10-83004r4"></a>
+</p><!-- l. 110 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 7.4 The Lasso path of the column</span>
+</p><!-- l. 111 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>In which order do the candidates enter a Lasso model of ln C4, and
+how large do their coefficients grow?
+</p><!-- l. 113 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span><span class="ec-lmtt-10x-x-109">sklearn.linear_model.lasso_path </span>on the
+standardised candidates, for 80 penalties spanning four decades.
+</p>
+<!-- l. 115 --><pre class="lstinputlisting" id="listing-33"><span class="label"><a id="x10-83005r115"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Z</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= StandardScaler().fit_transform(table[CAND])</span> 
+</span><span class="label"><a id="x10-83006r116"></a></span><span style="color:#000000"><span class="ec-lmtt-9">alphas</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">coefs, _ = lasso_path(Z, y_log - y_log.mean(), n_alphas=80, eps=1e-4)</span> 
+</span><span class="label"><a id="x10-83007r117"></a></span><span style="color:#000000"><span class="ec-lmtt-9">entry</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x10-83008r118"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">c: alphas[np.argmax(np.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">abs</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">coefs</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">j</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&gt; 1e-8)]</span> 
+</span><span class="label"><a id="x10-83009r119"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">any</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">np</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">abs</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">coefs</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">j</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&gt; 1e-8)</span> 
+</span><span class="label"><a id="x10-83010r120"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">else</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0</span> 
+</span><span class="label"><a id="x10-83011r121"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">j, c</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">enumerate</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">CAND</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-83012r122"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x10-83013r123"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">order</span></span><span style="color:#008662"> <span class="ec-lmtt-9">of entry:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sorted</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">entry</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">key=entry.get, reverse=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[:6])</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                                 </span><span class="ec-lmtt-8">07_inputs/plot_07_inputs</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/07_inputs/plot_07_inputs.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 115 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/07_inputs/plot_07_inputs.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 117 --><p class="noindent" id="lasso-path-for-ln-c-on-the-simulated-column-standardised-coefficients-of-the-candidate-inputs-as-the-penalty-decreases-left-to-right-the-six-inputs-that-enter-first-are-coloured-the-compensated-bottom-temperature-dominates-at-every-penalty-the-others-enter-late-with-small-coefficients"><img alt="Figure 7.4" class="exfig" src="figures/07_inputs/plot_07_inputs_3.png"/> <a id="x10-83016r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.4.  </span></span><span class="content"><span class="ec-lmr-10">Lasso  path  for  ln  C4  on  the  simulated  column:  standardised
+coefficients of the candidate inputs as the penalty decreases (left to right). The
+six  inputs  that  enter  first  are  coloured.  The  compensated  bottom  temperature
+dominates at every penalty; the others enter late with small coefficients.</span> </span></figcaption><!-- tex4ht:label?: x10-83016r4  -->
+</figure>
+<!-- l. 119 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The compensated bottom temperature enters first and carries
+almost the whole effect along the path. The compensated tray-12 temperature
+enters second; then <span class="ec-lmtt-10x-x-109">Q_reb</span>, <span class="ec-lmtt-10x-x-109">F_bottom</span>, <span class="ec-lmtt-10x-x-109">T_feed </span>and <span class="ec-lmtt-10x-x-109">L_sump</span>, all with coefficients
+below 0.03 in standardised units (fig. <a href="#lasso-path-for-ln-c-on-the-simulated-column-standardised-coefficients-of-the-candidate-inputs-as-the-penalty-decreases-left-to-right-the-six-inputs-that-enter-first-are-coloured-the-compensated-bottom-temperature-dominates-at-every-penalty-the-others-enter-late-with-small-coefficients">7.4</a>). At the smallest penalties the
+coefficients of the correlated temperatures change abruptly as they trade effect
+among themselves.
+</p><!-- l. 121 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>The path separates the one strong effect from a tail of weak
+ones. Where to cut the tail is the real decision, and the cross-validated
+penalty is a poor guide when the candidates in the tail are all equally
+weak.
+   
+</p>
+<h3 class="sectionHead" id="sec-7-7"><span class="titlemark">7.7   </span> <a id="x10-840007.7"></a>Is the selection stable?</h3>
+<!-- l. 126 --><p class="nopar">A selection is only useful if it would come out roughly the same on other data
+from the same process. Repeating the selection on different periods, on bootstrap
+samples or in different operating regimes is a cheap and underused diagnostic
+[<a id="x10-84001"></a><a id="page.279"></a><a href="#X0-mehmood2012">68</a>]. <span class="ec-lmbx-10x-x-109">Stability selection </span>formalises the idea [<a id="x10-84002"></a><a href="#X0-meinshausen2010">77</a>]: the Lasso is fitted
+on many random half-samples of the data, and each input’s <span class="ec-lmri-10x-x-109">selection
+frequency </span>– the share of fits in which its coefficient is non-zero – is recorded.
+Inputs selected in a large majority of the fits are stable. For autocorrelated
+process data the half-samples should consist of contiguous blocks, so
+that neighbouring, nearly identical samples do not appear on both sides;
+<span class="ec-lmtt-10x-x-109">select.stability_selection </span>draws blocks of ten consecutive laboratory
+results.
+<a id="x10-84003r5"></a>
+</p><!-- l. 128 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 7.5 How stable is the selection?</span>
+</p><!-- l. 129 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Repeat the forward selection on three overlapping halves of the
+development period, and compute the stability-selection frequencies of the
+candidates.
+</p><!-- l. 131 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span><span class="ec-lmtt-10x-x-109">select.forward_selection </span>(up to four inputs) on
+each half; <span class="ec-lmtt-10x-x-109">select.stability_selection </span>with 200 half-samples.
+</p>
+<!-- l. 133 --><pre class="lstinputlisting" id="listing-34"><span class="label"><a id="x10-84004r144"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x10-84005r145"></a></span><span style="color:#000000"><span class="ec-lmtt-9">n</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">table</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-84006r146"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, (a, b)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">{</span> 
+</span><span class="label"><a id="x10-84007r147"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">first</span></span><span style="color:#008662"> <span class="ec-lmtt-9">half"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(0, 0.5),</span> 
+</span><span class="label"><a id="x10-84008r148"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">middle</span></span><span style="color:#008662"> <span class="ec-lmtt-9">half"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(0.25, 0.75),</span> 
+</span><span class="label"><a id="x10-84009r149"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">second</span></span><span style="color:#008662"> <span class="ec-lmtt-9">half"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(0.5, 1.0),</span> 
+</span><span class="label"><a id="x10-84010r150"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}.</span></span><span style="color:#000000"><span class="ec-lmtt-9">items</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x10-84011r151"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">t = table.iloc[</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">a</span></span><span style="color:#000000"> <span class="ec-lmtt-9">* n) :</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">b</span></span><span style="color:#000000"> <span class="ec-lmtt-9">* n)]</span> 
+</span><span class="label"><a id="x10-84012r152"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">s, _ = pss.select.forward_selection(</span> 
+</span><span class="label"><a id="x10-84013r153"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">t[CAND], np.log(t.y), estimator=PLS3, max_features=4</span> 
+</span><span class="label"><a id="x10-84014r154"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x10-84015r155"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows.append((name,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">join</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">s</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-84016r156"></a></span><span style="color:#000000"><span class="ec-lmtt-9">freq</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.select.stability_selection(table[CAND], y_log, n_resamples=200)</span> 
+</span><span class="label"><a id="x10-84017r157"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">freq</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                                 </span><span class="ec-lmtt-8">07_inputs/plot_07_inputs</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/07_inputs/plot_07_inputs.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 133 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/07_inputs/plot_07_inputs.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><div class="table">
+<!-- l. 135 --><p class="indent"> </p><figure class="float" id="x10-84020r3"><span id="forward-selection-up-to-four-inputs-repeated-on-three-overlapping-halves-of-the-development-period-of-the-simulated-column-only-the-first-input-is-stable-the-rest-change-from-period-to-period"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 7.3. </span></span><span class="content"><span class="ec-lmr-10">Forward selection (up to four inputs) repeated on three overlapping
+halves of the development period of the simulated column. Only the first input is
+stable; the rest change from period to period.</span> </span></figcaption><!-- tex4ht:label?: x10-84020r3  -->
+<div class="tabular">
+<table class="tabular" id="TBL-43"><colgroup id="TBL-43-1g"><col id="TBL-43-1"/><col id="TBL-43-2"/></colgroup><tr id="TBL-43-1-"><td class="td11" id="TBL-43-1-1" style="text-align:left; white-space:nowrap;"> period       </td><td class="td11" id="TBL-43-1-2" style="text-align:left; white-space:nowrap;"> selected inputs (in order)                            </td>
+</tr><tr id="TBL-43-2-"><td class="td11" id="TBL-43-2-1" style="text-align:left; white-space:nowrap;"> first half     </td><td class="td11" id="TBL-43-2-2" style="text-align:left; white-space:nowrap;"> T_bottom_pc, Q_reb, F_reflux, T_feed      </td>
+</tr><tr id="TBL-43-3-"><td class="td11" id="TBL-43-3-1" style="text-align:left; white-space:nowrap;"> middle half  </td><td class="td11" id="TBL-43-3-2" style="text-align:left; white-space:nowrap;"> T_bottom_pc                                          </td>
+</tr><tr id="TBL-43-4-"><td class="td11" id="TBL-43-4-1" style="text-align:left; white-space:nowrap;"> second half  </td><td class="td11" id="TBL-43-4-2" style="text-align:left; white-space:nowrap;"> T_bottom_pc, F_bottom, F_reflux, F_feed  </td>
+</tr></table> </div>
+</figure>
+</div>
+<figure class="figure">
+<!-- l. 137 --><p class="noindent" id="stability-selection-on-the-simulated-column-share-of-lasso-fits-on-block-halfsamples-in-which-each-input-has-a-nonzero-coefficient-inputs-above-the-threshold-of-dashed-are-counted-as-stable"><img alt="Figure 7.5" class="exfig" src="figures/07_inputs/plot_07_inputs_4.png"/> <a id="x10-84021r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.5. </span></span><span class="content"><span class="ec-lmr-10">Stability selection on the simulated column: share of 200 Lasso fits
+on block half-samples in which each input has a non-zero coefficient. Inputs above
+the threshold of 0.6 (dashed) are counted as stable.</span> </span></figcaption><!-- tex4ht:label?: x10-84021r5  -->
+</figure>
+<!-- l. 139 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The compensated bottom temperature is chosen first in every
+period; the other inputs differ completely between the periods (table <a href="#forward-selection-up-to-four-inputs-repeated-on-three-overlapping-halves-of-the-development-period-of-the-simulated-column-only-the-first-input-is-stable-the-rest-change-from-period-to-period">7.3</a>).
+Stability selection gives the compensated bottom temperature a frequency of
+1.00, but it also gives high frequencies to <span class="ec-lmtt-10x-x-109">Q_reb </span>(0.92), <span class="ec-lmtt-10x-x-109">T_feed </span>(0.91) and <span class="ec-lmtt-10x-x-109">L_sump</span>
+(0.82), while the compensated tray-12 temperature, physically the second-best
+input, reaches only 0.59 (fig. <a href="#stability-selection-on-the-simulated-column-share-of-lasso-fits-on-block-halfsamples-in-which-each-input-has-a-nonzero-coefficient-inputs-above-the-threshold-of-dashed-are-counted-as-stable">7.5</a>).
+</p><!-- l. 141 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>Unstable wrapper selections are a warning that the later inputs owe
+their place to the period, not to the process. Stability selection is more
+informative, but it measures reproducibility within the development data, not
+validity under future conditions: an input that consistently correlates with the
+target <span class="ec-lmri-10x-x-109">because </span>of the control strategy is stably selected and still unreliable. The
+Lasso’s preference for one input of a correlated group also lowers the frequency of
+the tray-12 temperature, which is redundant with the bottom temperature rather
+than uninformative.
+   
+</p>
+<h3 class="sectionHead" id="sec-7-8"><span class="titlemark">7.8   </span> <a id="x10-850007.8"></a>Do the selected inputs survive later operation?</h3>
+<!-- l. 146 --><p class="nopar">The decisive test of an input set is the one the soft sensor will face: training on
+the development period and estimating in later operation, when the process has
+changed. In the simulated column, the operation period after May contains a feed
+change that the development period never saw.
+<a id="x10-85001r6"></a>
+</p><!-- l. 148 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 7.6 Six input sets in later operation</span>
+</p><!-- l. 149 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Compare the input sets proposed in this chapter on the development
+period and in later operation.
+</p><!-- l. 151 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>For each set – all candidates, the top four by
+correlation, the forward selection with its stopping rule, the non-zero Lasso
+coefficients, the stable inputs of stability selection, and the three compensated
+temperatures chosen by process knowledge – a PLS model of ln C4 is evaluated
+by forward-chaining validation on the development period and, trained on the
+whole development period, on the operation period. Errors are measured against
+the true composition.
+</p>
+<!-- l. 153 --><pre class="lstinputlisting" id="listing-35"><span class="label"><a id="x10-85002r178"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Pops</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= compensate(ops.process)</span> 
+</span><span class="label"><a id="x10-85003r179"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sets</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x10-85004r180"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">all</span></span><span style="color:#008662"> <span class="ec-lmtt-9">14 candidates"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">CAND,</span> 
+</span><span class="label"><a id="x10-85005r181"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">top</span></span><span style="color:#008662"> <span class="ec-lmtt-9">4 by correlation"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rank[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">corr</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x10-85006r182"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">.sort_values(ascending=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-85007r183"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">.index[:4]</span> 
+</span><span class="label"><a id="x10-85008r184"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">.tolist(),</span> 
+</span><span class="label"><a id="x10-85009r185"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">forward</span></span><span style="color:#008662"> <span class="ec-lmtt-9">selection (stopping rule)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">chosen,</span> 
+</span><span class="label"><a id="x10-85010r186"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Lasso</span></span><span style="color:#008662"> <span class="ec-lmtt-9">(non-zero)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rank.index[rank[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lasso</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&gt; 0].tolist(),</span> 
+</span><span class="label"><a id="x10-85011r187"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">stability</span></span><span style="color:#008662"> <span class="ec-lmtt-9">selection (freq. &gt;= 0.6)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">freq.index[freq &gt;= 0.6].tolist(),</span> 
+</span><span class="label"><a id="x10-85012r188"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">knowledge</span></span><span style="color:#008662"><span class="ec-lmtt-9">:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">3 compensated temperatures"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span> 
+</span><span class="label"><a id="x10-85013r189"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_tray6_pc</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x10-85014r190"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_tray12_pc</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x10-85015r191"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_bottom_pc</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x10-85016r192"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">],</span> 
+</span><span class="label"><a id="x10-85017r193"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x10-85018r194"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x10-85019r195"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, inp</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">sets.items():</span> 
+</span><span class="label"><a id="x10-85020r196"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">cv = pss.validate.cross_val_predictions(</span> 
+</span><span class="label"><a id="x10-85021r197"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">pss.models.logged(pss.models.PLSRegressor()), table[inp], table.y</span> 
+</span><span class="label"><a id="x10-85022r198"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x10-85023r199"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">model = pss.models.logged(pss.models.PLSRegressor()).fit(table[inp], table.y)</span> 
+</span><span class="label"><a id="x10-85024r200"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">to = pss.prep.align_lab(Pops, ops.lab, inputs=inp, value_col=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">true</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x10-85025r201"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows.append(</span> 
+</span><span class="label"><a id="x10-85026r202"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">(</span> 
+</span><span class="label"><a id="x10-85027r203"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">name,</span> 
+</span><span class="label"><a id="x10-85028r204"></a></span><span style="color:#000000">            </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">inp</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x10-85029r205"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">pss.validate.metrics(truth, cv)[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x10-85030r206"></a></span><span style="color:#000000">            <span class="ec-lmtt-9">pss.validate.metrics(to.y, model.predict(to[inp]))[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x10-85031r207"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x10-85032r208"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x10-85033r209"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sets_tab</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame(</span> 
+</span><span class="label"><a id="x10-85034r210"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows, columns=[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">input</span></span><span style="color:#008662"> <span class="ec-lmtt-9">set"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">inputs</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"> <span class="ec-lmtt-9">development (CV)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"> <span class="ec-lmtt-9">operation"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x10-85035r211"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">set_index</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">input</span></span><span style="color:#008662"> <span class="ec-lmtt-9">set"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                                 </span><span class="ec-lmtt-8">07_inputs/plot_07_inputs</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/07_inputs/plot_07_inputs.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 153 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/07_inputs/plot_07_inputs.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><div class="table">
+<!-- l. 155 --><p class="indent"> </p><figure class="float" id="x10-85038r4"><span id="input-sets-for-the-simulated-column-compared-by-their-error-on-the-development-period-forwardchaining-crossvalidation-and-in-later-operation-after-a-feed-change-model-trained-on-the-whole-development-period-errors-against-the-true-composition-in-mol"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 7.4. </span></span><span class="content"><span class="ec-lmr-10">Input sets for the simulated column, compared by their error on the
+development period (forward-chaining cross-validation) and in later operation after
+a feed change (model trained on the whole development period). Errors against the
+true composition in mol %.</span> </span></figcaption><!-- tex4ht:label?: x10-85038r4  -->
+<div class="tabular">
+<table class="tabular" id="TBL-44"><colgroup id="TBL-44-1g"><col id="TBL-44-1"/><col id="TBL-44-2"/><col id="TBL-44-3"/><col id="TBL-44-4"/></colgroup><tr id="TBL-44-1-"><td class="td11" id="TBL-44-1-1" style="text-align:left; white-space:nowrap;"> input set                                          </td><td class="td11" id="TBL-44-1-2" style="text-align:right; white-space:nowrap;"> inputs  </td><td class="td11" id="TBL-44-1-3" style="text-align:right; white-space:nowrap;"> RMSE development (CV)  </td><td class="td11" id="TBL-44-1-4" style="text-align:right; white-space:nowrap;"> RMSE operation  </td>
+</tr><tr id="TBL-44-2-"><td class="td11" id="TBL-44-2-1" style="text-align:left; white-space:nowrap;"> all 14 candidates                                 </td><td class="td11" id="TBL-44-2-2" style="text-align:right; white-space:nowrap;">    14  </td><td class="td11" id="TBL-44-2-3" style="text-align:right; white-space:nowrap;">                  0.037  </td><td class="td11" id="TBL-44-2-4" style="text-align:right; white-space:nowrap;">           0.165  </td></tr><tr id="TBL-44-3-"><td class="td11" id="TBL-44-3-1" style="text-align:left; white-space:nowrap;"> top 4 by correlation </td><td class="td11" id="TBL-44-3-2" style="text-align:right; white-space:nowrap;"> 4 </td><td class="td11" id="TBL-44-3-3" style="text-align:right; white-space:nowrap;"> 0.032 </td><td class="td11" id="TBL-44-3-4" style="text-align:right; white-space:nowrap;"> 0.153</td>
+</tr><tr id="TBL-44-4-"><td class="td11" id="TBL-44-4-1" style="text-align:left; white-space:nowrap;"> forward selection (stopping rule)            </td><td class="td11" id="TBL-44-4-2" style="text-align:right; white-space:nowrap;">     3  </td><td class="td11" id="TBL-44-4-3" style="text-align:right; white-space:nowrap;">                  0.024  </td><td class="td11" id="TBL-44-4-4" style="text-align:right; white-space:nowrap;">           0.203  </td>
+</tr><tr id="TBL-44-5-"><td class="td11" id="TBL-44-5-1" style="text-align:left; white-space:nowrap;"> Lasso (non-zero)                                 </td><td class="td11" id="TBL-44-5-2" style="text-align:right; white-space:nowrap;">     6  </td><td class="td11" id="TBL-44-5-3" style="text-align:right; white-space:nowrap;">                  0.028  </td><td class="td11" id="TBL-44-5-4" style="text-align:right; white-space:nowrap;">           0.158  </td>
+</tr><tr id="TBL-44-6-"><td class="td11" id="TBL-44-6-1" style="text-align:left; white-space:nowrap;"> stability selection (freq. &gt;= 0.6)            </td><td class="td11" id="TBL-44-6-2" style="text-align:right; white-space:nowrap;">     5  </td><td class="td11" id="TBL-44-6-3" style="text-align:right; white-space:nowrap;">                  0.022  </td><td class="td11" id="TBL-44-6-4" style="text-align:right; white-space:nowrap;">             0.2  </td>
+</tr><tr id="TBL-44-7-"><td class="td11" id="TBL-44-7-1" style="text-align:left; white-space:nowrap;"> knowledge: 3 compensated temperatures  </td><td class="td11" id="TBL-44-7-2" style="text-align:right; white-space:nowrap;">     3  </td><td class="td11" id="TBL-44-7-3" style="text-align:right; white-space:nowrap;">                  0.024  </td><td class="td11" id="TBL-44-7-4" style="text-align:right; white-space:nowrap;">           0.154  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 157 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>On the development period the data-driven sets look best:
+stability selection reaches 0.022 mol %, the forward selection and the knowledge
+set 0.024, all candidates 0.037. In operation every set degrades – the feed change
+is a new condition – but the ranking reverses. The three compensated
+temperatures (0.154) and the top four temperatures by correlation (0.153)
+degrade least; the sets that contain the controller output <span class="ec-lmtt-10x-x-109">Q_reb </span>and the feed
+temperature degrade most: forward selection 0.203, stability selection 0.200
+(table <a href="#input-sets-for-the-simulated-column-compared-by-their-error-on-the-development-period-forwardchaining-crossvalidation-and-in-later-operation-after-a-feed-change-model-trained-on-the-whole-development-period-errors-against-the-true-composition-in-mol">7.4</a>).
+</p><!-- l. 159 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>The inputs that won on the development data by a small margin lost
+in operation by a large one, because their relation to the composition belonged to
+the operating conditions of the development period. The knowledge-based set,
+which no data-driven method chose, is the most robust. Data-driven selection is a
+powerful screen, but the final choice must pass the test of physics and of later
+data. Chapter <a href="14-adaptation-and-maintenance.html#adaptation-and-maintenance">14</a> shows how the remaining error of the feed change is removed
+by adaptation.
+</p><!-- l. 162 --><p class="indent">   A last practical point: a small <span class="ec-lmri-10x-x-109">redundant </span>set, such as the three compensated
+temperatures, is preferable to a single input even when the single input is as
+accurate, because the sensor then survives the failure of one thermocouple, and
+the disagreement between redundant inputs is itself a monitoring signal
+(chapter <a href="13-monitoring-and-continuous-validation.html#monitoring-and-continuous-validation">13</a>).
+</p><!-- l. 164 --><p class="nopar"><span class="ec-lmbx-10x-x-109">The method in brief</span>
+</p><!-- l. 165 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Selecting the inputs of a soft sensor.</span>
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem">List  candidates  with  process  knowledge;  remove  inputs  without  a
+     physical path, flag set points and controller outputs, add physically
+     motivated combinations and the delays with which inputs act.
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">Rank the candidates with several filter criteria and look for agreement;
+     remember that the top of a ranking is often redundant.
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem">Propose  subsets  with  a  wrapper  method  (time-ordered  validation,
+     one-standard-error stopping) or an orthogonal least squares ranking,
+     and with the Lasso path.
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem">Check the stability of the selection over periods, regimes and block
+     half-samples.
+                                                                     
+
+                                                                     
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem">Test  the  candidate  sets  on  a  later  period  of  operation;  prefer  the
+     physically justified set when the data-driven alternatives win only by
+     a small margin.
+     </dd><dt class="enumerate-enumitem">
+   6. </dt><dd class="enumerate-enumitem">Prefer a small redundant set to a single input when the sensor must
+     survive instrument faults.</dd></dl>
+<!-- l. 176 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Sample prompts for an AI assistant</span>
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmri-10x-x-109">“Here  are  the  candidate  inputs  of  our  soft  sensor  with  their
+     descriptions [paste]. For each, say whether it is a measured process
+     variable, a set point, a controller output or a calculated value, and
+     whether you see a physical path to [target]. Mark uncertain cases.”</span>
+</li>
+<li class="itemize"><span class="ec-lmri-10x-x-109">“Our forward selection picks different inputs in different years. Suggest
+     ways to make the selection more stable and explain the trade-offs. Cite
+     only methods you are sure exist.”</span></li></ul>
+<h3 class="sectionHead" id="sec-7-9"><span class="titlemark">7.9   </span> <a id="x10-860007.9"></a>Summary</h3>
+<ul class="itemize1">
+<li class="itemize">Every irrelevant input costs accuracy and maintenance; with a few
+     hundred laboratory results the cost is large.
+     </li>
+<li class="itemize">Process  knowledge  defines  the  candidates:  physical  paths,  flagged
+     set points and controller outputs, physically motivated combinations,
+     delays.
+     </li>
+<li class="itemize">Filter   methods   (correlation,   mutual   information,   VIP,   Lasso
+                                                                     
+
+                                                                     
+     coefficients)  screen  quickly  but  miss  redundancy;  max-relevance,
+     min-redundancy criteria address it.
+     </li>
+<li class="itemize">Wrapper  methods  (forward,  backward,  stepwise,  orthogonal  least
+     squares)  select  subsets  for  a  given  model;  they  need  time-ordered
+     validation and a stopping rule.
+     </li>
+<li class="itemize">Embedded methods (Lasso, elastic net) select by penalty; the Lasso
+     path shows the order of entry and the size of the effects.
+     </li>
+<li class="itemize">Selections beyond the dominant inputs are often unstable; stability
+     selection  measures  reproducibility,  but  not  validity  under  future
+     conditions.
+     </li>
+<li class="itemize">The decisive test is later operation, where physically justified inputs
+     often beat inputs that won on the development data.</li></ul>
+<!-- l. 195 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Next. </span>The inputs chosen here are measurements, and measurements contain
+errors that balances can reveal. Chapter <a href="08-data-reconciliation-and-data-fusion.html#data-reconciliation-and-data-fusion">8</a> shows how data reconciliation
+and data fusion improve and check the inputs and estimates of a soft
+sensor.
+   
+</p>
+<h3 class="likesectionHead" id="review-questions10"> <a id="x10-87000"></a>Review questions</h3>
+<p id="review-questions11"><a id="Q1-10-198"></a>
+<!-- l. 201 --></p><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem">Why  do  irrelevant  inputs  harm  a  model  fitted  to  a  few  hundred
+     laboratory results?
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">Why should controller outputs and set points be used as inputs only
+     deliberately?
+     </dd><dt class="enumerate-enumitem">
+                                                                     
+
+                                                                     
+   3. </dt><dd class="enumerate-enumitem">What  is  the  redundancy  trap  of  filter  methods,  and  how  does
+     orthogonal least squares avoid it?
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem">Why must wrapper selection use time-ordered validation?
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem">How does the Lasso differ from ridge regression, and why does it select
+     inputs?
+     </dd><dt class="enumerate-enumitem">
+   6. </dt><dd class="enumerate-enumitem">What does stability selection measure, and what does it not measure?
+     </dd><dt class="enumerate-enumitem">
+   7. </dt><dd class="enumerate-enumitem">Why  can  an  input  set  that  wins  on  the  development  data  lose  in
+     operation?</dd></dl>
+<h3 class="likesectionHead" id="exercises12"> <a id="x10-88000"></a>Exercises</h3>
+<p id="exercises13"><a id="Q1-10-200"></a>
+<!-- l. 214 --></p><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Fewer  laboratory  results. </span>Repeat  <span class="ec-lmbx-10x-x-109">??</span> 7.1  with  only  every  third
+     laboratory result. How many irrelevant inputs does it take to double
+     the error?
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Elastic net. </span>Replace the Lasso in <span class="ec-lmbx-10x-x-109">??</span> 7.4 with <span class="ec-lmtt-10x-x-109">ElasticNetCV </span>and
+     compare the inputs it keeps. Does it keep the correlated temperatures
+     together?
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Max-relevance,  min-redundancy.  </span>Implement  a  greedy  mRMR
+     ranking  with  <span class="ec-lmtt-10x-x-109">mutual_info_regression </span>and  compare  its  first  five
+     inputs with those of table <a href="#ranking-the-candidate-inputs-of-the-simulated-column-with-four-filter-criteria-target-ln-c-development-period-the-criteria-agree-on-the-top-inputs-the-pressurecompensated-bottom-and-tray-temperatures-and-differ-in-the-middle-the-lasso-keeps-only-one-or-two-inputs-of-each-correlated-group">7.1</a>.
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Regimes. </span>Run stability selection separately on the summer and winter
+     specifications. Which inputs are stable in both?
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Lagged inputs. </span>Add the feed flow and the reboiler duty with delays
+     of 15, 30 and 60 minutes to the candidates and repeat <span class="ec-lmbx-10x-x-109">??</span> 7.6. Do any
+     lagged inputs survive?</dd></dl>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch7.html"></a> </p>
+<nav class='pager'><a class='prev' href='06-recursive-and-constrained-estimation.html'><small>Previous</small>Recursive and Constrained Estimation</a><a class='next' href='08-data-reconciliation-and-data-fusion.html'><small>Next</small>Data Reconciliation and Data Fusion</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x10-780007.1'>7.1 Why fewer inputs</a></li><li><a href='#x10-790007.2'>7.2 A map of the methods</a></li><li><a href='#x10-800007.3'>7.3 Candidates from process knowledge</a></li><li><a href='#x10-810007.4'>7.4 Filter methods: ranking inputs</a></li><li><a href='#x10-820007.5'>7.5 Wrapper methods: selecting subsets</a></li><li><a href='#x10-830007.6'>7.6 Embedded methods: selection by penalty</a></li><li><a href='#x10-840007.7'>7.7 Is the selection stable?</a></li><li><a href='#x10-850007.8'>7.8 Do the selected inputs survive later operation?</a></li><li><a href='#x10-860007.9'>7.9 Summary</a></li><li><a href='#x10-87000'>Review questions</a></li><li><a href='#x10-88000'>Exercises</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../pysoftsensor-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">pysoftsensor</a> (MIT) · <code>pip install pysoftsensor</code> · DOI <a href='https://doi.org/10.5281/zenodo.25444307' target="_blank" rel="noopener">10.5281/zenodo.25444307</a></footer>
+</body>
+</html>

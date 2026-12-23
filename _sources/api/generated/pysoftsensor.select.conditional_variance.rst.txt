@@ -1,0 +1,12 @@
+﻿pysoftsensor.select.conditional\_variance
+=========================================
+
+.. currentmodule:: pysoftsensor.select
+
+.. autofunction:: conditional_variance
+
+.. include:: pysoftsensor.select.conditional_variance.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>9 Where to Measure: Sensor Placement · Soft Sensors in Python</title>
+<meta name="description" content="The previous chapters took the measurements as given and asked how to use them. Sometimes the measurements themselves can still be chosen: in the design of a new plant, in a revamp, when an analyser is to be installed, or when a…" />
+<meta name="author" content="János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/09-where-to-measure-sensor-placement.html" />
+<meta property="og:title" content="9 Where to Measure: Sensor Placement · Soft Sensors in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/09-where-to-measure-sensor-placement.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/cover.png" />
+<meta property="og:description" content="The previous chapters took the measurements as given and asked how to use them. Sometimes the measurements themselves can still be chosen: in the design of a new plant, in a revamp, when an analyser is to be installed, or when a…" />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/09-where-to-measure-sensor-placement.html#chapter","name":"9 Where to Measure: Sensor Placement","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/09-where-to-measure-sensor-placement.html","description":"The previous chapters took the measurements as given and asked how to use them. Sometimes the measurements themselves can still be chosen: in the design of a new plant, in a revamp, when an analyser is to be installed, or when a…","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/#book","name":"Soft Sensors in Python","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/pysoftsensor/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/09-where-to-measure-sensor-placement.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Soft Sensors in Python</b><small>A lifecycle methodology with the pysoftsensor toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../pysoftsensor-book.pdf'>PDF</a><a href='../pysoftsensor-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='how-to-read-this-book.html'><span class='num'></span>How to Read This Book</a></li><li><a href='01-soft-sensors-closing-the-measurement.html'><span class='num'>1</span>Soft Sensors: Closing the Measurement Gap</a></li><li><a href='02-the-pysoftsensor-toolbox-and-the.html'><span class='num'>2</span>The pysoftsensor Toolbox and the Lifecycle</a></li><li><a href='03-data-for-soft-sensors-from.html'><span class='num'>3</span>Data for Soft Sensors: From the Historian and the Laboratory to
+a Training Table</a></li><li><a href='04-data-driven-models-from-linear.html'><span class='num'>4</span>Data-Driven Models: From Linear Regression to Local
+Learning</a></li><li><a href='05-hybrid-and-semi-mechanistic-models.html'><span class='num'>5</span>Hybrid and Semi-Mechanistic Models</a></li><li><a href='06-recursive-and-constrained-estimation.html'><span class='num'>6</span>Recursive and Constrained Estimation</a></li><li><a href='07-selecting-inputs.html'><span class='num'>7</span>Selecting Inputs</a></li><li><a href='08-data-reconciliation-and-data-fusion.html'><span class='num'>8</span>Data Reconciliation and Data Fusion</a></li><li class='current'><a href='09-where-to-measure-sensor-placement.html'><span class='num'>9</span>Where to Measure: Sensor Placement</a></li><li><a href='10-validation-and-uncertainty.html'><span class='num'>10</span>Validation and Uncertainty</a></li><li><a href='11-interpretable-soft-sensors.html'><span class='num'>11</span>Interpretable Soft Sensors</a></li><li><a href='12-deployment-and-industrial-integration.html'><span class='num'>12</span>Deployment and Industrial Integration</a></li><li><a href='13-monitoring-and-continuous-validation.html'><span class='num'>13</span>Monitoring and Continuous Validation</a></li><li><a href='14-adaptation-and-maintenance.html'><span class='num'>14</span>Adaptation and Maintenance</a></li><li><a href='15-mlops-and-industrial-practice.html'><span class='num'>15</span>MLOps and Industrial Practice</a></li><li><a href='16-product-quality-in-the-process.html'><span class='num'>16</span>Product Quality in the Process Industries</a></li><li><a href='17-spectroscopic-soft-sensors.html'><span class='num'>17</span>Spectroscopic Soft Sensors</a></li><li><a href='18-energy-monitoring-with-soft-sensors.html'><span class='num'>18</span>Energy Monitoring with Soft Sensors</a></li><li><a href='19-manufacturing-and-beyond.html'><span class='num'>19</span>Manufacturing and Beyond</a></li><li><a href='20-outlook-where-soft-sensing-is.html'><span class='num'>20</span>Outlook: Where Soft Sensing Is Going</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API Reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The Example Gallery</a></li><li><a href='c-the-running-cases.html'><span class='num'>C</span>The Running Cases</a></li><li><a href='d-mathematical-summary.html'><span class='num'>D</span>Mathematical Summary</a></li><li><a href='e-glossary.html'><span class='num'>E</span>Glossary</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesplacementplotplacementpy4"></span><span id="examplesplacementplotplacementpy3"></span><span id="examplesplacementplotplacementpy2"></span><span id="examplesplacementplotplacementpy1"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="where-to-measure-sensor-placement"><span class="titlemark">Chapter 9</span><br/> <a id="x12-980009"></a>Where to Measure: Sensor Placement</h2>
+<div class="box roadmap">
+<!-- l. 5 --><p class="indent">   The previous chapters took the measurements as given and asked how to use
+them. Sometimes the measurements themselves can still be chosen: in the design
+of a new plant, in a revamp, when an analyser is to be installed, or when a soft
+sensor project reveals that the existing instruments do not carry enough
+information about the quality. This chapter treats the choice of measurement
+locations as an estimation problem. It starts with a question everybody
+can picture – where to hang a few thermometers to know the average
+temperature of a corridor – to introduce the criterion: the variance of the best
+estimate of the target given the chosen measurements. It then explains
+the greedy algorithm and why it works well, applies it to the simulated
+debutanizer column, and extends it to the two complications of real plants:
+several operating regimes, and sensors that fail. When cost, accuracy and
+fault tolerance compete, all designs are compared at once on their Pareto
+front. A discussion of redundancy, which links placement with the data
+reconciliation of chapter <a href="08-data-reconciliation-and-data-fusion.html#data-reconciliation-and-data-fusion">8</a>, and of where the covariance comes from closes the
+chapter.
+</p><!-- l. 7 --><p class="indent"> <span class="ec-lmbx-10x-x-109">By the end of the chapter, the reader </span>will be able to formulate sensor
+placement as the minimisation of a conditional variance; compute this variance
+from a covariance matrix and the measurement noise; run greedy placement and
+explain its strengths and limits; recognise why the individually best sensors are
+rarely the best set; design placements that cover several operating regimes and
+tolerate the loss of a sensor; and explain when redundancy is worth paying
+for.
+</p>
+</div>
+<!-- l. 11 --><p class="nopar"></p>
+<table class="tabular" id="TBL-52"><colgroup id="TBL-52-1g"><col id="TBL-52-1"/><col id="TBL-52-2"/></colgroup><tr id="TBL-52-1-"><td class="td01" id="TBL-52-1-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
+stage</span> </p></td><td class="td10" id="TBL-52-1-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Design:
+  instrumentation</span> </p></td>
+</tr><tr id="TBL-52-2-"><td class="td01" id="TBL-52-2-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Good
+practice
+asks</span> </p></td><td class="td10" id="TBL-52-2-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Measurement
+  locations
+  chosen
+  for
+  estimability,
+  robustness
+  and
+  cost,
+  with
+  the
+  residual
+  uncertainty
+  documented.</span> </p></td>
+</tr><tr id="TBL-52-3-"><td class="td01" id="TBL-52-3-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-52-3-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Where
+  should
+  new
+  sensors
+  go
+  so
+  that
+  the
+  target
+  can
+  be
+  estimated
+  reliably
+  in
+  all
+  expected
+  conditions?</span> </p></td>
+</tr><tr id="TBL-52-4-"><td class="td01" id="TBL-52-4-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-52-4-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Covariance
+  of
+  candidate
+  measurements
+  and
+  target
+  (historian
+  or
+  process
+  model),
+  sensor
+  noise
+  and
+  cost,
+  operating
+  regimes.</span> </p></td>
+</tr><tr id="TBL-52-5-"><td class="td01" id="TBL-52-5-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-52-5-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">An
+  ordered
+  list
+  of
+  sensors
+  with
+  the
+  remaining
+  uncertainty
+  after
+  each,
+  checked
+  over
+  regimes
+  and
+  sensor
+  failures.</span> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-9-1"><span class="titlemark">9.1   </span> <a id="x12-990009.1"></a>Measuring to estimate</h3>
+<!-- l. 15 --><p class="nopar">Instrumentation is usually designed for control and safety: each loop needs its
+measurement, each hazard its trip. Measurements for estimation follow a
+different logic. A soft sensor does not need a measurement <span class="ec-lmri-10x-x-109">of </span>the target –
+that is what it replaces – but measurements that together carry as much
+information <span class="ec-lmri-10x-x-109">about </span>the target as possible. Whether a location is informative
+depends on what else is measured: a second thermocouple next to the
+first adds almost nothing, while a pressure transmitter, which explains
+why the temperature moves without a change of composition, can add a
+lot.
+</p><!-- l. 17 --><p class="indent">   The classical formulation of the <span class="ec-lmbx-10x-x-109">sensor placement </span>problem is to choose,
+among candidate locations, the set that gives the most accurate estimate of
+the variables of interest at an acceptable cost [<a id="x12-99001"></a><a id="page.321"></a><a href="#X0-bagajewicz1997">86</a>]. In process systems
+engineering the problem has been studied mostly for observability and
+redundancy in networks of flows – whether each flow can be computed from the
+measured ones, and whether gross errors can be detected – which the
+data reconciliation book develops in its chapter <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/09-designing-measurement-networks.html"><span class="ec-lmri-10x-x-109">Designing measurement
+networks</span></a> [<a id="x12-99002"></a><a href="#X0-datarecbook">13</a>]. For soft sensors, the natural criterion is statistical: how
+uncertain does the estimate of the quality remain once the chosen sensors are
+installed?
+   
+</p>
+<h3 class="sectionHead" id="sec-9-2"><span class="titlemark">9.2   </span> <a id="x12-1000009.2"></a>The variance criterion</h3>
+<!-- l. 21 --><p class="nopar">Suppose the candidate measurements
+<!-- l. 21 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐳</mtext></mstyle></mrow></math> and the
+target <!-- l. 21 --><math display="inline"><mrow><mi>t</mi></mrow></math>
+vary jointly around their means with covariance
+<!-- l. 21 --><math display="inline"><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow></math>,
+and every sensor adds independent noise of variance
+<!-- l. 21 --><math display="inline"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi>s</mi></mrow></msub></mrow></math>. If the sensors
+in a set <!-- l. 21 --><math display="inline"><mrow><mi>S</mi></mrow></math>
+are installed, the best linear estimate of the target from their readings has the
+error variance
+                                                                     
+
+                                                                     
+</p>
+<table class="equation"><tr><td>
+<!-- l. 23 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x12-100001r1"></mstyle><!-- endlabel --><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>t</mi><mo>∣</mo><mi>S</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo>=</mo><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo>−</mo><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow><mi>tS</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msup><mrow><mo>(</mo><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow><mi>SS</mi></mrow></msub><mo>+</mo><msub><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐑</mtext></mstyle></mrow><mrow><mi>S</mi></mrow></msub><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow><mi>St</mi></mrow></msub><mo>,</mo></mrow></math></td><td class="eq-no">(9.1)</td></tr></table>
+<!-- l. 26 --><p class="nopar">
+</p><!-- l. 28 --><p class="indent">   where <!-- l. 28 --><math display="inline"><mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></math> is the
+variance of the target, <!-- l. 28 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow><mi>SS</mi></mrow></msub></mrow></math>
+the covariance of the chosen measurements,
+<!-- l. 28 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow><mi>tS</mi></mrow></msub></mrow></math> their covariance
+with the target, and <!-- l. 28 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐑</mtext></mstyle></mrow><mrow><mi>S</mi></mrow></msub></mrow></math>
+the diagonal matrix of their noise variances. The formula is the conditional variance
+of a Gaussian vector; for non-Gaussian variables it is still the error variance of
+the best <span class="ec-lmri-10x-x-109">linear </span>estimate, which is what a PLS soft sensor provides. The share
+<!-- l. 28 --><math display="inline"><mrow><mn>1</mn><mo>−</mo><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>t</mi><mo>∣</mo><mi>S</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo>∕</mo><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></math> is the
+fraction of the target’s variance that the sensors explain. Reading eq. (<a href="#x12-100001r1">9.1</a>) term
+by term shows what makes a good set: large covariance with the target (the
+numerator), small covariance among the chosen sensors (redundant sensors make
+<!-- l. 28 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow><mi>SS</mi></mrow></msub></mrow></math>
+nearly singular and add little), and small noise. <span class="ec-lmtt-10x-x-109">select.conditional_variance</span>
+evaluates the formula for any set.
+</p><!-- l. 30 --><p class="indent">   Minimising eq. (<a href="#x12-100001r1">9.1</a>) over all sets of
+<!-- l. 30 --><math display="inline"><mrow><mi>k</mi></mrow></math>
+sensors is a combinatorial problem: with 50 candidates and 5 sensors there
+are more than two million sets. The <span class="ec-lmbx-10x-x-109">greedy </span>algorithm adds, at each
+step, the candidate that lowers the variance most (fig. <a href="#greedy-sensor-placement-starting-from-an-empty-set-the-candidate-that-lowers-the-worstcase-variance-of-the-target-most-is-added-until-the-budget-is-spent-or-the-required-accuracy-is-reached-scenarios-operating-regimes-the-loss-of-a-sensor-enter-through-the-variance-that-is-minimised">9.1</a>). It is not
+guaranteed to find the best set, but it comes close: for objectives with
+diminishing returns – <span class="ec-lmri-10x-x-109">submodular </span>set functions, where a sensor adds less the
+more sensors are already present – greedy selection achieves at least 63 %
+(<!-- l. 30 --><math display="inline"><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mo>∕</mo><mi>e</mi></mrow></math>) of
+the optimal improvement [<a id="x12-100002"></a><a id="page.322"></a><a href="#X0-nemhauser1978">87</a>]. Variance reduction is not exactly submodular, but
+                                                                     
+
+                                                                     
+it is close enough for similar guarantees to hold approximately [<a id="x12-100003"></a><a href="#X0-das2008">88</a>], and [<a id="x12-100004"></a><a href="#X0-krause2008">89</a>]
+showed that greedy placement works well for Gaussian-process models of spatial
+fields.
+</p>
+<figure class="figure">
+<!-- l. 32 --><p class="noindent" id="greedy-sensor-placement-starting-from-an-empty-set-the-candidate-that-lowers-the-worstcase-variance-of-the-target-most-is-added-until-the-budget-is-spent-or-the-required-accuracy-is-reached-scenarios-operating-regimes-the-loss-of-a-sensor-enter-through-the-variance-that-is-minimised"><img alt="Figure 9.1" class="exfig" src="figures/concepts/09-greedy.png"/> <a id="x12-100005r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.1. </span></span><span class="content"><span class="ec-lmr-10">Greedy sensor placement. Starting from an empty set, the candidate
+that lowers the (worst-case) variance of the target most is added, until the budget
+is spent or the required accuracy is reached. Scenarios – operating regimes, the loss
+of a sensor – enter through the variance that is minimised.</span> </span></figcaption><!-- tex4ht:label?: x12-100005r1  -->
+</figure>
+<p><a id="x12-100006r1"></a>
+<!-- l. 34 --></p><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 9.1 Thermometers in a corridor</span>
+</p><!-- l. 35 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>The temperature along a 10 m corridor varies around
+20 <!-- l. 35 --><math display="inline"><mo>∘</mo></math>C:
+neighbouring points are similar, points more than a few metres apart nearly
+independent. Where should one to five thermometers hang to estimate the
+<span class="ec-lmri-10x-x-109">average </span>temperature of the corridor?
+</p><!-- l. 37 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>The temperature is modelled as a random field with a
+standard deviation of 1 K and an exponential correlation with a length of 2 m;
+the average over the corridor is a linear function of the field, so its covariances
+with the candidate points follow directly. Candidates are every 0.5 m; each
+thermometer has 0.1 K noise. The greedy design is compared with evenly spaced
+thermometers (simulated data).
+</p>
+<!-- l. 39 --><pre class="lstinputlisting" id="listing-39"><span class="label"><a id="x12-100007r31"></a></span><span style="color:#000000"><span class="ec-lmtt-9">x</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.linspace(0, 10, 101)</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">fine grid [m]</span> 
+</span><span class="label"><a id="x12-100008r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">K</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.exp(-np.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">abs</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">x</span></span><span style="color:#000000"><span class="ec-lmtt-9">[:,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">- x[</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">None</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">:]) / 2.0)</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">covariance, 1 K standard deviation</span> 
+</span><span class="label"><a id="x12-100009r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">avg</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.full(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">x</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">1 /</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">x</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">the average is a linear functional</span> 
+</span><span class="label"><a id="x12-100010r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cand</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">x</span></span><span style="color:#008662"><span class="ec-lmtt-9">={</span></span><span style="color:#008662"><span class="ec-lmtt-9">v</span></span><span style="color:#008662"><span class="ec-lmtt-9">:.1</span></span><span style="color:#008662"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x[::5]]</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">candidate positions every 0.5 m</span> 
+</span><span class="label"><a id="x12-100011r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">idx</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">x</span></span><span style="color:#008662"><span class="ec-lmtt-9">={</span></span><span style="color:#008662"><span class="ec-lmtt-9">v</span></span><span style="color:#008662"><span class="ec-lmtt-9">:.1</span></span><span style="color:#008662"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">i</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">i, v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">enumerate</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">x</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">i % 5 == 0}</span> 
+</span><span class="label"><a id="x12-100012r36"></a></span><span style="color:#000000"><span class="ec-lmtt-9">C</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame(0.0, index=cand + [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">columns=cand + [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x12-100013r37"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">a</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cand:</span> 
+</span><span class="label"><a id="x12-100014r38"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">b</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cand:</span> 
+</span><span class="label"><a id="x12-100015r39"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">C.loc[a, b] = K[idx[a], idx[b]]</span> 
+</span><span class="label"><a id="x12-100016r40"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">C.loc[a,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= C.loc[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">a] = K[idx[a]] @ avg</span> 
+</span><span class="label"><a id="x12-100017r41"></a></span><span style="color:#000000"><span class="ec-lmtt-9">C</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">loc</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= avg @ K @ avg</span> 
+</span><span class="label"><a id="x12-100018r42"></a></span><span style="color:#000000"><span class="ec-lmtt-9">corridor</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.select.greedy_sensor_placement(C,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mean</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">5, noise=0.1**2)</span> 
+</span><span class="label"><a id="x12-100019r43"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">corridor</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x12-100020r44"></a></span><span style="color:#000000"><span class="ec-lmtt-9">even</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x12-100021r45"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">n: [</span> 
+</span><span class="label"><a id="x12-100022r46"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">x</span></span><span style="color:#008662"><span class="ec-lmtt-9">={</span></span><span style="color:#008662"><span class="ec-lmtt-9">round</span></span><span style="color:#008662"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">v</span></span><span style="color:#008662"> <span class="ec-lmtt-9">* 2) / 2:.1f}"</span> 
+</span><span class="label"><a id="x12-100023r47"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">v</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.linspace(10 / (2 * n), 10 - 10 / (2 * n), n)</span> 
+</span><span class="label"><a id="x12-100024r48"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">]</span> 
+</span><span class="label"><a id="x12-100025r49"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">n</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[1, 2, 3, 4, 5]</span> 
+</span><span class="label"><a id="x12-100026r50"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span><span style="color:#000000">  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">evenly spaced, for comparison</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                            </span><span class="ec-lmtt-8">09_placement/plot_09_placement</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/09_placement/plot_09_placement.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 39 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/09_placement/plot_09_placement.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 41 --><p class="noindent" id="placing-thermometers-to-estimate-the-average-temperature-of-a-m-corridor-simulated-temperature-field-correlation-length-m-left-five-realisations-of-the-field-and-the-first-four-greedy-positions-numbered-in-the-order-chosen-right-share-of-the-variance-of-the-average-explained-by-greedy-and-by-evenly-spaced-thermometers"><img alt="Figure 9.2" class="exfig" src="figures/09_placement/plot_09_placement_1.png"/> <a id="x12-100029r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.2. </span></span><span class="content"><span class="ec-lmr-10">Placing thermometers to estimate the average temperature of a 10 m
+corridor (simulated temperature field, correlation length 2 m). Left: five realisations
+of the field and the first four greedy positions, numbered in the order chosen. Right:
+share of the variance of the average explained by greedy and by evenly spaced
+thermometers.</span> </span></figcaption><!-- tex4ht:label?: x12-100029r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/09_placement/plot_09_placement.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/09_placement/plot_09_placement.html" target="_blank" rel="noopener">Example <code>plot_09_placement.py</code> in the gallery</a></p></figure>
+<!-- l. 43 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The first thermometer goes to the middle (5.0 m) and
+explains 41 % of the variance of the average. The second and third go to 2.0 and
+8.0 m, raising the share to 60 and 79 %; the fourth and fifth fill the gaps at 3.5
+and 6.5 m (83 and 88 %). Evenly spaced thermometers do slightly better for two,
+four and five sensors (65, 85 and 90 %) (fig. <a href="#placing-thermometers-to-estimate-the-average-temperature-of-a-m-corridor-simulated-temperature-field-correlation-length-m-left-five-realisations-of-the-field-and-the-first-four-greedy-positions-numbered-in-the-order-chosen-right-share-of-the-variance-of-the-average-explained-by-greedy-and-by-evenly-spaced-thermometers">9.2</a>).
+</p><!-- l. 45 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>Each new thermometer goes where the existing ones know least,
+which is why the design spreads out. Because the greedy algorithm never moves a
+sensor it has placed, its first choice (the middle) constrains the later ones; a
+design that is optimal for two sensors need not contain the design optimal for
+one. The loss is small, and for real plants, where candidate locations are irregular
+and sensors are added over the years, the greedy order – what to install first,
+what next – is itself valuable.
+   
+</p>
+<h3 class="sectionHead" id="sec-9-3"><span class="titlemark">9.3   </span> <a id="x12-1010009.3"></a>Placing sensors on the column</h3>
+<!-- l. 50 --><p class="nopar">On a process unit the candidates are not points of a field but measurements
+of different kinds, and the covariance must be estimated. For existing
+measurements it can be computed from historian data; for new locations it
+must come from a process model, run under representative disturbances
+(section <a href="#redundancy-observability-and-the-source-of-the-covariance">9.7</a>).
+<a id="x12-101001r2"></a>
+</p><!-- l. 52 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 9.2 Which measurements does the column need?</span>
+</p><!-- l. 53 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Suppose the eleven measurements of the column were candidates for a
+new installation. In which order should they be installed to estimate ln C4, and
+how does the greedy design compare with simply taking the individually best
+sensors?
+</p><!-- l. 55 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>The covariance of the hourly means of the eleven tags
+and of ln C4 is estimated from the running periods of the development data;
+noise standard deviations are 0.1 K for temperatures, 0.02 bar for the pressure
+and 0.3 units for the other tags. <span class="ec-lmtt-10x-x-109">select.greedy_sensor_placement </span>chooses five
+sensors; for comparison, the sensors are ranked by the variance each explains
+alone.
+</p>
+<!-- l. 57 --><pre class="lstinputlisting" id="listing-40"><span class="label"><a id="x12-101002r80"></a></span><span style="color:#000000"><span class="ec-lmtt-9">column</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.datasets.make_column()</span> 
+</span><span class="label"><a id="x12-101003r81"></a></span><span style="color:#000000"><span class="ec-lmtt-9">dev</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ops = column.split(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2026-05-01</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x12-101004r82"></a></span><span style="color:#000000"><span class="ec-lmtt-9">TAGS</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span> 
+</span><span class="label"><a id="x12-101005r83"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F_feed</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_feed</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P_top</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_top</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F_reflux</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_tray6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_tray12</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x12-101006r84"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_bottom</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Q_reb</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F_bottom</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">L_sump</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span> 
+<span class="label"><a id="x12-101007r85"></a></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x12-101008r86"></a></span><span style="color:#000000"><span class="ec-lmtt-9">run</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= dev.truth.running</span> 
+</span><span class="label"><a id="x12-101009r87"></a></span><span style="color:#000000"><span class="ec-lmtt-9">H</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= dev.process.loc[run, TAGS].resample(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">1</span></span><span style="color:#008662"><span class="ec-lmtt-9">h</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">mean</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span> 
+<span class="label"><a id="x12-101010r88"></a></span><span style="color:#000000"><span class="ec-lmtt-9">H</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnC4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.log(dev.truth.C4_bottom[run].resample(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">1</span></span><span style="color:#008662"><span class="ec-lmtt-9">h</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">mean</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x12-101011r89"></a></span><span style="color:#000000"><span class="ec-lmtt-9">H</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mode</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= dev.truth[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mode</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">][</span></span><span style="color:#000000"><span class="ec-lmtt-9">run</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">resample</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">1</span></span><span style="color:#008662"><span class="ec-lmtt-9">h</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">first</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span> 
+<span class="label"><a id="x12-101012r90"></a></span><span style="color:#000000"><span class="ec-lmtt-9">H</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= H.dropna()</span> 
+</span><span class="label"><a id="x12-101013r91"></a></span><span style="color:#000000"><span class="ec-lmtt-9">NOISE</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x12-101014r92"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">c: 0.1**2</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">c.startswith(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">else</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(0.02**2</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">c ==</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P_top</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">else</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.3**2)</span> 
+</span><span class="label"><a id="x12-101015r93"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">c</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">TAGS</span> 
+</span><span class="label"><a id="x12-101016r94"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x12-101017r95"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cov</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= H[TAGS + [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnC4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#000000"><span class="ec-lmtt-9">cov</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span> 
+<span class="label"><a id="x12-101018r96"></a></span><span style="color:#000000"><span class="ec-lmtt-9">greedy</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.select.greedy_sensor_placement(cov,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnC4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">5, noise=NOISE)</span> 
+</span><span class="label"><a id="x12-101019r97"></a></span><span style="color:#000000"><span class="ec-lmtt-9">single</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.Series(</span> 
+</span><span class="label"><a id="x12-101020r98"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">{</span> 
+</span><span class="label"><a id="x12-101021r99"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">c: 1</span> 
+</span><span class="label"><a id="x12-101022r100"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">- pss.select.conditional_variance(cov,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnC4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[c], NOISE)</span> 
+</span><span class="label"><a id="x12-101023r101"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">/ cov.loc[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnC4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnC4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x12-101024r102"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">c</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">TAGS</span> 
+</span><span class="label"><a id="x12-101025r103"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">}</span> 
+</span><span class="label"><a id="x12-101026r104"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">sort_values</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ascending</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x12-101027r105"></a></span><span style="color:#000000"><span class="ec-lmtt-9">best_single</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span> 
+</span><span class="label"><a id="x12-101028r106"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">1</span> 
+</span><span class="label"><a id="x12-101029r107"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">- pss.select.conditional_variance(cov,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnC4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">single.index[:k].tolist(), NOISE)</span> 
+</span><span class="label"><a id="x12-101030r108"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">/ cov.loc[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnC4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnC4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x12-101031r109"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(1,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">6)</span> 
+</span><span class="label"><a id="x12-101032r110"></a></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                            </span><span class="ec-lmtt-8">09_placement/plot_09_placement</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/09_placement/plot_09_placement.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 57 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/09_placement/plot_09_placement.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><div class="table">
+<!-- l. 59 --><p class="indent"> </p><figure class="float" id="x12-101035r1"><span id="sensor-placement-for-ln-c-on-the-simulated-column-covariance-of-hourly-means-development-period-greedy-placement-compared-with-the-individually-best-sensors-share-of-the-variance-of-ln-c-explained-by-the-first-one-to-five-sensors-of-each-design"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 9.1.  </span></span><span class="content"><span class="ec-lmr-10">Sensor  placement  for  ln  C4  on  the  simulated  column  (covariance
+of  hourly  means,  development  period).  Greedy  placement  compared  with  the
+individually best sensors: share of the variance of ln C4 explained by the first one
+to five sensors of each design.</span> </span></figcaption><!-- tex4ht:label?: x12-101035r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-53"><colgroup id="TBL-53-1g"><col id="TBL-53-1"/><col id="TBL-53-2"/><col id="TBL-53-3"/><col id="TBL-53-4"/><col id="TBL-53-5"/></colgroup><tr id="TBL-53-1-"><td class="td11" id="TBL-53-1-1" style="text-align:left; white-space:nowrap;"> sensors  </td><td class="td11" id="TBL-53-1-2" style="text-align:left; white-space:nowrap;"> greedy sensor  </td><td class="td11" id="TBL-53-1-3" style="text-align:right; white-space:nowrap;"> explained (greedy)  </td><td class="td11" id="TBL-53-1-4" style="text-align:left; white-space:nowrap;"> best individual sensors  </td><td class="td11" id="TBL-53-1-5" style="text-align:right; white-space:nowrap;"> explained (individual)  </td>
+</tr><tr id="TBL-53-2-"><td class="td11" id="TBL-53-2-1" style="text-align:left; white-space:nowrap;"> 1          </td><td class="td11" id="TBL-53-2-2" style="text-align:left; white-space:nowrap;"> T_bottom     </td><td class="td11" id="TBL-53-2-3" style="text-align:right; white-space:nowrap;">            0.927  </td><td class="td11" id="TBL-53-2-4" style="text-align:left; white-space:nowrap;"> T_bottom                 </td><td class="td11" id="TBL-53-2-5" style="text-align:right; white-space:nowrap;">               0.927  </td>
+</tr><tr id="TBL-53-3-"><td class="td11" id="TBL-53-3-1" style="text-align:left; white-space:nowrap;"> 2          </td><td class="td11" id="TBL-53-3-2" style="text-align:left; white-space:nowrap;"> P_top           </td><td class="td11" id="TBL-53-3-3" style="text-align:right; white-space:nowrap;">            0.997  </td><td class="td11" id="TBL-53-3-4" style="text-align:left; white-space:nowrap;"> T_tray12                   </td><td class="td11" id="TBL-53-3-5" style="text-align:right; white-space:nowrap;">                0.94  </td>
+</tr><tr id="TBL-53-4-"><td class="td11" id="TBL-53-4-1" style="text-align:left; white-space:nowrap;"> 3          </td><td class="td11" id="TBL-53-4-2" style="text-align:left; white-space:nowrap;"> T_tray12       </td><td class="td11" id="TBL-53-4-3" style="text-align:right; white-space:nowrap;">            0.997  </td><td class="td11" id="TBL-53-4-4" style="text-align:left; white-space:nowrap;"> T_tray6                    </td><td class="td11" id="TBL-53-4-5" style="text-align:right; white-space:nowrap;">               0.953  </td>
+</tr><tr id="TBL-53-5-"><td class="td11" id="TBL-53-5-1" style="text-align:left; white-space:nowrap;"> 4          </td><td class="td11" id="TBL-53-5-2" style="text-align:left; white-space:nowrap;"> Q_reb           </td><td class="td11" id="TBL-53-5-3" style="text-align:right; white-space:nowrap;">            0.997  </td><td class="td11" id="TBL-53-5-4" style="text-align:left; white-space:nowrap;"> Q_reb                       </td><td class="td11" id="TBL-53-5-5" style="text-align:right; white-space:nowrap;">               0.959  </td>
+</tr><tr id="TBL-53-6-"><td class="td11" id="TBL-53-6-1" style="text-align:left; white-space:nowrap;"> 5          </td><td class="td11" id="TBL-53-6-2" style="text-align:left; white-space:nowrap;"> T_tray6        </td><td class="td11" id="TBL-53-6-3" style="text-align:right; white-space:nowrap;">            0.997  </td><td class="td11" id="TBL-53-6-4" style="text-align:left; white-space:nowrap;"> T_feed                      </td><td class="td11" id="TBL-53-6-5" style="text-align:right; white-space:nowrap;">               0.962  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 61 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>Both designs start with the bottom temperature, which alone
+explains 92.7 % of the variance. The greedy design adds the top pressure second
+and reaches 99.7 %; the individually best second sensor is the tray-12
+temperature, which reaches only 94.0 %, and even five individually best sensors
+(96.2 %) do not reach two greedy ones (table <a href="#sensor-placement-for-ln-c-on-the-simulated-column-covariance-of-hourly-means-development-period-greedy-placement-compared-with-the-individually-best-sensors-share-of-the-variance-of-ln-c-explained-by-the-first-one-to-five-sensors-of-each-design">9.1</a>).
+</p><!-- l. 63 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>The pressure explains almost nothing on its own, but it explains why
+the bottom temperature moves without a change of composition – the same
+physics as the pressure compensation of <span class="ec-lmbx-10x-x-109">??</span> 3.11. Ranking sensors one by one
+picks redundant temperatures; the conditional criterion picks complementary
+measurements. This is the placement counterpart of the redundancy trap of filter
+methods (<span class="ec-lmbx-10x-x-109">??</span> 7.2).
+   
+</p>
+<h3 class="sectionHead" id="sec-9-4"><span class="titlemark">9.4   </span> <a id="x12-1020009.4"></a>One design for several operating regimes</h3>
+<!-- l. 68 --><p class="nopar">The covariance of a process is not one matrix: it changes with the operating
+regime. A sensor that is informative in one product grade may be useless in
+another, and a design optimised on the dominant regime may leave the others
+poorly covered. The remedy is to optimise over the regimes jointly, for example
+by minimising the worst relative variance over all regimes or a weighted
+average of them. [<a id="x12-102001"></a><a id="page.333"></a><a href="#X0-dorgo2019">83</a>] formulated regime-dependent placement for data
+reconciliation as a multi-objective problem whose Pareto front shows the trade-off
+between regimes. <span class="ec-lmtt-10x-x-109">greedy_sensor_placement </span>accepts a dictionary of
+covariance matrices, one per regime, and minimises their mean or their
+maximum.
+<a id="x12-102002r3"></a>
+</p><!-- l. 70 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 9.3 Winter and summer</span>
+</p><!-- l. 71 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Does the column need a different design for its winter and summer
+specifications?
+</p><!-- l. 73 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>Separate covariances are estimated for the two
+specifications; for one to three sensors, the worst-case design (<span class="ec-lmtt-10x-x-109">criterion="max"</span>)
+is computed and compared with the designs that are optimal for each regime
+alone.
+</p>
+<!-- l. 75 --><pre class="lstinputlisting" id="listing-41"><span class="label"><a id="x12-102003r127"></a></span><span style="color:#000000"><span class="ec-lmtt-9">covs</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {m: H.loc[H[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mode</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">== m, TAGS + [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnC4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#000000"><span class="ec-lmtt-9">cov</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">m</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">winter</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">summer</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]}</span></span> 
+<span class="label"><a id="x12-102004r128"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x12-102005r129"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[1, 2, 3]:</span> 
+</span><span class="label"><a id="x12-102006r130"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">own = {</span> 
+</span><span class="label"><a id="x12-102007r131"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">m: pss.select.greedy_sensor_placement(covs[m],</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnC4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k, NOISE).sensor.tolist()</span> 
+</span><span class="label"><a id="x12-102008r132"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">m</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">covs</span> 
+</span><span class="label"><a id="x12-102009r133"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">}</span> 
+</span><span class="label"><a id="x12-102010r134"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">joint = pss.select.greedy_sensor_placement(</span> 
+</span><span class="label"><a id="x12-102011r135"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">covs,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnC4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k, NOISE, criterion=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">max</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span> 
+<span class="label"><a id="x12-102012r136"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">).sensor.tolist()</span> 
+</span><span class="label"><a id="x12-102013r137"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">expl = [</span> 
+</span><span class="label"><a id="x12-102014r138"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">1</span> 
+</span><span class="label"><a id="x12-102015r139"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">- pss.select.conditional_variance(covs[m],</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnC4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">joint, NOISE)</span> 
+</span><span class="label"><a id="x12-102016r140"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">/ covs[m].loc[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnC4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnC4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x12-102017r141"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">m</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">covs</span> 
+</span><span class="label"><a id="x12-102018r142"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">]</span> 
+</span><span class="label"><a id="x12-102019r143"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">differ = [</span> 
+</span><span class="label"><a id="x12-102020r144"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">m</span></span><span style="color:#008662"><span class="ec-lmtt-9">}:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{’, ’.join(sorted(set(own[m]) - set(joint)))}"</span> 
+</span><span class="label"><a id="x12-102021r145"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">m</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">covs</span> 
+</span><span class="label"><a id="x12-102022r146"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">set</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">own</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">m</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"> <span class="ec-lmtt-9">!=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">set</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">joint</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x12-102023r147"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">]</span> 
+</span><span class="label"><a id="x12-102024r148"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows.append([k,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">join</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">joint</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">+ expl + [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">;</span></span><span style="color:#008662"> <span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">join</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">differ</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">or</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">same</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x12-102025r149"></a></span><span style="color:#000000"><span class="ec-lmtt-9">regimes</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame(</span> 
+</span><span class="label"><a id="x12-102026r150"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows,</span> 
+</span><span class="label"><a id="x12-102027r151"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">columns=[</span> 
+</span><span class="label"><a id="x12-102028r152"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sensors</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">worst</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">case</span></span><span style="color:#008662"> <span class="ec-lmtt-9">design"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">explained</span></span><span style="color:#008662"> <span class="ec-lmtt-9">in winter"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x12-102029r153"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">explained</span></span><span style="color:#008662"> <span class="ec-lmtt-9">in summer"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">regime</span></span><span style="color:#008662"> <span class="ec-lmtt-9">optimum differs"</span> 
+</span><span class="label"><a id="x12-102030r154"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">],</span> 
+</span><span class="label"><a id="x12-102031r155"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">set_index</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sensors</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                            </span><span class="ec-lmtt-8">09_placement/plot_09_placement</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/09_placement/plot_09_placement.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 75 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/09_placement/plot_09_placement.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><div class="table">
+<!-- l. 77 --><p class="indent"> </p><figure class="float" id="x12-102034r2"><span id="placement-over-two-operating-regimes-of-the-simulated-column-the-worstcase-design-for-one-to-three-sensors-the-share-of-the-variance-of-ln-c-it-explains-in-each-regime-and-where-the-optimum-of-a-single-regime-differs-from-it"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 9.2. </span></span><span class="content"><span class="ec-lmr-10">Placement over two operating regimes of the simulated column: the
+worst-case design for one to three sensors, the share of the variance of ln C4 it
+explains in each regime, and where the optimum of a single regime differs from it.</span></span></figcaption><!-- tex4ht:label?: x12-102034r2  -->
+<div class="tabular">
+<table class="tabular" id="TBL-54"><colgroup id="TBL-54-1g"><col id="TBL-54-1"/><col id="TBL-54-2"/><col id="TBL-54-3"/><col id="TBL-54-4"/><col id="TBL-54-5"/></colgroup><tr id="TBL-54-1-"><td class="td11" id="TBL-54-1-1" style="text-align:left; white-space:nowrap;"> sensors  </td><td class="td11" id="TBL-54-1-2" style="text-align:left; white-space:nowrap;"> worst-case design              </td><td class="td11" id="TBL-54-1-3" style="text-align:right; white-space:nowrap;"> explained in winter  </td><td class="td11" id="TBL-54-1-4" style="text-align:right; white-space:nowrap;"> explained in summer  </td><td class="td11" id="TBL-54-1-5" style="text-align:left; white-space:nowrap;"> regime optimum differs  </td>
+</tr><tr id="TBL-54-2-"><td class="td11" id="TBL-54-2-1" style="text-align:left; white-space:nowrap;"> 1          </td><td class="td11" id="TBL-54-2-2" style="text-align:left; white-space:nowrap;"> T_bottom                       </td><td class="td11" id="TBL-54-2-3" style="text-align:right; white-space:nowrap;">             0.687  </td><td class="td11" id="TBL-54-2-4" style="text-align:right; white-space:nowrap;">              0.559  </td><td class="td11" id="TBL-54-2-5" style="text-align:left; white-space:nowrap;"> same                         </td>
+</tr><tr id="TBL-54-3-"><td class="td11" id="TBL-54-3-1" style="text-align:left; white-space:nowrap;"> 2          </td><td class="td11" id="TBL-54-3-2" style="text-align:left; white-space:nowrap;"> T_bottom, P_top            </td><td class="td11" id="TBL-54-3-3" style="text-align:right; white-space:nowrap;">             0.972  </td><td class="td11" id="TBL-54-3-4" style="text-align:right; white-space:nowrap;">              0.984  </td><td class="td11" id="TBL-54-3-5" style="text-align:left; white-space:nowrap;"> same                         </td>
+</tr><tr id="TBL-54-4-"><td class="td11" id="TBL-54-4-1" style="text-align:left; white-space:nowrap;"> 3          </td><td class="td11" id="TBL-54-4-2" style="text-align:left; white-space:nowrap;"> T_bottom, P_top, Q_reb  </td><td class="td11" id="TBL-54-4-3" style="text-align:right; white-space:nowrap;">             0.974  </td><td class="td11" id="TBL-54-4-4" style="text-align:right; white-space:nowrap;">              0.984  </td><td class="td11" id="TBL-54-4-5" style="text-align:left; white-space:nowrap;"> summer: T_tray12       </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 79 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>For one and two sensors the regimes agree: the bottom
+temperature, then the top pressure. But one sensor explains 69 % of the variance
+in winter and only 56 % in summer, while two explain 97 and 98 %. Only
+the third sensor differs: the summer optimum would take the tray-12
+temperature instead of the reboiler duty, and the difference is below 0.1 %
+(table <a href="#placement-over-two-operating-regimes-of-the-simulated-column-the-worstcase-design-for-one-to-three-sensors-the-share-of-the-variance-of-ln-c-it-explains-in-each-regime-and-where-the-optimum-of-a-single-regime-differs-from-it">9.2</a>).
+</p><!-- l. 81 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>In this column the same physics holds in both regimes, so one design
+serves both – but a single sensor would have been markedly worse in summer,
+which a winter-only study would not have revealed. Where regimes differ
+physically – different catalysts, feeds or products – the designs diverge, and the
+joint criterion makes the compromise explicit.
+   
+</p>
+<h3 class="sectionHead" id="sec-9-5"><span class="titlemark">9.5   </span> <a id="x12-1030009.5"></a>When a sensor fails</h3>
+<!-- l. 86 --><p class="nopar">Sensors fail, drift and are taken out for maintenance. A design that relies
+on one dominant sensor estimates nothing while that sensor is out. A
+fault-tolerant design scores every candidate set by its worst case after
+the loss of any one sensor (<span class="ec-lmtt-10x-x-109">tolerate_failures=1</span>). It deliberately buys
+redundancy: a second sensor that can take over the role of the most important
+one.
+<a id="x12-103001r4"></a>
+</p><!-- l. 88 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 9.4 A design that survives the loss of a sensor</span>
+</p><!-- l. 89 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Choose three sensors for the column (winter covariance) so that the
+estimate stays usable if any one of them fails.
+</p><!-- l. 91 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>Greedy placement with and without <span class="ec-lmtt-10x-x-109">tolerate_failures=1</span>;
+for each design, the share of the variance explained with all sensors working and
+after the worst single loss.
+</p>
+<!-- l. 93 --><pre class="lstinputlisting" id="listing-42"><span class="label"><a id="x12-103002r163"></a></span><span style="color:#000000"><span class="ec-lmtt-9">covw</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= covs[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">winter</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x12-103003r164"></a></span><span style="color:#000000"><span class="ec-lmtt-9">v0w</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= covw.loc[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnC4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnC4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x12-103004r165"></a></span><span style="color:#000000"><span class="ec-lmtt-9">plain</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.select.greedy_sensor_placement(covw,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnC4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">3, NOISE).sensor.tolist()</span> 
+</span><span class="label"><a id="x12-103005r166"></a></span><span style="color:#000000"><span class="ec-lmtt-9">robust</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.select.greedy_sensor_placement(</span> 
+</span><span class="label"><a id="x12-103006r167"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">covw,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnC4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">3, NOISE, tolerate_failures=1</span> 
+</span><span class="label"><a id="x12-103007r168"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">sensor</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">tolist</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span> 
+<span class="label"><a id="x12-103008r169"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x12-103009r170"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, S</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">greedy</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">plain), (</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">fault</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">tolerant</span></span><span style="color:#008662"> <span class="ec-lmtt-9">greedy"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">robust)]:</span> 
+</span><span class="label"><a id="x12-103010r171"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">intact = 1 - pss.select.conditional_variance(covw,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnC4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">S, NOISE) / v0w</span> 
+</span><span class="label"><a id="x12-103011r172"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">losses = {</span> 
+</span><span class="label"><a id="x12-103012r173"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">s: 1</span> 
+</span><span class="label"><a id="x12-103013r174"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">- pss.select.conditional_variance(covw,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnC4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[t</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">t</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">S</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">t != s], NOISE)</span> 
+</span><span class="label"><a id="x12-103014r175"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">/ v0w</span> 
+</span><span class="label"><a id="x12-103015r176"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">S</span> 
+</span><span class="label"><a id="x12-103016r177"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">}</span> 
+</span><span class="label"><a id="x12-103017r178"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">worst =</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">min</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">losses</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">key=losses.get)</span> 
+</span><span class="label"><a id="x12-103018r179"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows.append((name,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">join</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">S</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">intact, losses[worst], worst))</span> 
+</span><span class="label"><a id="x12-103019r180"></a></span><span style="color:#000000"><span class="ec-lmtt-9">failures</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame(</span> 
+</span><span class="label"><a id="x12-103020r181"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows,</span> 
+</span><span class="label"><a id="x12-103021r182"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">columns=[</span> 
+</span><span class="label"><a id="x12-103022r183"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">design</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sensors</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">explained</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">all working"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x12-103023r184"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">explained</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">worst single loss"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sensor</span></span><span style="color:#008662"> <span class="ec-lmtt-9">lost"</span> 
+</span><span class="label"><a id="x12-103024r185"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">],</span> 
+</span><span class="label"><a id="x12-103025r186"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">set_index</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">design</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                            </span><span class="ec-lmtt-8">09_placement/plot_09_placement</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/09_placement/plot_09_placement.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 93 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/09_placement/plot_09_placement.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><div class="table">
+<!-- l. 95 --><p class="indent"> </p><figure class="float" id="x12-103028r3"><span id="faulttolerant-sensor-placement-on-the-simulated-column-winter-covariance-three-sensors-share-of-the-variance-of-ln-c-explained-with-all-sensors-working-and-after-the-loss-of-the-most-critical-sensor"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 9.3.  </span></span><span class="content"><span class="ec-lmr-10">Fault-tolerant  sensor  placement  on  the  simulated  column  (winter
+covariance, three sensors): share of the variance of ln C4 explained with all sensors
+working and after the loss of the most critical sensor.</span> </span></figcaption><!-- tex4ht:label?: x12-103028r3  -->
+<div class="tabular">
+<table class="tabular" id="TBL-55"><colgroup id="TBL-55-1g"><col id="TBL-55-1"/><col id="TBL-55-2"/><col id="TBL-55-3"/><col id="TBL-55-4"/><col id="TBL-55-5"/></colgroup><tr id="TBL-55-1-"><td class="td11" id="TBL-55-1-1" style="text-align:left; white-space:nowrap;"> design                   </td><td class="td11" id="TBL-55-1-2" style="text-align:left; white-space:nowrap;"> sensors                               </td><td class="td11" id="TBL-55-1-3" style="text-align:right; white-space:nowrap;"> explained, all working  </td><td class="td11" id="TBL-55-1-4" style="text-align:right; white-space:nowrap;"> explained, worst single loss  </td><td class="td11" id="TBL-55-1-5" style="text-align:left; white-space:nowrap;"> sensor lost  </td>
+</tr><tr id="TBL-55-2-"><td class="td11" id="TBL-55-2-1" style="text-align:left; white-space:nowrap;"> greedy                    </td><td class="td11" id="TBL-55-2-2" style="text-align:left; white-space:nowrap;"> T_bottom, P_top, Q_reb      </td><td class="td11" id="TBL-55-2-3" style="text-align:right; white-space:nowrap;">               0.974  </td><td class="td11" id="TBL-55-2-4" style="text-align:right; white-space:nowrap;">                  0.0568  </td><td class="td11" id="TBL-55-2-5" style="text-align:left; white-space:nowrap;"> T_bottom  </td>
+</tr><tr id="TBL-55-3-"><td class="td11" id="TBL-55-3-1" style="text-align:left; white-space:nowrap;"> fault-tolerant greedy  </td><td class="td11" id="TBL-55-3-2" style="text-align:left; white-space:nowrap;"> T_bottom, T_tray12, P_top  </td><td class="td11" id="TBL-55-3-3" style="text-align:right; white-space:nowrap;">               0.974  </td><td class="td11" id="TBL-55-3-4" style="text-align:right; white-space:nowrap;">                   0.782  </td><td class="td11" id="TBL-55-3-5" style="text-align:left; white-space:nowrap;"> P_top       </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 97 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>Both designs explain 97.4 % with all sensors working. If the
+bottom temperature fails, the plain greedy design (bottom temperature, pressure,
+reboiler duty) explains only 5.7 %; the fault-tolerant design (bottom temperature,
+tray-12 temperature, pressure) still explains 78 % after its worst loss, that of the
+pressure (table <a href="#faulttolerant-sensor-placement-on-the-simulated-column-winter-covariance-three-sensors-share-of-the-variance-of-ln-c-explained-with-all-sensors-working-and-after-the-loss-of-the-most-critical-sensor">9.3</a>).
+</p><!-- l. 99 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>Fault tolerance costs nothing here when all sensors work and
+saves the estimate when one fails. The fault-tolerant design contains two
+temperatures that can stand in for each other – the redundancy that
+section <a href="07-selecting-inputs.html#do-the-selected-inputs-survive-later-operation">7.8</a> recommended for the choice of inputs, now derived from the design
+criterion.
+   
+</p>
+<h3 class="sectionHead" id="sec-9-6"><span class="titlemark">9.6   </span> <a id="x12-1040009.6"></a>Several objectives at once: the Pareto front</h3>
+<!-- l. 104 --><p class="nopar">The greedy designs of the previous sections optimise one criterion at a time:
+the variance, then the variance over regimes, then the variance after a
+failure. In a real project these goals compete with each other and with the
+budget. A cheap design may be accurate but fragile; a fault-tolerant one
+may cost more or be slightly less accurate. Instead of fixing weights in
+advance, the designs can be compared on all objectives together and
+the <span class="ec-lmbx-10x-x-109">Pareto front </span>extracted: the sets that no other set beats in every
+objective at once. The engineer then chooses on the front, seeing what each
+improvement costs. Dörgő and Abonyi formulated sensor placement for
+data reconciliation in exactly this way, with costs, the precision of the
+reconciled estimates and the ability to detect gross errors as objectives [<a id="x12-104001"></a><a id="page.341"></a><a href="#X0-dorgo2019">83</a>];
+the data reconciliation book develops this multi-objective view in its
+chapter <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/09-designing-measurement-networks.html"><span class="ec-lmri-10x-x-109">Designing measurement networks</span></a> [<a id="x12-104002"></a><a href="#X0-datarecbook">13</a>]. For a soft sensor the natural
+objectives are the cost of the sensors, the share of the variance of the
+target left unexplained in the worst regime, and the same share after
+the worst loss of a sensor. With a dozen candidates, every set can be
+evaluated; <span class="ec-lmtt-10x-x-109">select.pareto_sensor_placement </span>does this and marks the
+front.
+<a id="x12-104003r5"></a>
+</p><!-- l. 106 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 9.5 Cost, accuracy and fault tolerance on the column</span>
+</p><!-- l. 107 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Choose sensors for the column when cost, accuracy and fault tolerance
+all matter. Which designs are on the Pareto front, what is the cheapest design
+that explains at least 95 % of the variance of ln C4 in both regimes, and what
+is the cheapest design that still explains 80 % after the loss of any one
+sensor?
+</p><!-- l. 109 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>All sets of up to six of the eleven candidates are scored
+with the winter and summer covariances of <span class="ec-lmbx-10x-x-109">??</span> 9.3; the unexplained shares are
+those of the worse regime. The costs are assumptions of the example: 1 for a
+thermocouple, 2 for a pressure or level transmitter, 3 for a flow meter or a duty
+calculation.
+</p>
+<!-- l. 111 --><pre class="lstinputlisting" id="listing-43"><span class="label"><a id="x12-104004r198"></a></span><span style="color:#000000"><span class="ec-lmtt-9">COST</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {c: 1.0</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">c.startswith(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">else</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(2.0</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">c.startswith((</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">L</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">else</span></span><span style="color:#000000"> <span class="ec-lmtt-9">3.0)</span> 
+</span><span class="label"><a id="x12-104005r199"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">c</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">TAGS}</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">thermocouple 1, pressure and level 2, flow and duty 3</span> 
+</span><span class="label"><a id="x12-104006r200"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sets</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.select.pareto_sensor_placement(covs,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnC4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">NOISE, COST, max_sensors=6)</span> 
+</span><span class="label"><a id="x12-104007r201"></a></span><span style="color:#000000"><span class="ec-lmtt-9">front</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sets[sets.pareto]</span> 
+</span><span class="label"><a id="x12-104008r202"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sets</span></span><span style="color:#008662"> <span class="ec-lmtt-9">evaluated: {len(sets)}, on the Pareto front: {len(front)}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x12-104009r203"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cheap95</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= front[front.unexplained &lt;= 0.05].sort_values(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">cost</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">iloc</span></span><span style="color:#000000"><span class="ec-lmtt-9">[0]</span></span> 
+<span class="label"><a id="x12-104010r204"></a></span><span style="color:#000000"><span class="ec-lmtt-9">robust80</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= front[front.unexplained_after_failure &lt;= 0.20].sort_values(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">cost</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">iloc</span></span><span style="color:#000000"><span class="ec-lmtt-9">[0]</span></span> 
+<span class="label"><a id="x12-104011r205"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, r</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">cheapest</span></span><span style="color:#008662"> <span class="ec-lmtt-9">with &gt;= 95 % explained"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cheap95),</span> 
+</span><span class="label"><a id="x12-104012r206"></a></span><span style="color:#000000">                <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">cheapest</span></span><span style="color:#008662"> <span class="ec-lmtt-9">with &gt;= 80 % after any single loss"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">robust80)]:</span> 
+</span><span class="label"><a id="x12-104013r207"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">name</span></span><span style="color:#008662"><span class="ec-lmtt-9">}:</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{r.sensors} (cost {r.cost:.0f}); explained "</span> 
+</span><span class="label"><a id="x12-104014r208"></a></span><span style="color:#000000">          <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{1</span></span><span style="color:#008662"> <span class="ec-lmtt-9">- r.unexplained:.3f}, after worst loss {1 - r.unexplained_after_failure:.3f}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                            </span><span class="ec-lmtt-8">09_placement/plot_09_placement</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/09_placement/plot_09_placement.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 111 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/09_placement/plot_09_placement.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 113 --><p class="noindent" id="all-sensor-sets-of-up-to-six-of-the-columns-eleven-candidates-simulated-column-both-regimes-cost-against-the-share-of-the-variance-of-ln-c-explained-in-the-worse-regime-coloured-by-the-share-explained-after-the-worst-loss-of-one-sensor-circled-the-designs-of-the-threeobjective-pareto-front-a-is-the-cheapest-design-explaining-at-least-b-the-cheapest-that-keeps-after-any-single-loss"><img alt="Figure 9.3" class="exfig" src="figures/09_placement/plot_09_placement_2.png"/> <a id="x12-104017r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 9.3. </span></span><span class="content"><span class="ec-lmr-10">All 1485 sensor sets of up to six of the column’s eleven candidates
+(simulated column, both regimes): cost against the share of the variance of ln C4
+explained in the worse regime, coloured by the share explained after the worst loss
+of one sensor. Circled: the 22 designs of the three-objective Pareto front. A is the
+cheapest design explaining at least 95 %, B the cheapest that keeps 80 % after any
+single loss.</span> </span></figcaption><!-- tex4ht:label?: x12-104017r3  -->
+</figure>
+<!-- l. 115 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>Of the 1485 sets, 22 are on the front (fig. <a href="#all-sensor-sets-of-up-to-six-of-the-columns-eleven-candidates-simulated-column-both-regimes-cost-against-the-share-of-the-variance-of-ln-c-explained-in-the-worse-regime-coloured-by-the-share-explained-after-the-worst-loss-of-one-sensor-circled-the-designs-of-the-threeobjective-pareto-front-a-is-the-cheapest-design-explaining-at-least-b-the-cheapest-that-keeps-after-any-single-loss">9.3</a>). The cheapest
+accurate design A is the bottom temperature with the top pressure, at a cost of
+3: it explains 97.2 % of the variance in the worse regime, but only 2.2 % after its
+worst loss, because nothing replaces the bottom temperature. The cheapest
+robust design B uses four thermocouples (top, tray 6, tray 12 and bottom) at a
+cost of 4: it explains 88.7 % with all sensors working and still 83.9 % after its
+worst loss. The worst-case greedy design of <span class="ec-lmbx-10x-x-109">??</span> 9.3 with three sensors (bottom
+temperature, pressure, reboiler duty) costs 6 and is not on the front: a design
+that is good in one objective is dominated once cost and fault tolerance are
+counted.
+</p><!-- l. 117 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>The front replaces a debate about weights with a visible trade-off:
+one unit of cost buys the step from a fragile 97 % to a robust 89 %. Exhaustive
+evaluation is possible here because the candidates are few; with hundreds of
+candidates the same front is searched by multi-objective metaheuristics such as
+NSGA-II, as the data reconciliation book shows on a steam network of sixteen
+streams, where NSGA-II finds the exact front after evaluating less than 2 % of
+the sets.
+   
+</p>
+<h3 class="sectionHead" id="sec-9-7"><span class="titlemark">9.7   </span> <a id="x12-1050009.7"></a>Redundancy, observability and the source of the covariance</h3>
+<!-- l. 122 --><p class="nopar">Fault tolerance is one reason for redundancy; gross error detection is another.
+When measurements are reconciled with balance equations (chapter <a href="08-data-reconciliation-and-data-fusion.html#data-reconciliation-and-data-fusion">8</a>), a
+measurement that adds little to the estimate may be what makes an error in
+another measurement detectable and locatable: a flow that is measured and can
+also be computed from a balance is <span class="ec-lmri-10x-x-109">redundant</span>, and only redundant measurements
+can be checked. Placement for reconciliation therefore considers observability
+(can each variable of interest be determined?), redundancy (can each be
+checked?) and the precision of the reconciled estimates together [<a id="x12-105001"></a><a id="page.345"></a><a href="#X0-datarecbook">13</a>, <a id="x12-105002"></a><a href="#X0-dorgo2019">83</a>, <a id="x12-105003"></a><a href="#X0-bagajewicz1997">86</a>].
+The variance criterion of this chapter covers precision; the other two are
+structural properties of the balance equations. The data reconciliation book
+turns all three into numbers that can be optimised together (<a href="https://complexsystemsintelligence.github.io/datareconciliation/book/09-designing-measurement-networks.html"><span class="ec-lmri-10x-x-109">chapter 9</span></a>):
+a QR decomposition of the balances gives observability, the degree of
+redundancy and the degree of estimability – how many sensors must
+fail before a variable can no longer be computed; the eigenvalues of the
+information matrix give A-, D- and E-optimal precision; the power of
+                                                                     
+
+                                                                     
+the measurement test gives the ability to catch a faulty sensor; and the
+balances of several operating regimes enter as local linear models. Its
+<span class="ec-lmtt-10x-x-109">placement </span>module provides these criteria and the NSGA-II, MOGA and
+simulated-annealing searches, with two applications that connect directly to this
+book: a heat exchanger network in two regimes, and the time balances of
+an assembly line, whose activity-time software sensor is the subject of
+section <a href="06-recursive-and-constrained-estimation.html#activity-times-on-an-assembly-line">6.5</a>.
+</p><!-- l. 124 --><p class="indent">   Every placement study rests on the covariance in eq. (<a href="#x12-100001r1">9.1</a>), and its source
+decides how far the result can be trusted. For existing measurements, historian
+data give it directly, as in <span class="ec-lmbx-10x-x-109">??</span> 9.2, but only for the conditions the plant has
+visited and under its current control strategy: closed-loop data reflect the
+controllers (<span class="ec-lmbx-10x-x-109">??</span> 3.2), and a new controller changes the covariance. For new
+locations – a tray that has no thermocouple, an analyser that does not
+exist yet – the covariance must come from a <span class="ec-lmri-10x-x-109">process model</span>: a dynamic
+simulator, or a steady-state model run over the expected disturbances and
+set-point changes, with the control system included. The simulator of the
+debutanizer used in this book is exactly such a tool. Linearised models give the
+covariance analytically from the gains of the process; the classic choice of the
+temperature-control tray of a distillation column by the sensitivity of tray
+temperatures to the manipulated variables is an instance of this reasoning
+[<a id="x12-105004"></a><a id="page.346"></a><a href="#X0-luyben2006">44</a>].
+</p><!-- l. 126 --><p class="indent">   Finally, the laboratory is itself a sensor whose placement in <span class="ec-lmri-10x-x-109">time </span>can be
+designed: how often samples are taken, and when. A soft sensor that is
+adapted with laboratory results (chapter <a href="14-adaptation-and-maintenance.html#adaptation-and-maintenance">14</a>) needs them often enough to
+track drifts; sampling more often around grade changes, when the soft
+sensor is least reliable, is often more valuable than sampling more often
+everywhere.
+</p><!-- l. 128 --><p class="nopar"><span class="ec-lmbx-10x-x-109">The method in brief</span>
+</p><!-- l. 129 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Placing sensors for a soft sensor.</span>
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem">Define the target and list candidate locations with their noise and cost.
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">Obtain the covariance of candidates and target: from the historian for
+     existing measurements, from a process model with its control system
+     for new ones; one matrix per operating regime.
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem">Run greedy placement on the conditional variance eq. (<a href="#x12-100001r1">9.1</a>); record
+     the variance after each step.
+                                                                     
+
+                                                                     
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem">Repeat with the regimes combined (mean or worst case) and with
+     tolerance to the loss of a sensor; compare the designs.
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem">Where cost, accuracy and fault tolerance compete, compute the Pareto
+     front and choose on it.
+     </dd><dt class="enumerate-enumitem">
+   6. </dt><dd class="enumerate-enumitem">Add redundancy where gross errors must be detectable or a sensor’s
+     failure would leave the target unestimated.
+     </dd><dt class="enumerate-enumitem">
+   7. </dt><dd class="enumerate-enumitem">Stop when the remaining variance meets the requirement, or when the
+     next sensor’s gain no longer justifies its cost.</dd></dl>
+<!-- l. 141 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Sample prompts for an AI assistant</span>
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmri-10x-x-109">“We want to add up to three temperature measurements to a [unit] to
+     estimate [quality]. Which locations would you consider from process
+     knowledge,  and  how  could  we  obtain  the  covariance  needed  for  a
+     variance-based placement study before installing anything?”</span>
+</li>
+<li class="itemize"><span class="ec-lmri-10x-x-109">“Write Python code that performs greedy sensor placement minimising
+     the worst-case conditional variance of a target over several covariance
+     matrices.”</span></li></ul>
+<h3 class="sectionHead" id="sec-9-8"><span class="titlemark">9.8   </span> <a id="x12-1060009.8"></a>Summary</h3>
+<ul class="itemize1">
+<li class="itemize">Measurements for estimation should carry information <span class="ec-lmri-10x-x-109">about </span>the target
+     together; the criterion is the variance of the best estimate given the
+     chosen sensors.
+     </li>
+<li class="itemize">The  conditional  variance  rewards  covariance  with  the  target  and
+     penalises redundancy among the chosen sensors and noise.
+     </li>
+<li class="itemize">Greedy placement is simple, gives a useful installation order and comes
+     close to the optimum for objectives with diminishing returns.
+     </li>
+<li class="itemize">Individually  best  sensors  are  rarely  the  best  set:  on  the  column,
+     a  pressure  that  explains  nothing  alone  completes  the  bottom
+     temperature.
+     </li>
+<li class="itemize">Designs should be checked over operating regimes and against the loss
+     of a sensor; fault tolerance often costs little.
+     </li>
+<li class="itemize">When cost, accuracy and fault tolerance compete, the Pareto front
+     shows  the  trade-off;  small  problems  are  enumerated,  large  ones
+     searched by multi-objective metaheuristics.
+     </li>
+<li class="itemize">Redundancy also makes gross errors detectable; the covariance must
+     come from the historian for existing and from a process model for new
+     measurements.</li></ul>
+<!-- l. 160 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Next. </span>With models, inputs, reconciled data and the right measurements in
+place, Part III turns to the question of trust. Chapter <a href="10-validation-and-uncertainty.html#validation-and-uncertainty">10</a> shows how to
+test a soft sensor honestly and how to quantify the uncertainty of its
+estimates.
+   
+</p>
+<h3 class="likesectionHead" id="review-questions14"> <a id="x12-107000"></a>Review questions</h3>
+<p id="review-questions15"><a id="Q1-12-240"></a>
+<!-- l. 166 --></p><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+                                                                     
+
+                                                                     
+   1. </dt><dd class="enumerate-enumitem">Interpret each term of eq. (<a href="#x12-100001r1">9.1</a>). Why does a second sensor that is
+     highly correlated with the first add little?
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">Why does the greedy algorithm usually perform well, and when can it
+     be beaten?
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem">Why did the top pressure enter the column design second although it
+     explains almost nothing alone?
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem">How can a placement design account for several operating regimes?
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem">What does a fault-tolerant design buy, and what does it cost?
+     </dd><dt class="enumerate-enumitem">
+   6. </dt><dd class="enumerate-enumitem">Why must the covariance for new sensor locations come from a process
+     model, and why must that model include the control system?</dd></dl>
+<h3 class="likesectionHead" id="exercises16"> <a id="x12-108000"></a>Exercises</h3>
+<p id="exercises17"><a id="Q1-12-242"></a>
+<!-- l. 178 --></p><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Exhaustive search. </span>For the corridor of <span class="ec-lmbx-10x-x-109">??</span> 9.1, find the best two and
+     three positions by exhaustive search and compare with the greedy and
+     evenly spaced designs.
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Correlation length. </span>Repeat <span class="ec-lmbx-10x-x-109">??</span> 9.1 with correlation lengths of 0.5
+     and 8 m. How do the positions and the explained shares change, and
+     why?
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Noisy  sensors. </span>Increase  the  noise  of  the  pressure  transmitter  in
+     <span class="ec-lmbx-10x-x-109">??</span> 9.2 until the greedy design no longer chooses it second.
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Cost. </span>Give each sensor type a cost (temperature 1, pressure 2, flow
+     3,  analyser  20)  and  modify  the  greedy  step  to  maximise  variance
+     reduction per unit cost. How does the design change?
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Two failures. </span>Design four sensors for the column that tolerate the
+                                                                     
+
+                                                                     
+     loss of any two. What is the price?</dd></dl>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch9.html"></a> </p>
+<nav class='pager'><a class='prev' href='08-data-reconciliation-and-data-fusion.html'><small>Previous</small>Data Reconciliation and Data Fusion</a><a class='next' href='10-validation-and-uncertainty.html'><small>Next</small>Validation and Uncertainty</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x12-990009.1'>9.1 Measuring to estimate</a></li><li><a href='#x12-1000009.2'>9.2 The variance criterion</a></li><li><a href='#x12-1010009.3'>9.3 Placing sensors on the column</a></li><li><a href='#x12-1020009.4'>9.4 One design for several operating regimes</a></li><li><a href='#x12-1030009.5'>9.5 When a sensor fails</a></li><li><a href='#x12-1040009.6'>9.6 Several objectives at once: the Pareto front</a></li><li><a href='#x12-1050009.7'>9.7 Redundancy, observability and the source of the covariance</a></li><li><a href='#x12-1060009.8'>9.8 Summary</a></li><li><a href='#x12-107000'>Review questions</a></li><li><a href='#x12-108000'>Exercises</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../pysoftsensor-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">pysoftsensor</a> (MIT) · <code>pip install pysoftsensor</code> · DOI <a href='https://doi.org/10.5281/zenodo.25444307' target="_blank" rel="noopener">10.5281/zenodo.25444307</a></footer>
+</body>
+</html>

@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>6 Recursive and Constrained Estimation · Soft Sensors in Python</title>
+<meta name="description" content="Many soft sensors do not predict a quality variable from a regression model fitted once; they estimate unmeasured quantities of a process model continuously, as the data arrive." />
+<meta name="author" content="János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/06-recursive-and-constrained-estimation.html" />
+<meta property="og:title" content="6 Recursive and Constrained Estimation · Soft Sensors in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/06-recursive-and-constrained-estimation.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/cover.png" />
+<meta property="og:description" content="Many soft sensors do not predict a quality variable from a regression model fitted once; they estimate unmeasured quantities of a process model continuously, as the data arrive." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/06-recursive-and-constrained-estimation.html#chapter","name":"6 Recursive and Constrained Estimation","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/06-recursive-and-constrained-estimation.html","description":"Many soft sensors do not predict a quality variable from a regression model fitted once; they estimate unmeasured quantities of a process model continuously, as the data arrive.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/#book","name":"Soft Sensors in Python","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/pysoftsensor/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/06-recursive-and-constrained-estimation.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Soft Sensors in Python</b><small>A lifecycle methodology with the pysoftsensor toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../pysoftsensor-book.pdf'>PDF</a><a href='../pysoftsensor-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='how-to-read-this-book.html'><span class='num'></span>How to Read This Book</a></li><li><a href='01-soft-sensors-closing-the-measurement.html'><span class='num'>1</span>Soft Sensors: Closing the Measurement Gap</a></li><li><a href='02-the-pysoftsensor-toolbox-and-the.html'><span class='num'>2</span>The pysoftsensor Toolbox and the Lifecycle</a></li><li><a href='03-data-for-soft-sensors-from.html'><span class='num'>3</span>Data for Soft Sensors: From the Historian and the Laboratory to
+a Training Table</a></li><li><a href='04-data-driven-models-from-linear.html'><span class='num'>4</span>Data-Driven Models: From Linear Regression to Local
+Learning</a></li><li><a href='05-hybrid-and-semi-mechanistic-models.html'><span class='num'>5</span>Hybrid and Semi-Mechanistic Models</a></li><li class='current'><a href='06-recursive-and-constrained-estimation.html'><span class='num'>6</span>Recursive and Constrained Estimation</a></li><li><a href='07-selecting-inputs.html'><span class='num'>7</span>Selecting Inputs</a></li><li><a href='08-data-reconciliation-and-data-fusion.html'><span class='num'>8</span>Data Reconciliation and Data Fusion</a></li><li><a href='09-where-to-measure-sensor-placement.html'><span class='num'>9</span>Where to Measure: Sensor Placement</a></li><li><a href='10-validation-and-uncertainty.html'><span class='num'>10</span>Validation and Uncertainty</a></li><li><a href='11-interpretable-soft-sensors.html'><span class='num'>11</span>Interpretable Soft Sensors</a></li><li><a href='12-deployment-and-industrial-integration.html'><span class='num'>12</span>Deployment and Industrial Integration</a></li><li><a href='13-monitoring-and-continuous-validation.html'><span class='num'>13</span>Monitoring and Continuous Validation</a></li><li><a href='14-adaptation-and-maintenance.html'><span class='num'>14</span>Adaptation and Maintenance</a></li><li><a href='15-mlops-and-industrial-practice.html'><span class='num'>15</span>MLOps and Industrial Practice</a></li><li><a href='16-product-quality-in-the-process.html'><span class='num'>16</span>Product Quality in the Process Industries</a></li><li><a href='17-spectroscopic-soft-sensors.html'><span class='num'>17</span>Spectroscopic Soft Sensors</a></li><li><a href='18-energy-monitoring-with-soft-sensors.html'><span class='num'>18</span>Energy Monitoring with Soft Sensors</a></li><li><a href='19-manufacturing-and-beyond.html'><span class='num'>19</span>Manufacturing and Beyond</a></li><li><a href='20-outlook-where-soft-sensing-is.html'><span class='num'>20</span>Outlook: Where Soft Sensing Is Going</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API Reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The Example Gallery</a></li><li><a href='c-the-running-cases.html'><span class='num'>C</span>The Running Cases</a></li><li><a href='d-mathematical-summary.html'><span class='num'>D</span>Mathematical Summary</a></li><li><a href='e-glossary.html'><span class='num'>E</span>Glossary</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesrecursiveplotrecursivepy3"></span><span id="examplesrecursiveplotrecursivepy2"></span><span id="examplesrecursiveplotrecursivepy1"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="recursive-and-constrained-estimation"><span class="titlemark">Chapter 6</span><br/> <a id="x9-660006"></a>Recursive and Constrained Estimation</h2>
+<div class="box roadmap">
+<!-- l. 5 --><p class="indent">   Many soft sensors do not predict a quality variable from a regression model
+fitted once; they <span class="ec-lmri-10x-x-109">estimate </span>unmeasured quantities of a process model continuously,
+as the data arrive. The property of an unmeasured feed stream, the activity of a
+catalyst, the time an operator needs for an assembly step and the intercept of a
+melt index correlation are parameters or states that change slowly, and the
+measurements that reveal them are noisy and only weakly informative.
+This chapter treats such soft sensors as recursive estimators. It derives
+recursive least squares with forgetting, shows how prior knowledge enters as
+equality and inequality constraints through a projection step, compares the
+result with moving-window least squares and the Kalman filter on a
+blending benchmark, and applies the same tools to an assembly line
+and to a semi-mechanistic polymer model with an extended Kalman
+filter.
+</p><!-- l. 7 --><p class="indent"> <span class="ec-lmbx-10x-x-109">By the end of the chapter, the reader </span>will be able to write a soft sensor
+problem in regression or state-space form; implement recursive least squares with
+forgetting and explain wind-up; impose bounds and balance equations
+on recursive estimates by projection; choose between moving-window
+least squares, recursive least squares and a Kalman filter; and combine a
+first-principles model with an extended Kalman filter to estimate a drifting
+model parameter.
+</p>
+</div>
+<!-- l. 11 --><p class="nopar"></p>
+<table class="tabular" id="TBL-35"><colgroup id="TBL-35-1g"><col id="TBL-35-1"/><col id="TBL-35-2"/></colgroup><tr id="TBL-35-1-"><td class="td01" id="TBL-35-1-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
+stage</span> </p></td><td class="td10" id="TBL-35-1-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Development
+  and
+  operation:
+  the
+  model
+  is
+  updated
+  at
+  every
+  sample</span> </p></td>
+</tr><tr id="TBL-35-2-"><td class="td01" id="TBL-35-2-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Good
+practice
+asks</span> </p></td><td class="td10" id="TBL-35-2-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Estimates
+  that
+  respect
+  physical
+  limits
+  and
+  balances;
+  tracking
+  of
+  slow
+  changes
+  without
+  amplifying
+  noise.</span> </p></td>
+</tr><tr id="TBL-35-3-"><td class="td01" id="TBL-35-3-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-35-3-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Which
+  unmeasured
+  inputs,
+  parameters
+  or
+  states
+  can
+  be
+  estimated
+  from
+  the
+  routine
+  measurements,
+  and
+  how
+  fast
+  may
+  they
+  change?</span> </p></td>
+</tr><tr id="TBL-35-4-"><td class="td01" id="TBL-35-4-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-35-4-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Measured
+  outputs,
+  measured
+  inputs,
+  a
+  balance
+  or
+  process
+  model,
+  nominal
+  values
+  and
+  physical
+  limits.</span> </p></td>
+</tr><tr id="TBL-35-5-"><td class="td01" id="TBL-35-5-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-35-5-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Recursive
+  estimates
+  with
+  their
+  uncertainty,
+  a
+  tuned
+  forgetting
+  or
+  process
+  noise,
+  a
+  check
+  of
+  identifiability.</span> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-6-1"><span class="titlemark">6.1   </span> <a id="x9-670006.1"></a>Soft sensors as estimators</h3>
+<!-- l. 15 --><p class="nopar">A soft sensor answers a question about a quantity that is not measured. When
+the answer comes from a model fitted to historical data, the question is a
+regression problem (chapter <a href="04-data-driven-models-from-linear.html#datadriven-models-from-linear-regression-to-local-learning">4</a>). When the quantity is a parameter or a state of a
+process model, the question is an <span class="ec-lmri-10x-x-109">estimation </span>problem: the model links the
+unknown quantity to the measurements, and the soft sensor inverts this link
+as the data arrive. Three examples from our own projects frame the
+chapter.
+</p>
+<ul class="itemize1">
+<li class="itemize">In a <span class="ec-lmbx-10x-x-109">blending or mixing system</span>, the flows of the inlet streams and
+     a property of the outlet are measured, but the properties of the inlet
+     streams are not. A balance of the tank turns the outlet measurements
+     into equations in the unknown inlet properties [<a id="x9-67001"></a><a id="page.221"></a><a href="#X0-abonyi2019">61</a>].
+     </li>
+<li class="itemize">On a <span class="ec-lmbx-10x-x-109">paced assembly line</span>, fixture sensors record how long each
+     product spends at each workstation, and the bill of activities says
+     which assembly activities were done there. The activity times – the
+     basis of line balancing and of the wages of the operators – follow from
+     the same kind of linear equations [<a id="x9-67002"></a><a href="#X0-ruppert2018">23</a>].
+     </li>
+<li class="itemize">In  a  <span class="ec-lmbx-10x-x-109">polymerisation  reactor</span>,  a  semi-mechanistic  model  predicts
+     the melt index from the gas composition and the residence time; one
+     parameter of the model drifts with the activity of the catalyst and is
+     corrected with every laboratory result [<a id="x9-67003"></a><a href="#X0-feil2004">31</a>, <a id="x9-67004"></a><a href="#X0-nemeth2006">60</a>].</li></ul>
+<!-- l. 23 --><p class="indent">   The first two are linear in the unknowns, and the unknowns
+change slowly or stepwise. Writing the measurement at sample
+<!-- l. 23 --><math display="inline"><mrow><mi>k</mi></mrow></math>
+as
+</p>
+<table class="equation"><tr><td>
+<!-- l. 25 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x9-67005r1"></mstyle><!-- endlabel --><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>=</mo><msubsup><mrow> <mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛗</mtext></mstyle></mstyle></mrow><mrow><mi>k</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝜃</mtext></mstyle></mstyle></mrow><mrow><mi>k</mi></mrow></msub><mo>+</mo><msub><mrow><mi>e</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>,</mo></mrow></math></td><td class="eq-no">(6.1)</td></tr></table>
+<!-- l. 28 --><p class="nopar">
+</p><!-- l. 30 --><p class="indent">   with the regressor vector <!-- l. 30 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛗</mtext></mstyle></mstyle></mrow><mrow><mi>k</mi></mrow></msub></mrow></math>
+built from measured quantities, the soft sensor must estimate the slowly varying parameter
+vector <!-- l. 30 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝜃</mtext></mstyle></mstyle></mrow><mrow><mi>k</mi></mrow></msub></mrow></math>.
+Three properties make this harder than ordinary regression. The parameters
+change, so old data must be forgotten. The excitation of the regressors
+varies – the flows of the blending tank move only a little around their
+nominal values – so the data may carry too little information for a unique
+estimate. And there is <span class="ec-lmbx-10x-x-109">prior knowledge</span>: an inlet property cannot leave its
+physical range, the efficiencies of operators average to one, a mass fraction
+lies between zero and one. Using this knowledge is the subject of this
+chapter.
+   
+</p>
+<h3 class="sectionHead" id="sec-6-2"><span class="titlemark">6.2   </span> <a id="x9-680006.2"></a>Recursive least squares with forgetting</h3>
+<!-- l. 34 --><p class="nopar">Weighted least squares with exponential forgetting minimises
+<!-- l. 34 --><math display="inline"><mrow><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>j</mi><mo>≤</mo><mi>k</mi></mrow></msub><msup><mrow><mi>λ</mi></mrow><mrow><mi>k</mi><mo>−</mo><mi>j</mi></mrow></msup><msup><mrow><mo>(</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>−</mo><msubsup><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛗</mtext></mstyle></mstyle></mrow><mrow><mi>j</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝜃</mtext></mstyle></mstyle><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>, with the
+forgetting factor <!-- l. 34 --><math display="inline"><mrow><mn>0</mn><mo>&lt;</mo><mi>λ</mi><mo>≤</mo><mn>1</mn></mrow></math>.
+Its solution can be updated sample by sample [<a id="x9-68001"></a><a id="page.222"></a><a href="#X0-ljung1999">64</a>]:
+</p>
+<table class="equation"><tr><td>
+<!-- l. 36 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x9-68002r2"></mstyle><!-- endlabel --><mtable class="aligned" displaystyle="true" rowlines="none" style=""><mtr><mtd columnalign="right"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐤</mtext></mstyle></mrow><mrow><mi>k</mi></mrow></msub></mtd> <mtd columnalign="left"><mo>=</mo><mfrac><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛗</mtext></mstyle></mstyle></mrow><mrow><mi>k</mi></mrow></msub></mrow>
+<mrow><mi>λ</mi><mo>+</mo><msubsup><mrow> <mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛗</mtext></mstyle></mstyle></mrow><mrow><mi>k</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><msub><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛗</mtext></mstyle></mstyle></mrow><mrow><mi>k</mi></mrow></msub></mrow></mfrac><mo>,</mo></mtd> <mtd columnalign="right"></mtd>
+</mtr><mtr><mtd columnalign="right"><msub><mrow><mover accent="true"><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝜃</mtext></mstyle></mstyle></mrow><mo accent="true">^</mo></mover></mrow><mrow><mi>k</mi></mrow></msub></mtd><mtd columnalign="left"><mo>=</mo><msub><mrow> <mover accent="true"><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝜃</mtext></mstyle></mstyle></mrow><mo accent="true">^</mo></mover></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><msub><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐤</mtext></mstyle></mrow><mrow><mi>k</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><mo>(</mo><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>−</mo><msubsup><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛗</mtext></mstyle></mstyle></mrow><mrow><mi>k</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><msub><mrow><mover accent="true"><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝜃</mtext></mstyle></mstyle></mrow><mo accent="true">^</mo></mover></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo><mo>,</mo></mtd>
+</mtr><mtr><mtd columnalign="right"><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow><mrow><mi>k</mi></mrow></msub></mtd> <mtd columnalign="left"><mo>=</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mi>λ</mi></mrow></mfrac> <mrow><mo fence="true" form="prefix">(</mo><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐤</mtext></mstyle></mrow><mrow><mi>k</mi></mrow></msub><msubsup><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝛗</mtext></mstyle></mstyle></mrow><mrow><mi>k</mi></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msubsup><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><mo fence="true" form="postfix">)</mo></mrow><mo>.</mo></mtd>
+</mtr> </mtable>
+</mrow></math></td><td class="eq-no">(6.2)</td></tr></table>
+<!-- l. 43 --><p class="nopar">
+</p><!-- l. 45 --><p class="indent">   The matrix <!-- l. 45 --><math display="inline"><mrow><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow><mrow><mi>k</mi></mrow></msub></mrow></math>
+is proportional to the covariance of the estimate. The forgetting
+factor sets the memory: the effective number of samples is about
+<!-- l. 45 --><math display="inline"><mrow><mn>1</mn><mo>∕</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>λ</mi><mo>)</mo></mrow></math>, so
+<!-- l. 45 --><math display="inline"><mrow><mi>λ</mi><mo>=</mo><mn>0.95</mn></mrow></math> remembers twenty
+samples and <!-- l. 45 --><math display="inline"><mrow><mi>λ</mi><mo>=</mo><mn>0.995</mn></mrow></math>
+two hundred. A short memory tracks changes quickly and passes more noise
+to the estimate; a long memory smooths the estimate and lags behind
+steps.
+</p><!-- l. 47 --><p class="indent">   Forgetting has a well-known failure mode. When the regressors
+carry no new information – the flows are constant, the line produces
+the same product type for a shift – the update (<a href="#x9-68002r2">6.2<!-- tex4ht:ref: eq-rls  --></a>) still divides
+<!-- l. 47 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow></math> by
+<!-- l. 47 --><math display="inline"><mrow><mi>λ</mi></mrow></math> at
+every sample. The covariance grows exponentially in the unexcited directions
+(<span class="ec-lmri-10x-x-109">estimator wind-up</span>), and the first informative sample after the quiet period
+moves the estimate violently. Practical implementations therefore limit the trace
+of <!-- l. 47 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow></math> or
+switch the forgetting off when it exceeds a bound; <span class="ec-lmtt-10x-x-109">ConstrainedRLS </span>does the
+latter with its <span class="ec-lmtt-10x-x-109">max_trace </span>argument.
+   
+</p>
+<h3 class="sectionHead" id="sec-6-3"><span class="titlemark">6.3   </span> <a id="x9-690006.3"></a>Prior knowledge as constraints</h3>
+<!-- l. 51 --><p class="nopar">Recursive least squares knows nothing about the physics behind the parameters.
+Its estimates can leave the physically possible range whenever the data are
+poorly informative, exactly when good estimates are most needed. Prior
+                                                                     
+
+                                                                     
+knowledge usually comes in three forms: <span class="ec-lmbx-10x-x-109">bounds </span>on individual parameters
+(<!-- l. 51 --><math display="inline"><mrow><msup><mrow><mi>𝜃</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msup><mo>≤</mo><msub><mrow><mi>𝜃</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>≤</mo><msup><mrow><mi>𝜃</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msup></mrow></math>),
+<span class="ec-lmbx-10x-x-109">equality constraints </span>from balances or normalisations
+(<!-- l. 51 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝜃</mtext></mstyle></mstyle><mo>=</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle></mrow></math>),
+and <span class="ec-lmbx-10x-x-109">inequality constraints </span>between parameters
+(<!-- l. 51 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝜃</mtext></mstyle></mstyle><mo>≤</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐝</mtext></mstyle></mrow></math>).
+</p><!-- l. 53 --><p class="indent">   The simplest way to respect them is to keep the recursive update (<a href="#x9-68002r2">6.2<!-- tex4ht:ref: eq-rls  --></a>) and
+project its result onto the feasible set. The projection that changes the
+estimate least <span class="ec-lmri-10x-x-109">in the metric of its own uncertainty </span>solves the quadratic
+programme
+</p>
+<table class="equation"><tr><td>
+<!-- l. 55 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x9-69001r3"></mstyle><!-- endlabel --><msubsup><mrow><mover accent="true"><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝜃</mtext></mstyle></mstyle></mrow><mo accent="true">^</mo></mover></mrow><mrow><mi>k</mi></mrow><mrow><mspace class="thinspace" width="0.17em"></mspace><mi>c</mi></mrow></msubsup><mo>=</mo><mi class="loglike">arg</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><munder class="msub"><mrow><mi>min</mi></mrow><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">
+𝜃</mtext></mstyle></mstyle></mrow></munder><mspace class="thickpace" width="0.28em"></mspace><msup><mrow><mo>(</mo><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝜃</mtext></mstyle></mstyle><mo>−</mo><msub><mrow><mover accent="true"><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝜃</mtext></mstyle></mstyle></mrow><mo accent="true">^</mo></mover></mrow><mrow><mi>k</mi></mrow></msub><mo>)</mo></mrow><mrow><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></mrow></msup><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow><mrow><mi>k</mi></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msubsup><mo>(</mo><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝜃</mtext></mstyle></mstyle><mo>−</mo><msub><mrow><mover accent="true"><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝜃</mtext></mstyle></mstyle></mrow><mo accent="true">^</mo></mover></mrow><mrow><mi>k</mi></mrow></msub><mo>)</mo><mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>s.t.</mtext></mstyle><mspace class="quad" width="1em"></mspace><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝜃</mtext></mstyle></mstyle><mo>=</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle><mo>,</mo><mspace class="thickpace" width="0.28em"></mspace><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐂</mtext></mstyle><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝜃</mtext></mstyle></mstyle><mo>≤</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐝</mtext></mstyle><mo>,</mo><mspace class="thickpace" width="0.28em"></mspace><msup><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝜃</mtext></mstyle></mstyle></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">min</mtext></mstyle></mrow></msup><mo>≤</mo><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝜃</mtext></mstyle></mstyle><mo>≤</mo><msup><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝜃</mtext></mstyle></mstyle></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msup><mo>.</mo></mrow></math></td><td class="eq-no">(6.3)</td></tr></table>
+<!-- l. 59 --><p class="nopar">
+</p><!-- l. 61 --><p class="indent">   The weighting by <!-- l. 61 --><math display="inline"><mrow><msubsup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow><mrow><mi>k</mi></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msubsup></mrow></math>
+matters (fig. <a href="#projection-of-a-recursive-estimate-onto-its-physical-limits-the-nearest-point-in-the-euclidean-sense-ignores-how-well-the-data-determine-each-direction-the-projection-in-the-metric-of-the-inverse-covariance-is-the-first-point-of-the-feasible-set-reached-by-the-growing-uncertainty-ellipse-of-the-estimate">6.1</a>). Parameters that are well determined by the data are moved little;
+poorly determined ones absorb the correction. The projected estimate replaces
+<!-- l. 61 --><math display="inline"><mrow><msub><mrow><mover accent="true"><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mtext mathvariant="bold">𝜃</mtext></mstyle></mstyle></mrow><mo accent="true">^</mo></mover></mrow><mrow><mi>k</mi></mrow></msub></mrow></math> in
+the next update, so the recursion itself stays within the feasible set. The same
+projection turns a Kalman filter into a constrained Kalman filter [<a id="x9-69002"></a><a id="page.224"></a><a href="#X0-simon2010">65</a>], and it is
+the method of our blending study [<a id="x9-69003"></a><a href="#X0-abonyi2019">61</a>].
+</p>
+<figure class="figure">
+<!-- l. 63 --><p class="noindent" id="projection-of-a-recursive-estimate-onto-its-physical-limits-the-nearest-point-in-the-euclidean-sense-ignores-how-well-the-data-determine-each-direction-the-projection-in-the-metric-of-the-inverse-covariance-is-the-first-point-of-the-feasible-set-reached-by-the-growing-uncertainty-ellipse-of-the-estimate"><img alt="Figure 6.1" class="exfig" src="figures/concepts/07-projection.png"/> <a id="x9-69004r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.1. </span></span><span class="content"><span class="ec-lmr-10">Projection of a recursive estimate onto its physical limits. The nearest
+point in the Euclidean sense ignores how well the data determine each direction;
+the projection in the metric of the inverse covariance is the first point of the feasible
+set reached by the growing uncertainty ellipse of the estimate.</span> </span></figcaption><!-- tex4ht:label?: x9-69004r1  -->
+</figure>
+<!-- l. 65 --><p class="nopar"><span class="ec-lmbx-10x-x-109">The method in brief</span>
+</p><!-- l. 66 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Constrained recursive estimation. </span>(1) Write the measurement equation
+in the regression form (<a href="#x9-67005r1">6.1<!-- tex4ht:ref: eq-linear-regression  --></a>) from a balance or process model. (2) Collect the prior
+knowledge: nominal values, physical ranges, balances. (3) Choose the memory – a
+forgetting factor, a window length or the process noise of a Kalman filter – from
+the expected speed of change. (4) At each sample, update the estimate and its
+covariance, then project the estimate onto the feasible set with (<a href="#x9-69001r3">6.3<!-- tex4ht:ref: eq-projection  --></a>). (5) Guard
+against wind-up with a bound on the trace of the covariance. (6) Judge the
+estimator on simulated data with known truth before trusting it on the
+plant.
+   
+</p>
+<h3 class="sectionHead" id="sec-6-4"><span class="titlemark">6.4   </span> <a id="x9-700006.4"></a>Estimating unmeasured inlet properties of a blending tank</h3>
+<!-- l. 71 --><p class="nopar">A well-mixed tank of constant volume
+<!-- l. 71 --><math display="inline"><mrow><mi>V</mi></mrow></math> receives five streams
+with measured flows <!-- l. 71 --><math display="inline"><mrow><msub><mrow><mi>q</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math> and
+unknown properties <!-- l. 71 --><math display="inline"><mrow><msub><mrow><mi>u</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>;
+the property <!-- l. 71 --><math display="inline"><mrow><mi>x</mi></mrow></math>
+of the outlet is measured. The component balance
+<!-- l. 71 --><math display="inline"><mrow><mi>V</mi><mspace class="thinspace" width="0.17em"></mspace><mstyle mathvariant="normal"><mtext mathvariant="normal">d</mtext></mstyle><mi>x</mi><mo>∕</mo><mstyle mathvariant="normal"><mtext mathvariant="normal">d</mtext></mstyle><mi>t</mi><mo>=</mo><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>q</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>(</mo><msub><mrow><mi>u</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>−</mo><mi>x</mi><mo>)</mo></mrow></math> is exact
+in discrete time when the flows and inlet properties are constant over a sampling
+interval <!-- l. 71 --><math display="inline"><mrow><mi mathvariant="normal">Δ</mi><mi>t</mi></mrow></math>:
+</p>
+<figure class="figure">
+<!-- l. 73 --><p class="noindent" id="the-simulated-blending-tank-five-streams-with-measured-flows-and-unmeasured-properties-enter-a-wellmixed-tank-only-the-property-of-the-outlet-is-measured-the-soft-sensor-estimates-the-five-inlet-properties"><img alt="Figure 6.2" class="exfig" src="figures/concepts/06-blending.png"/> <a id="x9-70001r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.2. </span></span><span class="content"><span class="ec-lmr-10">The simulated blending tank. Five streams with measured flows and
+unmeasured properties enter a well-mixed tank; only the property of the outlet is
+measured. The soft sensor estimates the five inlet properties.</span> </span></figcaption><!-- tex4ht:label?: x9-70001r2  -->
+</figure>
+<table class="equation"><tr><td>
+<!-- l. 75 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x9-70002r4"></mstyle><!-- endlabel --><msub><mrow><mi>x</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>=</mo><msub><mrow><mi>a</mi></mrow><mrow><mi>k</mi></mrow></msub><msub><mrow><mi>x</mi></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><msub><mrow><mi>a</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>)</mo><mspace class="thinspace" width="0.17em"></mspace><mfrac><mrow><munder class="msub"><mrow><mo>∑</mo></mrow><mrow><mi>i</mi></mrow></munder><msub><mrow><mi>q</mi></mrow><mrow><mi>i</mi><mo>,</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><msub><mrow><mi>u</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow>
+<mrow><msub><mrow><mi>q</mi></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></mfrac><mo>,</mo><mspace class="qquad" width="2em"></mspace><msub><mrow><mi>a</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>=</mo><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><msub><mrow><mi>q</mi></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>∕</mo><mi>V</mi></mrow></msup><mo>,</mo><mspace class="quad" width="1em"></mspace><mi>q</mi><mo>=</mo><munder class="msub"><mrow><mo>∑</mo></mrow><mrow><mi>i</mi></mrow></munder><msub><mrow><mi>q</mi></mrow><mrow><mi>i</mi></mrow></msub><mo>.</mo></mrow></math></td><td class="eq-no">(6.4)</td></tr></table>
+<!-- l. 78 --><p class="nopar">
+</p><!-- l. 80 --><p class="indent">   Rearranged, <!-- l. 80 --><math display="inline"><mrow><msub><mrow><mi>y</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>=</mo><msub><mrow><mi>q</mi></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>(</mo><msub><mrow><mi>x</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>−</mo><msub><mrow><mi>a</mi></mrow><mrow><mi>k</mi></mrow></msub><msub><mrow><mi>x</mi></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo><mo>∕</mo><mo>(</mo><mn>1</mn><mo>−</mo><msub><mrow><mi>a</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>)</mo><mo>=</mo><msub><mrow><mo>∑</mo><!-- nolimits --></mrow><mrow><mi>i</mi></mrow></msub><msub><mrow><mi>q</mi></mrow><mrow><mi>i</mi><mo>,</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>u</mi></mrow><mrow><mi>i</mi></mrow></msub></mrow></math>:
+the inlet flows are the regressors and the inlet properties the parameters
+of (<a href="#x9-67005r1">6.1<!-- tex4ht:ref: eq-linear-regression  --></a>). The simulated data set <span class="ec-lmtt-10x-x-109">make_blending </span>reproduces the
+benchmark of [<a id="x9-70003"></a><a id="page.230"></a><a href="#X0-abonyi2019">61</a>] (fig. <a href="#the-simulated-blending-tank-five-streams-with-measured-flows-and-unmeasured-properties-enter-a-wellmixed-tank-only-the-property-of-the-outlet-is-measured-the-soft-sensor-estimates-the-five-inlet-properties">6.2</a>): five streams with flows of about 0.06 and
+<!-- l. 80 --><math display="inline"><mrow><mi>V</mi><mo>=</mo><mn>1</mn></mrow></math>, inlet properties
+that change stepwise, drift and oscillate, and the prior knowledge that every property
+stays within <!-- l. 80 --><math display="inline"><mrow><mo>±</mo><mn>20</mn><mspace class="thinspace" width="0.17em"></mspace><mo>%</mo></mrow></math>
+of its nominal value.
+<a id="x9-70004r1"></a>
+</p><!-- l. 82 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 6.1 Unmeasured inlet properties of a blending tank</span>
+</p><!-- l. 83 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Estimate the five inlet properties of the simulated blending tank
+(fig. <a href="#the-simulated-blending-tank-five-streams-with-measured-flows-and-unmeasured-properties-enter-a-wellmixed-tank-only-the-property-of-the-outlet-is-measured-the-soft-sensor-estimates-the-five-inlet-properties">6.2</a>) from the measured flows and outlet property, and measure what the
+physical bounds contribute.
+</p><!-- l. 85 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>The balance is written in regression form;
+moving-window least squares (window of 40 samples), recursive least squares
+with <!-- l. 85 --><math display="inline"><mrow><mi>λ</mi><mo>=</mo><mn>0.95</mn></mrow></math>
+and a random-walk Kalman filter are run, each with and without the bounds of
+<!-- l. 85 --><math display="inline"><mrow><mo>±</mo><mn>20</mn><mspace class="thinspace" width="0.17em"></mspace><mo>%</mo></mrow></math>
+around the nominal properties.
+</p>
+<!-- l. 87 --><pre class="lstinputlisting" id="listing-26"><span class="label"><a id="x9-70005r30"></a></span><span style="color:#000000"><span class="ec-lmtt-9">data</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.datasets.make_blending()</span> 
+</span><span class="label"><a id="x9-70006r31"></a></span><span style="color:#000000"><span class="ec-lmtt-9">flows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= data[[f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">q</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">i</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">i</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">range</span></span><span style="color:#000000"><span class="ec-lmtt-9">(1,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">6)]]</span> 
+</span><span class="label"><a id="x9-70007r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Phi</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y = es.blending_regression(data[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">x</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">flows, volume=1.0, dt=1.0)</span> 
+</span><span class="label"><a id="x9-70008r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">nominal</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.datasets.BLENDING_NOMINAL</span> 
+</span><span class="label"><a id="x9-70009r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">lb</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ub = 0.8 * nominal, 1.2 * nominal</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">prior knowledge:</span> <!-- l. 34 --><math display="inline"><mo>±</mo></math><span class="ec-lmtti-10x-x-90">20 % around nominal</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                            </span><span class="ec-lmtt-8">06_recursive/plot_06_recursive</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/06_recursive/plot_06_recursive.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 87 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/06_recursive/plot_06_recursive.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 89 --></p><pre class="lstinputlisting" id="listing-27"><span class="label"><a id="x9-70012r41"></a></span><span style="color:#000000"><span class="ec-lmtt-9">estimators</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x9-70013r42"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">moving</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">window</span></span><span style="color:#008662"> <span class="ec-lmtt-9">LS"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">es.MovingWindowLS(nominal, window=40),</span> 
+</span><span class="label"><a id="x9-70014r43"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">moving</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">window</span></span><span style="color:#008662"> <span class="ec-lmtt-9">LS, bounds"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">es.MovingWindowLS(nominal, window=40, lb=lb, ub=ub),</span> 
+</span><span class="label"><a id="x9-70015r44"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RLS</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">es.ConstrainedRLS(nominal, forgetting=0.95, P0=10.0),</span> 
+</span><span class="label"><a id="x9-70016r45"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RLS</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">QP</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">es.ConstrainedRLS(nominal, forgetting=0.95, P0=10.0, lb=lb, ub=ub),</span> 
+</span><span class="label"><a id="x9-70017r46"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Kalman</span></span><span style="color:#008662"> <span class="ec-lmtt-9">filter"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">es.RandomWalkKalman(nominal, Q=1e-4, R=1e-4, P0=0.1),</span> 
+</span><span class="label"><a id="x9-70018r47"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Kalman</span></span><span style="color:#008662"> <span class="ec-lmtt-9">filter, bounds"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">es.RandomWalkKalman(</span> 
+</span><span class="label"><a id="x9-70019r48"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">nominal, Q=1e-4, R=1e-4, P0=0.1, lb=lb, ub=ub</span> 
+</span><span class="label"><a id="x9-70020r49"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">),</span> 
+</span><span class="label"><a id="x9-70021r50"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x9-70022r51"></a></span><span style="color:#000000"><span class="ec-lmtt-9">estimates</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {name: est.run(Phi, y)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">name, est</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">estimators.items()}</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                            </span><span class="ec-lmtt-8">06_recursive/plot_06_recursive</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/06_recursive/plot_06_recursive.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 89 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/06_recursive/plot_06_recursive.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><div class="table">
+<!-- l. 91 --><p class="indent"> </p><figure class="float" id="x9-70025r1"><span id="estimation-of-the-five-inlet-properties-of-the-simulated-blending-tank-sum-over-the-streams-of-the-rms-relative-errors-after-the-first-samples-performance-index-and-the-largest-relative-error-of-any-stream"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 6.1.  </span></span><span class="content"><span class="ec-lmr-10">Estimation  of  the  five  inlet  properties  of  the  simulated  blending
+tank: sum over the streams of the RMS relative errors after the first 30 samples
+(performance index), and the largest relative error of any stream.</span> </span></figcaption><!-- tex4ht:label?: x9-70025r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-36"><colgroup id="TBL-36-1g"><col id="TBL-36-1"/><col id="TBL-36-2"/><col id="TBL-36-3"/></colgroup><tr id="TBL-36-1-"><td class="td11" id="TBL-36-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-36-1-2" style="text-align:right; white-space:nowrap;"> performance index  </td><td class="td11" id="TBL-36-1-3" style="text-align:right; white-space:nowrap;"> largest relative error  </td>
+</tr><tr id="TBL-36-2-"><td class="td11" id="TBL-36-2-1" style="text-align:left; white-space:nowrap;"> moving-window LS             </td><td class="td11" id="TBL-36-2-2" style="text-align:right; white-space:nowrap;">            0.576  </td><td class="td11" id="TBL-36-2-3" style="text-align:right; white-space:nowrap;">              0.864  </td>
+</tr><tr id="TBL-36-3-"><td class="td11" id="TBL-36-3-1" style="text-align:left; white-space:nowrap;"> moving-window LS, bounds  </td><td class="td11" id="TBL-36-3-2" style="text-align:right; white-space:nowrap;">            0.448  </td><td class="td11" id="TBL-36-3-3" style="text-align:right; white-space:nowrap;">              0.272  </td>
+</tr><tr id="TBL-36-4-"><td class="td11" id="TBL-36-4-1" style="text-align:left; white-space:nowrap;"> RLS                                </td><td class="td11" id="TBL-36-4-2" style="text-align:right; white-space:nowrap;">            0.439  </td><td class="td11" id="TBL-36-4-3" style="text-align:right; white-space:nowrap;">              0.426  </td>
+</tr><tr id="TBL-36-5-"><td class="td11" id="TBL-36-5-1" style="text-align:left; white-space:nowrap;"> RLS-QP                           </td><td class="td11" id="TBL-36-5-2" style="text-align:right; white-space:nowrap;">            0.369  </td><td class="td11" id="TBL-36-5-3" style="text-align:right; white-space:nowrap;">              0.265  </td>
+</tr><tr id="TBL-36-6-"><td class="td11" id="TBL-36-6-1" style="text-align:left; white-space:nowrap;"> Kalman filter                    </td><td class="td11" id="TBL-36-6-2" style="text-align:right; white-space:nowrap;">            0.285  </td><td class="td11" id="TBL-36-6-3" style="text-align:right; white-space:nowrap;">              0.179  </td>
+</tr><tr id="TBL-36-7-"><td class="td11" id="TBL-36-7-1" style="text-align:left; white-space:nowrap;"> Kalman filter, bounds         </td><td class="td11" id="TBL-36-7-2" style="text-align:right; white-space:nowrap;">            0.285  </td><td class="td11" id="TBL-36-7-3" style="text-align:right; white-space:nowrap;">              0.179  </td>
+</tr></table> </div>
+</figure>
+</div>
+<figure class="figure">
+<!-- l. 93 --><p class="noindent" id="inlet-properties-of-two-streams-of-the-simulated-blending-tank-and-their-recursive-estimates-unconstrained-rls-grey-leaves-the-physical-range-dashed-when-the-flows-carry-little-information-the-projection-keeps-rlsqp-vermilion-inside-it"><img alt="Figure 6.3" class="exfig" src="figures/06_recursive/plot_06_recursive_1.png"/> <a id="x9-70026r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.3. </span></span><span class="content"><span class="ec-lmr-10">Inlet properties of two streams of the simulated blending tank and
+their  recursive  estimates.  Unconstrained  RLS  (grey)  leaves  the  physical  range
+(dashed) when the flows carry little information; the projection keeps RLS-QP
+(vermilion) inside it.</span> </span></figcaption><!-- tex4ht:label?: x9-70026r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/06_recursive/plot_06_recursive.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/06_recursive/plot_06_recursive.html" target="_blank" rel="noopener">Example <code>plot_06_recursive.py</code> in the gallery</a></p></figure>
+<!-- l. 95 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The flows of the five streams fluctuate only a little and
+together, so the data determine the total contribution of the streams well and
+the split between them poorly. Moving-window least squares swings to
+an 86 % error in some stream when the window holds little excitation;
+with the bounds its largest error falls to 27 % and its index from 0.58
+to 0.45. Recursive least squares improves from 0.44 to 0.37 (table <a href="#estimation-of-the-five-inlet-properties-of-the-simulated-blending-tank-sum-over-the-streams-of-the-rms-relative-errors-after-the-first-samples-performance-index-and-the-largest-relative-error-of-any-stream">6.1</a>,
+fig. <a href="#inlet-properties-of-two-streams-of-the-simulated-blending-tank-and-their-recursive-estimates-unconstrained-rls-grey-leaves-the-physical-range-dashed-when-the-flows-carry-little-information-the-projection-keeps-rlsqp-vermilion-inside-it">6.3</a>). The well-tuned Kalman filter, whose random-walk model limits the
+speed of change, is the best of all, and the bounds are never active for
+it.
+</p><!-- l. 97 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>Constraints are a cheap and robust remedy where the estimator is
+poorly determined, and they never hurt; but they do not replace a good model of
+how fast the unknowns can change – the conclusion of the original study
+[<a id="x9-70027"></a><a id="page.237"></a><a href="#X0-abonyi2019">61</a>].
+</p><!-- l. 100 --><p class="indent">   Figure <a href="#trace-of-the-covariance-matrix-of-the-constrained-rls-estimator-with-forgetting-factor-on-the-simulated-blending-tank-without-and-with-an-upper-bound-on-the-trace-the-legend-gives-the-performance-index-of-each-estimator">6.4</a> shows the wind-up of the covariance in the same problem. With
+<!-- l. 100 --><math display="inline"><mrow><mi>λ</mi><mo>=</mo><mn>0.95</mn></mrow></math> and five weakly excited
+directions, the trace of <!-- l. 100 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow></math>
+grows by three orders of magnitude within 200 samples. Here the excitation never
+disappears entirely and the large covariance merely makes the estimator nervous;
+limiting the trace makes it calmer but slower, and its index rises from 0.33 to
+0.41. Wind-up protection is insurance against a quiet period, and its price is paid
+in tracking.
+</p>
+<figure class="figure">
+<!-- l. 102 --><p class="noindent" id="trace-of-the-covariance-matrix-of-the-constrained-rls-estimator-with-forgetting-factor-on-the-simulated-blending-tank-without-and-with-an-upper-bound-on-the-trace-the-legend-gives-the-performance-index-of-each-estimator"><img alt="Figure 6.4" class="exfig" src="figures/06_recursive/plot_06_recursive_2.png"/> <a id="x9-70028r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.4. </span></span><span class="content"><span class="ec-lmr-10">Trace of the covariance matrix of the constrained RLS estimator with
+forgetting factor 0.95 on the simulated blending tank, without and with an upper
+bound on the trace. The legend gives the performance index of each estimator.</span> </span></figcaption><!-- tex4ht:label?: x9-70028r4  -->
+</figure>
+<h3 class="sectionHead" id="sec-6-5"><span class="titlemark">6.5   </span> <a id="x9-710006.5"></a>Activity times on an assembly line</h3>
+<!-- l. 106 --><p class="nopar">The second application moves from a process plant to a production line. On the
+wire-harness assembly line studied in [<a id="x9-71001"></a><a id="page.240"></a><a href="#X0-ruppert2018">23</a>], products of many variants move on a
+paced conveyor through a series of workstations. Sensors in the fixtures and an
+indoor positioning system record when a product enters and leaves each station;
+the bill of activities of the variant says which activities – inserting a wire,
+taping, mounting a clip – were done there. The time spent at station
+<!-- l. 106 --><math display="inline"><mrow><mi>s</mi></mrow></math> is
+therefore
+</p>
+<table class="equation"><tr><td>
+<!-- l. 108 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x9-71002r5"></mstyle><!-- endlabel --><msub><mrow><mi>t</mi></mrow><mrow><mi>p</mi><mo>,</mo><mi>s</mi></mrow></msub><mo>=</mo><msub><mrow><mi>η</mi></mrow><mrow><mi>s</mi></mrow></msub><munder class="msub"><mrow><mo>∑</mo></mrow><mrow><mi>j</mi></mrow></munder><msub><mrow><mi>n</mi></mrow><mrow><mi>p</mi><mo>,</mo><mi>s</mi><mo>,</mo><mi>j</mi></mrow></msub><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mi>𝜃</mi></mrow><mrow><mi>j</mi></mrow></msub><mo>+</mo><msub><mrow><mi>e</mi></mrow><mrow><mi>p</mi><mo>,</mo><mi>s</mi></mrow></msub><mo>,</mo></mrow></math></td><td class="eq-no">(6.5)</td></tr></table>
+<!-- l. 111 --><p class="nopar">
+</p><!-- l. 113 --><p class="indent">   where <!-- l. 113 --><math display="inline"><mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>p</mi><mo>,</mo><mi>s</mi><mo>,</mo><mi>j</mi></mrow></msub></mrow></math> counts the
+activities of type <!-- l. 113 --><math display="inline"><mrow><mi>j</mi></mrow></math> on
+product <!-- l. 113 --><math display="inline"><mrow><mi>p</mi></mrow></math> at the station,
+<!-- l. 113 --><math display="inline"><mrow><msub><mrow><mi>𝜃</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math> is the standard time
+of the activity and <!-- l. 113 --><math display="inline"><mrow><msub><mrow><mi>η</mi></mrow><mrow><mi>s</mi></mrow></msub></mrow></math>
+the relative speed of the operator at the station. The standard times are the
+basis of line balancing, and their estimate is a soft sensor of the line: it
+measures what no sensor measures, continuously and for every variant.
+Its estimates feed the design of experiments that chooses informative
+product sequences and the fault detection that flags unusual stations
+[<a href="#X0-ruppert2018">23</a>].
+                                                                     
+
+                                                                     
+</p><!-- l. 115 --><p class="indent">   Equation (<a href="#x9-71002r5">6.5<!-- tex4ht:ref: eq-activity  --></a>) is bilinear: neither the activity times nor the
+efficiencies can be found without the other, and the product
+<!-- l. 115 --><math display="inline"><mrow><msub><mrow><mi>η</mi></mrow><mrow><mi>s</mi></mrow></msub><msub><mrow><mi>𝜃</mi></mrow><mrow><mi>j</mi></mrow></msub></mrow></math> is
+unchanged if all efficiencies are doubled and all times halved. The ambiguity
+disappears with one piece of prior knowledge, an equality constraint: the
+efficiencies average to one. The data set <span class="ec-lmtt-10x-x-109">make_assembly_line </span>simulates 1000
+products of 24 variants on six stations, with planted changes – activity <span class="ec-lmtt-10x-x-109">a2</span>
+becomes 15 % slower from the 200th product, <span class="ec-lmtt-10x-x-109">a5 </span>20 % slower from the 300th, and
+the operator of station 2 slows down by 10 % from the 250th. Two constrained
+estimators run in alternation: the activity times with bounds of half and
+twice their nominal values, the efficiencies with bounds and the equality
+constraint.
+<a id="x9-71003r2"></a>
+</p><!-- l. 117 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 6.2 Activity times and operator speeds</span>
+</p><!-- l. 118 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Estimate the eight activity times and the six operator speeds of the
+simulated line from station times and bills of activities, and check whether the
+planted changes are found and kept apart.
+</p><!-- l. 120 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>Two constrained recursive estimators run in alternation
+for every product: the activity times with bounds of half and twice their nominal
+values, the efficiencies with bounds and the equality constraint that they average
+to one.
+</p>
+<!-- l. 122 --><pre class="lstinputlisting" id="listing-28"><span class="label"><a id="x9-71004r128"></a></span><span style="color:#000000"><span class="ec-lmtt-9">theta</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= es.ConstrainedRLS(</span> 
+</span><span class="label"><a id="x9-71005r129"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">nom, forgetting=0.995, P0=1.0, lb=0.5 * nom, ub=2.0 * nom, names=acts</span> 
+</span><span class="label"><a id="x9-71006r130"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-71007r131"></a></span><span style="color:#000000"><span class="ec-lmtt-9">n_st</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">stations</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-71008r132"></a></span><span style="color:#000000"><span class="ec-lmtt-9">eff</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= es.ConstrainedRLS(</span> 
+</span><span class="label"><a id="x9-71009r133"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">np.ones(n_st),</span> 
+</span><span class="label"><a id="x9-71010r134"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">forgetting=0.99,</span> 
+</span><span class="label"><a id="x9-71011r135"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">P0=0.01,</span> 
+</span><span class="label"><a id="x9-71012r136"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">lb=0.7,</span> 
+</span><span class="label"><a id="x9-71013r137"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">ub=1.4,</span> 
+</span><span class="label"><a id="x9-71014r138"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">A_eq=np.ones((1, n_st)) / n_st,</span> 
+</span><span class="label"><a id="x9-71015r139"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">b_eq=[1.0],</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">mean efficiency = 1</span> 
+</span><span class="label"><a id="x9-71016r140"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">names=[f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">station</span></span><span style="color:#008662"> <span class="ec-lmtt-9">{s}"</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">stations],</span> 
+</span><span class="label"><a id="x9-71017r141"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-71018r142"></a></span><span style="color:#000000"><span class="ec-lmtt-9">history_theta</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">history_eff = [], []</span> 
+</span><span class="label"><a id="x9-71019r143"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">product, rows</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">R.groupby(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">product</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x9-71020r144"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">counts, t, s</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">zip</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">acts</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_numpy</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">float</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rows[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">time</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">rows[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">station</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x9-71021r145"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">i = stations.index(s)</span> 
+</span><span class="label"><a id="x9-71022r146"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">theta.update(counts * eff.theta_[i], t)</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">station time = eff</span> <!-- l. 146 --><math display="inline"><mo>⋅</mo></math> <span class="ec-lmtti-10x-x-90">counts</span><!-- l. 146 --><math display="inline"><mstyle mathvariant="sans-serif"><mtext mathvariant="sans-serif">𝖳</mtext></mstyle></math> <!-- l. 146 --><math display="inline"><mi>𝜃</mi></math> 
+</span><span class="label"><a id="x9-71023r147"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">phi = np.zeros(n_st)</span> 
+</span><span class="label"><a id="x9-71024r148"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">phi[i] = counts @ theta.theta_</span> 
+</span><span class="label"><a id="x9-71025r149"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">eff.update(phi, t)</span> 
+</span><span class="label"><a id="x9-71026r150"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">history_theta.append(theta.theta_.copy())</span> 
+</span><span class="label"><a id="x9-71027r151"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">history_eff.append(eff.theta_.copy())</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                            </span><span class="ec-lmtt-8">06_recursive/plot_06_recursive</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/06_recursive/plot_06_recursive.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 122 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/06_recursive/plot_06_recursive.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 124 --><p class="noindent" id="activity-times-on-the-simulated-assembly-line-relative-to-their-nominal-values-left-dashed-lines-truth-and-relative-operator-times-of-three-stations-right-the-estimator-follows-the-slower-activities-and-separates-the-slower-operator-at-station-from-the-activity-times"><img alt="Figure 6.5" class="exfig" src="figures/06_recursive/plot_06_recursive_3.png"/> <a id="x9-71030r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.5. </span></span><span class="content"><span class="ec-lmr-10">Activity times on the simulated assembly line relative to their nominal
+values (left; dashed lines: truth) and relative operator times of three stations (right).
+The estimator follows the slower activities and separates the slower operator at
+station 2 from the activity times.</span> </span></figcaption><!-- tex4ht:label?: x9-71030r5  -->
+</figure>
+<div class="table">
+<!-- l. 126 --><p class="indent"> </p><figure class="float" id="x9-71031r2"><span id="estimated-and-true-times-of-the-two-activities-that-slow-down-and-the-relative-operator-time-at-station-after-and-products-the-true-efficiency-is-normalised-to-a-mean-of-one-over-the-stations"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 6.2. </span></span><span class="content"><span class="ec-lmr-10">Estimated and true times of the two activities that slow down, and the
+relative operator time at station 2, after 151 and 1000 products. The true efficiency
+is normalised to a mean of one over the stations.</span> </span></figcaption><!-- tex4ht:label?: x9-71031r2  -->
+<div class="tabular">
+<table class="tabular" id="TBL-37"><colgroup id="TBL-37-1g"><col id="TBL-37-1"/><col id="TBL-37-2"/><col id="TBL-37-3"/><col id="TBL-37-4"/></colgroup><tr id="TBL-37-1-"><td class="td11" id="TBL-37-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-37-1-2" style="text-align:right; white-space:nowrap;"> a2 [s]  </td><td class="td11" id="TBL-37-1-3" style="text-align:right; white-space:nowrap;"> a5 [s]  </td><td class="td11" id="TBL-37-1-4" style="text-align:right; white-space:nowrap;"> station 2 efficiency  </td>
+</tr><tr id="TBL-37-2-"><td class="td11" id="TBL-37-2-1" style="text-align:left; white-space:nowrap;"> estimate, product 151   </td><td class="td11" id="TBL-37-2-2" style="text-align:right; white-space:nowrap;">  19.9  </td><td class="td11" id="TBL-37-2-3" style="text-align:right; white-space:nowrap;">  14.9  </td><td class="td11" id="TBL-37-2-4" style="text-align:right; white-space:nowrap;">             1.01  </td>
+</tr><tr id="TBL-37-3-"><td class="td11" id="TBL-37-3-1" style="text-align:left; white-space:nowrap;"> true, product 151         </td><td class="td11" id="TBL-37-3-2" style="text-align:right; white-space:nowrap;">   20  </td><td class="td11" id="TBL-37-3-3" style="text-align:right; white-space:nowrap;">   15  </td><td class="td11" id="TBL-37-3-4" style="text-align:right; white-space:nowrap;">                1  </td>
+</tr><tr id="TBL-37-4-"><td class="td11" id="TBL-37-4-1" style="text-align:left; white-space:nowrap;"> estimate, product 1000  </td><td class="td11" id="TBL-37-4-2" style="text-align:right; white-space:nowrap;">  24.2  </td><td class="td11" id="TBL-37-4-3" style="text-align:right; white-space:nowrap;">  18.1  </td><td class="td11" id="TBL-37-4-4" style="text-align:right; white-space:nowrap;">              1.1  </td>
+</tr><tr id="TBL-37-5-"><td class="td11" id="TBL-37-5-1" style="text-align:left; white-space:nowrap;"> true, product 1000       </td><td class="td11" id="TBL-37-5-2" style="text-align:right; white-space:nowrap;">   23  </td><td class="td11" id="TBL-37-5-3" style="text-align:right; white-space:nowrap;">   18  </td><td class="td11" id="TBL-37-5-4" style="text-align:right; white-space:nowrap;">             1.08  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 128 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>After 150 products all estimates are within 1 % of the truth;
+after 1000 the slower activities are found within about 5 % and the slower
+operator within 2 % (fig. <a href="#activity-times-on-the-simulated-assembly-line-relative-to-their-nominal-values-left-dashed-lines-truth-and-relative-operator-times-of-three-stations-right-the-estimator-follows-the-slower-activities-and-separates-the-slower-operator-at-station-from-the-activity-times">6.5</a>, table <a href="#estimated-and-true-times-of-the-two-activities-that-slow-down-and-the-relative-operator-time-at-station-after-and-products-the-true-efficiency-is-normalised-to-a-mean-of-one-over-the-stations">6.2</a>). When the operator of station 2 slows
+down, the estimator first attributes part of the change to the activities done
+there, and the equality constraint pushes the other efficiencies slightly below one
+to compensate.
+</p><!-- l. 130 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>The bilinear structure has a price: a slower operator and a harder
+activity can be told apart only when the same activity is done at several stations
+or by several operators – an identifiability condition that the design of the
+product sequence can secure. Section <a href="19-manufacturing-and-beyond.html#activity-times-in-wireharness-assembly">19.2</a> shows the industrial setting and the
+use of the same data for fault detection.
+   
+</p>
+<h3 class="sectionHead" id="sec-6-6"><span class="titlemark">6.6   </span> <a id="x9-720006.6"></a>A semi-mechanistic soft sensor with an extended Kalman filter</h3>
+<!-- l. 135 --><p class="nopar">When the unknown is a state of a nonlinear dynamic model, the natural estimator is
+the extended Kalman filter. The melt index soft sensor of the simulated polyethylene
+reactor (section <a href="05-hybrid-and-semi-mechanistic-models.html#the-melt-index-of-a-polyethylene-reactor">5.2</a>) follows the approach of [<a id="x9-72001"></a><a id="page.247"></a><a href="#X0-feil2004">31</a>]: the bed of the gas-phase
+reactor is treated as a well-mixed vessel whose melt index relaxes towards the
+instantaneous melt index of the polymer currently produced, with the residence
+time <!-- l. 135 --><math display="inline"><mrow><mi>τ</mi></mrow></math>
+of the bed as time constant,
+</p>
+<table class="equation"><tr><td>
+<!-- l. 137 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x9-72002r6"></mstyle><!-- endlabel --><mfrac><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">d</mtext></mstyle><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mstyle mathvariant="normal"><mtext mathvariant="normal">MI</mtext></mstyle></mrow>
+<mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">d</mtext></mstyle><mi>t</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow>
+<mrow><mi>τ</mi></mrow></mfrac> <mrow><mo fence="true" form="prefix">(</mo><mrow><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">MI</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo>−</mo><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mstyle mathvariant="normal"><mtext mathvariant="normal">MI</mtext></mstyle></mrow><mo fence="true" form="postfix">)</mo></mrow><mo>,</mo><mspace class="qquad" width="2em"></mspace><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">MI</mtext></mstyle></mrow><mrow><mi>i</mi></mrow></msub><mo>=</mo><msub><mrow><mi>a</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>+</mo><msub><mrow><mi>a</mi></mrow><mrow><mn>1</mn></mrow></msub> <mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --> <mfrac><mrow><mo>[</mo><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">H</mtext></mstyle></mrow><mrow><mn>2</mn></mrow></msub><mo>]</mo></mrow>
+<mrow><mo>[</mo><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">C</mtext></mstyle></mrow><mrow><mn>2</mn></mrow></msub><mo>]</mo></mrow></mfrac><mo>+</mo><msub><mrow><mi>a</mi></mrow><mrow><mn>2</mn></mrow></msub><mfrac><mrow><mo>[</mo><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">C</mtext></mstyle></mrow><mrow><mn>4</mn></mrow></msub><mo>]</mo></mrow>
+<mrow><mo>[</mo><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">C</mtext></mstyle></mrow><mrow><mn>2</mn></mrow></msub><mo>]</mo></mrow></mfrac><mo>+</mo><msub><mrow><mi>a</mi></mrow><mrow><mn>3</mn></mrow></msub><mo>(</mo><mi>T</mi><mo>−</mo><msub><mrow><mi>T</mi></mrow><mrow><mn>0</mn></mrow></msub><mo>)</mo><mo>.</mo></mrow></math></td><td class="eq-no">(6.6)</td></tr></table>
+<!-- l. 141 --><p class="nopar">
+</p><!-- l. 143 --><p class="indent">   The coefficients <!-- l. 143 --><math display="inline"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow></math>–<!-- l. 143 --><math display="inline"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mn>3</mn></mrow></msub></mrow></math>
+come from the steady-state correlation; the intercept
+<!-- l. 143 --><math display="inline"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mn>0</mn></mrow></msub></mrow></math>
+reflects the catalyst, whose activity profile changes with the batch and with time
+and influences the operating conditions of the reactor [<a id="x9-72003"></a><a id="page.248"></a><a href="#X0-nemeth2006">60</a>]. Augmenting the state
+with <!-- l. 143 --><math display="inline"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mn>0</mn></mrow></msub></mrow></math>,
+modelled as a random walk, lets the filter correct the model with every laboratory
+result. Between the results the filter only predicts; <span class="ec-lmtt-10x-x-109">ExtendedKalmanFilter</span>
+accepts missing measurements as <span class="ec-lmtt-10x-x-109">NaN</span>.
+<a id="x9-72004r3"></a>
+</p><!-- l. 145 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 6.3 The melt index with an extended Kalman filter</span>
+</p><!-- l. 146 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Estimate the melt index of the simulated reactor and the drifting intercept
+<!-- l. 146 --><math display="inline"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mn>0</mn></mrow></msub></mrow></math>
+through five months and ten grade transitions.
+</p><!-- l. 148 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>An extended Kalman filter on the mixing model, with the state
+augmented by <!-- l. 148 --><math display="inline"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mn>0</mn></mrow></msub></mrow></math>
+as a random walk, corrected with every laboratory result.
+</p>
+<!-- l. 150 --><pre class="lstinputlisting" id="listing-29"><span class="label"><a id="x9-72005r223"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">def</span></span><span style="color:#000000"> <span class="ec-lmtt-9">f(x, u):</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">x = [ln MI of the bed, intercept a0]</span> 
+</span><span class="label"><a id="x9-72006r224"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">ln_mi_inst = x[1] + 1.05 * u[0] + 3.5 * u[1] + 0.045 * (u[2] - 88)</span> 
+</span><span class="label"><a id="x9-72007r225"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">return</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.array([x[0] + dt / u[3] * (ln_mi_inst - x[0]), x[1]])</span> 
+</span><span class="label"><a id="x9-72008r226"></a></span> 
+<span class="label"><a id="x9-72009r227"></a></span> 
+<span class="label"><a id="x9-72010r228"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">def</span></span><span style="color:#000000"> <span class="ec-lmtt-9">h(x, u):</span> 
+</span><span class="label"><a id="x9-72011r229"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">return</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.array([x[0]])</span> 
+</span><span class="label"><a id="x9-72012r230"></a></span> 
+<span class="label"><a id="x9-72013r231"></a></span> 
+<span class="label"><a id="x9-72014r232"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ekf</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= es.ExtendedKalmanFilter(</span> 
+</span><span class="label"><a id="x9-72015r233"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">f,</span> 
+</span><span class="label"><a id="x9-72016r234"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">h,</span> 
+</span><span class="label"><a id="x9-72017r235"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">x0=[np.log(pol.lab.value.iloc[0]), 2.0],</span> 
+</span><span class="label"><a id="x9-72018r236"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">P0=[0.1, 0.1],</span> 
+</span><span class="label"><a id="x9-72019r237"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">Q=[1e-5, 1e-5],</span> 
+</span><span class="label"><a id="x9-72020r238"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">R=0.04**2,</span> 
+</span><span class="label"><a id="x9-72021r239"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">names=[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnMI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">a0</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x9-72022r240"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-72023r241"></a></span><span style="color:#000000"><span class="ec-lmtt-9">state</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ekf.run(inputs, z, index=P.index)</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">NaN in z: prediction only</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                            </span><span class="ec-lmtt-8">06_recursive/plot_06_recursive</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/06_recursive/plot_06_recursive.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 150 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/06_recursive/plot_06_recursive.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 152 --><p class="noindent" id="extended-kalman-filter-for-the-melt-index-of-the-simulated-polyethylene-reactor-top-true-melt-index-its-estimate-and-the-laboratory-results-through-five-grade-cycles-bottom-the-drifting-intercept-of-the-melt-index-correlation-and-its-estimate-with-standard-deviations"><img alt="Figure 6.6" class="exfig" src="figures/06_recursive/plot_06_recursive_4.png"/> <a id="x9-72026r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 6.6.                                                                    </span></span><span class="content"><span class="ec-lmr-10">Extended
+Kalman filter for the melt index of the simulated polyethylene reactor. Top: true
+melt  index,  its  estimate  and  the  laboratory  results  through  five  grade  cycles.
+Bottom: the drifting intercept of the melt index correlation and its estimate with</span>
+<!-- l. 152 --><math display="inline"><mrow><mo>±</mo><mn>2</mn></mrow></math>
+<span class="ec-lmr-10">standard deviations.</span> </span></figcaption><!-- tex4ht:label?: x9-72026r6  -->
+</figure>
+<!-- l. 154 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The relative error of the melt index estimate is 2 %, and the
+intercept is followed with an RMS error of 0.024 (fig. <a href="#extended-kalman-filter-for-the-melt-index-of-the-simulated-polyethylene-reactor-top-true-melt-index-its-estimate-and-the-laboratory-results-through-five-grade-cycles-bottom-the-drifting-intercept-of-the-melt-index-correlation-and-its-estimate-with-standard-deviations">6.6</a>).
+</p><!-- l. 156 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>The model carries the dynamics of the transitions; the filter only has
+to remove a slowly varying bias. Two simplifications should be named.
+The laboratory result is used at the time of sampling, as if it arrived
+immediately; a real implementation processes delayed results by re-running the
+filter from the sampling time (chapter <a href="12-deployment-and-industrial-integration.html#deployment-and-industrial-integration">12</a>). And the process noise of
+<!-- l. 156 --><math display="inline"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mn>0</mn></mrow></msub></mrow></math> is the
+tuning knob that decides how much of each laboratory surprise is attributed to
+the catalyst – too much makes the estimate follow laboratory errors, too little
+makes it miss a new catalyst batch.
+   
+</p>
+<h3 class="sectionHead" id="sec-6-7"><span class="titlemark">6.7   </span> <a id="x9-730006.7"></a>Choosing the estimator</h3>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Moving-window least squares </span>is transparent and needs no tuning
+     beyond the window, but its estimate jumps when informative samples
+     leave the window. It profits most from bounds.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Recursive least squares with forgetting </span>is cheap and smooth; it
+     needs protection against wind-up and gains from projection whenever
+     the regressors are correlated.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">A random-walk Kalman filter </span>states the expected speed of change
+     of each parameter explicitly (<!-- l. 164 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐐</mtext></mstyle></mrow></math>)
+     and the measurement noise separately (<!-- l. 164 --><math display="inline"><mrow><mi>R</mi></mrow></math>).
+     When these are known, it is the best of the three, and the constraints
+     act as a safety net.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">An extended Kalman filter </span>on a semi-mechanistic model estimates
+     states and drifting parameters together; it is the method of choice
+     when the process dynamics matter, as in grade transitions.</li></ul>
+<!-- l. 168 --><p class="nopar">In every case, <span class="ec-lmbx-10x-x-109">test the estimator on simulated data with known truth</span>
+first. The estimation problems of this chapter all have directions that the data
+determine poorly, and only a simulation reveals whether the estimates in those
+directions are information or noise.
+</p><!-- l. 170 --><p class="indent">   Recursive estimation is treated in depth by [<a id="x9-73001"></a><a id="page.252"></a><a href="#X0-ljung1999">64</a>], and constrained Kalman
+filtering by [<a id="x9-73002"></a><a href="#X0-simon2010">65</a>]. The chapters <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/07-dynamic-reconciliation.html"><span class="ec-lmri-10x-x-109">Dynamic reconciliation</span></a>, <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/10-reconciliation-and-parameter-estimation.html"><span class="ec-lmri-10x-x-109">Reconciliation and
+parameter estimation</span></a> and <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/12-bayesian-and-learning-based-reconciliation.html"><span class="ec-lmri-10x-x-109">Bayesian and learning-based reconciliation</span></a> of
+the data reconciliation book [<a id="x9-73003"></a><a href="#X0-datarecbook">13</a>] treat Kalman filtering, moving-horizon
+estimation and constrained parameter estimation from the reconciliation
+side.
+   
+</p>
+<h3 class="sectionHead" id="sec-6-8"><span class="titlemark">6.8   </span> <a id="x9-740006.8"></a>Summary</h3>
+<ul class="itemize1">
+<li class="itemize">Many soft sensors estimate unmeasured inputs, parameters or states
+     of a process model recursively; a balance often gives a linear regression
+     form.
+     </li>
+<li class="itemize">Recursive least squares with forgetting tracks slow changes; forgetting
+     without excitation winds up the covariance.
+     </li>
+<li class="itemize">Bounds, balances and normalisations enter through a projection of the
+     estimate in the metric of its covariance; they help most where the data
+     are least informative.
+     </li>
+<li class="itemize">A Kalman filter with a well-chosen random-walk model is the strongest
+     of the linear estimators; constraints are its safety net.
+                                                                     
+
+                                                                     
+     </li>
+<li class="itemize">An extended Kalman filter on a semi-mechanistic model corrects a
+     drifting parameter with each laboratory result.</li></ul>
+<!-- l. 182 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Next. </span>The estimators of this chapter assumed that the inputs of the model were
+known. Chapter <a href="07-selecting-inputs.html#selecting-inputs">7</a> asks which measurements a soft sensor should use in the first
+place.
+   
+</p>
+<h3 class="likesectionHead" id="review-questions8"> <a id="x9-75000"></a>Review questions</h3>
+<p id="review-questions9"><a id="Q1-9-169"></a>
+<!-- l. 188 --></p><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem">How can a balance equation turn the estimation of unmeasured inlet
+     properties into a linear regression?
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">What is estimator wind-up, and how can it be prevented?
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem">Why is the projection of a constrained estimate done in the metric of
+     its covariance rather than in the Euclidean metric?
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem">When is a random-walk Kalman filter preferable to recursive least
+     squares with forgetting?
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem">Why can a slower operator and a harder activity be told apart only
+     under certain conditions?
+     </dd><dt class="enumerate-enumitem">
+   6. </dt><dd class="enumerate-enumitem">What does the process noise of the intercept decide in the extended
+     Kalman filter of the melt index?</dd></dl>
+<h3 class="likesectionHead" id="exercises10"> <a id="x9-76000"></a>Exercises</h3>
+<p id="exercises11"><a id="Q1-9-171"></a>
+<!-- l. 200 --></p><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem">Run the blending example with forgetting factors 0.9, 0.97 and 0.99.
+     How does the benefit of the bounds change with the memory of the
+     estimator?
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">Narrow the bounds of the blending problem to <!-- l. 201 --><math display="inline"><mrow><mo>±</mo><mn>10</mn><mspace class="thinspace" width="0.17em"></mspace><mo>%</mo></mrow></math>
+     around nominal. When do tighter bounds start to hurt?
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem">In the assembly-line example, remove the equality constraint on the
+     efficiencies. What happens to the estimates, and why?
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem">Change the process noise of <!-- l. 203 --><math display="inline"><mrow><msub><mrow><mi>a</mi></mrow><mrow><mn>0</mn></mrow></msub></mrow></math>
+     in the extended Kalman filter by a factor of ten in both directions and
+     plot the estimate of the intercept. Which setting would you choose for
+     a plant with a laboratory error of 4 %?</dd></dl>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch6.html"></a> </p>
+<nav class='pager'><a class='prev' href='05-hybrid-and-semi-mechanistic-models.html'><small>Previous</small>Hybrid and Semi-Mechanistic Models</a><a class='next' href='07-selecting-inputs.html'><small>Next</small>Selecting Inputs</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x9-670006.1'>6.1 Soft sensors as estimators</a></li><li><a href='#x9-680006.2'>6.2 Recursive least squares with forgetting</a></li><li><a href='#x9-690006.3'>6.3 Prior knowledge as constraints</a></li><li><a href='#x9-700006.4'>6.4 Estimating unmeasured inlet properties of a blending tank</a></li><li><a href='#x9-710006.5'>6.5 Activity times on an assembly line</a></li><li><a href='#x9-720006.6'>6.6 A semi-mechanistic soft sensor with an extended Kalman filter</a></li><li><a href='#x9-730006.7'>6.7 Choosing the estimator</a></li><li><a href='#x9-740006.8'>6.8 Summary</a></li><li><a href='#x9-75000'>Review questions</a></li><li><a href='#x9-76000'>Exercises</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../pysoftsensor-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">pysoftsensor</a> (MIT) · <code>pip install pysoftsensor</code> · DOI <a href='https://doi.org/10.5281/zenodo.25444307' target="_blank" rel="noopener">10.5281/zenodo.25444307</a></footer>
+</body>
+</html>

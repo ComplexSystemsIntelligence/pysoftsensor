@@ -1,0 +1,12 @@
+﻿pysoftsensor.explain.linear\_contributions
+==========================================
+
+.. currentmodule:: pysoftsensor.explain
+
+.. autofunction:: linear_contributions
+
+.. include:: pysoftsensor.explain.linear_contributions.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

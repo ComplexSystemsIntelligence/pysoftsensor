@@ -1,0 +1,12 @@
+﻿pysoftsensor.prep.borderline\_smote
+===================================
+
+.. currentmodule:: pysoftsensor.prep
+
+.. autofunction:: borderline_smote
+
+.. include:: pysoftsensor.prep.borderline_smote.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

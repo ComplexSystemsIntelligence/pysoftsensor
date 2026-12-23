@@ -1,0 +1,12 @@
+﻿pysoftsensor.validate.cross\_val\_predictions
+=============================================
+
+.. currentmodule:: pysoftsensor.validate
+
+.. autofunction:: cross_val_predictions
+
+.. include:: pysoftsensor.validate.cross_val_predictions.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

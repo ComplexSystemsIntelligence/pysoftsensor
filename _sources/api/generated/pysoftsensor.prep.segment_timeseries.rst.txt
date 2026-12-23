@@ -1,0 +1,12 @@
+﻿pysoftsensor.prep.segment\_timeseries
+=====================================
+
+.. currentmodule:: pysoftsensor.prep
+
+.. autofunction:: segment_timeseries
+
+.. include:: pysoftsensor.prep.segment_timeseries.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

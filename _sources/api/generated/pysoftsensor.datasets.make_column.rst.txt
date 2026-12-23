@@ -1,0 +1,12 @@
+﻿pysoftsensor.datasets.make\_column
+==================================
+
+.. currentmodule:: pysoftsensor.datasets
+
+.. autofunction:: make_column
+
+.. include:: pysoftsensor.datasets.make_column.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

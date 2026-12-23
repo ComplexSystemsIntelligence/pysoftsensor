@@ -1,0 +1,12 @@
+﻿pysoftsensor.prep.steady\_state
+===============================
+
+.. currentmodule:: pysoftsensor.prep
+
+.. autofunction:: steady_state
+
+.. include:: pysoftsensor.prep.steady_state.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

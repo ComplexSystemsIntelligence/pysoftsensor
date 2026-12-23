@@ -1,0 +1,12 @@
+﻿pysoftsensor.datasets.make\_polymer
+===================================
+
+.. currentmodule:: pysoftsensor.datasets
+
+.. autofunction:: make_polymer
+
+.. include:: pysoftsensor.datasets.make_polymer.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

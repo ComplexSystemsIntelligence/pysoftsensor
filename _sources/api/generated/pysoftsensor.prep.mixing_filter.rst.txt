@@ -1,0 +1,12 @@
+﻿pysoftsensor.prep.mixing\_filter
+================================
+
+.. currentmodule:: pysoftsensor.prep
+
+.. autofunction:: mixing_filter
+
+.. include:: pysoftsensor.prep.mixing_filter.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

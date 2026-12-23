@@ -1,0 +1,12 @@
+﻿pysoftsensor.explain.shapley\_values
+====================================
+
+.. currentmodule:: pysoftsensor.explain
+
+.. autofunction:: shapley_values
+
+.. include:: pysoftsensor.explain.shapley_values.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

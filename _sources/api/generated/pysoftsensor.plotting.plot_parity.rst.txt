@@ -1,0 +1,12 @@
+﻿pysoftsensor.plotting.plot\_parity
+==================================
+
+.. currentmodule:: pysoftsensor.plotting
+
+.. autofunction:: plot_parity
+
+.. include:: pysoftsensor.plotting.plot_parity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

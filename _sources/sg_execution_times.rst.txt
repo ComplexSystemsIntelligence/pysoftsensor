@@ -1,0 +1,100 @@
+
+:orphan:
+
+.. _sphx_glr_sg_execution_times:
+
+
+Computation times
+=================
+**04:21.251** total execution time for 22 files **from all galleries**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_auto_examples_19_manufacturing_plot_19_manufacturing.py` (``_gallery_src/19_manufacturing/plot_19_manufacturing.py``)
+     - 00:58.668
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_20_outlook_plot_20_outlook.py` (``_gallery_src/20_outlook/plot_20_outlook.py``)
+     - 00:43.415
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_models_plot_04_models.py` (``_gallery_src/04_models/plot_04_models.py``)
+     - 00:25.953
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_14_adaptation_plot_14_adaptation.py` (``_gallery_src/14_adaptation/plot_14_adaptation.py``)
+     - 00:19.575
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_recursive_plot_06_recursive.py` (``_gallery_src/06_recursive/plot_06_recursive.py``)
+     - 00:17.932
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_09_placement_plot_09_placement.py` (``_gallery_src/09_placement/plot_09_placement.py``)
+     - 00:16.543
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_inputs_plot_07_inputs.py` (``_gallery_src/07_inputs/plot_07_inputs.py``)
+     - 00:12.883
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_data_plot_03_data.py` (``_gallery_src/03_data/plot_03_data.py``)
+     - 00:09.491
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_hybrid_plot_05_hybrid.py` (``_gallery_src/05_hybrid/plot_05_hybrid.py``)
+     - 00:06.758
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_18_energy_plot_18_energy.py` (``_gallery_src/18_energy/plot_18_energy.py``)
+     - 00:05.978
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_11_interpretability_plot_11_interpretability.py` (``_gallery_src/11_interpretability/plot_11_interpretability.py``)
+     - 00:05.350
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_C_cases_plot_C_cases.py` (``_gallery_src/C_cases/plot_C_cases.py``)
+     - 00:05.191
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_16_quality_plot_16_quality.py` (``_gallery_src/16_quality/plot_16_quality.py``)
+     - 00:05.127
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_toolbox_plot_02_toolbox.py` (``_gallery_src/02_toolbox/plot_02_toolbox.py``)
+     - 00:04.781
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_13_monitoring_plot_13_monitoring.py` (``_gallery_src/13_monitoring/plot_13_monitoring.py``)
+     - 00:04.597
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_10_validation_plot_10_validation.py` (``_gallery_src/10_validation/plot_10_validation.py``)
+     - 00:03.879
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_12_deployment_plot_12_deployment.py` (``_gallery_src/12_deployment/plot_12_deployment.py``)
+     - 00:03.465
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_15_mlops_plot_15_mlops.py` (``_gallery_src/15_mlops/plot_15_mlops.py``)
+     - 00:03.256
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_17_spectra_plot_17_spectra.py` (``_gallery_src/17_spectra/plot_17_spectra.py``)
+     - 00:02.884
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_08_reconciliation_plot_08_reconciliation.py` (``_gallery_src/08_reconciliation/plot_08_reconciliation.py``)
+     - 00:02.855
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_introduction_plot_01_introduction.py` (``_gallery_src/01_introduction/plot_01_introduction.py``)
+     - 00:02.669
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_quickstart.py` (``_gallery_src/quickstart.py``)
+     - 00:00.000
+     - 0.0

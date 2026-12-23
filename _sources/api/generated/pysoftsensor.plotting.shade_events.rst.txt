@@ -1,0 +1,12 @@
+﻿pysoftsensor.plotting.shade\_events
+===================================
+
+.. currentmodule:: pysoftsensor.plotting
+
+.. autofunction:: shade_events
+
+.. include:: pysoftsensor.plotting.shade_events.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

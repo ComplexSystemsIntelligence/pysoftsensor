@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>8 Data Reconciliation and Data Fusion · Soft Sensors in Python</title>
+<meta name="description" content="A soft sensor is one more estimate among the many a plant produces: flow meters, analysers, laboratory results and other soft sensors all say something about the same process, and they rarely agree." />
+<meta name="author" content="János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/08-data-reconciliation-and-data-fusion.html" />
+<meta property="og:title" content="8 Data Reconciliation and Data Fusion · Soft Sensors in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/08-data-reconciliation-and-data-fusion.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/cover.png" />
+<meta property="og:description" content="A soft sensor is one more estimate among the many a plant produces: flow meters, analysers, laboratory results and other soft sensors all say something about the same process, and they rarely agree." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/08-data-reconciliation-and-data-fusion.html#chapter","name":"8 Data Reconciliation and Data Fusion","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/08-data-reconciliation-and-data-fusion.html","description":"A soft sensor is one more estimate among the many a plant produces: flow meters, analysers, laboratory results and other soft sensors all say something about the same process, and they rarely agree.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/#book","name":"Soft Sensors in Python","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/pysoftsensor/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/08-data-reconciliation-and-data-fusion.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Soft Sensors in Python</b><small>A lifecycle methodology with the pysoftsensor toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../pysoftsensor-book.pdf'>PDF</a><a href='../pysoftsensor-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='how-to-read-this-book.html'><span class='num'></span>How to Read This Book</a></li><li><a href='01-soft-sensors-closing-the-measurement.html'><span class='num'>1</span>Soft Sensors: Closing the Measurement Gap</a></li><li><a href='02-the-pysoftsensor-toolbox-and-the.html'><span class='num'>2</span>The pysoftsensor Toolbox and the Lifecycle</a></li><li><a href='03-data-for-soft-sensors-from.html'><span class='num'>3</span>Data for Soft Sensors: From the Historian and the Laboratory to
+a Training Table</a></li><li><a href='04-data-driven-models-from-linear.html'><span class='num'>4</span>Data-Driven Models: From Linear Regression to Local
+Learning</a></li><li><a href='05-hybrid-and-semi-mechanistic-models.html'><span class='num'>5</span>Hybrid and Semi-Mechanistic Models</a></li><li><a href='06-recursive-and-constrained-estimation.html'><span class='num'>6</span>Recursive and Constrained Estimation</a></li><li><a href='07-selecting-inputs.html'><span class='num'>7</span>Selecting Inputs</a></li><li class='current'><a href='08-data-reconciliation-and-data-fusion.html'><span class='num'>8</span>Data Reconciliation and Data Fusion</a></li><li><a href='09-where-to-measure-sensor-placement.html'><span class='num'>9</span>Where to Measure: Sensor Placement</a></li><li><a href='10-validation-and-uncertainty.html'><span class='num'>10</span>Validation and Uncertainty</a></li><li><a href='11-interpretable-soft-sensors.html'><span class='num'>11</span>Interpretable Soft Sensors</a></li><li><a href='12-deployment-and-industrial-integration.html'><span class='num'>12</span>Deployment and Industrial Integration</a></li><li><a href='13-monitoring-and-continuous-validation.html'><span class='num'>13</span>Monitoring and Continuous Validation</a></li><li><a href='14-adaptation-and-maintenance.html'><span class='num'>14</span>Adaptation and Maintenance</a></li><li><a href='15-mlops-and-industrial-practice.html'><span class='num'>15</span>MLOps and Industrial Practice</a></li><li><a href='16-product-quality-in-the-process.html'><span class='num'>16</span>Product Quality in the Process Industries</a></li><li><a href='17-spectroscopic-soft-sensors.html'><span class='num'>17</span>Spectroscopic Soft Sensors</a></li><li><a href='18-energy-monitoring-with-soft-sensors.html'><span class='num'>18</span>Energy Monitoring with Soft Sensors</a></li><li><a href='19-manufacturing-and-beyond.html'><span class='num'>19</span>Manufacturing and Beyond</a></li><li><a href='20-outlook-where-soft-sensing-is.html'><span class='num'>20</span>Outlook: Where Soft Sensing Is Going</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API Reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The Example Gallery</a></li><li><a href='c-the-running-cases.html'><span class='num'>C</span>The Running Cases</a></li><li><a href='d-mathematical-summary.html'><span class='num'>D</span>Mathematical Summary</a></li><li><a href='e-glossary.html'><span class='num'>E</span>Glossary</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesreconciliationplotreconciliationpy2"></span><span id="examplesreconciliationplotreconciliationpy1"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="data-reconciliation-and-data-fusion"><span class="titlemark">Chapter 8</span><br/> <a id="x11-890008"></a>Data Reconciliation and Data Fusion</h2>
+<div class="box roadmap">
+<!-- l. 7 --><p class="indent">   A soft sensor is one more estimate among the many a plant produces: flow
+meters, analysers, laboratory results and other soft sensors all say something
+about the same process, and they rarely agree. This chapter treats two ways
+of making them agree. <span class="ec-lmbx-10x-x-109">Data reconciliation </span>adjusts measurements so
+that they satisfy the balance equations they must obey, and uses the
+size of the adjustments to detect gross errors. <span class="ec-lmbx-10x-x-109">Data fusion </span>combines
+estimates of the same quantity from sources of different speed, accuracy and
+availability – a soft sensor and an analyser, spectra and process variables.
+Both turn redundancy into accuracy and into a way of finding faulty
+instruments.
+</p><!-- l. 9 --><p class="indent">   Reconciliation is treated here only as far as soft sensors need it; the
+companion book <span class="ec-lmri-10x-x-109">Data Reconciliation in Python </span>[<a id="x11-89001"></a><a id="page.295"></a><a href="#X0-datarecbook">13</a>] develops it in full. The
+chapter prepares the next one, on the placement of sensors, where redundancy
+becomes a design criterion.
+</p><!-- l. 11 --><p class="indent"> <span class="ec-lmbx-10x-x-109">By the end of the chapter, the reader </span>will be able to formulate linear
+data reconciliation as a constrained weighted least-squares problem and solve it;
+explain how gross errors are detected and how reconciliation supports soft
+sensors; fuse estimates by inverse-variance weighting and understand why biased
+sources must be corrected first; and compare low- and mid-level fusion of spectra
+and process variables.
+</p>
+</div>
+<!-- l. 15 --><p class="nopar"></p>
+<table class="tabular" id="TBL-47"><colgroup id="TBL-47-1g"><col id="TBL-47-1"/><col id="TBL-47-2"/></colgroup><tr id="TBL-47-1-"><td class="td01" id="TBL-47-1-1" style="text-align:left;"><!-- l. 15 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
+stage</span> </p></td><td class="td10" id="TBL-47-1-2" style="text-align:left;"> <!-- l. 15 --><p class="noindent"><span class="ec-lmr-10">Development
+  and
+  operation:
+  consistent
+  estimates</span> </p></td>
+</tr><tr id="TBL-47-2-"><td class="td01" id="TBL-47-2-1" style="text-align:left;"><!-- l. 15 --><p class="noindent"><span class="ec-lmbx-10">Good
+practice
+asks</span> </p></td><td class="td10" id="TBL-47-2-2" style="text-align:left;"> <!-- l. 15 --><p class="noindent"><span class="ec-lmr-10">Estimates
+  that
+  satisfy
+  balances;
+  redundancy
+  used
+  to
+  detect
+  faulty
+  instruments.</span> </p></td>
+</tr><tr id="TBL-47-3-"><td class="td01" id="TBL-47-3-1" style="text-align:left;"><!-- l. 15 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-47-3-2" style="text-align:left;"> <!-- l. 15 --><p class="noindent"><span class="ec-lmr-10">How
+  can
+  balances
+  and
+  several
+  estimates
+  of
+  the
+  same
+  quantity
+  be
+  combined?</span> </p></td>
+</tr><tr id="TBL-47-4-"><td class="td01" id="TBL-47-4-1" style="text-align:left;"><!-- l. 15 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-47-4-2" style="text-align:left;"> <!-- l. 15 --><p class="noindent"><span class="ec-lmr-10">Measured
+  flows
+  and
+  compositions,
+  analyser
+  readings,
+  soft
+  sensor
+  estimates.</span> </p></td>
+</tr><tr id="TBL-47-5-"><td class="td01" id="TBL-47-5-1" style="text-align:left;"><!-- l. 15 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-47-5-2" style="text-align:left;"> <!-- l. 15 --><p class="noindent"><span class="ec-lmr-10">Reconciled
+  measurements,
+  gross
+  error
+  flags
+  and
+  fused
+  estimates.</span> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-8-1"><span class="titlemark">8.1   </span> <a id="x11-900008.1"></a>Why measurements need reconciling</h3>
+<!-- l. 20 --><p class="nopar">The flows entering a unit must equal the flows leaving it (at steady state, without
+accumulation); the components must balance, and so must the energy. Measured
+values never satisfy these equations exactly: every meter has random errors, and
+some have systematic ones – a fouled orifice plate, a miscalibrated transmitter,
+a stuck valve position. <span class="ec-lmbx-10x-x-109">Data reconciliation </span>finds the values closest
+to the measurements, in the sense of their accuracies, that satisfy the
+balances exactly [<a id="x11-90001"></a><a id="page.296"></a><a href="#X0-kuehn1961">78</a>, <a id="x11-90002"></a><a href="#X0-crowe1996">79</a>, <a id="x11-90003"></a><a href="#X0-narasimhan2000">80</a>]. The method goes back to [<a href="#X0-kuehn1961">78</a>]; [<a href="#X0-crowe1996">79</a>] reviews its
+development and [<a href="#X0-narasimhan2000">80</a>] is the standard textbook. For linear constraints
+<!-- l. 20 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>=</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle></mrow></math>
+and independent measurement errors with variances
+<!-- l. 20 --><math display="inline"><mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></math>
+(<!-- l. 20 --><math display="inline"><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle><mo>=</mo><mi>diag</mi><!-- nolimits --><mo>(</mo><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>i</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo>)</mo></mrow></math>) the
+problem is
+</p>
+<table class="equation"><tr><td>
+<!-- l. 23 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x11-90004r1"></mstyle><!-- endlabel --><mover accent="true"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mo accent="true">^</mo></mover><mo>=</mo><mi class="loglike">arg</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><munder class="msub"><mrow><mi>min</mi></mrow><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow></munder><mspace class="nbsp" width="0.33em"></mspace><msup><mrow><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>−</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>m</mi></mrow></msub><mo>)</mo></mrow><mrow><mo>⊤</mo></mrow></msup><msup><mrow><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>−</mo><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>m</mi></mrow></msub><mo>)</mo><mspace class="quad" width="1em"></mspace><mstyle class="text"><mtext>subject to</mtext></mstyle><mspace class="quad" width="1em"></mspace><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>=</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle><mo>,</mo></mrow></math></td><td class="eq-no">(8.1)</td></tr></table>
+<!-- l. 27 --><p class="nopar">
+</p><!-- l. 29 --><p class="indent">   with the closed-form solution
+</p>
+<table class="equation"><tr><td>
+<!-- l. 31 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x11-90005r2"></mstyle><!-- endlabel --><mover accent="true"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mo accent="true">^</mo></mover><mo>=</mo><msub><mrow> <mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>m</mi></mrow></msub><mo>−</mo><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow><mo>⊤</mo></mrow></msup><msup><mrow><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow><mo>⊤</mo></mrow></msup><mo>)</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>(</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>m</mi></mrow></msub><mo>−</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle><mo>)</mo><mo>.</mo></mrow></math></td><td class="eq-no">(8.2)</td></tr></table>
+<!-- l. 34 --><p class="nopar">
+</p><!-- l. 36 --><p class="indent">   Inaccurate measurements are adjusted more than accurate ones. The
+reconciled values are more precise than the raw ones – the balances add
+information – and the adjustments themselves are a diagnostic signal.
+   
+</p>
+<h3 class="sectionHead" id="sec-8-2"><span class="titlemark">8.2   </span> <a id="x11-910008.2"></a>Gross errors</h3>
+<!-- l. 40 --><p class="nopar">If all errors are random, the constraint residual
+<!-- l. 40 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐫</mtext></mstyle><mo>=</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><msub><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow><mrow><mi>m</mi></mrow></msub><mo>−</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐛</mtext></mstyle></mrow></math> has zero mean and
+covariance <!-- l. 40 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐕</mtext></mstyle><mo>=</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle><mstyle mathvariant="bold-italic"><mstyle mathvariant="bold"><mi mathvariant="bold">Σ</mi></mstyle></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐀</mtext></mstyle></mrow><mrow><mo>⊤</mo></mrow></msup></mrow></math>. The
+<span class="ec-lmbx-10x-x-109">global test </span>compares <!-- l. 40 --><math display="inline"><mrow><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐫</mtext></mstyle></mrow><mrow><mo>⊤</mo></mrow></msup><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐕</mtext></mstyle></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐫</mtext></mstyle></mrow></math>
+with a <!-- l. 40 --><math display="inline"><mrow><msup><mrow><mi>χ</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>
+distribution whose degrees of freedom equal the number of independent
+balances; the <span class="ec-lmbx-10x-x-109">measurement test </span>names the measurement with the largest
+standardised adjustment; and <span class="ec-lmbx-10x-x-109">serial elimination </span>removes suspects until the
+global test passes [<a id="x11-91001"></a><a id="page.298"></a><a href="#X0-narasimhan2000">80</a>]. Whether a gross error can be located, not only
+detected, depends on the redundancy of the network – an argument for
+redundant sensors that do not improve the estimate itself, taken up in
+chapter <a href="09-where-to-measure-sensor-placement.html#where-to-measure-sensor-placement">9</a>.
+</p>
+<figure class="figure">
+<!-- l. 42 --><p class="noindent" id="the-simulated-mixersplitter-network-of-exnetwork-five-meters-measure-the-flows-of-two-balances-the-balances-make-the-measurements-redundant-so-a-biased-meter-can-be-detected"><img alt="Figure 8.1" class="exfig" src="figures/concepts/08-network.png"/> <a id="x11-91002r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.1. </span></span><span class="content"><span class="ec-lmr-10">The simulated mixer–splitter network of </span><span class="ec-lmbx-10">??</span><span class="ec-lmr-10"> 8.1. Five meters measure
+the flows of two balances; the balances make the measurements redundant, so a
+biased meter can be detected.</span> </span></figcaption><!-- tex4ht:label?: x11-91002r1  -->
+</figure>
+<p><a id="x11-91003r1"></a>
+<!-- l. 44 --></p><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 8.1 A biased flow meter</span>
+</p><!-- l. 45 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Five meters measure the flows of a mixer and a splitter (fig. <a href="#the-simulated-mixersplitter-network-of-exnetwork-five-meters-measure-the-flows-of-two-balances-the-balances-make-the-measurements-redundant-so-a-biased-meter-can-be-detected">8.1</a>); from
+hour 100, meter F3 reads 4 % too high. Does reconciliation notice, and what does
+it do to the reconciled values?
+</p><!-- l. 47 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>200 hours of simulated measurements with known
+meter accuracies are reconciled with eq. (<a href="#x11-90005r2">8.2</a>); the global test is run every
+hour.
+</p>
+<!-- l. 49 --><pre class="lstinputlisting" id="listing-36"><span class="label"><a id="x11-91004r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">streams</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F5</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x11-91005r30"></a></span><span style="color:#000000"><span class="ec-lmtt-9">A</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.reconcile.unit_balance_matrix(</span> 
+</span><span class="label"><a id="x11-91006r31"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">streams, {</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mixer</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">([</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">splitter</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">([</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F5</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x11-91007r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x11-91008r33"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rng</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.random.default_rng(1)</span> 
+</span><span class="label"><a id="x11-91009r34"></a></span><span style="color:#000000"><span class="ec-lmtt-9">hours</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.date_range(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2026-01-01</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">periods=200, freq=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">h</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x11-91010r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">F1</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 40 + 2 * np.sin(np.arange(200) / 15) + rng.normal(0, 0.3, 200)</span> 
+</span><span class="label"><a id="x11-91011r36"></a></span><span style="color:#000000"><span class="ec-lmtt-9">F2</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 25 + rng.normal(0, 0.3, 200)</span> 
+</span><span class="label"><a id="x11-91012r37"></a></span><span style="color:#000000"><span class="ec-lmtt-9">F3</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= F1 + F2</span> 
+</span><span class="label"><a id="x11-91013r38"></a></span><span style="color:#000000"><span class="ec-lmtt-9">F4</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 0.55 * F3</span> 
+</span><span class="label"><a id="x11-91014r39"></a></span><span style="color:#000000"><span class="ec-lmtt-9">true</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame(</span> 
+</span><span class="label"><a id="x11-91015r40"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">F1,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">F2,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">F3,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">F4,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F5</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">F3 - F4}, index=hours</span> 
+</span><span class="label"><a id="x11-91016r41"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x11-91017r42"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sigma</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.Series({</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F1</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.4,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.3,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.6,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.4,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F5</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">0.4})</span> 
+</span><span class="label"><a id="x11-91018r43"></a></span><span style="color:#000000"><span class="ec-lmtt-9">meas</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= true + rng.normal(0, 1, true.shape) * sigma.to_numpy()</span> 
+</span><span class="label"><a id="x11-91019r44"></a></span><span style="color:#000000"><span class="ec-lmtt-9">meas</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">loc</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#000000"><span class="ec-lmtt-9">hours</span></span><span style="color:#000000"><span class="ec-lmtt-9">[100]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">:,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">F3</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">*= 1.04</span> 
+</span><span class="label"><a id="x11-91020r45"></a></span><span style="color:#000000"><span class="ec-lmtt-9">dr</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.reconcile.DataReconciler(A, sigma)</span> 
+</span><span class="label"><a id="x11-91021r46"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rec</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">tests = dr.transform(meas), dr.tests(meas)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                    </span><span class="ec-lmtt-8">08_reconciliation/plot_08_reconciliation</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/08_reconciliation/plot_08_reconciliation.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 49 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/08_reconciliation/plot_08_reconciliation.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 51 --><p class="noindent" id="data-reconciliation-of-the-simulated-mixersplitter-network-over-hours-top-the-measured-and-reconciled-flow-of-the-biased-meter-f-and-its-true-value-bottom-the-pvalue-of-the-global-test-after-the-bias-appears-at-hour-the-test-rejects-most-of-the-time"><img alt="Figure 8.2" class="exfig" src="figures/08_reconciliation/plot_08_reconciliation_1.png"/> <a id="x11-91024r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 8.2. </span></span><span class="content"><span class="ec-lmr-10">Data reconciliation of the simulated mixer–splitter network over 200
+hours. Top: the measured and reconciled flow of the biased meter F3 and its true
+value. Bottom: the p-value of the global test; after the bias appears at hour 100 the
+test rejects most of the time.</span> </span></figcaption><!-- tex4ht:label?: x11-91024r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/08_reconciliation/plot_08_reconciliation.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/08_reconciliation/plot_08_reconciliation.html" target="_blank" rel="noopener">Example <code>plot_08_reconciliation.py</code> in the gallery</a></p></figure>
+<!-- l. 53 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>Before the bias, the global test rejects in 5 % of the hours, as
+its significance level promises; afterwards in 92 %, and the measurement
+test names F3 as the suspect. The reconciled F3 is pulled towards the
+balances but stays biased, because the bias is spread over the other meters
+(fig. <a href="#data-reconciliation-of-the-simulated-mixersplitter-network-over-hours-top-the-measured-and-reconciled-flow-of-the-biased-meter-f-and-its-true-value-bottom-the-pvalue-of-the-global-test-after-the-bias-appears-at-hour-the-test-rejects-most-of-the-time">8.2</a>).
+</p><!-- l. 55 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>Reconciliation with a gross error in the data distributes the error
+instead of removing it. The tests are what make reconciliation useful: they detect
+the error and name the suspect, after which the meter can be excluded or
+corrected.
+</p><!-- l. 58 --><p class="indent">   The companion book develops what this chapter only sketches: <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/04-linear-reconciliation.html"><span class="ec-lmri-10x-x-109">linear</span></a>,
+<a href="https://complexsystemsintelligence.github.io/datareconciliation/book/05-nonlinear-reconciliation.html"><span class="ec-lmri-10x-x-109">nonlinear</span></a>, <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/07-dynamic-reconciliation.html"><span class="ec-lmri-10x-x-109">dynamic</span></a> and <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/08-hierarchical-and-multi-scale-reconciliation.html"><span class="ec-lmri-10x-x-109">multi-scale</span></a> reconciliation, <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/06-when-the-assumptions-fail-gross.html"><span class="ec-lmri-10x-x-109">gross errors and model errors</span></a>,
+the design of measurement networks and parameter estimation, and, in its second
+half, soft sensors seen from the balances – in particular <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/15-reconciliation-before-and-beside-the.html"><span class="ec-lmri-10x-x-109">reconciliation before and
+beside the soft sensor</span></a> [<a id="x11-91025"></a><a id="page.304"></a><a href="#X0-datarecbook">13</a>].
+   
+</p>
+<h3 class="sectionHead" id="sec-8-3"><span class="titlemark">8.3   </span> <a id="x11-920008.3"></a>Reconciliation and soft sensors</h3>
+<!-- l. 62 --><p class="nopar">Data reconciliation and soft sensors support each other in several ways.
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Better inputs. </span>Reconciled flows and compositions are more precise
+     than raw measurements and free of known gross errors; a soft sensor
+     that uses them inherits their quality.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Unmeasured   quantities.  </span>Balances   can   estimate   unmeasured
+     streams  when  the  network  is  observable;  combined  with  flowsheet
+     models they estimate states such as catalyst activity. [<a id="x11-92001"></a><a href="#X0-farsang2015">81</a>] monitored
+     catalyst deactivation online in this way, by reconciling measurements
+     with a flowsheeting model.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Soft sensors as measurements. </span>A soft sensor estimate with a known
+     uncertainty can enter the reconciliation as one more measurement; a
+     gross error then points either to an instrument or to the soft sensor
+     itself.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Hierarchical  fusion.  </span>When  several  soft  sensors  estimate  related
+     quantities – compositions of streams that must balance – reconciling
+     their  estimates  makes  them  consistent  and  more  accurate.  [<a id="x11-92002"></a><a id="page.305"></a><a href="#X0-hanzelik2025phd">82</a>]
+     developed this idea as a hierarchical, data-reconciliation-based fusion
+     of machine learning models.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Sensor placement. </span>The choice of measurements determines which
+     variables are observable and which gross errors detectable; placement
+     for reconciliation must consider operating regimes [<a id="x11-92003"></a><a href="#X0-dorgo2019">83</a>].</li></ul>
+<h3 class="sectionHead" id="sec-8-4"><span class="titlemark">8.4   </span> <a id="x11-930008.4"></a>Fusing estimates of the same quantity</h3>
+<!-- l. 79 --><p class="nopar">Data fusion combines information from several sources about the same quantity.
+Three levels are usually distinguished:
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Low-level fusion </span>concatenates the raw data of the sources and builds
+     one model.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Mid-level  fusion  </span>extracts  features  from  each  source  (e.g. latent
+     variables) and builds a model on the combined features; multiblock
+     PLS formalises this [<a id="x11-93001"></a><a href="#X0-westerhuis1998">84</a>].
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">High-level  fusion  </span>combines  the  outputs  of  separate  models,  for
+     example by weighted averaging.</li></ul>
+<!-- l. 90 --><p class="indent">   For two unbiased estimates <!-- l. 90 --><math display="inline"><mrow><msub><mrow><mo>ŷ</mo></mrow><mrow><mn>1</mn></mrow></msub></mrow></math>
+and <!-- l. 90 --><math display="inline"><mrow><msub><mrow><mo>ŷ</mo></mrow><mrow><mn>2</mn></mrow></msub></mrow></math> with independent
+errors of variances <!-- l. 90 --><math display="inline"><mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></math>
+and <!-- l. 90 --><math display="inline"><mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></math>,
+the minimum-variance combination is
+</p>
+<table class="equation"><tr><td>
+<!-- l. 92 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x11-93002r3"></mstyle><!-- endlabel --><mo>ŷ</mo><mo>=</mo><mfrac><mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mo>ŷ</mo></mrow><mrow><mn>1</mn></mrow></msub><mo>+</mo><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mspace class="thinspace" width="0.17em"></mspace><msub><mrow><mo>ŷ</mo></mrow><mrow><mn>2</mn></mrow></msub></mrow>
+<mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mo>+</mo><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></mfrac><mo>,</mo><mspace class="qquad" width="2em"></mspace><msubsup><mrow><mi>σ</mi></mrow><mrow><mo>ŷ</mo></mrow><mrow><mn>2</mn></mrow></msubsup><mo>=</mo><mfrac><mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow>
+<mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mo>+</mo><msubsup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(8.3)</td></tr></table>
+<!-- l. 96 --><p class="nopar">
+</p><!-- l. 98 --><p class="indent">   which is never worse than the better of the two. The bias update of a soft
+sensor (chapter <a href="14-adaptation-and-maintenance.html#adaptation-and-maintenance">14</a>) is itself a fusion: it combines the fast, possibly biased soft
+sensor with the slow, unbiased laboratory. The conditions behind eq. (<a href="#x11-93002r3">8.3</a>) –
+<span class="ec-lmbx-10x-x-109">unbiased </span>sources with <span class="ec-lmbx-10x-x-109">known </span>and <span class="ec-lmbx-10x-x-109">independent </span>errors – are exactly the ones
+that fail in practice.
+<a id="x11-93003r2"></a>
+</p><!-- l. 100 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 8.2 An analyser and a soft sensor</span>
+</p><!-- l. 101 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>The column has two continuous estimates of the bottom composition:
+the gas chromatograph, which drifts and has outages, and the soft sensor
+(PLS on the logarithm, with bias update). Is their fusion better than
+either?
+</p><!-- l. 103 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>The two are fused with eq. (<a href="#x11-93002r3">8.3</a>), with error variances
+estimated against the laboratory results – first with the raw analyser, then with
+an analyser whose bias is itself updated from the laboratory. The analyser
+reading is held for at most 30 minutes; during outages the fused estimate falls
+back on the soft sensor. Errors over four months of operation are measured
+against the true composition.
+</p>
+<!-- l. 105 --><pre class="lstinputlisting" id="listing-37"><span class="label"><a id="x11-93004r101"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">def</span></span><span style="color:#000000"> <span class="ec-lmtt-9">lab_var(est):</span> 
+</span><span class="label"><a id="x11-93005r102"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">return</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.nanvar(est.reindex(L.index, method=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">pad</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> <span class="ec-lmtt-9">- L.value)</span> 
+</span><span class="label"><a id="x11-93006r103"></a></span> 
+<span class="label"><a id="x11-93007r104"></a></span> 
+<span class="label"><a id="x11-93008r105"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">def</span></span><span style="color:#000000"> <span class="ec-lmtt-9">fuse(a, b):</span> 
+</span><span class="label"><a id="x11-93009r106"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">va, vb = lab_var(a), lab_var(b)</span> 
+</span><span class="label"><a id="x11-93010r107"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">return</span></span><span style="color:#000000"> <span class="ec-lmtt-9">pd.Series(np.where(a.notna(), (vb * a + va * b) / (va + vb), b), index=idx)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                    </span><span class="ec-lmtt-8">08_reconciliation/plot_08_reconciliation</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/08_reconciliation/plot_08_reconciliation.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 105 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/08_reconciliation/plot_08_reconciliation.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><div class="table">
+<!-- l. 107 --><p class="indent"> </p><figure class="float" id="x11-93015r1"><span id="fusing-the-gas-chromatograph-and-the-soft-sensor-of-the-simulated-column-over-four-months-of-operation-error-against-the-true-composition-mol-available-is-the-share-of-time-an-estimate-exists"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 8.1. </span></span><span class="content"><span class="ec-lmr-10">Fusing the gas chromatograph and the soft sensor of the simulated
+column over four months of operation (error against the true composition, mol %).
+’Available’ is the share of time an estimate exists.</span> </span></figcaption><!-- tex4ht:label?: x11-93015r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-48"><colgroup id="TBL-48-1g"><col id="TBL-48-1"/><col id="TBL-48-2"/><col id="TBL-48-3"/><col id="TBL-48-4"/></colgroup><tr id="TBL-48-1-"><td class="td11" id="TBL-48-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-48-1-2" style="text-align:right; white-space:nowrap;"> RMSE  </td><td class="td11" id="TBL-48-1-3" style="text-align:right; white-space:nowrap;">   bias  </td><td class="td11" id="TBL-48-1-4" style="text-align:right; white-space:nowrap;"> available  </td>
+</tr><tr id="TBL-48-2-"><td class="td11" id="TBL-48-2-1" style="text-align:left; white-space:nowrap;"> analyser (raw)                                 </td><td class="td11" id="TBL-48-2-2" style="text-align:right; white-space:nowrap;">  0.091  </td><td class="td11" id="TBL-48-2-3" style="text-align:right; white-space:nowrap;">  0.031  </td><td class="td11" id="TBL-48-2-4" style="text-align:right; white-space:nowrap;">    0.983  </td>
+</tr><tr id="TBL-48-3-"><td class="td11" id="TBL-48-3-1" style="text-align:left; white-space:nowrap;"> analyser (bias-corrected)                    </td><td class="td11" id="TBL-48-3-2" style="text-align:right; white-space:nowrap;">  0.058  </td><td class="td11" id="TBL-48-3-3" style="text-align:right; white-space:nowrap;"> -0.004  </td><td class="td11" id="TBL-48-3-4" style="text-align:right; white-space:nowrap;">    0.983  </td>
+</tr><tr id="TBL-48-4-"><td class="td11" id="TBL-48-4-1" style="text-align:left; white-space:nowrap;"> soft sensor                                      </td><td class="td11" id="TBL-48-4-2" style="text-align:right; white-space:nowrap;">  0.062  </td><td class="td11" id="TBL-48-4-3" style="text-align:right; white-space:nowrap;"> -0.008  </td><td class="td11" id="TBL-48-4-4" style="text-align:right; white-space:nowrap;">    0.998  </td>
+</tr><tr id="TBL-48-5-"><td class="td11" id="TBL-48-5-1" style="text-align:left; white-space:nowrap;"> fused: raw analyser + soft sensor         </td><td class="td11" id="TBL-48-5-2" style="text-align:right; white-space:nowrap;">  0.065  </td><td class="td11" id="TBL-48-5-3" style="text-align:right; white-space:nowrap;">  0.011  </td><td class="td11" id="TBL-48-5-4" style="text-align:right; white-space:nowrap;">    0.998  </td>
+</tr><tr id="TBL-48-6-"><td class="td11" id="TBL-48-6-1" style="text-align:left; white-space:nowrap;"> fused: corrected analyser + soft sensor  </td><td class="td11" id="TBL-48-6-2" style="text-align:right; white-space:nowrap;">   0.06  </td><td class="td11" id="TBL-48-6-3" style="text-align:right; white-space:nowrap;"> -0.003  </td><td class="td11" id="TBL-48-6-4" style="text-align:right; white-space:nowrap;">    0.998  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 109 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The raw analyser is the least accurate source in this period
+(RMSE 0.091 mol %) because of its calibration drift; fusing it with the soft sensor
+as if it were unbiased gives 0.065, <span class="ec-lmri-10x-x-109">worse </span>than the soft sensor alone (0.062).
+Correcting the analyser’s bias with the laboratory brings it to 0.058, and the
+fused estimate to 0.060 – close to the better source, and available whenever either
+source is (table <a href="17-spectroscopic-soft-sensors.html#data-fusion-rmse-ww-against-the-true-concentration-of-calibrations-using-the-process-data-alone-the-preprocessed-spectra-alone-the-spectra-with-temperature-as-an-extra-input-and-the-spectra-with-temperature-and-temperature-spectrum-interaction-terms-every-tenth-wavelength">17.2</a>).
+</p><!-- l. 111 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>Validate and bias-correct every source before fusing; the analyser
+checks of section <a href="13-monitoring-and-continuous-validation.html#continuous-validation-three-measurement-systems-of-one-quality">13.5</a> do exactly that. And because the error variances are
+estimated against laboratory results that include the laboratory’s own noise, the
+weights are uncertain when the sources are better than the laboratory: the
+main benefit of fusion is then availability and robustness rather than
+accuracy.
+   
+</p>
+<h3 class="sectionHead" id="sec-8-5"><span class="titlemark">8.5   </span> <a id="x11-940008.5"></a>Fusing spectra and process variables</h3>
+<!-- l. 116 --><p class="nopar">Fusion of data blocks of different nature – a spectrum of hundreds of absorbances
+and a handful of process variables – raises a question that the fusion of two
+estimates does not: how should the blocks be weighted? In low-level fusion, the
+block with more variables dominates unless the blocks are scaled; in mid-level
+fusion, the latent variables of each block are combined, which avoids the
+problem.
+<a id="x11-94001r3"></a>
+</p><!-- l. 118 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 8.3 Spectra and process variables</span>
+</p><!-- l. 119 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>The simulated spectroscopic data set has two blocks for the same
+samples: 300-point spectra and four process variables (temperature, two
+feed flows and a density). Does fusing them improve the estimate of the
+concentration?
+</p><!-- l. 121 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>A PLS model on the spectra after standard
+normal variate correction (chapter <a href="17-spectroscopic-soft-sensors.html#spectroscopic-soft-sensors">17</a>), a model on the process variables, a
+low-level fusion of both blocks with block scaling, and a mid-level fusion of
+the spectral PLS scores with the process variables are trained on the
+first half of the record and tested on the second, measured after a lamp
+change.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 123 --><pre class="lstinputlisting" id="listing-38"><span class="label"><a id="x11-94002r139"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sp</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.datasets.make_spectra()</span> 
+</span><span class="label"><a id="x11-94003r140"></a></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">Pp = sp.meta[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">spectra</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">sp.process</span> 
+</span><span class="label"><a id="x11-94004r141"></a></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">tr = sp.lab.value.to_numpy(), sp.lab.true.to_numpy()</span> 
+</span><span class="label"><a id="x11-94005r142"></a></span><span style="color:#000000"><span class="ec-lmtt-9">n</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">y</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> <span class="ec-lmtt-9">// 2</span> 
+</span><span class="label"><a id="x11-94006r143"></a></span> 
+<span class="label"><a id="x11-94007r144"></a></span> 
+<span class="label"><a id="x11-94008r145"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">def</span></span><span style="color:#000000"> <span class="ec-lmtt-9">test(model, data):</span> 
+</span><span class="label"><a id="x11-94009r146"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">model.fit(data.iloc[:n], y[:n])</span> 
+</span><span class="label"><a id="x11-94010r147"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">return</span></span><span style="color:#000000"> <span class="ec-lmtt-9">pss.validate.metrics(tr[n:], model.predict(data.iloc[n:]))[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RMSE</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x11-94011r148"></a></span> 
+<span class="label"><a id="x11-94012r149"></a></span> 
+<span class="label"><a id="x11-94013r150"></a></span><span style="color:#000000"><span class="ec-lmtt-9">Xs</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame(pss.prep.SNV().transform(X), index=X.index, columns=X.columns)</span> 
+</span><span class="label"><a id="x11-94014r151"></a></span><span style="color:#000000"><span class="ec-lmtt-9">scale</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (</span> 
+</span><span class="label"><a id="x11-94015r152"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">(Pp - Pp.iloc[:n].mean())</span> 
+</span><span class="label"><a id="x11-94016r153"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">/ Pp.iloc[:n].std()</span> 
+</span><span class="label"><a id="x11-94017r154"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">* 0.05</span> 
+</span><span class="label"><a id="x11-94018r155"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">* np.sqrt(X.shape[1] / Pp.shape[1])</span> 
+</span><span class="label"><a id="x11-94019r156"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x11-94020r157"></a></span><span style="color:#000000"><span class="ec-lmtt-9">low</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.concat([Xs, scale], axis=1)</span> 
+</span><span class="label"><a id="x11-94021r158"></a></span><span style="color:#000000"><span class="ec-lmtt-9">spec_model</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= make_pipeline(</span> 
+</span><span class="label"><a id="x11-94022r159"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">pss.prep.SNV(), pss.models.PLSRegressor(max_components=12)</span> 
+</span><span class="label"><a id="x11-94023r160"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">X</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">iloc</span></span><span style="color:#000000"><span class="ec-lmtt-9">[:</span></span><span style="color:#000000"><span class="ec-lmtt-9">n</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">y[:n])</span> 
+</span><span class="label"><a id="x11-94024r161"></a></span><span style="color:#000000"><span class="ec-lmtt-9">scores</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame(</span> 
+</span><span class="label"><a id="x11-94025r162"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">spec_model[-1].transform(spec_model[0].transform(X)), index=X.index</span> 
+</span><span class="label"><a id="x11-94026r163"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x11-94027r164"></a></span><span style="color:#000000"><span class="ec-lmtt-9">scores</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">columns</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">t</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">i</span></span><span style="color:#008662"> <span class="ec-lmtt-9">+ 1}"</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">i</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">scores.columns]</span> 
+</span><span class="label"><a id="x11-94028r165"></a></span><span style="color:#000000"><span class="ec-lmtt-9">mid</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.concat([scores, Pp], axis=1)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                    </span><span class="ec-lmtt-8">08_reconciliation/plot_08_reconciliation</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/08_reconciliation/plot_08_reconciliation.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 123 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/08_reconciliation/plot_08_reconciliation.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><div class="table">
+<!-- l. 125 --><p class="indent"> </p><figure class="float" id="x11-94031r2"><span id="fusing-spectra-and-process-variables-simulated-spectroscopic-data-models-trained-on-the-first-half-of-the-record-tested-on-the-second-half-after-the-lamp-change-rmse-against-the-true-concentration-ww"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 8.2. </span></span><span class="content"><span class="ec-lmr-10">Fusing spectra and process variables (simulated spectroscopic data).
+Models trained on the first half of the record, tested on the second half after the
+lamp change; RMSE against the true concentration (w/w %).</span> </span></figcaption><!-- tex4ht:label?: x11-94031r2  -->
+<div class="tabular">
+<table class="tabular" id="TBL-49"><colgroup id="TBL-49-1g"><col id="TBL-49-1"/><col id="TBL-49-2"/></colgroup><tr id="TBL-49-1-"><td class="td11" id="TBL-49-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-49-1-2" style="text-align:right; white-space:nowrap;"> RMSE  </td>
+</tr><tr id="TBL-49-2-"><td class="td11" id="TBL-49-2-1" style="text-align:left; white-space:nowrap;"> spectra (SNV + PLS)                               </td><td class="td11" id="TBL-49-2-2" style="text-align:right; white-space:nowrap;">    0.3  </td>
+</tr><tr id="TBL-49-3-"><td class="td11" id="TBL-49-3-1" style="text-align:left; white-space:nowrap;"> process variables (PLS)                             </td><td class="td11" id="TBL-49-3-2" style="text-align:right; white-space:nowrap;">   1.25  </td>
+</tr><tr id="TBL-49-4-"><td class="td11" id="TBL-49-4-1" style="text-align:left; white-space:nowrap;"> low-level fusion (concatenated, block-scaled)  </td><td class="td11" id="TBL-49-4-2" style="text-align:right; white-space:nowrap;">   0.29  </td>
+</tr><tr id="TBL-49-5-"><td class="td11" id="TBL-49-5-1" style="text-align:left; white-space:nowrap;"> mid-level fusion (spectral scores + process)   </td><td class="td11" id="TBL-49-5-2" style="text-align:right; white-space:nowrap;">  0.294  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 127 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The spectra carry most of the information (RMSE 0.30); the
+process variables alone are far less accurate (1.25). Fusion adds a little (0.29),
+because the temperature explains part of the band shifts that SNV cannot
+remove (table <a href="#fusing-spectra-and-process-variables-simulated-spectroscopic-data-models-trained-on-the-first-half-of-the-record-tested-on-the-second-half-after-the-lamp-change-rmse-against-the-true-concentration-ww">8.2</a>).
+</p><!-- l. 129 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>Block scaling matters in low-level fusion: without it, the 300 spectral
+variables swamp the four process variables. [<a id="x11-94032"></a><a id="page.314"></a><a href="#X0-hanzelik2025">85</a>] studied the fusion of
+spectroscopic data for machine learning models systematically, and multiblock
+PLS formalises mid-level fusion [<a id="x11-94033"></a><a href="#X0-westerhuis1998">84</a>]; chapter <a href="17-spectroscopic-soft-sensors.html#spectroscopic-soft-sensors">17</a> returns to spectroscopic soft
+sensors.
+</p><!-- l. 132 --><p class="nopar"><span class="ec-lmbx-10x-x-109">The method in brief</span>
+</p><!-- l. 134 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Reconciling and fusing measurements.</span>
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem">Write the balance equations of the network (incidence matrix) and the
+     accuracy of every meter.
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">Reconcile with eq. (<a href="#x11-90005r2">8.2</a>); run the global test on every data set and
+     the measurement test on rejected ones; locate gross errors by serial
+     elimination.
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem">Use reconciled values as soft sensor inputs; enter soft sensor estimates
+     with their uncertainty as measurements where they help close balances.
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem">Before fusing estimates of the same quantity, validate and bias-correct
+     each source against the laboratory; then combine by inverse-variance
+     weighting, with fallback when a source is missing.
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem">For  multi-block  data  (spectra  +  process),  compare  low-,  mid-  and
+     high-level fusion with block scaling, under time-ordered validation.</dd></dl>
+<!-- l. 151 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Sample prompts for an AI assistant</span>
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmri-10x-x-109">“Here is the flowsheet of our unit with the measured streams [describe].
+     Write the incidence matrix of the mass balances and tell me which flows
+     are redundant, which are just observable and which are unobservable.”</span>
+</li>
+<li class="itemize"><span class="ec-lmri-10x-x-109">“Our analyser and our soft sensor disagree by 0.3 units on average.
+     Propose a procedure to decide which one is biased, using laboratory
+     results. Mention the assumptions.”</span></li></ul>
+<div class="box hintbox">
+<!-- l. 162 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Try it in the browser</span>
+</p><!-- l. 162 --><p class="indent">   The interactive app <span class="ec-lmri-10x-x-109">Data reconciliation of a mixer: adjustments and the global
+test</span>: <a class="url" href="\fcdocs /apps/reconciliation.html" target="_blank" rel="noopener"><span class="ec-lmtt-10x-x-109">\fcdocs/apps/reconciliation.html</span></a>
+</p>
+</div>
+<h3 class="sectionHead" id="sec-8-6"><span class="titlemark">8.6   </span> <a id="x11-950008.6"></a>Summary</h3>
+<ul class="itemize1">
+<li class="itemize">Data  reconciliation  adjusts  measurements,  in  proportion  to  their
+     inaccuracy, so that they satisfy balance equations; the solution of the
+     linear problem is explicit.
+     </li>
+<li class="itemize">The global test detects gross errors, the measurement test points to
+     suspects,  serial  elimination  locates  them;  detectability  depends  on
+     redundancy.
+     </li>
+<li class="itemize">Reconciliation gives soft sensors better inputs, estimates unmeasured
+     quantities and can treat soft sensor estimates as measurements.
+     </li>
+<li class="itemize">Inverse-variance fusion of unbiased sources is never worse than the best
+     source; biased sources must be corrected first, and the main benefit is
+     often availability.
+     </li>
+<li class="itemize">Spectra and process variables can be fused at low, mid or high level;
+                                                                     
+
+                                                                     
+     block scaling and time-ordered validation are essential.</li></ul>
+<!-- l. 180 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Next. </span>Redundant measurements made gross errors detectable and fused
+estimates robust. Chapter <a href="09-where-to-measure-sensor-placement.html#where-to-measure-sensor-placement">9</a> turns the question around: which measurements
+should be installed so that a soft sensor can estimate its target well?
+   
+</p>
+<h3 class="likesectionHead" id="review-questions12"> <a id="x11-96000"></a>Review questions</h3>
+<p id="review-questions13"><a id="Q1-11-216"></a>
+<!-- l. 186 --></p><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem">Why are inaccurate measurements adjusted more than accurate ones
+     in data reconciliation?
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">What does the global test test, and how many degrees of freedom does
+     it have?
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem">Why can a bias in F4 and one in F5 of the splitter not be distinguished
+     from the splitter balance alone?
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem">In what sense is the bias update of a soft sensor a data fusion?
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem">Why can fusion with a biased source make the result worse than the
+     best single source?
+     </dd><dt class="enumerate-enumitem">
+   6. </dt><dd class="enumerate-enumitem">What is block scaling, and why is it needed in low-level fusion?</dd></dl>
+<h3 class="likesectionHead" id="exercises14"> <a id="x11-97000"></a>Exercises</h3>
+<p id="exercises15"><a id="Q1-11-218"></a>
+<!-- l. 204 --></p><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Serial  elimination. </span>Apply  <span class="ec-lmtt-10x-x-109">DataReconciler.serial_elimination</span>
+     to the hours after the bias in fig. <a href="#data-reconciliation-of-the-simulated-mixersplitter-network-over-hours-top-the-measured-and-reconciled-flow-of-the-biased-meter-f-and-its-true-value-bottom-the-pvalue-of-the-global-test-after-the-bias-appears-at-hour-the-test-rejects-most-of-the-time">8.2</a>. How often is F3 removed first?
+                                                                     
+
+                                                                     
+     What happens if you make F3 as accurate as the other meters?
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Detectability. </span>Vary the size of the F3 bias from 0.5 % to 5 % and
+     plot the share of rejected hours. What is the smallest detectable bias?
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Analyser–soft  sensor  disagreement.  </span>Monitor  the  difference
+     between the gas chromatograph and the soft sensor of the column with
+     an EWMA chart (chapter <a href="13-monitoring-and-continuous-validation.html#monitoring-and-continuous-validation">13</a>). When does it signal during the analyser
+     drift?
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">High-level spectral fusion. </span>Average the predictions of the spectral
+     and the process model with inverse-variance weights estimated on the
+     training half. Compare with table <a href="#fusing-spectra-and-process-variables-simulated-spectroscopic-data-models-trained-on-the-first-half-of-the-record-tested-on-the-second-half-after-the-lamp-change-rmse-against-the-true-concentration-ww">8.2</a>.</dd></dl>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch8.html"></a> </p>
+<nav class='pager'><a class='prev' href='07-selecting-inputs.html'><small>Previous</small>Selecting Inputs</a><a class='next' href='09-where-to-measure-sensor-placement.html'><small>Next</small>Where to Measure: Sensor Placement</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x11-900008.1'>8.1 Why measurements need reconciling</a></li><li><a href='#x11-910008.2'>8.2 Gross errors</a></li><li><a href='#x11-920008.3'>8.3 Reconciliation and soft sensors</a></li><li><a href='#x11-930008.4'>8.4 Fusing estimates of the same quantity</a></li><li><a href='#x11-940008.5'>8.5 Fusing spectra and process variables</a></li><li><a href='#x11-950008.6'>8.6 Summary</a></li><li><a href='#x11-96000'>Review questions</a></li><li><a href='#x11-97000'>Exercises</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../pysoftsensor-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">pysoftsensor</a> (MIT) · <code>pip install pysoftsensor</code> · DOI <a href='https://doi.org/10.5281/zenodo.25444307' target="_blank" rel="noopener">10.5281/zenodo.25444307</a></footer>
+</body>
+</html>

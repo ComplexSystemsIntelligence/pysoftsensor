@@ -1,0 +1,12 @@
+﻿pysoftsensor.prep.hampel
+========================
+
+.. currentmodule:: pysoftsensor.prep
+
+.. autofunction:: hampel
+
+.. include:: pysoftsensor.prep.hampel.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

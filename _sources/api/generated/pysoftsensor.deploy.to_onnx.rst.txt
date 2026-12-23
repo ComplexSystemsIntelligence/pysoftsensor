@@ -1,0 +1,12 @@
+﻿pysoftsensor.deploy.to\_onnx
+============================
+
+.. currentmodule:: pysoftsensor.deploy
+
+.. autofunction:: to_onnx
+
+.. include:: pysoftsensor.deploy.to_onnx.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

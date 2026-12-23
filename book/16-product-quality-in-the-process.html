@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>16 Product Quality in the Process Industries · Soft Sensors in Python</title>
+<meta name="description" content="Estimating product quality is the oldest and still the most common use of soft sensors." />
+<meta name="author" content="János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/16-product-quality-in-the-process.html" />
+<meta property="og:title" content="16 Product Quality in the Process Industries · Soft Sensors in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/16-product-quality-in-the-process.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/cover.png" />
+<meta property="og:description" content="Estimating product quality is the oldest and still the most common use of soft sensors." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/16-product-quality-in-the-process.html#chapter","name":"16 Product Quality in the Process Industries","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/16-product-quality-in-the-process.html","description":"Estimating product quality is the oldest and still the most common use of soft sensors.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/#book","name":"Soft Sensors in Python","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/pysoftsensor/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/16-product-quality-in-the-process.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Soft Sensors in Python</b><small>A lifecycle methodology with the pysoftsensor toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../pysoftsensor-book.pdf'>PDF</a><a href='../pysoftsensor-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='how-to-read-this-book.html'><span class='num'></span>How to Read This Book</a></li><li><a href='01-soft-sensors-closing-the-measurement.html'><span class='num'>1</span>Soft Sensors: Closing the Measurement Gap</a></li><li><a href='02-the-pysoftsensor-toolbox-and-the.html'><span class='num'>2</span>The pysoftsensor Toolbox and the Lifecycle</a></li><li><a href='03-data-for-soft-sensors-from.html'><span class='num'>3</span>Data for Soft Sensors: From the Historian and the Laboratory to
+a Training Table</a></li><li><a href='04-data-driven-models-from-linear.html'><span class='num'>4</span>Data-Driven Models: From Linear Regression to Local
+Learning</a></li><li><a href='05-hybrid-and-semi-mechanistic-models.html'><span class='num'>5</span>Hybrid and Semi-Mechanistic Models</a></li><li><a href='06-recursive-and-constrained-estimation.html'><span class='num'>6</span>Recursive and Constrained Estimation</a></li><li><a href='07-selecting-inputs.html'><span class='num'>7</span>Selecting Inputs</a></li><li><a href='08-data-reconciliation-and-data-fusion.html'><span class='num'>8</span>Data Reconciliation and Data Fusion</a></li><li><a href='09-where-to-measure-sensor-placement.html'><span class='num'>9</span>Where to Measure: Sensor Placement</a></li><li><a href='10-validation-and-uncertainty.html'><span class='num'>10</span>Validation and Uncertainty</a></li><li><a href='11-interpretable-soft-sensors.html'><span class='num'>11</span>Interpretable Soft Sensors</a></li><li><a href='12-deployment-and-industrial-integration.html'><span class='num'>12</span>Deployment and Industrial Integration</a></li><li><a href='13-monitoring-and-continuous-validation.html'><span class='num'>13</span>Monitoring and Continuous Validation</a></li><li><a href='14-adaptation-and-maintenance.html'><span class='num'>14</span>Adaptation and Maintenance</a></li><li><a href='15-mlops-and-industrial-practice.html'><span class='num'>15</span>MLOps and Industrial Practice</a></li><li class='current'><a href='16-product-quality-in-the-process.html'><span class='num'>16</span>Product Quality in the Process Industries</a></li><li><a href='17-spectroscopic-soft-sensors.html'><span class='num'>17</span>Spectroscopic Soft Sensors</a></li><li><a href='18-energy-monitoring-with-soft-sensors.html'><span class='num'>18</span>Energy Monitoring with Soft Sensors</a></li><li><a href='19-manufacturing-and-beyond.html'><span class='num'>19</span>Manufacturing and Beyond</a></li><li><a href='20-outlook-where-soft-sensing-is.html'><span class='num'>20</span>Outlook: Where Soft Sensing Is Going</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API Reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The Example Gallery</a></li><li><a href='c-the-running-cases.html'><span class='num'>C</span>The Running Cases</a></li><li><a href='d-mathematical-summary.html'><span class='num'>D</span>Mathematical Summary</a></li><li><a href='e-glossary.html'><span class='num'>E</span>Glossary</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesqualityplotqualitypy5"></span><span id="examplesqualityplotqualitypy4"></span><span id="examplesqualityplotqualitypy3"></span><span id="examplesqualityplotqualitypy2"></span><span id="examplesqualityplotqualitypy1"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="product-quality-in-the-process-industries"><span class="titlemark">Chapter 16</span><br/> <a id="x19-18700016"></a>Product Quality in the Process Industries</h2>
+<div class="box roadmap">
+<!-- l. 5 --><p class="indent">   Estimating product quality is the oldest and still the most common use of soft
+sensors. Compositions of distillation products, melt indices of polymers, octane
+numbers, viscosities and densities are measured by laboratories a few times a day
+or by analysers that are expensive and fail, while the control of the plant needs
+them continuously. This chapter shows how the methodology of the book works
+end to end on two typical quality problems. The first, a debutanizer
+column, runs through the whole lifecycle of chapter <a href="15-mlops-and-industrial-practice.html#mlops-and-industrial-practice">15</a> in one pass: charter
+and acceptance criteria, data, choice of sensor, release, and four months
+of operation in which the sensor is judged against its criteria and its
+monitoring against the events of the plant. The second, the melt index of a
+polyethylene reactor, turns accuracy into a decision: when does the product
+of a grade transition reach its new specification, and how much sooner
+does a soft sensor say so than the laboratory? Both plants are <span class="ec-lmri-10x-x-109">simulated</span>
+(chapter <a href="c-the-running-cases.html#the-running-cases">C</a>); they were built to reproduce the physics, the measurement
+situation and the typical events of real units, and their truth is known,
+which lets every claim be checked. They are meant as templates: the
+same sequence, with real data, is the skeleton of an industrial soft sensor
+project.
+</p><!-- l. 7 --><p class="indent"> <span class="ec-lmbx-10x-x-109">By the end of the chapter, the reader </span>will be able to carry a soft sensor
+project through all lifecycle phases; select a sensor from candidates against
+acceptance criteria; evaluate a monitoring scheme by the events it detects; use a
+soft sensor, an analyser and the laboratory to check one another; validate a
+sensor across product grades; and evaluate a soft sensor by the decisions it
+supports rather than by its error alone.
+</p>
+</div>
+<!-- l. 11 --><p class="nopar"></p>
+<table class="tabular" id="TBL-98"><colgroup id="TBL-98-1g"><col id="TBL-98-1"/><col id="TBL-98-2"/></colgroup><tr id="TBL-98-1-"><td class="td01" id="TBL-98-1-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
+stage</span> </p></td><td class="td10" id="TBL-98-1-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">The
+  whole
+  lifecycle
+  on
+  quality
+  sensors</span> </p></td>
+</tr><tr id="TBL-98-2-"><td class="td01" id="TBL-98-2-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Good
+practice
+asks</span> </p></td><td class="td10" id="TBL-98-2-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">All
+  stages
+  applied
+  consistently
+  and
+  documented;
+  decisions
+  evaluated,
+  not
+  only
+  errors.</span> </p></td>
+</tr><tr id="TBL-98-3-"><td class="td01" id="TBL-98-3-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-98-3-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">How
+  does
+  the
+  methodology
+  work
+  end
+  to
+  end
+  on
+  a
+  column
+  and
+  a
+  polymer
+  reactor,
+  and
+  what
+  is
+  a
+  quality
+  sensor
+  worth?</span> </p></td>
+</tr><tr id="TBL-98-4-"><td class="td01" id="TBL-98-4-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-98-4-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Eight
+  months
+  of
+  simulated
+  column
+  data;
+  five
+  months
+  of
+  simulated
+  reactor
+  data
+  with
+  grade
+  transitions.</span> </p></td>
+</tr><tr id="TBL-98-5-"><td class="td01" id="TBL-98-5-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-98-5-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Released,
+  monitored
+  and
+  maintained
+  sensors
+  with
+  their
+  records,
+  and
+  a
+  switching
+  rule
+  for
+  grade
+  transitions.</span> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-16-1"><span class="titlemark">16.1   </span> <a id="x19-18800016.1"></a>Quality soft sensors in industry</h3>
+<!-- l. 15 --><p class="nopar">Product quality was the first target of inferential control. Distillation
+compositions estimated from tray temperatures were used for control already in
+the 1970s, and the estimation of compositions from several temperatures
+was analysed systematically by [<a id="x19-188001"></a><a id="page.567"></a><a href="#X0-mejdell1991">15</a>]. [<a id="x19-188002"></a><a href="#X0-mcauley1991">59</a>] developed an on-line inference
+of the melt index and density of polyethylene from reactor conditions,
+combining a mixing model with laboratory updates – the structure that
+chapter <a href="05-hybrid-and-semi-mechanistic-models.html#hybrid-and-semimechanistic-models">5</a> builds on – and semi-mechanistic melt index sensors were later
+developed for industrial reactors [<a id="x19-188003"></a><a href="#X0-feil2004">31</a>]. [<a id="x19-188004"></a><a href="#X0-fortuna2007">14</a>] describe soft sensors for refinery
+units, including the debutanizer that inspired our simulated column.
+Surveys of industrial practice show that quality estimation dominates the
+applications, and that model maintenance, not model building, is the main
+difficulty [<a id="x19-188005"></a><a href="#X0-kadlec2009">3</a>, <a id="x19-188006"></a><a href="#X0-kano2010">6</a>, <a id="x19-188007"></a><a href="#X0-kano2008">128</a>]; [<a id="x19-188008"></a><a href="#X0-kim2013">21</a>] report the long-term use of just-in-time quality
+sensors in the inferential control of a chemical plant and their economic
+impact.
+</p><!-- l. 17 --><p class="indent">   Two features distinguish quality sensors from the other applications of
+Part V. Their reference is a laboratory, with its delays, errors and sparse
+sampling (chapter <a href="03-data-for-soft-sensors-from.html#data-for-soft-sensors-from-the-historian-and-the-laboratory-to-a-training-table">3</a>); and they usually feed decisions with direct economic
+consequences – how close to the specification a column is run, when a
+product is switched to the prime silo. Both features shape the projects that
+follow.
+   
+</p>
+<h3 class="sectionHead" id="sec-16-2"><span class="titlemark">16.2   </span> <a id="x19-18900016.2"></a>A debutanizer from charter to operation</h3>
+<!-- l. 21 --><p class="nopar">The debutanizer separates butanes from the gasoline fraction (fig. <a href="01-soft-sensors-closing-the-measurement.html#the-pannon-column-debutanizer-simulated-with-its-measured-tags-the-tray-temperature-controller-manipulates-the-reboiler-duty-the-butane-content-of-the-bottom-product-is-measured-three-times-a-day-in-the-laboratory-and-four-times-an-hour-by-a-gas-chromatograph">1.7</a>);
+the whole project is run on the simulated column used throughout the
+book.
+</p><!-- l. 23 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Charter. </span>The debutaniser separates butanes from the gasoline fraction; the
+butane content of the bottom product (C4, mol %) must stay below the
+specification of the gasoline pool, while every unnecessary tenth of a percent
+below it costs reboiler steam and gasoline volume. A gas chromatograph analyses
+the bottom product four times an hour; the laboratory measures it three times a
+day (chapter <a href="c-the-running-cases.html#the-running-cases">C</a>). The soft sensor’s <span class="ec-lmbx-10x-x-109">role </span>is threefold:
+                                                                     
+
+                                                                     
+</p>
+<ul class="itemize1">
+<li class="itemize">to give a continuous estimate while the chromatograph is out of service
+     – several days a year;
+     </li>
+<li class="itemize">to check the chromatograph’s plausibility, because a drifting analyser
+     misleads the controller and the operators without anyone noticing;
+     </li>
+<li class="itemize">to give operators a trend between analyser cycles that reacts to the
+     temperatures immediately.</li></ul>
+<!-- l. 34 --><p class="indent">   The <span class="ec-lmbx-10x-x-109">acceptance criteria</span>, fixed before modelling, follow from these roles:
+over each month of operation, RMSE against the reference below 0.10 mol % and
+absolute bias below 0.05 mol %; at least 85 % of the laboratory results inside the
+nominal 90 % interval (a wider interval is acceptable for a back-up, a
+narrower one is not); and every estimate outside the validated input region
+flagged.
+</p><!-- l. 36 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Data and preparation. </span>Four months of historian data (5-minute averages
+of twelve tags), 332 laboratory results and the chromatograph readings form the
+development period, January to April. The preparation follows section <a href="03-data-for-soft-sensors-from.html#a-preparation-pipeline">3.4</a>:
+quality report and cleaning, the logarithm of the target, alignment of each
+laboratory result with the 30-minute process average before its sampling time,
+and removal of laboratory gross errors.
+</p>
+<div class="table">
+<!-- l. 38 --><p class="indent"> </p><figure class="float" id="x19-189001r1"><span id="data-quality-of-the-development-period-share-of-missing-spike-and-frozen-values-for-the-tags-considered-as-inputs"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 16.1. </span></span><span class="content"><span class="ec-lmr-10">Data quality of the development period: share of missing, spike and
+frozen values for the tags considered as inputs.</span> </span></figcaption><!-- tex4ht:label?: x19-189001r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-99"><colgroup id="TBL-99-1g"><col id="TBL-99-1"/><col id="TBL-99-2"/><col id="TBL-99-3"/><col id="TBL-99-4"/></colgroup><tr id="TBL-99-1-"><td class="td11" id="TBL-99-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-99-1-2" style="text-align:right; white-space:nowrap;"> missing %  </td><td class="td11" id="TBL-99-1-3" style="text-align:right; white-space:nowrap;"> spikes %  </td><td class="td11" id="TBL-99-1-4" style="text-align:right; white-space:nowrap;"> frozen %  </td>
+</tr><tr id="TBL-99-2-"><td class="td11" id="TBL-99-2-1" style="text-align:left; white-space:nowrap;"> T_tray6    </td><td class="td11" id="TBL-99-2-2" style="text-align:right; white-space:nowrap;">        0  </td><td class="td11" id="TBL-99-2-3" style="text-align:right; white-space:nowrap;">     0.95  </td><td class="td11" id="TBL-99-2-4" style="text-align:right; white-space:nowrap;">       0  </td>
+</tr><tr id="TBL-99-3-"><td class="td11" id="TBL-99-3-1" style="text-align:left; white-space:nowrap;"> T_tray12   </td><td class="td11" id="TBL-99-3-2" style="text-align:right; white-space:nowrap;">        0  </td><td class="td11" id="TBL-99-3-3" style="text-align:right; white-space:nowrap;">     0.94  </td><td class="td11" id="TBL-99-3-4" style="text-align:right; white-space:nowrap;">       0  </td>
+</tr><tr id="TBL-99-4-"><td class="td11" id="TBL-99-4-1" style="text-align:left; white-space:nowrap;"> T_bottom  </td><td class="td11" id="TBL-99-4-2" style="text-align:right; white-space:nowrap;">        0  </td><td class="td11" id="TBL-99-4-3" style="text-align:right; white-space:nowrap;">      0.9  </td><td class="td11" id="TBL-99-4-4" style="text-align:right; white-space:nowrap;">       0  </td>
+</tr><tr id="TBL-99-5-"><td class="td11" id="TBL-99-5-1" style="text-align:left; white-space:nowrap;"> P_top       </td><td class="td11" id="TBL-99-5-2" style="text-align:right; white-space:nowrap;">        0  </td><td class="td11" id="TBL-99-5-3" style="text-align:right; white-space:nowrap;">     0.86  </td><td class="td11" id="TBL-99-5-4" style="text-align:right; white-space:nowrap;">     0.61  </td>
+</tr><tr id="TBL-99-6-"><td class="td11" id="TBL-99-6-1" style="text-align:left; white-space:nowrap;"> T_top       </td><td class="td11" id="TBL-99-6-2" style="text-align:right; white-space:nowrap;">        0  </td><td class="td11" id="TBL-99-6-3" style="text-align:right; white-space:nowrap;">     0.95  </td><td class="td11" id="TBL-99-6-4" style="text-align:right; white-space:nowrap;">       0  </td>
+</tr><tr id="TBL-99-7-"><td class="td11" id="TBL-99-7-1" style="text-align:left; white-space:nowrap;"> Q_reb       </td><td class="td11" id="TBL-99-7-2" style="text-align:right; white-space:nowrap;">        0  </td><td class="td11" id="TBL-99-7-3" style="text-align:right; white-space:nowrap;">     0.97  </td><td class="td11" id="TBL-99-7-4" style="text-align:right; white-space:nowrap;">       0  </td>
+</tr><tr id="TBL-99-8-"><td class="td11" id="TBL-99-8-1" style="text-align:left; white-space:nowrap;"> F_feed      </td><td class="td11" id="TBL-99-8-2" style="text-align:right; white-space:nowrap;">        0  </td><td class="td11" id="TBL-99-8-3" style="text-align:right; white-space:nowrap;">     1.15  </td><td class="td11" id="TBL-99-8-4" style="text-align:right; white-space:nowrap;">       0  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 40 --><pre class="lstinputlisting" id="listing-71"><span class="label"><a id="x19-189002r47"></a></span><span style="color:#000000"><span class="ec-lmtt-9">lab</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= dev.lab[~pss.prep.lab_outliers(dev.lab, n_sigmas=5)]</span> 
+</span><span class="label"><a id="x19-189003r48"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">len</span></span><span style="color:#008662"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">dev</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">lab</span></span><span style="color:#008662"><span class="ec-lmtt-9">)</span></span><span style="color:#008662"> <span class="ec-lmtt-9">- len(lab)} laboratory gross errors removed; {len(lab)} results used"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                               </span><span class="ec-lmtt-8">16_quality/plot_16_quality</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/16_quality/plot_16_quality.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 40 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/16_quality/plot_16_quality.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 42 --></p><p class="indent"> <span class="ec-lmbx-10x-x-109">Choosing the sensor.</span>
+<a id="x19-189006r1"></a>
+</p><!-- l. 44 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 16.1 Three candidates for the column</span>
+</p><!-- l. 45 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Choose the sensor to release among three candidates: PLS on the four
+inputs (three temperatures and the top pressure), the same with a logarithmic
+target, and the logarithmic model with two additional inputs – the top
+temperature and the reboiler duty – that a plant engineer might argue
+for.
+</p><!-- l. 47 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>Pooled forward-chaining predictions of the development
+period (5 folds, gap of 6 samples), against the laboratory.
+</p>
+<!-- l. 49 --><pre class="lstinputlisting" id="listing-72"><span class="label"><a id="x19-189007r54"></a></span><span style="color:#000000"><span class="ec-lmtt-9">INPUTS</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_tray6</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_tray12</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_bottom</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">P_top</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x19-189008r55"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cands</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x19-189009r56"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">PLS</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">4 inputs"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(pss.models.PLSRegressor(), INPUTS),</span> 
+</span><span class="label"><a id="x19-189010r57"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">log</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">PLS</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">4 inputs"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(logged(pss.models.PLSRegressor()), INPUTS),</span> 
+</span><span class="label"><a id="x19-189011r58"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">log</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">PLS</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">6 inputs"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span> 
+</span><span class="label"><a id="x19-189012r59"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">logged(pss.models.PLSRegressor()),</span> 
+</span><span class="label"><a id="x19-189013r60"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">INPUTS + [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_top</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Q_reb</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x19-189014r61"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">),</span> 
+</span><span class="label"><a id="x19-189015r62"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span> 
+<span class="label"><a id="x19-189016r63"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {}</span> 
+</span><span class="label"><a id="x19-189017r64"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">k, (m, inp)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">cands.items():</span> 
+</span><span class="label"><a id="x19-189018r65"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">s = pss.SoftSensor(m, inp, window=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">30</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">dev</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">process</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">lab)</span> 
+</span><span class="label"><a id="x19-189019r66"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">p = pss.validate.cross_val_predictions(</span> 
+</span><span class="label"><a id="x19-189020r67"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">s.model, s.table_[inp], s.table_.y, cv=pss.validate.BlockedTimeSplit(5, gap=6)</span> 
+</span><span class="label"><a id="x19-189021r68"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x19-189022r69"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">ok = ~np.isnan(p)</span> 
+</span><span class="label"><a id="x19-189023r70"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows[k] = pss.validate.metrics(s.table_.y[ok], p[ok])</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                               </span><span class="ec-lmtt-8">16_quality/plot_16_quality</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/16_quality/plot_16_quality.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 49 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/16_quality/plot_16_quality.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><div class="table">
+<!-- l. 51 --><p class="indent"> </p><figure class="float" id="x19-189026r2"><span id="candidate-soft-sensors-for-the-simulated-column-pooled-forwardchaining-predictions-of-the-development-period-folds-sample-gap-against-the-laboratory"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 16.2.   </span></span><span class="content"><span class="ec-lmr-10">Candidate   soft   sensors   for   the   simulated   column:   pooled
+forward-chaining predictions of the development period (5 folds, 6-sample gap),
+against the laboratory.</span> </span></figcaption><!-- tex4ht:label?: x19-189026r2  -->
+<div class="tabular">
+<table class="tabular" id="TBL-100"><colgroup id="TBL-100-1g"><col id="TBL-100-1"/><col id="TBL-100-2"/><col id="TBL-100-3"/><col id="TBL-100-4"/><col id="TBL-100-5"/><col id="TBL-100-6"/></colgroup><tr id="TBL-100-1-"><td class="td11" id="TBL-100-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-100-1-2" style="text-align:right; white-space:nowrap;">   n  </td><td class="td11" id="TBL-100-1-3" style="text-align:right; white-space:nowrap;"> RMSE  </td><td class="td11" id="TBL-100-1-4" style="text-align:right; white-space:nowrap;">   bias  </td><td class="td11" id="TBL-100-1-5" style="text-align:right; white-space:nowrap;">   R2  </td><td class="td11" id="TBL-100-1-6" style="text-align:right; white-space:nowrap;"> max_abs  </td>
+</tr><tr id="TBL-100-2-"><td class="td11" id="TBL-100-2-1" style="text-align:left; white-space:nowrap;"> PLS, 4 inputs      </td><td class="td11" id="TBL-100-2-2" style="text-align:right; white-space:nowrap;"> 277  </td><td class="td11" id="TBL-100-2-3" style="text-align:right; white-space:nowrap;">  0.176  </td><td class="td11" id="TBL-100-2-4" style="text-align:right; white-space:nowrap;"> -0.001  </td><td class="td11" id="TBL-100-2-5" style="text-align:right; white-space:nowrap;">  0.84  </td><td class="td11" id="TBL-100-2-6" style="text-align:right; white-space:nowrap;">    0.498  </td>
+</tr><tr id="TBL-100-3-"><td class="td11" id="TBL-100-3-1" style="text-align:left; white-space:nowrap;"> log-PLS, 4 inputs  </td><td class="td11" id="TBL-100-3-2" style="text-align:right; white-space:nowrap;"> 277  </td><td class="td11" id="TBL-100-3-3" style="text-align:right; white-space:nowrap;">  0.076  </td><td class="td11" id="TBL-100-3-4" style="text-align:right; white-space:nowrap;">  0.007  </td><td class="td11" id="TBL-100-3-5" style="text-align:right; white-space:nowrap;">  0.97  </td><td class="td11" id="TBL-100-3-6" style="text-align:right; white-space:nowrap;">    0.215  </td>
+</tr><tr id="TBL-100-4-"><td class="td11" id="TBL-100-4-1" style="text-align:left; white-space:nowrap;"> log-PLS, 6 inputs  </td><td class="td11" id="TBL-100-4-2" style="text-align:right; white-space:nowrap;"> 277  </td><td class="td11" id="TBL-100-4-3" style="text-align:right; white-space:nowrap;">  0.074  </td><td class="td11" id="TBL-100-4-4" style="text-align:right; white-space:nowrap;">  0.015  </td><td class="td11" id="TBL-100-4-5" style="text-align:right; white-space:nowrap;"> 0.972  </td><td class="td11" id="TBL-100-4-6" style="text-align:right; white-space:nowrap;">    0.264  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 53 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The logarithmic target more than halves the error (0.176 to
+0.076 mol %); the two extra inputs change it only within noise (0.074) while
+increasing the bias and the largest error (table <a href="#candidate-soft-sensors-for-the-simulated-column-pooled-forwardchaining-predictions-of-the-development-period-folds-sample-gap-against-the-laboratory">16.2</a>).
+</p><!-- l. 55 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>The simplest adequate candidate – log-PLS on three temperatures
+and the top pressure – is chosen, and its card is completed for release:
+</p>
+<!-- l. 57 --><pre class="lstinputlisting" id="listing-73"><span class="label"><a id="x19-189027r79"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sensor</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.SoftSensor(</span> 
+</span><span class="label"><a id="x19-189028r80"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">logged(pss.models.PLSRegressor()),</span> 
+</span><span class="label"><a id="x19-189029r81"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">INPUTS,</span> 
+</span><span class="label"><a id="x19-189030r82"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">window=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">30</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x19-189031r83"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">name=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">DC</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">C4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x19-189032r84"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">target=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">C4_bottom</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x19-189033r85"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">unit=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mol</span></span><span style="color:#008662"> <span class="ec-lmtt-9">%"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x19-189034r86"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">output_limits=(0.01, 10),</span> 
+</span><span class="label"><a id="x19-189035r87"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">dev</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">process</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">lab)</span> 
+</span><span class="label"><a id="x19-189036r88"></a></span><span style="color:#000000"><span class="ec-lmtt-9">card</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sensor.card(</span> 
+</span><span class="label"><a id="x19-189037r89"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">purpose=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">C4</span></span><span style="color:#008662"> <span class="ec-lmtt-9">in the debutaniser bottoms: analyser back-up and plausibility check"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x19-189038r90"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">owner=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">process</span></span><span style="color:#008662"> <span class="ec-lmtt-9">control engineer, area 2"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x19-189039r91"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">approved_by=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">unit</span></span><span style="color:#008662"> <span class="ec-lmtt-9">owner"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x19-189040r92"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">monitoring={</span> 
+</span><span class="label"><a id="x19-189041r93"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">domain</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T</span></span><span style="color:#008662"><!-- l. 93 --><math display="inline"><mn>2</mn></math></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">SPE 99 %"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x19-189042r94"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">residuals</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">EWMA</span></span><span style="color:#008662"> <!-- l. 94 --><math display="inline"><mi>λ</mi></math> <span class="ec-lmtt-9">0.2"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x19-189043r95"></a></span><span style="color:#000000">        </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">adaptation</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bias</span></span><span style="color:#008662"> <span class="ec-lmtt-9">update, gain 0.3"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x19-189044r96"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">},</span> 
+</span><span class="label"><a id="x19-189045r97"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x19-189046r98"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">release</span></span><span style="color:#008662"> <span class="ec-lmtt-9">check – missing fields:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">card.check()</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">or</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">none</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                               </span><span class="ec-lmtt-8">16_quality/plot_16_quality</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/16_quality/plot_16_quality.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 57 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/16_quality/plot_16_quality.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><h3 class="sectionHead" id="sec-16-3"><span class="titlemark">16.3   </span> <a id="x19-19000016.3"></a>The debutanizer in operation</h3>
+<!-- l. 63 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Operation against the acceptance criteria. </span>The sensor goes into operation
+on 1 May with the bias update. table <a href="#monthly-performance-of-the-released-column-soft-sensor-bias-update-against-the-acceptance-criteria-rmse-mol-and-bias-mol-against-the-true-composition-at-least-of-the-laboratory-results-inside-the-interval-and-the-share-of-estimates-outside-the-applicability-domain">16.3</a> judges each month against the
+acceptance criteria, using the true composition that only a simulator
+knows; in a plant the laboratory would stand in for it, with its own error
+added.
+<a id="x19-190001r2"></a>
+</p><!-- l. 65 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 16.2 A monthly acceptance review</span>
+</p><!-- l. 66 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Judge each month of operation of the released column sensor against
+the acceptance criteria of the charter.
+</p><!-- l. 68 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>Monthly RMSE and bias against the true composition,
+coverage of the 90 % interval by the laboratory results, and the share of estimates
+outside the applicability domain.
+</p>
+<div class="table">
+<!-- l. 70 --><p class="indent"> </p><figure class="float" id="x19-190002r3"><span id="monthly-performance-of-the-released-column-soft-sensor-bias-update-against-the-acceptance-criteria-rmse-mol-and-bias-mol-against-the-true-composition-at-least-of-the-laboratory-results-inside-the-interval-and-the-share-of-estimates-outside-the-applicability-domain"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 16.3. </span></span><span class="content"><span class="ec-lmr-10">Monthly performance of the released column soft sensor (bias update)
+against the acceptance criteria: RMSE &lt; 0.10 mol % and |bias| &lt; 0.05 mol %
+against the true composition, at least 85 % of the laboratory results inside the 90
+% interval; and the share of estimates outside the applicability domain.</span> </span></figcaption><!-- tex4ht:label?: x19-190002r3  -->
+<div class="tabular">
+<table class="tabular" id="TBL-101"><colgroup id="TBL-101-1g"><col id="TBL-101-1"/><col id="TBL-101-2"/><col id="TBL-101-3"/><col id="TBL-101-4"/><col id="TBL-101-5"/><col id="TBL-101-6"/></colgroup><tr id="TBL-101-1-"><td class="td11" id="TBL-101-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-101-1-2" style="text-align:right; white-space:nowrap;"> RMSE  </td><td class="td11" id="TBL-101-1-3" style="text-align:right; white-space:nowrap;">   bias  </td><td class="td11" id="TBL-101-1-4" style="text-align:right; white-space:nowrap;"> laboratory coverage  </td><td class="td11" id="TBL-101-1-5" style="text-align:right; white-space:nowrap;"> outside domain  </td><td class="td11" id="TBL-101-1-6" style="text-align:left; white-space:nowrap;"> meets criteria  </td>
+</tr><tr id="TBL-101-2-"><td class="td11" id="TBL-101-2-1" style="text-align:left; white-space:nowrap;"> 2026-05  </td><td class="td11" id="TBL-101-2-2" style="text-align:right; white-space:nowrap;">  0.021  </td><td class="td11" id="TBL-101-2-3" style="text-align:right; white-space:nowrap;"> -0.008  </td><td class="td11" id="TBL-101-2-4" style="text-align:right; white-space:nowrap;">             0.897  </td><td class="td11" id="TBL-101-2-5" style="text-align:right; white-space:nowrap;">         0.192  </td><td class="td11" id="TBL-101-2-6" style="text-align:left; white-space:nowrap;"> yes               </td>
+</tr><tr id="TBL-101-3-"><td class="td11" id="TBL-101-3-1" style="text-align:left; white-space:nowrap;"> 2026-06  </td><td class="td11" id="TBL-101-3-2" style="text-align:right; white-space:nowrap;">  0.021  </td><td class="td11" id="TBL-101-3-3" style="text-align:right; white-space:nowrap;">  0.002  </td><td class="td11" id="TBL-101-3-4" style="text-align:right; white-space:nowrap;">             0.951  </td><td class="td11" id="TBL-101-3-5" style="text-align:right; white-space:nowrap;">         0.309  </td><td class="td11" id="TBL-101-3-6" style="text-align:left; white-space:nowrap;"> yes               </td>
+</tr><tr id="TBL-101-4-"><td class="td11" id="TBL-101-4-1" style="text-align:left; white-space:nowrap;"> 2026-07  </td><td class="td11" id="TBL-101-4-2" style="text-align:right; white-space:nowrap;">  0.043  </td><td class="td11" id="TBL-101-4-3" style="text-align:right; white-space:nowrap;"> -0.017  </td><td class="td11" id="TBL-101-4-4" style="text-align:right; white-space:nowrap;">             0.826  </td><td class="td11" id="TBL-101-4-5" style="text-align:right; white-space:nowrap;">         0.206  </td><td class="td11" id="TBL-101-4-6" style="text-align:left; white-space:nowrap;"> no                </td>
+</tr><tr id="TBL-101-5-"><td class="td11" id="TBL-101-5-1" style="text-align:left; white-space:nowrap;"> 2026-08  </td><td class="td11" id="TBL-101-5-2" style="text-align:right; white-space:nowrap;">  0.116  </td><td class="td11" id="TBL-101-5-3" style="text-align:right; white-space:nowrap;"> -0.009  </td><td class="td11" id="TBL-101-5-4" style="text-align:right; white-space:nowrap;">             0.827  </td><td class="td11" id="TBL-101-5-5" style="text-align:right; white-space:nowrap;">         0.305  </td><td class="td11" id="TBL-101-5-6" style="text-align:left; white-space:nowrap;"> no                </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 72 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The sensor meets its RMSE and bias criteria until
+August, when the drifting bottom thermocouple – an input fault, not
+a model fault – breaks it (section <a href="14-adaptation-and-maintenance.html#when-adaptation-hides-a-fault">14.4</a>). The coverage criterion is the
+harder one: in July, after the end of the summer specification moved the
+column to a new operating point, the errors grew faster than the rolling
+conformal interval adapted, and too many laboratory results fell outside
+it.
+</p><!-- l. 72 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>Coverage is a property of the interval method and of the residuals it
+learns from, and it needs its own review; a month that fails on coverage alone
+calls for a wider interval, not a new model.
+</p><!-- l. 75 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Did the monitoring see the events? </span>The simulator planted seven events
+in the operation period. table <a href="#planted-events-of-the-operation-period-and-the-reaction-of-the-soft-sensors-monitoring-share-of-the-estimates-outside-the-applicability-domain-during-the-event-all-running-time-about-and-hours-from-the-start-of-the-event-until-the-first-ewma-alarm-on-the-laboratory-residuals-within-the-event-or-the-week-after-a-dash-no-alarm">16.4</a> lists, for each, how the two monitoring signals
+of the soft sensor reacted: the share of estimates outside the applicability domain
+during the event – to be compared with the quarter of all estimates that are
+outside anyway, because the column moves to operating points not seen in
+development – and the first alarm of the EWMA chart of the laboratory
+residuals.
+<a id="x19-190003r3"></a>
+</p><!-- l. 77 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 16.3 Did the monitoring see the events?</span>
+</p><!-- l. 78 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>For each of the seven planted events of the operation period, how did
+the monitoring of the soft sensor react?
+</p><!-- l. 80 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>The share of estimates outside the applicability domain
+during the event, and the hours until the first EWMA alarm on the laboratory
+residuals.
+</p>
+<div class="table">
+<!-- l. 82 --><p class="indent"> </p><figure class="float" id="x19-190004r4"><span id="planted-events-of-the-operation-period-and-the-reaction-of-the-soft-sensors-monitoring-share-of-the-estimates-outside-the-applicability-domain-during-the-event-all-running-time-about-and-hours-from-the-start-of-the-event-until-the-first-ewma-alarm-on-the-laboratory-residuals-within-the-event-or-the-week-after-a-dash-no-alarm"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 16.4. </span></span><span class="content"><span class="ec-lmr-10">Planted events of the operation period and the reaction of the soft
+sensor’s monitoring: share of the estimates outside the applicability domain during
+the event (all running time: about 25 %), and hours from the start of the event
+until the first EWMA alarm on the laboratory residuals (within the event or the
+week after; a dash: no alarm).</span> </span></figcaption><!-- tex4ht:label?: x19-190004r4  -->
+<div class="tabular">
+<table class="tabular" id="TBL-102"><colgroup id="TBL-102-1g"><col id="TBL-102-1"/><col id="TBL-102-2"/><col id="TBL-102-3"/><col id="TBL-102-4"/><col id="TBL-102-5"/></colgroup><tr id="TBL-102-1-"><td class="td11" id="TBL-102-1-1" style="text-align:left; white-space:nowrap;"> event              </td><td class="td11" id="TBL-102-1-2" style="text-align:left; white-space:nowrap;"> start     </td><td class="td11" id="TBL-102-1-3" style="text-align:right; white-space:nowrap;"> days  </td><td class="td11" id="TBL-102-1-4" style="text-align:right; white-space:nowrap;"> outside domain  </td><td class="td11" id="TBL-102-1-5" style="text-align:left; white-space:nowrap;"> EWMA alarm [h]  </td>
+</tr><tr id="TBL-102-2-"><td class="td11" id="TBL-102-2-1" style="text-align:left; white-space:nowrap;"> data gap           </td><td class="td11" id="TBL-102-2-2" style="text-align:left; white-space:nowrap;"> 08 May  </td><td class="td11" id="TBL-102-2-3" style="text-align:right; white-space:nowrap;">  0.2  </td><td class="td11" id="TBL-102-2-4" style="text-align:right; white-space:nowrap;">          0.92  </td><td class="td11" id="TBL-102-2-5" style="text-align:left; white-space:nowrap;"> –                       </td>
+</tr><tr id="TBL-102-3-"><td class="td11" id="TBL-102-3-1" style="text-align:left; white-space:nowrap;"> feed change       </td><td class="td11" id="TBL-102-3-2" style="text-align:left; white-space:nowrap;"> 14 May  </td><td class="td11" id="TBL-102-3-3" style="text-align:right; white-space:nowrap;">   12  </td><td class="td11" id="TBL-102-3-4" style="text-align:right; white-space:nowrap;">          0.41  </td><td class="td11" id="TBL-102-3-5" style="text-align:left; white-space:nowrap;"> –                       </td>
+</tr><tr id="TBL-102-4-"><td class="td11" id="TBL-102-4-1" style="text-align:left; white-space:nowrap;"> frozen value      </td><td class="td11" id="TBL-102-4-2" style="text-align:left; white-space:nowrap;"> 01 Jun   </td><td class="td11" id="TBL-102-4-3" style="text-align:right; white-space:nowrap;">  0.2  </td><td class="td11" id="TBL-102-4-4" style="text-align:right; white-space:nowrap;">          0.65  </td><td class="td11" id="TBL-102-4-5" style="text-align:left; white-space:nowrap;"> –                       </td>
+</tr><tr id="TBL-102-5-"><td class="td11" id="TBL-102-5-1" style="text-align:left; white-space:nowrap;"> shutdown          </td><td class="td11" id="TBL-102-5-2" style="text-align:left; white-space:nowrap;"> 06 Jun   </td><td class="td11" id="TBL-102-5-3" style="text-align:right; white-space:nowrap;">  1.5  </td><td class="td11" id="TBL-102-5-4" style="text-align:right; white-space:nowrap;">             1  </td><td class="td11" id="TBL-102-5-5" style="text-align:left; white-space:nowrap;"> –                       </td>
+</tr><tr id="TBL-102-6-"><td class="td11" id="TBL-102-6-1" style="text-align:left; white-space:nowrap;"> analyser drift     </td><td class="td11" id="TBL-102-6-2" style="text-align:left; white-space:nowrap;"> 18 Jun   </td><td class="td11" id="TBL-102-6-3" style="text-align:right; white-space:nowrap;">   25  </td><td class="td11" id="TBL-102-6-4" style="text-align:right; white-space:nowrap;">          0.26  </td><td class="td11" id="TBL-102-6-5" style="text-align:left; white-space:nowrap;"> 688                    </td>
+</tr><tr id="TBL-102-7-"><td class="td11" id="TBL-102-7-1" style="text-align:left; white-space:nowrap;"> sensor fault       </td><td class="td11" id="TBL-102-7-2" style="text-align:left; white-space:nowrap;"> 31 Jul   </td><td class="td11" id="TBL-102-7-3" style="text-align:right; white-space:nowrap;">   12  </td><td class="td11" id="TBL-102-7-4" style="text-align:right; white-space:nowrap;">          0.58  </td><td class="td11" id="TBL-102-7-5" style="text-align:left; white-space:nowrap;"> 28.7                   </td>
+</tr><tr id="TBL-102-8-"><td class="td11" id="TBL-102-8-1" style="text-align:left; white-space:nowrap;"> analyser outage  </td><td class="td11" id="TBL-102-8-2" style="text-align:left; white-space:nowrap;"> 12 Aug  </td><td class="td11" id="TBL-102-8-3" style="text-align:right; white-space:nowrap;">    2  </td><td class="td11" id="TBL-102-8-4" style="text-align:right; white-space:nowrap;">          0.01  </td><td class="td11" id="TBL-102-8-5" style="text-align:left; white-space:nowrap;"> 10.8                   </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 84 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The data gap, the shutdown and the frozen pressure put most
+estimates outside the domain, and the new crude and the thermocouple drift
+clearly more than usual – the domain sees what happens to the inputs.
+The residual chart responds to the thermocouple drift within about a
+day, because the bias update cannot quite keep up with it; most slower
+changes are absorbed by the bias update before they become alarms.
+Events that do not touch the soft sensor’s inputs or its reference – the
+analyser’s calibration drift and outage – are invisible to its monitoring, as
+they should be. The alarms listed against them belong to other causes:
+the one a month after the start of the analyser drift to the change of
+operating point at the end of the summer specification in mid-July, the
+one shortly after the analyser outage to the end of the thermocouple
+fault.
+</p><!-- l. 84 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>Monitoring should be judged by the events it detects; the analyser’s
+problems are visible from another angle.
+</p><!-- l. 87 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Soft sensor, analyser and laboratory. </span>The chromatograph, the soft
+sensor and the laboratory measure the same quantity in three independent ways.
+Comparing them pairwise is a powerful diagnostic: when two agree and the third
+does not, the third is the suspect. fig. <a href="#daily-mean-differences-between-the-gas-chromatograph-and-the-soft-sensor-blue-and-between-the-laboratory-and-the-soft-sensor-orange-with-the-planted-analyser-calibration-drift-and-the-thermocouple-fault-shaded-during-the-analyser-drift-only-the-chromatograph-disagrees-during-the-thermocouple-fault-both-disagree-with-the-soft-sensor">16.1</a> shows the daily difference between the
+chromatograph and the soft sensor, and between the laboratory and the soft
+sensor.
+</p>
+<figure class="figure">
+<!-- l. 89 --><p class="noindent" id="daily-mean-differences-between-the-gas-chromatograph-and-the-soft-sensor-blue-and-between-the-laboratory-and-the-soft-sensor-orange-with-the-planted-analyser-calibration-drift-and-the-thermocouple-fault-shaded-during-the-analyser-drift-only-the-chromatograph-disagrees-during-the-thermocouple-fault-both-disagree-with-the-soft-sensor"><img alt="Figure 16.1" class="exfig" src="figures/16_quality/plot_16_quality_1.png"/> <a id="x19-190005r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 16.1. </span></span><span class="content"><span class="ec-lmr-10">Daily mean differences between the gas chromatograph and the soft
+sensor (blue) and between the laboratory and the soft sensor (orange), with the
+planted analyser calibration drift and the thermocouple fault shaded. During the
+analyser drift only the chromatograph disagrees; during the thermocouple fault
+both disagree with the soft sensor.</span> </span></figcaption><!-- tex4ht:label?: x19-190005r1  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/16_quality/plot_16_quality.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/16_quality/plot_16_quality.html" target="_blank" rel="noopener">Example <code>plot_16_quality.py</code> in the gallery</a></p></figure>
+<!-- l. 91 --><p class="indent">   During the analyser’s calibration drift the chromatograph disagrees with the
+soft sensor while the laboratory agrees with it: the analyser is wrong. During the
+thermocouple fault, both the chromatograph and the laboratory disagree with
+the soft sensor (until its bias update catches up): the soft sensor is wrong. This
+triangle is one of the most valuable uses of a soft sensor in a plant with online
+analysers – it turns three imperfect measurements into a self-checking system –
+and it is the reason why the charter listed the plausibility check among the
+roles.
+</p><!-- l. 93 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lessons.</span> </p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Fix the criteria first. </span>The monthly acceptance table is a test only
+     because the criteria were written before the model.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Choose  the  simplest  adequate  candidate.  </span>The  logarithm
+     mattered, extra inputs did not.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Judge monitoring by events. </span>A list of what happened in the plant,
+     compared with what the monitoring flagged, shows which signals are
+     worth their alarms.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Use redundancy. </span>Analyser, soft sensor and laboratory check one
+     another; none of them is the truth.</li></ul>
+<h3 class="sectionHead" id="sec-16-4"><span class="titlemark">16.4   </span> <a id="x19-19100016.4"></a>Melt index in grade transitions</h3>
+<!-- l. 107 --><p class="nopar">The second project runs on the simulated polyethylene reactor (chapter <a href="c-the-running-cases.html#the-running-cases">C</a>). It
+reuses the semi-mechanistic sensor of chapter <a href="05-hybrid-and-semi-mechanistic-models.html#hybrid-and-semimechanistic-models">5</a> and adds what a production
+sensor needs: validation across grades, a new catalyst batch in operation,
+intervals in the logarithmic scale and a decision rule for switching the product to
+the prime silo.
+</p><!-- l. 109 --><p class="indent"> <span class="ec-lmbx-10x-x-109">The business case. </span>The simulated polyethylene reactor produces four
+                                                                     
+
+                                                                     
+grades, A to D, whose melt indices span almost a decade, in a campaign that
+cycles A–B–C–D–C–B. The melt index is measured in the laboratory about
+every four hours, with a result one to one and a half hours later; its
+repeatability is about 4 %. During a grade transition the recipe – hydrogen
+and comonomer ratios, temperature – changes within an hour, but the
+product in the fluidised bed follows with the residence time of several
+hours (section <a href="05-hybrid-and-semi-mechanistic-models.html#the-melt-index-of-a-polyethylene-reactor">5.2</a>). Product made between the end of the old grade’s and
+the start of the new grade’s specification is off-grade and is sold at a
+discount.
+</p><!-- l. 111 --><p class="indent">   The conventional practice is to wait for laboratory confirmation –
+often two consecutive results within specification – before switching the
+product to the prime silo. Every hour of waiting after the product has
+actually reached specification is prime material sold as off-grade. The soft
+sensor’s role is therefore to <span class="ec-lmbx-10x-x-109">support the switching decision during
+transitions</span>, and to give operators a continuous melt index between laboratory
+results. Acceptance criteria follow from this role: the sensor must track the
+transition dynamics (the timing matters more than the level, which the
+bias update corrects), it must not declare a product on specification
+much earlier than it is, and it must stay valid across grades and catalyst
+batches.
+</p><!-- l. 113 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Data and model. </span>The sensor is the semi-mechanistic model of section <a href="05-hybrid-and-semi-mechanistic-models.html#a-semimechanistic-soft-sensor">5.3</a>:
+the logarithm of the melt index is a linear function of the recipe variables passed
+through the residence-time mixing filter of the reactor. Wrapped in a <span class="ec-lmtt-10x-x-109">SoftSensor</span>
+with the mixing as its feature function, the same computation runs in training
+and in operation.
+</p>
+<!-- l. 115 --><pre class="lstinputlisting" id="listing-74"><span class="label"><a id="x19-191001r217"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">def</span></span><span style="color:#000000"> <span class="ec-lmtt-9">mixed_inputs(df):</span> 
+</span><span class="label"><a id="x19-191002r218"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">df = df.copy()</span> 
+</span><span class="label"><a id="x19-191003r219"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">df[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnH2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= np.log(df.H2_C2)</span> 
+</span><span class="label"><a id="x19-191004r220"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">tau = (</span> 
+</span><span class="label"><a id="x19-191005r221"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">(df.bed_mass / df.prod_rate.clip(lower=1)).rolling(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">1</span></span><span style="color:#008662"><span class="ec-lmtt-9">h</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">mean</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span> 
+<span class="label"><a id="x19-191006r222"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">residence time [h]</span> 
+</span><span class="label"><a id="x19-191007r223"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">c</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnH2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">C4_C2</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_reactor</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]:</span></span> 
+<span class="label"><a id="x19-191008r224"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">df[c +</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">_mix</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.prep.mixing_filter(df[c], tau)</span> 
+</span><span class="label"><a id="x19-191009r225"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">return</span></span><span style="color:#000000"> <span class="ec-lmtt-9">df</span> 
+</span><span class="label"><a id="x19-191010r226"></a></span> 
+<span class="label"><a id="x19-191011r227"></a></span> 
+<span class="label"><a id="x19-191012r228"></a></span><span style="color:#000000"><span class="ec-lmtt-9">MIXED</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lnH2_mix</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">C4_C2_mix</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">T_reactor_mix</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x19-191013r229"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sensor</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.SoftSensor(</span> 
+</span><span class="label"><a id="x19-191014r230"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">logged(LinearRegression()),</span> 
+</span><span class="label"><a id="x19-191015r231"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">MIXED,</span> 
+</span><span class="label"><a id="x19-191016r232"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">window=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">10</span></span><span style="color:#008662"><span class="ec-lmtt-9">min</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x19-191017r233"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">features=mixed_inputs,</span> 
+</span><span class="label"><a id="x19-191018r234"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">name=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">PE</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">MI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x19-191019r235"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">target=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">MI</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x19-191020r236"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">unit=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">g</span></span><span style="color:#008662"><span class="ec-lmtt-9">/10</span></span><span style="color:#008662"> <span class="ec-lmtt-9">min"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x19-191021r237"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">fit</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">pdev</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">process</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">pdev.lab)</span> 
+</span><span class="label"><a id="x19-191022r238"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">sensor</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                               </span><span class="ec-lmtt-8">16_quality/plot_16_quality</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/16_quality/plot_16_quality.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 115 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/16_quality/plot_16_quality.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 117 --></p><p class="indent"> <span class="ec-lmbx-10x-x-109">Validation across grades. </span>A melt index sensor that is accurate on average
+but biased for one grade is useless for that grade. Two tests matter beyond
+forward chaining: the error <span class="ec-lmbx-10x-x-109">by grade</span>, and <span class="ec-lmbx-10x-x-109">leave-one-grade-out </span>validation,
+which trains without a grade and tests on it – the situation of a new grade
+introduced after the sensor was built.
+                                                                     
+
+                                                                     
+<a id="x19-191025r4"></a>
+</p><!-- l. 119 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 16.4 Validation by grade</span>
+</p><!-- l. 120 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Is the melt index sensor equally good for every grade, and for a grade
+it has never seen?
+</p><!-- l. 122 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>Relative errors of the forward-chaining predictions by
+grade, and of leave-one-grade-out predictions.
+</p>
+<div class="table">
+<!-- l. 124 --><p class="indent"> </p><figure class="float" id="x19-191026r5"><span id="validation-of-the-melt-index-soft-sensor-by-grade-relative-rmse-in-the-log-scale-relative-error-of-the-forwardchaining-predictions-of-the-development-period-and-of-leaveonegradeout-predictions-trained-on-the-other-three-grades"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 16.5.</span>
+</span><span class="content"><span class="ec-lmr-10">Validation of the melt index soft sensor by grade: relative RMSE (in the log scale,</span>
+<!-- l. 124 --><math display="inline"><mo>≈</mo></math>
+<span class="ec-lmr-10">relative error) of the forward-chaining predictions of the development period, and
+of leave-one-grade-out predictions (trained on the other three grades).</span> </span></figcaption><!-- tex4ht:label?: x19-191026r5  -->
+<div class="tabular">
+<table class="tabular" id="TBL-103"><colgroup id="TBL-103-1g"><col id="TBL-103-1"/><col id="TBL-103-2"/><col id="TBL-103-3"/><col id="TBL-103-4"/></colgroup><tr id="TBL-103-1-"><td class="td11" id="TBL-103-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-103-1-2" style="text-align:right; white-space:nowrap;"> samples  </td><td class="td11" id="TBL-103-1-3" style="text-align:right; white-space:nowrap;"> forward chaining  </td><td class="td11" id="TBL-103-1-4" style="text-align:right; white-space:nowrap;"> grade left out  </td>
+</tr><tr id="TBL-103-2-"><td class="td11" id="TBL-103-2-1" style="text-align:left; white-space:nowrap;"> A  </td><td class="td11" id="TBL-103-2-2" style="text-align:right; white-space:nowrap;">     120  </td><td class="td11" id="TBL-103-2-3" style="text-align:right; white-space:nowrap;">           0.054  </td><td class="td11" id="TBL-103-2-4" style="text-align:right; white-space:nowrap;">        0.051  </td>
+</tr><tr id="TBL-103-3-"><td class="td11" id="TBL-103-3-1" style="text-align:left; white-space:nowrap;"> B  </td><td class="td11" id="TBL-103-3-2" style="text-align:right; white-space:nowrap;">     188  </td><td class="td11" id="TBL-103-3-3" style="text-align:right; white-space:nowrap;">           0.054  </td><td class="td11" id="TBL-103-3-4" style="text-align:right; white-space:nowrap;">        0.053  </td>
+</tr><tr id="TBL-103-4-"><td class="td11" id="TBL-103-4-1" style="text-align:left; white-space:nowrap;"> C  </td><td class="td11" id="TBL-103-4-2" style="text-align:right; white-space:nowrap;">     168  </td><td class="td11" id="TBL-103-4-3" style="text-align:right; white-space:nowrap;">           0.094  </td><td class="td11" id="TBL-103-4-4" style="text-align:right; white-space:nowrap;">        0.075  </td>
+</tr><tr id="TBL-103-5-"><td class="td11" id="TBL-103-5-1" style="text-align:left; white-space:nowrap;"> D  </td><td class="td11" id="TBL-103-5-2" style="text-align:right; white-space:nowrap;">      68  </td><td class="td11" id="TBL-103-5-3" style="text-align:right; white-space:nowrap;">            0.11  </td><td class="td11" id="TBL-103-5-4" style="text-align:right; white-space:nowrap;">        0.085  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 126 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The relative error is between about 5 and 11 % – the
+laboratory’s repeatability of 4 % plus the errors of the transitions, which are
+larger for the grades reached by long transitions. Leaving a grade out
+does not increase it; for grades C and D it is even smaller, because the
+leave-out models are trained on more data than the early folds of forward
+chaining.
+</p><!-- l. 126 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>The hydrogen exponent and the temperature coefficient learnt on
+the other grades carry over, because they are properties of the catalyst, not of
+the grade (table <a href="05-hybrid-and-semi-mechanistic-models.html#coefficients-of-the-semimechanistic-soft-sensor-least-squares-on-the-mixed-inputs-development-period-and-the-kinetic-constants-of-the-simulator-the-hydrogen-exponent-and-the-temperature-coefficient-are-recovered-closely-the-comonomer-coefficient-is-less-certain-because-the-comonomer-ratio-varies-little">5.1</a>). For the extreme grades A and D, leaving them out means
+extrapolating, and a data-driven model without the logarithmic structure would
+do much worse (section <a href="05-hybrid-and-semi-mechanistic-models.html#comparison-with-datadriven-soft-sensors">5.4</a>).
+   
+</p>
+<h3 class="sectionHead" id="sec-16-5"><span class="titlemark">16.5   </span> <a id="x19-19200016.5"></a>The melt index sensor in operation</h3>
+<!-- l. 132 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Operation: a new catalyst batch. </span>Shortly after the development
+period a new catalyst batch is loaded, with a higher activity and a higher
+kinetic constant – a step in the level of the melt index at the same recipe.
+With the bias update the sensor follows within a few laboratory results
+(table <a href="#ten-weeks-of-operation-of-the-melt-index-soft-sensor-after-the-development-period-including-a-new-catalyst-batch-without-and-with-the-bias-update-error-against-the-true-mi-and-empirical-coverage-of-the-interval">16.6</a>).
+<a id="x19-192001r5"></a>
+</p><!-- l. 134 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 16.5 A new catalyst batch</span>
+</p><!-- l. 135 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>How does the melt index sensor cope with a new catalyst batch that
+shifts the level of the melt index?
+</p><!-- l. 137 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>Ten weeks of operation without and with the
+bias update; error against the true melt index and coverage of the 90 %
+interval.
+</p>
+<div class="table">
+<!-- l. 139 --><p class="indent"> </p><figure class="float" id="x19-192002r6"><span id="ten-weeks-of-operation-of-the-melt-index-soft-sensor-after-the-development-period-including-a-new-catalyst-batch-without-and-with-the-bias-update-error-against-the-true-mi-and-empirical-coverage-of-the-interval"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 16.6.  </span></span><span class="content"><span class="ec-lmr-10">Ten  weeks  of  operation  of  the  melt  index  soft  sensor  after  the
+development period, including a new catalyst batch, without and with the bias
+update; error against the true MI and empirical coverage of the 90 % interval.</span> </span></figcaption><!-- tex4ht:label?: x19-192002r6  -->
+<div class="tabular">
+<table class="tabular" id="TBL-104"><colgroup id="TBL-104-1g"><col id="TBL-104-1"/><col id="TBL-104-2"/><col id="TBL-104-3"/><col id="TBL-104-4"/><col id="TBL-104-5"/><col id="TBL-104-6"/></colgroup><tr id="TBL-104-1-"><td class="td11" id="TBL-104-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-104-1-2" style="text-align:right; white-space:nowrap;"> RMSE  </td><td class="td11" id="TBL-104-1-3" style="text-align:right; white-space:nowrap;">   bias  </td><td class="td11" id="TBL-104-1-4" style="text-align:right; white-space:nowrap;">   R2  </td><td class="td11" id="TBL-104-1-5" style="text-align:right; white-space:nowrap;"> alarms  </td><td class="td11" id="TBL-104-1-6" style="text-align:right; white-space:nowrap;"> interval coverage  </td>
+</tr><tr id="TBL-104-2-"><td class="td11" id="TBL-104-2-1" style="text-align:left; white-space:nowrap;"> none  </td><td class="td11" id="TBL-104-2-2" style="text-align:right; white-space:nowrap;">  0.292  </td><td class="td11" id="TBL-104-2-3" style="text-align:right; white-space:nowrap;"> -0.152  </td><td class="td11" id="TBL-104-2-4" style="text-align:right; white-space:nowrap;"> 0.979  </td><td class="td11" id="TBL-104-2-5" style="text-align:right; white-space:nowrap;">    313  </td><td class="td11" id="TBL-104-2-6" style="text-align:right; white-space:nowrap;">           0.912  </td>
+</tr><tr id="TBL-104-3-"><td class="td11" id="TBL-104-3-1" style="text-align:left; white-space:nowrap;"> bias   </td><td class="td11" id="TBL-104-3-2" style="text-align:right; white-space:nowrap;">  0.102  </td><td class="td11" id="TBL-104-3-3" style="text-align:right; white-space:nowrap;">  0.007  </td><td class="td11" id="TBL-104-3-4" style="text-align:right; white-space:nowrap;"> 0.997  </td><td class="td11" id="TBL-104-3-5" style="text-align:right; white-space:nowrap;">     76  </td><td class="td11" id="TBL-104-3-6" style="text-align:right; white-space:nowrap;">           0.993  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 141 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The interval covers the true melt index more often than its
+nominal 90 %. It is calibrated on residuals against the laboratory, which contain
+the laboratory’s error; against the true value – which the laboratory itself
+estimates – it is conservative.
+</p><!-- l. 141 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>For a decision about the product this is the right side to err
+on.
+</p><!-- l. 144 --><p class="indent"> <span class="ec-lmbx-10x-x-109">When is the product on specification?</span>
+<a id="x19-192003r6"></a>
+</p><!-- l. 146 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 16.6 Switching to the prime silo</span>
+</p><!-- l. 147 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>How much sooner than the laboratory rule can the soft sensor declare
+the product of a grade transition on specification, and how often is it too
+early?
+</p><!-- l. 149 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>For each transition of the operation period we compare
+three times at which the product would be declared on specification – within
+<!-- l. 149 --><math display="inline"><mrow><mo>±</mo><mn>8</mn><mspace class="thinspace" width="0.17em"></mspace><mo>%</mo></mrow></math> of
+the new grade’s target melt index:
+</p>
+<ul class="itemize1">
+<li class="itemize">the <span class="ec-lmbx-10x-x-109">true </span>time, when the true melt index enters the band and stays in
+     it for an hour;
+     </li>
+<li class="itemize">the <span class="ec-lmbx-10x-x-109">soft sensor </span>time, when the estimate does the same;
+     </li>
+<li class="itemize">the <span class="ec-lmbx-10x-x-109">laboratory </span>time, when the second consecutive laboratory result
+     within the band is <span class="ec-lmri-10x-x-109">reported</span>.</li></ul>
+<!-- l. 160 --><pre class="lstinputlisting" id="listing-75"><span class="label"><a id="x19-192004r284"></a></span><span style="color:#000000"><span class="ec-lmtt-9">grade</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pops.process.grade</span> 
+</span><span class="label"><a id="x19-192005r285"></a></span><span style="color:#000000"><span class="ec-lmtt-9">target</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= truth.groupby(grade).</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">apply</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">lambda</span></span><span style="color:#000000"> <span class="ec-lmtt-9">x: x.iloc[</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">x</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> <span class="ec-lmtt-9">// 2 :].median())</span> 
+</span><span class="label"><a id="x19-192006r286"></a></span><span style="color:#000000"><span class="ec-lmtt-9">TOL</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= 0.08</span> 
+</span><span class="label"><a id="x19-192007r287"></a></span> 
+<span class="label"><a id="x19-192008r288"></a></span> 
+<span class="label"><a id="x19-192009r289"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">def</span></span><span style="color:#000000"> <span class="ec-lmtt-9">entry(series, t0, tgt, hold=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">1</span></span><span style="color:#008662"><span class="ec-lmtt-9">h</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x19-192010r290"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">x = series.loc[t0 : t0 + pd.Timedelta(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">3</span></span><span style="color:#008662"><span class="ec-lmtt-9">D</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x19-192011r291"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">ok = ((x / tgt - 1).</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">abs</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&lt;= TOL).astype(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">float</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">rolling</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">hold</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">min</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"> <span class="ec-lmtt-9">== 1</span> 
+</span><span class="label"><a id="x19-192012r292"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">return</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ok.idxmax() - pd.Timedelta(hold)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ok.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">any</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">else</span></span><span style="color:#000000"> <span class="ec-lmtt-9">pd.NaT</span> 
+</span><span class="label"><a id="x19-192013r293"></a></span> 
+<span class="label"><a id="x19-192014r294"></a></span> 
+<span class="label"><a id="x19-192015r295"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">def</span></span><span style="color:#000000"> <span class="ec-lmtt-9">lab_entry(t0, tgt):</span> 
+</span><span class="label"><a id="x19-192016r296"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">L = pops.lab[</span> 
+</span><span class="label"><a id="x19-192017r297"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">(pops.lab.sample_time &gt;= t0) &amp; (pops.lab.sample_time &lt; t0 + pd.Timedelta(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">3</span></span><span style="color:#008662"><span class="ec-lmtt-9">D</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x19-192018r298"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">]</span> 
+</span><span class="label"><a id="x19-192019r299"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">inb = (L.value / tgt - 1).</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">abs</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&lt;= TOL</span> 
+</span><span class="label"><a id="x19-192020r300"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">two = inb &amp; inb.shift(1, fill_value=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x19-192021r301"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">return</span></span><span style="color:#000000"> <span class="ec-lmtt-9">L.result_time[two].iloc[0]</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">if</span></span><span style="color:#000000"> <span class="ec-lmtt-9">two.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">any</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">else</span></span><span style="color:#000000"> <span class="ec-lmtt-9">pd.NaT</span> 
+</span><span class="label"><a id="x19-192022r302"></a></span> 
+<span class="label"><a id="x19-192023r303"></a></span> 
+<span class="label"><a id="x19-192024r304"></a></span><span style="color:#000000"><span class="ec-lmtt-9">starts</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= grade.index[grade.ne(grade.shift())][1:]</span> 
+</span><span class="label"><a id="x19-192025r305"></a></span><span style="color:#000000"><span class="ec-lmtt-9">hours</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">lambda</span></span><span style="color:#000000"> <span class="ec-lmtt-9">t, t0: (t - t0) / pd.Timedelta(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">1</span></span><span style="color:#008662"><span class="ec-lmtt-9">h</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x19-192026r306"></a></span><span style="color:#000000"><span class="ec-lmtt-9">rows</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= []</span> 
+</span><span class="label"><a id="x19-192027r307"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">t0</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">starts:</span> 
+</span><span class="label"><a id="x19-192028r308"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">g, tgt = grade.loc[t0], target[grade.loc[t0]]</span> 
+</span><span class="label"><a id="x19-192029r309"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">rows.append(</span> 
+</span><span class="label"><a id="x19-192030r310"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">{</span> 
+</span><span class="label"><a id="x19-192031r311"></a></span><span style="color:#000000">            </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">start</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">t0.strftime(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">%</span></span><span style="color:#008662"><span class="ec-lmtt-9">d</span></span><span style="color:#008662"> <span class="ec-lmtt-9">%b %H:%M"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x19-192032r312"></a></span><span style="color:#000000">            </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">to</span></span><span style="color:#008662"> <span class="ec-lmtt-9">grade"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">g,</span> 
+</span><span class="label"><a id="x19-192033r313"></a></span><span style="color:#000000">            </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">true</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hours(entry(truth, t0, tgt), t0),</span> 
+</span><span class="label"><a id="x19-192034r314"></a></span><span style="color:#000000">            </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">soft</span></span><span style="color:#008662"> <span class="ec-lmtt-9">sensor"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hours(entry(runs[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">bias</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">timeline</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">yhat</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">t0, tgt), t0),</span> 
+</span><span class="label"><a id="x19-192035r315"></a></span><span style="color:#000000">            </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">laboratory</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hours(lab_entry(t0, tgt), t0),</span> 
+</span><span class="label"><a id="x19-192036r316"></a></span><span style="color:#000000">        <span class="ec-lmtt-9">}</span> 
+</span><span class="label"><a id="x19-192037r317"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">)</span> 
+</span><span class="label"><a id="x19-192038r318"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sw</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame(rows).set_index(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">start</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x19-192039r319"></a></span><span style="color:#000000"><span class="ec-lmtt-9">sw</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lead</span></span><span style="color:#008662"> <span class="ec-lmtt-9">over laboratory"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sw[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">laboratory</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">- sw[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">soft</span></span><span style="color:#008662"> <span class="ec-lmtt-9">sensor"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                               </span><span class="ec-lmtt-8">16_quality/plot_16_quality</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/16_quality/plot_16_quality.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 160 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/16_quality/plot_16_quality.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><div class="table">
+<!-- l. 162 --><p class="indent"> </p><figure class="float" id="x19-192042r7"><span id="grade-transitions-of-the-operation-period-of-the-simulated-reactor-hours-from-the-start-of-the-transition-until-the-product-is-declared-on-specification-of-the-target-mi-held-for-one-hour-by-the-true-mi-by-the-soft-sensor-and-by-two-consecutive-laboratory-results-and-the-lead-of-the-soft-sensor-over-the-laboratory"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 16.7. </span></span><span class="content"><span class="ec-lmr-10">Grade transitions of the operation period of the simulated reactor:
+hours from the start of the transition until the product is declared on specification
+(</span><!-- l. 162 --><math display="inline"><mo>±</mo></math><span class="ec-lmr-10">8 %
+of the target MI, held for one hour), by the true MI, by the soft sensor and by two
+consecutive laboratory results, and the lead of the soft sensor over the laboratory.</span> </span></figcaption><!-- tex4ht:label?: x19-192042r7  -->
+<div class="tabular">
+<table class="tabular" id="TBL-105"><colgroup id="TBL-105-1g"><col id="TBL-105-1"/><col id="TBL-105-2"/><col id="TBL-105-3"/><col id="TBL-105-4"/><col id="TBL-105-5"/><col id="TBL-105-6"/></colgroup><tr id="TBL-105-1-"><td class="td11" id="TBL-105-1-1" style="text-align:left; white-space:nowrap;"> start            </td><td class="td11" id="TBL-105-1-2" style="text-align:left; white-space:nowrap;"> to grade  </td><td class="td11" id="TBL-105-1-3" style="text-align:right; white-space:nowrap;"> true  </td><td class="td11" id="TBL-105-1-4" style="text-align:right; white-space:nowrap;"> soft sensor  </td><td class="td11" id="TBL-105-1-5" style="text-align:right; white-space:nowrap;"> laboratory  </td><td class="td11" id="TBL-105-1-6" style="text-align:right; white-space:nowrap;"> lead over laboratory  </td>
+</tr><tr id="TBL-105-2-"><td class="td11" id="TBL-105-2-1" style="text-align:left; white-space:nowrap;"> 24 Mar 12:00  </td><td class="td11" id="TBL-105-2-2" style="text-align:left; white-space:nowrap;"> C          </td><td class="td11" id="TBL-105-2-3" style="text-align:right; white-space:nowrap;">  5.2  </td><td class="td11" id="TBL-105-2-4" style="text-align:right; white-space:nowrap;">       6.3  </td><td class="td11" id="TBL-105-2-5" style="text-align:right; white-space:nowrap;">       8.2  </td><td class="td11" id="TBL-105-2-6" style="text-align:right; white-space:nowrap;">               1.9  </td></tr><tr id="TBL-105-3-"><td class="td11" id="TBL-105-3-1" style="text-align:left; white-space:nowrap;"> 30 Mar 01:40 </td><td class="td11" id="TBL-105-3-2" style="text-align:left; white-space:nowrap;"> D </td><td class="td11" id="TBL-105-3-3" style="text-align:right; white-space:nowrap;"> 7.2 </td><td class="td11" id="TBL-105-3-4" style="text-align:right; white-space:nowrap;"> 8.2 </td><td class="td11" id="TBL-105-3-5" style="text-align:right; white-space:nowrap;"> 12.5 </td><td class="td11" id="TBL-105-3-6" style="text-align:right; white-space:nowrap;"> 4.4</td>
+</tr><tr id="TBL-105-4-"><td class="td11" id="TBL-105-4-1" style="text-align:left; white-space:nowrap;"> 06 Apr 04:40  </td><td class="td11" id="TBL-105-4-2" style="text-align:left; white-space:nowrap;"> C          </td><td class="td11" id="TBL-105-4-3" style="text-align:right; white-space:nowrap;">  9.5  </td><td class="td11" id="TBL-105-4-4" style="text-align:right; white-space:nowrap;">      10.2  </td><td class="td11" id="TBL-105-4-5" style="text-align:right; white-space:nowrap;">      33.4  </td><td class="td11" id="TBL-105-4-6" style="text-align:right; white-space:nowrap;">              23.2  </td>
+</tr><tr id="TBL-105-5-"><td class="td11" id="TBL-105-5-1" style="text-align:left; white-space:nowrap;"> 11 Apr 10:20  </td><td class="td11" id="TBL-105-5-2" style="text-align:left; white-space:nowrap;"> B          </td><td class="td11" id="TBL-105-5-3" style="text-align:right; white-space:nowrap;"> 15.3  </td><td class="td11" id="TBL-105-5-4" style="text-align:right; white-space:nowrap;">      18.2  </td><td class="td11" id="TBL-105-5-5" style="text-align:right; white-space:nowrap;">      18.2  </td><td class="td11" id="TBL-105-5-6" style="text-align:right; white-space:nowrap;">               0.1  </td>
+</tr><tr id="TBL-105-6-"><td class="td11" id="TBL-105-6-1" style="text-align:left; white-space:nowrap;"> 16 Apr 02:50  </td><td class="td11" id="TBL-105-6-2" style="text-align:left; white-space:nowrap;"> A          </td><td class="td11" id="TBL-105-6-3" style="text-align:right; white-space:nowrap;"> 12.2  </td><td class="td11" id="TBL-105-6-4" style="text-align:right; white-space:nowrap;">      32.7  </td><td class="td11" id="TBL-105-6-5" style="text-align:right; white-space:nowrap;">      17.4  </td><td class="td11" id="TBL-105-6-6" style="text-align:right; white-space:nowrap;">              -15.3  </td>
+</tr><tr id="TBL-105-7-"><td class="td11" id="TBL-105-7-1" style="text-align:left; white-space:nowrap;"> 20 Apr 12:10  </td><td class="td11" id="TBL-105-7-2" style="text-align:left; white-space:nowrap;"> B          </td><td class="td11" id="TBL-105-7-3" style="text-align:right; white-space:nowrap;">  7.8  </td><td class="td11" id="TBL-105-7-4" style="text-align:right; white-space:nowrap;">         8  </td><td class="td11" id="TBL-105-7-5" style="text-align:right; white-space:nowrap;">      10.4  </td><td class="td11" id="TBL-105-7-6" style="text-align:right; white-space:nowrap;">               2.4  </td>
+</tr><tr id="TBL-105-8-"><td class="td11" id="TBL-105-8-1" style="text-align:left; white-space:nowrap;"> 24 Apr 15:10  </td><td class="td11" id="TBL-105-8-2" style="text-align:left; white-space:nowrap;"> C          </td><td class="td11" id="TBL-105-8-3" style="text-align:right; white-space:nowrap;">  5.8  </td><td class="td11" id="TBL-105-8-4" style="text-align:right; white-space:nowrap;">       6.7  </td><td class="td11" id="TBL-105-8-5" style="text-align:right; white-space:nowrap;">       9.4  </td><td class="td11" id="TBL-105-8-6" style="text-align:right; white-space:nowrap;">               2.7  </td>
+</tr><tr id="TBL-105-9-"><td class="td11" id="TBL-105-9-1" style="text-align:left; white-space:nowrap;"> 30 Apr 06:10  </td><td class="td11" id="TBL-105-9-2" style="text-align:left; white-space:nowrap;"> D          </td><td class="td11" id="TBL-105-9-3" style="text-align:right; white-space:nowrap;">  9.2  </td><td class="td11" id="TBL-105-9-4" style="text-align:right; white-space:nowrap;">      11.3  </td><td class="td11" id="TBL-105-9-5" style="text-align:right; white-space:nowrap;">      13.8  </td><td class="td11" id="TBL-105-9-6" style="text-align:right; white-space:nowrap;">               2.5  </td>
+</tr><tr id="TBL-105-10-"><td class="td11" id="TBL-105-10-1" style="text-align:left; white-space:nowrap;"> 05 May 09:50  </td><td class="td11" id="TBL-105-10-2" style="text-align:left; white-space:nowrap;"> C          </td><td class="td11" id="TBL-105-10-3" style="text-align:right; white-space:nowrap;"> 11.8  </td><td class="td11" id="TBL-105-10-4" style="text-align:right; white-space:nowrap;">      13.2  </td><td class="td11" id="TBL-105-10-5" style="text-align:right; white-space:nowrap;">      18.5  </td><td class="td11" id="TBL-105-10-6" style="text-align:right; white-space:nowrap;">               5.3  </td>
+</tr><tr id="TBL-105-11-"><td class="td11" id="TBL-105-11-1" style="text-align:left; white-space:nowrap;"> 11 May 17:20  </td><td class="td11" id="TBL-105-11-2" style="text-align:left; white-space:nowrap;"> B          </td><td class="td11" id="TBL-105-11-3" style="text-align:right; white-space:nowrap;">  9.3  </td><td class="td11" id="TBL-105-11-4" style="text-align:right; white-space:nowrap;">      10.5  </td><td class="td11" id="TBL-105-11-5" style="text-align:right; white-space:nowrap;">        13  </td><td class="td11" id="TBL-105-11-6" style="text-align:right; white-space:nowrap;">               2.5  </td>
+</tr><tr id="TBL-105-12-"><td class="td11" id="TBL-105-12-1" style="text-align:left; white-space:nowrap;"> 14 May 18:50  </td><td class="td11" id="TBL-105-12-2" style="text-align:left; white-space:nowrap;"> A          </td><td class="td11" id="TBL-105-12-3" style="text-align:right; white-space:nowrap;">   12  </td><td class="td11" id="TBL-105-12-4" style="text-align:right; white-space:nowrap;">      11.3  </td><td class="td11" id="TBL-105-12-5" style="text-align:right; white-space:nowrap;">      25.8  </td><td class="td11" id="TBL-105-12-6" style="text-align:right; white-space:nowrap;">              14.5  </td>
+</tr><tr id="TBL-105-13-"><td class="td11" id="TBL-105-13-1" style="text-align:left; white-space:nowrap;"> 20 May 00:30  </td><td class="td11" id="TBL-105-13-2" style="text-align:left; white-space:nowrap;"> B          </td><td class="td11" id="TBL-105-13-3" style="text-align:right; white-space:nowrap;"> 16.8  </td><td class="td11" id="TBL-105-13-4" style="text-align:right; white-space:nowrap;">      16.8  </td><td class="td11" id="TBL-105-13-5" style="text-align:right; white-space:nowrap;">      25.6  </td><td class="td11" id="TBL-105-13-6" style="text-align:right; white-space:nowrap;">               8.7  </td>
+</tr><tr id="TBL-105-14-"><td class="td11" id="TBL-105-14-1" style="text-align:left; white-space:nowrap;"> 24 May 20:10  </td><td class="td11" id="TBL-105-14-2" style="text-align:left; white-space:nowrap;"> C          </td><td class="td11" id="TBL-105-14-3" style="text-align:right; white-space:nowrap;"> 11.2  </td><td class="td11" id="TBL-105-14-4" style="text-align:right; white-space:nowrap;">      10.5  </td><td class="td11" id="TBL-105-14-5" style="text-align:right; white-space:nowrap;">      38.2  </td><td class="td11" id="TBL-105-14-6" style="text-align:right; white-space:nowrap;">              27.7  </td>
+</tr><tr id="TBL-105-15-"><td class="td11" id="TBL-105-15-1" style="text-align:left; white-space:nowrap;"> 28 May 19:30  </td><td class="td11" id="TBL-105-15-2" style="text-align:left; white-space:nowrap;"> D          </td><td class="td11" id="TBL-105-15-3" style="text-align:right; white-space:nowrap;">   12  </td><td class="td11" id="TBL-105-15-4" style="text-align:right; white-space:nowrap;">         9  </td><td class="td11" id="TBL-105-15-5" style="text-align:right; white-space:nowrap;">      30.7  </td><td class="td11" id="TBL-105-15-6" style="text-align:right; white-space:nowrap;">              21.7  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 164 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The soft sensor declares the product on specification a
+median of 0.9 hours after it actually is, the laboratory rule 5.3 hours after; over
+the 14 transitions of ten weeks, the soft sensor is ahead of the laboratory by 102
+hours in total – hours of prime product that the conventional rule sends to
+the off-grade silo. The lead is not uniform: in the transition to grade
+A in mid-April the estimate stays just outside the narrow band of the
+low-melt-index grade for almost a day after the true value has entered it, and the
+laboratory is faster. A small bias in a tight band is enough to delay the
+decision. In 3 of the transitions, moreover, the soft sensor declares the
+product on specification <span class="ec-lmri-10x-x-109">before </span>the true melt index has arrived (table <a href="#grade-transitions-of-the-operation-period-of-the-simulated-reactor-hours-from-the-start-of-the-transition-until-the-product-is-declared-on-specification-of-the-target-mi-held-for-one-hour-by-the-true-mi-by-the-soft-sensor-and-by-two-consecutive-laboratory-results-and-the-lead-of-the-soft-sensor-over-the-laboratory">16.7</a>,
+fig. <a href="#one-grade-transition-of-the-operation-period-true-melt-index-soft-sensor-estimate-with-its-interval-laboratory-results-at-their-sampling-times-and-the-band-of-the-new-grade-the-vertical-lines-mark-the-onspecification-times-of-the-true-mi-the-soft-sensor-and-the-laboratory-rule">16.2</a>).
+</p><!-- l. 166 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>An early declaration is the error that matters most, because it
+sends off-grade product to the prime silo. A responsible switching rule
+therefore does not replace the laboratory but combines the two: the soft
+sensor triggers an extra laboratory sample when it predicts that the
+product has reached specification, and the switch is confirmed by
+that one result instead of waiting for two routine samples. The hold
+time and the band can be tightened for the soft sensor (for example
+<!-- l. 166 --><math display="inline"><mo>±</mo></math>6 %
+for two hours) to trade a little of the lead for safety (Exercise 2).
+</p>
+<figure class="figure">
+<!-- l. 169 --><p class="noindent" id="one-grade-transition-of-the-operation-period-true-melt-index-soft-sensor-estimate-with-its-interval-laboratory-results-at-their-sampling-times-and-the-band-of-the-new-grade-the-vertical-lines-mark-the-onspecification-times-of-the-true-mi-the-soft-sensor-and-the-laboratory-rule"><img alt="Figure 16.2" class="exfig" src="figures/16_quality/plot_16_quality_2.png"/> <a id="x19-192043r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 16.2.     </span></span><span class="content"><span class="ec-lmr-10">One     grade     transition     of     the     operation     period:
+true      melt      index,      soft      sensor      estimate      with      its      90      %
+interval,     laboratory     results     at     their     sampling     times,     and     the</span>
+<!-- l. 169 --><math display="inline"><mo>±</mo></math><span class="ec-lmr-10">8
+% band of the new grade. The vertical lines mark the on-specification times of the
+true MI, the soft sensor and the laboratory rule.</span> </span></figcaption><!-- tex4ht:label?: x19-192043r2  -->
+</figure>
+<!-- l. 171 --><p class="indent"> <span class="ec-lmbx-10x-x-109">The card and the lessons.</span> </p><!-- l. 171 --><pre class="lstinputlisting" id="listing-76"><span class="label"><a id="x19-192044r356"></a></span><span style="color:#000000"><span class="ec-lmtt-9">card</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sensor.card(</span> 
+</span><span class="label"><a id="x19-192045r357"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">purpose=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">melt</span></span><span style="color:#008662"> <span class="ec-lmtt-9">index between laboratory results; "</span> 
+</span><span class="label"><a id="x19-192046r358"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">switching</span></span><span style="color:#008662"> <span class="ec-lmtt-9">support in grade transitions"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x19-192047r359"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">owner=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">production</span></span><span style="color:#008662"> <span class="ec-lmtt-9">engineer, PE line"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x19-192048r360"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x19-192049r361"></a></span><span style="color:#000000"><span class="ec-lmtt-9">card</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">limitations</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span> 
+</span><span class="label"><a id="x19-192050r362"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">validated</span></span><span style="color:#008662"> <span class="ec-lmtt-9">for grades A–D; a new grade outside MI 0.8–7 g/10 min "</span> 
+</span><span class="label"><a id="x19-192051r363"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">needs</span></span><span style="color:#008662"> <span class="ec-lmtt-9">revalidation"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x19-192052r364"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">a</span></span><span style="color:#008662"> <span class="ec-lmtt-9">new catalyst batch shifts the level: bias update required, "</span> 
+</span><span class="label"><a id="x19-192053r365"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">review</span></span><span style="color:#008662"> <span class="ec-lmtt-9">after each batch"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x19-192054r366"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">on</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">specification</span></span><span style="color:#008662"> <span class="ec-lmtt-9">decisions are confirmed by a laboratory result"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x19-192055r367"></a></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x19-192056r368"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">card</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_markdown</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">split</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">##</span></span><span style="color:#008662"> <span class="ec-lmtt-9">Valid"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[0])</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                               </span><span class="ec-lmtt-8">16_quality/plot_16_quality</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/16_quality/plot_16_quality.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 171 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/16_quality/plot_16_quality.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 173 --></p><p class="indent">   Three lessons carry over to other product-quality sensors:
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Evaluate the decision, not only the error. </span>The RMSE of the
+     sensor says little about the hours gained in transitions or the risk of
+     an early switch; both follow from the decision rule built on it.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Validate by product. </span>Errors by grade and leave-one-grade-out tests
+     reveal whether the sensor will survive the next new grade.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Physics carries the transitions. </span>The mixing structure gives the
+     sensor  the  right  dynamics,  the  logarithm  the  right  scaling  across
+     grades; the bias update handles the catalyst.</li></ul>
+<!-- l. 185 --><p class="nopar"><span class="ec-lmbx-10x-x-109">The method in brief</span>
+</p><!-- l. 186 --><p class="indent"> <span class="ec-lmbx-10x-x-109">A product-quality soft sensor project in brief.</span>
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem">Charter: define the role through the decision the sensor supports and
+     the cost of errors in both directions; fix the acceptance criteria and
+     the data inventory before modelling.
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">Data: quality report, cleaning, target transformation, alignment, gross
+     errors.
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem">Candidates: a few sensors of increasing complexity, with the process
+     dynamics in their structure, compared by forward chaining and by
+     product (leave-one-grade-out); choose the simplest adequate one.
+     </dd><dt class="enumerate-enumitem">
+                                                                     
+
+                                                                     
+   4. </dt><dd class="enumerate-enumitem">Release: card, check, registry, shadow mode.
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem">Operation: monthly acceptance review; event review of the monitoring;
+     pairwise comparison with analysers and the laboratory; bias update
+     for catalyst and feed changes; interval coverage check.
+     </dd><dt class="enumerate-enumitem">
+   6. </dt><dd class="enumerate-enumitem">Decisions:  evaluate  decision  rules  built  on  the  sensor  on  replayed
+     periods – time gained and premature decisions – and combine the
+     estimate with targeted laboratory confirmation.</dd></dl>
+<!-- l. 197 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Sample prompts for an AI assistant</span>
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmri-10x-x-109">“Here is a one-page description of our [unit] and the role of a planned
+     soft sensor. Draft acceptance criteria and explain how each follows
+     from the role.”</span>
+</li>
+<li class="itemize"><span class="ec-lmri-10x-x-109">“Our plant has a soft sensor, an online analyser and laboratory results
+     for  the  same  quantity.  Write  Python  code  that  computes  the  three
+     pairwise differences daily and flags which of the three is the likely
+     outlier.”</span>
+</li>
+<li class="itemize"><span class="ec-lmri-10x-x-109">“For our polymer plant, estimate the value of declaring the product on
+     specification N hours earlier per transition, given a production rate of
+     P t/h, T transitions a year and a price difference D between prime and
+     off-grade. Make the assumptions explicit.”</span></li></ul>
+<h3 class="sectionHead" id="sec-16-6"><span class="titlemark">16.6   </span> <a id="x19-19300016.6"></a>Summary</h3>
+<ul class="itemize1">
+<li class="itemize">Quality estimation is the oldest and most common use of soft sensors;
+     maintenance, not model building, is its main difficulty.
+                                                                     
+
+                                                                     
+     </li>
+<li class="itemize">The column project runs through charter, data, candidates, release
+     and operation in the order of CRISP-ML(Q); the released log-PLS
+     sensor meets its accuracy criteria until an input fault, while interval
+     coverage needs its own review.
+     </li>
+<li class="itemize">The  applicability  domain  reacts  within  hours  to  input-side  events;
+     residual charts confirm errors; events outside the sensor’s inputs are
+     invisible to its monitoring. Comparing the soft sensor with the analyser
+     and the laboratory identifies which of the three is wrong.
+     </li>
+<li class="itemize">The melt index sensor’s value lies in grade transitions; it is validated by
+     grade and with grades left out, handles a new catalyst batch with the
+     bias update, and is hours ahead of the laboratory rule per transition
+     –  occasionally  too  early,  which  a  targeted  laboratory  confirmation
+     prevents.</li></ul>
+<!-- l. 214 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Next. </span>Both sensors of this chapter infer quality from ordinary process
+measurements. Chapter <a href="17-spectroscopic-soft-sensors.html#spectroscopic-soft-sensors">17</a> turns to a richer input: spectra, which carry
+chemical information directly and bring their own modelling and validation
+problems.
+   
+</p>
+<h3 class="likesectionHead" id="review-questions28"> <a id="x19-194000"></a>Review questions</h3>
+<p id="review-questions29"><a id="Q1-19-429"></a>
+<!-- l. 220 --></p><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem">Why are acceptance criteria stated per month rather than for the
+     whole operation period?
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">Why did the analyser’s calibration drift not trigger the soft sensor’s
+     monitoring?
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem">How can a soft sensor, an analyser and the laboratory be used to decide
+                                                                     
+
+                                                                     
+     which one is wrong?
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem">Why is interval coverage harder to guarantee than RMSE?
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem">Why is the timing of a melt index estimate during a transition more
+     important than its level?
+     </dd><dt class="enumerate-enumitem">
+   6. </dt><dd class="enumerate-enumitem">What does leave-one-grade-out validation test that forward chaining
+     does not?
+     </dd><dt class="enumerate-enumitem">
+   7. </dt><dd class="enumerate-enumitem">Why  is  the  prediction  interval  conservative  against  the  true  melt
+     index?
+     </dd><dt class="enumerate-enumitem">
+   8. </dt><dd class="enumerate-enumitem">What are the costs of declaring a product on specification too late,
+     and too early?</dd></dl>
+<h3 class="likesectionHead" id="exercises30"> <a id="x19-195000"></a>Exercises</h3>
+<p id="exercises31"><a id="Q1-19-431"></a>
+<!-- l. 246 --></p><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Without adaptation. </span>Repeat the acceptance table without the bias
+     update. Which months fail, and why?
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Analyser plausibility alarm. </span>Design a chart on the daily chromatograph
+     <!-- l. 251 --><math display="inline"><mo>−</mo></math>
+     soft sensor difference and tune it so that it alarms during the analyser
+     drift but not otherwise.
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Back-up mode. </span>During the analyser outages, how accurate is the
+     soft sensor? Compare with the alternative of holding the last analyser
+     value.
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Your own unit. </span>Write a one-page charter for a soft sensor in a process
+     you know, with roles, acceptance criteria and a data inventory.
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Static model. </span>Repeat the switching analysis with the static PLS
+                                                                     
+
+                                                                     
+     sensor  of  section <a href="05-hybrid-and-semi-mechanistic-models.html#comparison-with-datadriven-soft-sensors">5.4</a>.  How  do  the  time  gained  and  the  premature
+     decisions change?
+     </dd><dt class="enumerate-enumitem">
+   6. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Safer rule. </span>Require the estimate to be within <!-- l. 261 --><math display="inline"><mo>±</mo></math>6
+     % for two hours. Compare the total lead over the laboratory and the
+     number of premature declarations with the <!-- l. 261 --><math display="inline"><mo>±</mo></math>8
+     %, one-hour rule.
+     </dd><dt class="enumerate-enumitem">
+   7. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Targeted sampling. </span>Simulate the combined rule: an extra laboratory
+     sample when the soft sensor enters the band, and the switch on its
+     result. Use the simulator’s laboratory delay and noise.
+     </dd><dt class="enumerate-enumitem">
+   8. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Economics. </span>Assume 20 t/h and <span class="ts1-lmr10-x-x-109">€</span>150/t between prime and off-grade
+     prices. What is the annual value of the lead over the laboratory, with
+     60 transitions a year?</dd></dl>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch16.html"></a> </p>
+<nav class='pager'><a class='prev' href='15-mlops-and-industrial-practice.html'><small>Previous</small>MLOps and Industrial Practice</a><a class='next' href='17-spectroscopic-soft-sensors.html'><small>Next</small>Spectroscopic Soft Sensors</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x19-18800016.1'>16.1 Quality soft sensors in industry</a></li><li><a href='#x19-18900016.2'>16.2 A debutanizer from charter to operation</a></li><li><a href='#x19-19000016.3'>16.3 The debutanizer in operation</a></li><li><a href='#x19-19100016.4'>16.4 Melt index in grade transitions</a></li><li><a href='#x19-19200016.5'>16.5 The melt index sensor in operation</a></li><li><a href='#x19-19300016.6'>16.6 Summary</a></li><li><a href='#x19-194000'>Review questions</a></li><li><a href='#x19-195000'>Exercises</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../pysoftsensor-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">pysoftsensor</a> (MIT) · <code>pip install pysoftsensor</code> · DOI <a href='https://doi.org/10.5281/zenodo.25444307' target="_blank" rel="noopener">10.5281/zenodo.25444307</a></footer>
+</body>
+</html>

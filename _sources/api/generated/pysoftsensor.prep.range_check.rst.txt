@@ -1,0 +1,12 @@
+﻿pysoftsensor.prep.range\_check
+==============================
+
+.. currentmodule:: pysoftsensor.prep
+
+.. autofunction:: range_check
+
+.. include:: pysoftsensor.prep.range_check.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

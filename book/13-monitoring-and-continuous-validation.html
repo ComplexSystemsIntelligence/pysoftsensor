@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>13 Monitoring and Continuous Validation · Soft Sensors in Python</title>
+<meta name="description" content="Every soft sensor degrades; the question is whether anyone notices in time. This chapter builds the monitoring of a deployed soft sensor in two stages." />
+<meta name="author" content="János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/13-monitoring-and-continuous-validation.html" />
+<meta property="og:title" content="13 Monitoring and Continuous Validation · Soft Sensors in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/13-monitoring-and-continuous-validation.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/cover.png" />
+<meta property="og:description" content="Every soft sensor degrades; the question is whether anyone notices in time. This chapter builds the monitoring of a deployed soft sensor in two stages." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/13-monitoring-and-continuous-validation.html#chapter","name":"13 Monitoring and Continuous Validation","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/13-monitoring-and-continuous-validation.html","description":"Every soft sensor degrades; the question is whether anyone notices in time. This chapter builds the monitoring of a deployed soft sensor in two stages.","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/#book","name":"Soft Sensors in Python","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/pysoftsensor/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/13-monitoring-and-continuous-validation.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Soft Sensors in Python</b><small>A lifecycle methodology with the pysoftsensor toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../pysoftsensor-book.pdf'>PDF</a><a href='../pysoftsensor-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='how-to-read-this-book.html'><span class='num'></span>How to Read This Book</a></li><li><a href='01-soft-sensors-closing-the-measurement.html'><span class='num'>1</span>Soft Sensors: Closing the Measurement Gap</a></li><li><a href='02-the-pysoftsensor-toolbox-and-the.html'><span class='num'>2</span>The pysoftsensor Toolbox and the Lifecycle</a></li><li><a href='03-data-for-soft-sensors-from.html'><span class='num'>3</span>Data for Soft Sensors: From the Historian and the Laboratory to
+a Training Table</a></li><li><a href='04-data-driven-models-from-linear.html'><span class='num'>4</span>Data-Driven Models: From Linear Regression to Local
+Learning</a></li><li><a href='05-hybrid-and-semi-mechanistic-models.html'><span class='num'>5</span>Hybrid and Semi-Mechanistic Models</a></li><li><a href='06-recursive-and-constrained-estimation.html'><span class='num'>6</span>Recursive and Constrained Estimation</a></li><li><a href='07-selecting-inputs.html'><span class='num'>7</span>Selecting Inputs</a></li><li><a href='08-data-reconciliation-and-data-fusion.html'><span class='num'>8</span>Data Reconciliation and Data Fusion</a></li><li><a href='09-where-to-measure-sensor-placement.html'><span class='num'>9</span>Where to Measure: Sensor Placement</a></li><li><a href='10-validation-and-uncertainty.html'><span class='num'>10</span>Validation and Uncertainty</a></li><li><a href='11-interpretable-soft-sensors.html'><span class='num'>11</span>Interpretable Soft Sensors</a></li><li><a href='12-deployment-and-industrial-integration.html'><span class='num'>12</span>Deployment and Industrial Integration</a></li><li class='current'><a href='13-monitoring-and-continuous-validation.html'><span class='num'>13</span>Monitoring and Continuous Validation</a></li><li><a href='14-adaptation-and-maintenance.html'><span class='num'>14</span>Adaptation and Maintenance</a></li><li><a href='15-mlops-and-industrial-practice.html'><span class='num'>15</span>MLOps and Industrial Practice</a></li><li><a href='16-product-quality-in-the-process.html'><span class='num'>16</span>Product Quality in the Process Industries</a></li><li><a href='17-spectroscopic-soft-sensors.html'><span class='num'>17</span>Spectroscopic Soft Sensors</a></li><li><a href='18-energy-monitoring-with-soft-sensors.html'><span class='num'>18</span>Energy Monitoring with Soft Sensors</a></li><li><a href='19-manufacturing-and-beyond.html'><span class='num'>19</span>Manufacturing and Beyond</a></li><li><a href='20-outlook-where-soft-sensing-is.html'><span class='num'>20</span>Outlook: Where Soft Sensing Is Going</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API Reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The Example Gallery</a></li><li><a href='c-the-running-cases.html'><span class='num'>C</span>The Running Cases</a></li><li><a href='d-mathematical-summary.html'><span class='num'>D</span>Mathematical Summary</a></li><li><a href='e-glossary.html'><span class='num'>E</span>Glossary</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesmonitoringplotmonitoringpy5"></span><span id="examplesmonitoringplotmonitoringpy4"></span><span id="examplesmonitoringplotmonitoringpy3"></span><span id="examplesmonitoringplotmonitoringpy2"></span><span id="examplesmonitoringplotmonitoringpy1"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="monitoring-and-continuous-validation"><span class="titlemark">Chapter 13</span><br/> <a id="x16-14800013"></a>Monitoring and Continuous Validation</h2>
+<div class="box roadmap">
+<!-- l. 5 --><p class="indent">   Every soft sensor degrades; the question is whether anyone notices in time.
+This chapter builds the monitoring of a deployed soft sensor in two stages. The
+first watches the soft sensor itself through two kinds of signals: input-side signals
+– the applicability domain and input drift tests – are available at every time step
+and warn that the sensor is working outside the conditions it was validated for;
+output-side signals – control charts of the residuals against laboratory results –
+confirm that the estimate is wrong and quantify the error. The second stage
+widens the view to all measurement systems of a quality: the laboratory, the
+online analyser and the soft sensor check each other, and a four-level
+continuous validation framework names the one that has changed and tells
+removable from irreducible error. Both stages are applied to four months of
+simulated operation of the debutanizer column, in which a feed change, a
+fouling and cleaning cycle, an analyser calibration drift and a drifting
+thermocouple are hidden. The chapter ends with a design that turns signals into
+actions.
+</p><!-- l. 7 --><p class="indent"> <span class="ec-lmbx-10x-x-109">By the end of the chapter, the reader </span>will be able to
+define the applicability domain of a soft sensor with Hotelling’s
+<!-- l. 7 --><math display="inline"><mrow><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></math> and
+the squared prediction error and compute their limits; test input distributions for
+drift; monitor residuals with Shewhart, EWMA and CUSUM charts and choose
+their parameters; handle laboratory gross errors in operation; keep the laboratory
+in statistical control with quality-control samples (ASTM D6299); validate
+an analyser and a soft sensor against the primary test method (ASTM
+D6122); use the triangle of laboratory, analyser and soft sensor to name a
+suspect; interpret the modified Harris index; and map monitoring signals to
+actions.
+</p>
+</div>
+<!-- l. 11 --><p class="nopar"></p>
+<table class="tabular" id="TBL-76"><colgroup id="TBL-76-1g"><col id="TBL-76-1"/><col id="TBL-76-2"/></colgroup><tr id="TBL-76-1-"><td class="td01" id="TBL-76-1-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Lifecycle
+stage</span> </p></td><td class="td10" id="TBL-76-1-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Operation:
+  monitoring
+  and
+  validation</span> </p></td>
+</tr><tr id="TBL-76-2-"><td class="td01" id="TBL-76-2-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Good
+practice
+asks</span> </p></td><td class="td10" id="TBL-76-2-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Continuous
+  evidence
+  that
+  the
+  sensor
+  and
+  the
+  measurement
+  systems
+  around
+  it
+  work
+  inside
+  their
+  validated
+  range.</span> </p></td>
+</tr><tr id="TBL-76-3-"><td class="td01" id="TBL-76-3-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Question</span> </p></td><td class="td10" id="TBL-76-3-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Is
+  the
+  soft
+  sensor
+  still
+  working
+  inside
+  the
+  conditions
+  it
+  was
+  validated
+  for,
+  and
+  if
+  a
+  quality
+  measurement
+  disagrees,
+  which
+  system
+  has
+  changed?</span> </p></td>
+</tr><tr id="TBL-76-4-"><td class="td01" id="TBL-76-4-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Input</span> </p></td><td class="td10" id="TBL-76-4-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Live
+  inputs
+  and
+  estimates,
+  laboratory
+  results,
+  QC
+  samples,
+  analyser
+  readings.</span> </p></td>
+</tr><tr id="TBL-76-5-"><td class="td01" id="TBL-76-5-1" style="text-align:left;"><!-- l. 11 --><p class="noindent"><span class="ec-lmbx-10">Result</span> </p></td><td class="td10" id="TBL-76-5-2" style="text-align:left;"> <!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">Domain
+  flags,
+  drift
+  statistics,
+  residual
+  and
+  validation
+  charts,
+  suspects,
+  performance
+  indices
+  and
+  actions.</span> </p></td>
+</tr></table>
+<h3 class="sectionHead" id="sec-13-1"><span class="titlemark">13.1   </span> <a id="x16-14900013.1"></a>Two kinds of signals</h3>
+<!-- l. 15 --><p class="nopar">A soft sensor can go wrong in two ways that call for different monitoring. Its
+<span class="ec-lmbx-10x-x-109">inputs </span>can move to conditions the model has not seen – a new feed, a new grade,
+a faulty instrument – where its estimate is an extrapolation of unknown quality.
+Its <span class="ec-lmbx-10x-x-109">relation </span>to the target can change – catalyst ageing, fouling, a modified
+flowsheet – so that even familiar inputs give wrong estimates. The first is visible
+immediately in the inputs; the second only when laboratory results arrive and
+disagree with the estimate. A complete monitoring scheme therefore
+combines input-side and output-side signals, and adds a third, more mundane
+layer: <span class="ec-lmbx-10x-x-109">data health </span>(missing, frozen, out-of-range inputs; section <a href="03-data-for-soft-sensors-from.html#cleaning-the-historian">3.5</a>).
+The input-side signals build on multivariate statistical process control
+[<a id="x16-149001"></a><a id="page.451"></a><a href="#X0-macgregor1995">48</a>, <a id="x16-149002"></a><a href="#X0-qin2012">106</a>]; the output-side signals on classical control charts [<a id="x16-149003"></a><a href="#X0-montgomery2019">107</a>]. In the
+machine learning literature the same problem is known as concept drift
+[<a id="x16-149004"></a><a href="#X0-gama2014">108</a>].
+   
+</p>
+<h3 class="sectionHead" id="sec-13-2"><span class="titlemark">13.2   </span> <a id="x16-15000013.2"></a>The applicability domain</h3>
+<!-- l. 19 --><p class="nopar">The applicability domain of a soft sensor is the region of input space in which it
+was trained and validated. For correlated process inputs it is naturally described
+by a principal component model of the training inputs, as in multivariate
+statistical process control [<a href="#X0-macgregor1995">48</a>]. Two statistics measure how far a new input vector
+<!-- l. 19 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle></mrow></math>
+(autoscaled with the training statistics) is from the training data:
+</p>
+<table class="equation"><tr><td>
+<!-- l. 21 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x16-150001r1"></mstyle><!-- endlabel --><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>=</mo><munderover accent="false" accentunder="false"><mrow><mo>∑</mo></mrow><mrow><mi>a</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>k</mi></mrow></munderover><mfrac><mrow><msubsup><mrow><mi>t</mi></mrow><mrow><mi>a</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow>
+<mrow><msub><mrow><mi>λ</mi></mrow><mrow><mi>a</mi></mrow></msub></mrow></mfrac><mo>,</mo><mspace class="qquad" width="2em"></mspace><mstyle mathvariant="normal"><mtext mathvariant="normal">SPE</mtext></mstyle><mo>=</mo><mo>∥</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><mo>−</mo><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle><msup><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow><mrow><mo>⊤</mo></mrow></msup><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐱</mtext></mstyle><msup><mrow><mo>∥</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>,</mo></mrow></math></td><td class="eq-no">(13.1)</td></tr></table>
+<!-- l. 25 --><p class="nopar">
+</p><!-- l. 27 --><p class="indent">   where <!-- l. 27 --><math display="inline"><mrow><msub><mrow><mi>t</mi></mrow><mrow><mi>a</mi></mrow></msub></mrow></math> are the
+scores on the first <!-- l. 27 --><math display="inline"><mrow><mi>k</mi></mrow></math>
+principal components, <!-- l. 27 --><math display="inline"><mrow><msub><mrow><mi>λ</mi></mrow><mrow><mi>a</mi></mrow></msub></mrow></math>
+their variances and <!-- l. 27 --><math display="inline"><mrow><mstyle mathvariant="bold"><mtext mathvariant="bold">𝐏</mtext></mstyle></mrow></math>
+the loadings. <span class="ec-lmbx-10x-x-109">T</span><!-- l. 27 --><math display="inline"><mn>2</mn></math>
+measures the distance <span class="ec-lmri-10x-x-109">within </span>the model plane – an unusual but familiar
+combination of inputs; <span class="ec-lmbx-10x-x-109">SPE </span>measures the distance <span class="ec-lmri-10x-x-109">from </span>the plane – a
+combination that breaks the correlation structure of the training data, typical of
+a faulty sensor or a new phenomenon. fig. <a href="#the-two-distances-of-the-applicability-domain-the-training-inputs-span-a-plane-of-a-few-principal-components-t-measures-how-far-a-new-input-vector-lies-from-the-centre-within-this-plane-spe-how-far-it-lies-from-the-plane">13.1</a> shows the geometry. Their
+limits follow from the F distribution and from the approximation of [<a id="x16-150002"></a><a id="page.452"></a><a href="#X0-jackson1979">109</a>];
+<span class="ec-lmtt-10x-x-109">pss.monitor.ApplicabilityDomain </span>computes both, and every <span class="ec-lmtt-10x-x-109">SoftSensor</span>
+carries one.
+</p>
+<figure class="figure">
+<!-- l. 29 --><p class="noindent" id="the-two-distances-of-the-applicability-domain-the-training-inputs-span-a-plane-of-a-few-principal-components-t-measures-how-far-a-new-input-vector-lies-from-the-centre-within-this-plane-spe-how-far-it-lies-from-the-plane"><img alt="Figure 13.1" class="exfig" src="figures/concepts/13-t2spe.png"/> <a id="x16-150003r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 13.1. </span></span><span class="content"><span class="ec-lmr-10">The two distances of the applicability domain. The training inputs
+span        a        plane        of        a        few        principal        components;</span>
+<!-- l. 29 --><math display="inline"><mrow><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>
+<span class="ec-lmr-10">measures how far a new input vector lies from the centre </span><span class="ec-lmri-10">within </span><span class="ec-lmr-10">this plane, SPE
+how far it lies </span><span class="ec-lmri-10">from </span><span class="ec-lmr-10">the plane.</span> </span></figcaption><!-- tex4ht:label?: x16-150003r1  -->
+</figure>
+<p><a id="x16-150004r1"></a>
+<!-- l. 31 --></p><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 13.1 The applicability domain in operation</span>
+</p><!-- l. 32 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>How often did the column sensor work outside its validated input
+region in four months of operation, and how good were those estimates?
+</p><!-- l. 34 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>The <!-- l. 34 --><math display="inline"><mrow><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>
+and SPE of the inputs against the PCA model carried by the sensor, divided by
+their 99 % limits, hourly; the share of time outside the domain and the error
+against the truth inside and outside, by month.
+</p>
+<!-- l. 36 --><pre class="lstinputlisting" id="listing-57"><span class="label"><a id="x16-150005r36"></a></span><span style="color:#000000"><span class="ec-lmtt-9">dom</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sensor.domain_</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">PCA model of the training inputs</span> 
+</span><span class="label"><a id="x16-150006r37"></a></span><span style="color:#000000"><span class="ec-lmtt-9">tl</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (</span> 
+</span><span class="label"><a id="x16-150007r38"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">run.timeline[ops.truth.running].resample(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">1</span></span><span style="color:#008662"><span class="ec-lmtt-9">h</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">mean</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span> 
+<span class="label"><a id="x16-150008r39"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">T2_ratio, SPE_ratio: statistic / 99 % limit</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                          </span><span class="ec-lmtt-8">13_monitoring/plot_13_monitoring</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/13_monitoring/plot_13_monitoring.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 36 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/13_monitoring/plot_13_monitoring.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 38 --><p class="noindent" id="applicability-domain-of-the-simulated-column-soft-sensor-over-four-months-of-operation-t-and-spe-hourly-means-divided-by-their-limits-with-the-planted-events-the-heavier-crude-and-several-later-operating-points-break-the-correlation-structure-of-the-training-data-and-push-the-spe-to-its-limit-the-drifting-bottom-thermocouple-drives-it-far-above"><img alt="Figure 13.2" class="exfig" src="figures/13_monitoring/plot_13_monitoring_1.png"/> <a id="x16-150011r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 13.2.        </span></span><span class="content"><span class="ec-lmr-10">Applicability        domain        of        the        simulated
+column       soft       sensor       over       four       months       of       operation:
+T</span><!-- l. 38 --><math display="inline"><msup><mrow></mrow><mrow><mn>2</mn></mrow></msup></math>
+<span class="ec-lmr-10">and SPE (hourly means, divided by their 99 % limits) with the planted events. The
+heavier crude and several later operating points break the correlation structure of
+the training data and push the SPE to its limit; the drifting bottom thermocouple
+drives it far above.</span> </span></figcaption><!-- tex4ht:label?: x16-150011r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/13_monitoring/plot_13_monitoring.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/13_monitoring/plot_13_monitoring.html" target="_blank" rel="noopener">Example <code>plot_13_monitoring.py</code> in the gallery</a></p></figure>
+<div class="table">
+<!-- l. 40 --><p class="indent"> </p><figure class="float" id="x16-150012r1"><span id="share-of-the-time-the-inputs-of-the-column-soft-sensor-were-outside-the-applicability-domain-t-or-spe-above-its-limit-and-the-mean-error-against-the-truth-inside-and-outside-the-domain-by-month-of-operation"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 13.1.      </span></span><span class="content"><span class="ec-lmr-10">Share      of      the      time      the      inputs      of      the
+column      soft      sensor      were      outside      the      applicability      domain
+(T</span><!-- l. 40 --><math display="inline"><msup><mrow></mrow><mrow><mn>2</mn></mrow></msup></math>
+<span class="ec-lmr-10">or SPE above its 99 % limit), and the mean error against the truth, inside and
+outside the domain, by month of operation.</span> </span></figcaption><!-- tex4ht:label?: x16-150012r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-77"><colgroup id="TBL-77-1g"><col id="TBL-77-1"/><col id="TBL-77-2"/><col id="TBL-77-3"/><col id="TBL-77-4"/></colgroup><tr id="TBL-77-1-"><td class="td11" id="TBL-77-1-1" style="text-align:left; white-space:nowrap;"> time     </td><td class="td11" id="TBL-77-1-2" style="text-align:right; white-space:nowrap;"> outside domain  </td><td class="td11" id="TBL-77-1-3" style="text-align:right; white-space:nowrap;"> mean |error| inside  </td><td class="td11" id="TBL-77-1-4" style="text-align:right; white-space:nowrap;"> mean |error| outside  </td>
+</tr><tr id="TBL-77-2-"><td class="td11" id="TBL-77-2-1" style="text-align:left; white-space:nowrap;"> 2026-05  </td><td class="td11" id="TBL-77-2-2" style="text-align:right; white-space:nowrap;">         0.192  </td><td class="td11" id="TBL-77-2-3" style="text-align:right; white-space:nowrap;">            0.069  </td><td class="td11" id="TBL-77-2-4" style="text-align:right; white-space:nowrap;">             0.131  </td>
+</tr><tr id="TBL-77-3-"><td class="td11" id="TBL-77-3-1" style="text-align:left; white-space:nowrap;"> 2026-06  </td><td class="td11" id="TBL-77-3-2" style="text-align:right; white-space:nowrap;">         0.309  </td><td class="td11" id="TBL-77-3-3" style="text-align:right; white-space:nowrap;">            0.047  </td><td class="td11" id="TBL-77-3-4" style="text-align:right; white-space:nowrap;">             0.126  </td>
+</tr><tr id="TBL-77-4-"><td class="td11" id="TBL-77-4-1" style="text-align:left; white-space:nowrap;"> 2026-07  </td><td class="td11" id="TBL-77-4-2" style="text-align:right; white-space:nowrap;">         0.206  </td><td class="td11" id="TBL-77-4-3" style="text-align:right; white-space:nowrap;">            0.097  </td><td class="td11" id="TBL-77-4-4" style="text-align:right; white-space:nowrap;">             0.277  </td>
+</tr><tr id="TBL-77-5-"><td class="td11" id="TBL-77-5-1" style="text-align:left; white-space:nowrap;"> 2026-08  </td><td class="td11" id="TBL-77-5-2" style="text-align:right; white-space:nowrap;">         0.305  </td><td class="td11" id="TBL-77-5-3" style="text-align:right; white-space:nowrap;">            0.149  </td><td class="td11" id="TBL-77-5-4" style="text-align:right; white-space:nowrap;">             0.501  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 42 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The inputs are outside the domain 19–31 % of the time in
+every month. Estimates outside the domain are two to three times less accurate
+than those inside (in August 0.50 against 0.15 mol %; table <a href="#share-of-the-time-the-inputs-of-the-column-soft-sensor-were-outside-the-applicability-domain-t-or-spe-above-its-limit-and-the-mean-error-against-the-truth-inside-and-outside-the-domain-by-month-of-operation">13.1</a>). During the
+thermocouple drift the SPE is about twice its limit on average and 58 % of the
+estimates are flagged; the SPE contributions point to the bottom temperature as
+the suspect (Exercise 1).
+</p><!-- l. 44 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>The domain flag does not say that an estimate is wrong
+– a model may extrapolate well, as the log-target PLS does along the
+physics – but that it has not been validated, which is exactly what an
+operator and an advanced controller need to know. The SPE, which detects
+broken correlations, is the more useful of the two statistics for instrument
+faults.
+   
+</p>
+<h3 class="sectionHead" id="sec-13-3"><span class="titlemark">13.3   </span> <a id="x16-15100013.3"></a>Input drift tests</h3>
+<!-- l. 49 --><p class="nopar">The applicability domain judges single input vectors. Drift tests compare
+<span class="ec-lmbx-10x-x-109">distributions</span>: the inputs of the last day, week or month against those of the
+training period. Two common statistics are the <span class="ec-lmbx-10x-x-109">population stability
+index </span>(PSI), which compares histograms over quantile bins of the training
+data,
+</p>
+<table class="equation"><tr><td>
+<!-- l. 51 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x16-151001r2"></mstyle><!-- endlabel --><mstyle mathvariant="normal"><mtext mathvariant="normal">PSI</mtext></mstyle><mo>=</mo><munder class="msub"><mrow><mo>∑</mo></mrow><mrow><mi>b</mi></mrow></munder><mo>(</mo><msubsup><mrow><mi>p</mi></mrow><mrow><mi>b</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">cur</mtext></mstyle></mrow></msubsup><mo>−</mo><msubsup><mrow><mi>p</mi></mrow><mrow><mi>b</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">ref</mtext></mstyle></mrow></msubsup><mo>)</mo><mi class="loglike">ln</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --> <mfrac><mrow><msubsup><mrow><mi>p</mi></mrow><mrow><mi>b</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">cur</mtext></mstyle></mrow></msubsup></mrow>
+<mrow><msubsup><mrow><mi>p</mi></mrow><mrow><mi>b</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">ref</mtext></mstyle></mrow></msubsup></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(13.2)</td></tr></table>
+<!-- l. 54 --><p class="nopar">
+</p><!-- l. 56 --><p class="indent">   with the rule of thumb that values below 0.1 mean stability and above 0.25 a
+large shift, and the two-sample <span class="ec-lmbx-10x-x-109">Kolmogorov–Smirnov </span>test. A fermentation soft
+sensor based on MLOps used a PSI threshold to trigger retraining automatically
+[<a id="x16-151002"></a><a id="page.462"></a><a href="#X0-mlopssoft2025">110</a>].
+<a id="x16-151003r2"></a>
+</p><!-- l. 58 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 13.2 Monthly input drift</span>
+</p><!-- l. 59 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Do the input distributions of the column sensor drift during
+operation?
+</p><!-- l. 61 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>The PSI of each input for each month of operation
+against the running periods of the development data.
+</p>
+<!-- l. 63 --><pre class="lstinputlisting" id="listing-58"><span class="label"><a id="x16-151004r72"></a></span><span style="color:#000000"><span class="ec-lmtt-9">F_dev</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sensor.features_frame(dev.process)[dev.truth.running]</span> 
+</span><span class="label"><a id="x16-151005r73"></a></span><span style="color:#000000"><span class="ec-lmtt-9">F_ops</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sensor.features_frame(ops.process)[ops.truth.running]</span> 
+</span><span class="label"><a id="x16-151006r74"></a></span><span style="color:#000000"><span class="ec-lmtt-9">psi</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pd.DataFrame(</span> 
+</span><span class="label"><a id="x16-151007r75"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">{</span> 
+</span><span class="label"><a id="x16-151008r76"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">str</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">m</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">pss.monitor.drift_table(F_dev, g).PSI</span> 
+</span><span class="label"><a id="x16-151009r77"></a></span><span style="color:#000000">        </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">m, g</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">F_ops.groupby(F_ops.index.to_period(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">M</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x16-151010r78"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">}</span> 
+</span><span class="label"><a id="x16-151011r79"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                          </span><span class="ec-lmtt-8">13_monitoring/plot_13_monitoring</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/13_monitoring/plot_13_monitoring.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 63 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/13_monitoring/plot_13_monitoring.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><div class="table">
+<!-- l. 65 --><p class="indent"> </p><figure class="float" id="x16-151014r2"><span id="population-stability-index-of-the-four-inputs-of-the-simulated-column-soft-sensor-for-each-month-of-operation-against-the-development-period-every-month-shows-large-shifts-the-operating-point-of-a-process-moves-with-seasons-feeds-and-specifications"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 13.2. </span></span><span class="content"><span class="ec-lmr-10">Population stability index of the four inputs of the simulated column
+soft sensor for each month of operation, against the development period. Every
+month shows large shifts: the operating point of a process moves with seasons, feeds
+and specifications.</span> </span></figcaption><!-- tex4ht:label?: x16-151014r2  -->
+<div class="tabular">
+<table class="tabular" id="TBL-78"><colgroup id="TBL-78-1g"><col id="TBL-78-1"/><col id="TBL-78-2"/><col id="TBL-78-3"/><col id="TBL-78-4"/><col id="TBL-78-5"/></colgroup><tr id="TBL-78-1-"><td class="td11" id="TBL-78-1-1" style="text-align:left; white-space:nowrap;"> input        </td><td class="td11" id="TBL-78-1-2" style="text-align:right; white-space:nowrap;"> 2026-05  </td><td class="td11" id="TBL-78-1-3" style="text-align:right; white-space:nowrap;"> 2026-06  </td><td class="td11" id="TBL-78-1-4" style="text-align:right; white-space:nowrap;"> 2026-07  </td><td class="td11" id="TBL-78-1-5" style="text-align:right; white-space:nowrap;"> 2026-08  </td>
+</tr><tr id="TBL-78-2-"><td class="td11" id="TBL-78-2-1" style="text-align:left; white-space:nowrap;"> P_top       </td><td class="td11" id="TBL-78-2-2" style="text-align:right; white-space:nowrap;">    0.63  </td><td class="td11" id="TBL-78-2-3" style="text-align:right; white-space:nowrap;">    1.21  </td><td class="td11" id="TBL-78-2-4" style="text-align:right; white-space:nowrap;">    1.18  </td><td class="td11" id="TBL-78-2-5" style="text-align:right; white-space:nowrap;">    3.84  </td>
+</tr><tr id="TBL-78-3-"><td class="td11" id="TBL-78-3-1" style="text-align:left; white-space:nowrap;"> T_bottom  </td><td class="td11" id="TBL-78-3-2" style="text-align:right; white-space:nowrap;">    1.72  </td><td class="td11" id="TBL-78-3-3" style="text-align:right; white-space:nowrap;">    3.42  </td><td class="td11" id="TBL-78-3-4" style="text-align:right; white-space:nowrap;">    1.15  </td><td class="td11" id="TBL-78-3-5" style="text-align:right; white-space:nowrap;">    2.56  </td>
+</tr><tr id="TBL-78-4-"><td class="td11" id="TBL-78-4-1" style="text-align:left; white-space:nowrap;"> T_tray12   </td><td class="td11" id="TBL-78-4-2" style="text-align:right; white-space:nowrap;">    2.29  </td><td class="td11" id="TBL-78-4-3" style="text-align:right; white-space:nowrap;">    3.72  </td><td class="td11" id="TBL-78-4-4" style="text-align:right; white-space:nowrap;">    1.19  </td><td class="td11" id="TBL-78-4-5" style="text-align:right; white-space:nowrap;">    4.51  </td>
+</tr><tr id="TBL-78-5-"><td class="td11" id="TBL-78-5-1" style="text-align:left; white-space:nowrap;"> T_tray6    </td><td class="td11" id="TBL-78-5-2" style="text-align:right; white-space:nowrap;">    3.44  </td><td class="td11" id="TBL-78-5-3" style="text-align:right; white-space:nowrap;">    4.22  </td><td class="td11" id="TBL-78-5-4" style="text-align:right; white-space:nowrap;">    0.82  </td><td class="td11" id="TBL-78-5-5" style="text-align:right; white-space:nowrap;">    4.26  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 67 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>Every input exceeds the 0.25 threshold in every month except
+the pressure in May, many by an order of magnitude; July, when the sensor errs
+most, shows the <span class="ec-lmri-10x-x-109">smallest </span>values (table <a href="#population-stability-index-of-the-four-inputs-of-the-simulated-column-soft-sensor-for-each-month-of-operation-against-the-development-period-every-month-shows-large-shifts-the-operating-point-of-a-process-moves-with-seasons-feeds-and-specifications">13.2</a>).
+</p><!-- l. 69 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>Distribution tests on process data <span class="ec-lmbx-10x-x-109">flag every change of operating
+point</span>, harmful or not. Seasonal specifications and throughput changes shift
+the input distributions without degrading the sensor. Drift statistics
+are therefore context for the other signals – a large PSI together with
+residual alarms points to a change that matters – rather than alarms by
+themselves.
+   
+</p>
+<h3 class="sectionHead" id="sec-13-4"><span class="titlemark">13.4   </span> <a id="x16-15200013.4"></a>Residual control charts</h3>
+<!-- l. 74 --><p class="nopar">The output-side signal is the residual of the soft sensor against each new laboratory
+result, <!-- l. 74 --><math display="inline"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>=</mo><msub><mrow><mi>y</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">lab</mtext></mstyle><mo>,</mo><mi>k</mi></mrow></msub><mo>−</mo><mo>ŷ</mo><mo>(</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>s</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>)</mo></mrow></math>,
+computed when the result arrives. In normal operation the residuals scatter
+around zero with the standard deviation found in validation; a persistent
+shift means the sensor has drifted. Three control charts monitor them
+[<a id="x16-152001"></a><a id="page.465"></a><a href="#X0-montgomery2019">107</a>]:
+</p>
+<ul class="itemize1">
+<li class="itemize">The <span class="ec-lmbx-10x-x-109">Shewhart (individuals) chart </span>signals when a single residual
+     leaves <!-- l. 78 --><math display="inline"><mo>±</mo></math>L
+     <!-- l. 78 --><math display="inline"><mi>σ</mi></math>
+     (typically  L  =  3).  It  detects  large  errors  quickly  and  small  shifts
+     slowly.
+     </li>
+<li class="itemize">The <span class="ec-lmbx-10x-x-109">EWMA chart </span>[<a id="x16-152002"></a><a href="#X0-roberts1959">111</a>] monitors <!-- l. 80 --><math display="inline"><mrow><msub><mrow><mi>z</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>=</mo><mi>λ</mi><msub><mrow><mi>r</mi></mrow><mrow><mi>k</mi></mrow></msub><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>λ</mi><mo>)</mo><msub><mrow><mi>z</mi></mrow><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></math>
+     with limits <!-- l. 80 --><math display="inline"><mrow><mo>±</mo><mi>L</mi><mi>σ</mi><msqrt><mrow><mi>λ</mi><mo>∕</mo><mo>(</mo><mn>2</mn><mo>−</mo><mi>λ</mi><mo>)</mo></mrow></msqrt></mrow></math>.
+     With <!-- l. 80 --><math display="inline"><mi>λ</mi></math>
+     between 0.05 and 0.25 it detects small persistent biases – the typical
+                                                                     
+
+                                                                     
+     failure of a soft sensor – in a few samples.
+     </li>
+<li class="itemize">The <span class="ec-lmbx-10x-x-109">CUSUM chart </span>[<a id="x16-152003"></a><a id="page.466"></a><a href="#X0-page1954">112</a>] accumulates deviations beyond a reference
+     value <!-- l. 82 --><math display="inline"><mrow><mi>k</mi><mi>σ</mi></mrow></math>
+     in each direction and signals when the sum exceeds <!-- l. 82 --><math display="inline"><mrow><mi>h</mi><mi>σ</mi></mrow></math>;
+     it is optimal for detecting a shift of a given size.</li></ul>
+<!-- l. 85 --><p class="indent">   The performance of a chart is described by its <span class="ec-lmbx-10x-x-109">average run length </span>(ARL):
+the expected number of samples until a signal, which should be long when the
+process is in control (few false alarms) and short after a shift (fast detection). With
+three laboratory results a day, an in-control ARL of 370 samples – the classic
+3<!-- l. 85 --><math display="inline"><mi>σ</mi></math>
+Shewhart value – means one false alarm every four months.
+<a id="x16-152004r3"></a>
+</p><!-- l. 87 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 13.3 Which chart notices first?</span>
+</p><!-- l. 88 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Compare Shewhart, EWMA and CUSUM charts on the residuals of
+the column sensor without adaptation.
+</p><!-- l. 90 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>The residuals against four months of laboratory results,
+with <!-- l. 90 --><math display="inline"><mrow><mi>σ</mi></mrow></math>
+from the calibration residuals of the development period; Shewhart with
+<!-- l. 90 --><math display="inline"><mrow><mi>L</mi><mo>=</mo><mn>3</mn></mrow></math>, EWMA
+with <!-- l. 90 --><math display="inline"><mrow><mi>λ</mi><mo>=</mo><mn>0.2</mn></mrow></math>,
+<!-- l. 90 --><math display="inline"><mrow><mi>L</mi><mo>=</mo><mn>2.7</mn></mrow></math>, CUSUM
+with <!-- l. 90 --><math display="inline"><mrow><mi>k</mi><mo>=</mo><mn>0.5</mn></mrow></math>,
+<!-- l. 90 --><math display="inline"><mrow><mi>h</mi><mo>=</mo><mn>5</mn></mrow></math>.
+</p>
+<!-- l. 92 --><pre class="lstinputlisting" id="listing-59"><span class="label"><a id="x16-152005r86"></a></span><span style="color:#000000"><span class="ec-lmtt-9">L</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= run.labs[~run.labs.gross_error].reset_index(drop=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x16-152006r87"></a></span><span style="color:#000000"><span class="ec-lmtt-9">res</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= L.residual.to_numpy()</span> 
+</span><span class="label"><a id="x16-152007r88"></a></span><span style="color:#000000"><span class="ec-lmtt-9">calib</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sensor.calib_residuals_</span> 
+</span><span class="label"><a id="x16-152008r89"></a></span><span style="color:#000000"><span class="ec-lmtt-9">charts</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= {</span> 
+</span><span class="label"><a id="x16-152009r90"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Shewhart</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">pss.monitor.Shewhart(3, target=0).fit(calib).run(res),</span> 
+</span><span class="label"><a id="x16-152010r91"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">EWMA</span></span><span style="color:#008662"> <span class="ec-lmtt-9">(</span><!-- l. 91 --><math display="inline"><mi>λ</mi></math> <span class="ec-lmtt-9">= 0.2)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">pss.monitor.EWMA(0.2, 2.7, target=0).fit(calib).run(res),</span> 
+</span><span class="label"><a id="x16-152011r92"></a></span><span style="color:#000000">    </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">CUSUM</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">pss.monitor.CUSUM(0.5, 5, target=0).fit(calib).run(res),</span> 
+</span><span class="label"><a id="x16-152012r93"></a></span><span style="color:#000000"><span class="ec-lmtt-9">}</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                          </span><span class="ec-lmtt-8">13_monitoring/plot_13_monitoring</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/13_monitoring/plot_13_monitoring.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 92 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/13_monitoring/plot_13_monitoring.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 94 --><p class="noindent" id="residual-control-charts-of-the-simulated-column-soft-sensor-no-adaptation-over-four-months-of-laboratory-results-shewhart-top-ewma-with-middle-and-cusum-with-k-h-bottom-is-estimated-from-the-calibration-residuals-of-the-development-period-the-ewma-and-cusum-charts-signal-the-slow-drifts-long-before-the-shewhart-chart"><img alt="Figure 13.3" class="exfig" src="figures/13_monitoring/plot_13_monitoring_2.png"/> <a id="x16-152015r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 13.3.  </span></span><span class="content"><span class="ec-lmr-10">Residual  control  charts  of  the  simulated  column  soft  sensor  (no
+adaptation) over four months of laboratory results: Shewhart (top), EWMA with</span>
+<!-- l. 94 --><math display="inline"><mi>λ</mi></math>
+<span class="ec-lmr-10">=    0.2    (middle)    and    CUSUM    with    k    =    0.5,    h    =    5    (bottom).</span>
+<!-- l. 94 --><math display="inline"><mi>σ</mi></math>
+<span class="ec-lmr-10">is estimated from the calibration residuals of the development period. The EWMA
+and CUSUM charts signal the slow drifts long before the Shewhart chart.</span> </span></figcaption><!-- tex4ht:label?: x16-152015r3  -->
+</figure>
+<div class="table">
+<!-- l. 96 --><p class="indent"> </p><figure class="float" id="x16-152016r3"><span id="share-of-laboratory-results-raising-an-alarm-and-the-date-of-the-first-alarm-for-each-chart-column-soft-sensor-without-adaptation"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 13.3. </span></span><span class="content"><span class="ec-lmr-10">Share of laboratory results raising an alarm and the date of the first
+alarm for each chart, column soft sensor without adaptation.</span> </span></figcaption><!-- tex4ht:label?: x16-152016r3  -->
+<div class="tabular">
+<table class="tabular" id="TBL-79"><colgroup id="TBL-79-1g"><col id="TBL-79-1"/><col id="TBL-79-2"/><col id="TBL-79-3"/></colgroup><tr id="TBL-79-1-"><td class="td11" id="TBL-79-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-79-1-2" style="text-align:left; white-space:nowrap;"> alarm share  </td><td class="td11" id="TBL-79-1-3" style="text-align:left; white-space:nowrap;"> first alarm  </td>
+</tr><tr id="TBL-79-2-"><td class="td11" id="TBL-79-2-1" style="text-align:left; white-space:nowrap;"> Shewhart                                                                                                              </td><td class="td11" id="TBL-79-2-2" style="text-align:left; white-space:nowrap;"> 0.125          </td><td class="td11" id="TBL-79-2-3" style="text-align:left; white-space:nowrap;"> 2026-07-16  </td>
+</tr><tr id="TBL-79-3-"><td class="td11" id="TBL-79-3-1" style="text-align:left; white-space:nowrap;"> EWMA (<!-- l. 6 --><math display="inline"><mi>λ</mi></math> = 0.2)  </td><td class="td11" id="TBL-79-3-2" style="text-align:left; white-space:nowrap;"> 0.573          </td><td class="td11" id="TBL-79-3-3" style="text-align:left; white-space:nowrap;"> 2026-05-09  </td>
+</tr><tr id="TBL-79-4-"><td class="td11" id="TBL-79-4-1" style="text-align:left; white-space:nowrap;"> CUSUM                                                                                                               </td><td class="td11" id="TBL-79-4-2" style="text-align:left; white-space:nowrap;"> 0.863          </td><td class="td11" id="TBL-79-4-3" style="text-align:left; white-space:nowrap;"> 2026-05-09  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 98 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The EWMA and CUSUM charts raise their first alarms on
+9 May, before the new crude arrives; the Shewhart chart needs until
+16 July, when the errors have become large. Without adaptation the
+charts stay in alarm once the sensor has drifted: 57 % of the laboratory
+results fall in EWMA alarm periods, 86 % in CUSUM alarm periods
+(table <a href="#share-of-laboratory-results-raising-an-alarm-and-the-date-of-the-first-alarm-for-each-chart-column-soft-sensor-without-adaptation">13.3</a>).
+</p><!-- l. 100 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>Small persistent biases are the typical failure of a soft sensor, and
+the charts designed for them find them months earlier. An alarm that persists
+says the sensor needs correction, the subject of chapter <a href="14-adaptation-and-maintenance.html#adaptation-and-maintenance">14</a>.
+</p><!-- l. 103 --><p class="indent">   Charts on residuals inherit the properties of the laboratory:
+the residual includes the laboratory’s error (section <a href="10-validation-and-uncertainty.html#the-laboratory-is-not-the-truth">10.3</a>), so
+<!-- l. 103 --><math display="inline"><mi>σ</mi></math> must
+be estimated from residuals – not from the model’s own error – and the charts
+cannot detect shifts much smaller than the laboratory’s repeatability in a
+reasonable time.
+</p>
+<div class="box hintbox">
+<!-- l. 105 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Try it in the browser</span>
+</p><!-- l. 105 --><p class="indent">   The interactive app <span class="ec-lmri-10x-x-109">Residual control charts:</span>
+<!-- l. 105 --><math display="inline"><mi>λ</mi></math><span class="ec-lmri-10x-x-109">, L
+and the average run length</span>: <a class="url" href="\fcdocs /apps/ewma-chart.html" target="_blank" rel="noopener"><span class="ec-lmtt-10x-x-109">\fcdocs/apps/ewma-chart.html</span></a>
+</p>
+</div>
+<!-- l. 107 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Gross errors in operation. </span>A laboratory gross error produces one large
+residual. If it is treated as a real shift, the sensor is “corrected” in the wrong
+direction and the next results show the opposite error. If every large residual is
+ignored, a real step change is never followed. <span class="ec-lmtt-10x-x-109">simulate_operation </span>uses a
+simple rule that resolves the dilemma: an isolated residual beyond 5
+<!-- l. 107 --><math display="inline"><mi>σ</mi></math> is
+recorded as a gross error and not used for adaptation; two consecutive large
+residuals of the same sign are accepted as a real shift. The rule costs one
+laboratory interval of delay after a genuine step, which is usually acceptable; it is
+also a candidate for the review discussed in section <a href="03-data-for-soft-sensors-from.html#laboratory-gross-errors">3.8</a>.
+   
+                                                                     
+
+                                                                     
+</p>
+<h3 class="sectionHead" id="sec-13-5"><span class="titlemark">13.5   </span> <a id="x16-15300013.5"></a>Continuous validation: three measurement systems of one
+quality</h3>
+<!-- l. 111 --><p class="nopar">The signals so far watch the soft sensor alone. In a plant, however, the soft sensor
+is one of three measurement systems that report the same quality – the
+laboratory with its primary test method, the online analyser and the soft sensor –
+and each of them can drift while being used to check the others. The rest of the
+chapter develops the framework that we proposed for this situation [<a id="x16-153001"></a><a id="page.473"></a><a href="#X0-abonyi2014">113</a>], in four
+levels: statistical quality control of the laboratory, control charts of the paired
+differences against the laboratory, the validation triangle, and a modified Harris
+index.
+</p><!-- l. 115 --><p class="indent">   Soft sensors are rarely the only measurement of a quality. In a refinery, the
+quality of a product stream is typically measured by the laboratory a few times a
+day, by an online analyser every few minutes, and estimated by one or more soft
+sensors every few seconds. The advanced process control uses the fastest reliable
+signal and falls back on the others when it fails. The value of the control lies in
+the reduction of the variance of the quality, which allows the plant to operate
+closer to the specification [<a href="#X0-abonyi2014">113</a>]; the variance of the measurement used for control
+sets a floor below which the variance of the quality cannot be pushed. A
+drifting analyser or soft sensor therefore costs money directly, through
+quality giveaway or off-specification product, long before anyone declares it
+broken.
+</p><!-- l. 117 --><p class="indent">   Industrial experience with advanced control confirms this. Its models need
+maintenance whenever the process, the feed or the instrumentation changes;
+when maintenance is manual and reactive, the loss of benefit over a four- to
+five-year application life cycle can reach 50–60 % [<a id="x16-153002"></a><a href="#X0-lodolo2012">114</a>]. The remedies proposed
+for controllers apply equally to the soft sensors and analysers that feed
+them: baselines and key performance indicators for models as well as
+controllers, automated reports that detect changes quickly, diagnostic
+rules that isolate the root cause, and a proactive rather than reactive
+maintenance practice [<a href="#X0-lodolo2012">114</a>]. Surveys of process control practice name the
+maintenance of soft sensors as one of the main obstacles to their wider use
+[<a id="x16-153003"></a><a href="#X0-kadlec2009">3</a>, <a id="x16-153004"></a><a href="#X0-kano2010">6</a>]. The validation at release (chapter <a href="10-validation-and-uncertainty.html#validation-and-uncertainty">10</a>) answers whether a soft
+sensor is good enough; continuous validation answers whether it still
+is.
+</p>
+<figure class="figure">
+<!-- l. 119 --><p class="noindent" id="the-hierarchy-of-variances-in-quality-measurement-the-repeatability-of-the-laboratory-limits-the-validation-of-the-analyser-and-the-soft-sensor-and-the-error-of-the-measurement-used-for-control-limits-the-variance-of-the-product-quality-that-the-plant-can-achieve"><img alt="Figure 13.4" class="exfig" src="figures/concepts/10-hierarchy.png"/> <a id="x16-153005r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 13.4. </span></span><span class="content"><span class="ec-lmr-10">The hierarchy of variances in quality measurement. The repeatability
+of the laboratory limits the validation of the analyser and the soft sensor, and the
+error of the measurement used for control limits the variance of the product quality
+that the plant can achieve.</span> </span></figcaption><!-- tex4ht:label?: x16-153005r4  -->
+</figure>
+<!-- l. 121 --><p class="indent">   The variances form a hierarchy (fig. <a href="#the-hierarchy-of-variances-in-quality-measurement-the-repeatability-of-the-laboratory-limits-the-validation-of-the-analyser-and-the-soft-sensor-and-the-error-of-the-measurement-used-for-control-limits-the-variance-of-the-product-quality-that-the-plant-can-achieve">13.4</a>). The laboratory error is part of
+every comparison with the laboratory: an analyser or soft sensor can never
+appear better than the repeatability of the primary test method allows
+(section <a href="10-validation-and-uncertainty.html#the-laboratory-is-not-the-truth">10.3</a>). The error of the analyser or soft sensor enters the control loop
+and, through it, the variance of the product. Validation therefore proceeds
+from the top: first the laboratory, then the analyser and the soft sensor
+against the laboratory, then the analyser and the soft sensor against each
+other.
+   
+</p>
+<h3 class="sectionHead" id="sec-13-6"><span class="titlemark">13.6   </span> <a id="x16-15400013.6"></a>Level 1: the laboratory in statistical control</h3>
+<!-- l. 125 --><p class="nopar">ASTM D6299 describes how to monitor the stability, precision and bias of an
+analytical measurement system with <span class="ec-lmbx-10x-x-109">quality-control (QC) samples </span>[<a id="x16-154001"></a><a id="page.476"></a><a href="#X0-astmd6299">115</a>]. A
+QC sample is a stable, homogeneous material with properties similar to the
+samples routinely tested; it is analysed at regular intervals like any other sample,
+and the results are plotted on control charts. Because the true value of the
+QC material does not change, any signal on the chart is a change of the
+measurement system: a new reagent, a recalibration, a new operator, a worn
+column.
+</p><!-- l. 127 --><p class="indent">   The standard’s basic tool is the <span class="ec-lmbx-10x-x-109">individuals and moving-range (I/MR) chart</span>.
+The standard deviation is estimated from the average moving range of successive results,
+<!-- l. 127 --><math display="inline"><mrow><mover accent="true"><mrow><mi>σ</mi></mrow><mo accent="true">^</mo></mover><mo>=</mo><mover accent="false" class="mml-overline"><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">MR</mtext></mstyle></mrow><mo accent="true">¯</mo></mover><mo>∕</mo><mn>1.128</mn></mrow></math>; the I chart has
+limits <!-- l. 127 --><math display="inline"><mrow><mover accent="true"><mrow><mi>x</mi></mrow><mo accent="true">¯</mo></mover><mo>±</mo><mn>3</mn><mover accent="true"><mrow><mi>σ</mi></mrow><mo accent="true">^</mo></mover></mrow></math>, the MR
+chart an upper limit <!-- l. 127 --><math display="inline"><mrow><mn>3.267</mn><mspace class="thinspace" width="0.17em"></mspace><mover accent="false" class="mml-overline"><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">MR</mtext></mstyle></mrow><mo accent="true">¯</mo></mover></mrow></math>
+[<a id="x16-154002"></a><a href="#X0-montgomery2019">107</a>]. EWMA and CUSUM charts are added to detect small shifts sooner.
+<a id="x16-154003r4"></a>
+</p><!-- l. 129 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 13.4 A small shift in the laboratory</span>
+</p><!-- l. 130 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Would the laboratory’s own quality control notice a shift smaller than
+its repeatability?
+</p><!-- l. 132 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>A QC material is analysed once a day; I/MR and
+EWMA charts are run on the results.
+</p>
+<!-- l. 134 --><pre class="lstinputlisting" id="listing-60"><span class="label"><a id="x16-154004r183"></a></span><span style="color:#000000"><span class="ec-lmtt-9">chart</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.validate.imr_chart(pd.Series(qc, index=qc_days), ref=qc[:30])</span> 
+</span><span class="label"><a id="x16-154005r184"></a></span><span style="color:#000000"><span class="ec-lmtt-9">first</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= chart.index[chart.I_out | chart.MR_out]</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                          </span><span class="ec-lmtt-8">13_monitoring/plot_13_monitoring</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/13_monitoring/plot_13_monitoring.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 134 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/13_monitoring/plot_13_monitoring.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+<!-- l. 136 --></p><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The example analyses a QC material of 2.0 mol %
+butane once a day from May, with the repeatability of the laboratory of
+the column data set (0.049 mol %). From 1 July, a new calibration gas
+shifts every result by 0.04 mol %, less than one standard deviation. The
+I/MR chart does not signal the shift in two months; the EWMA chart
+(<!-- l. 136 --><math display="inline"><mrow><mi>λ</mi><mo>=</mo><mn>0.2</mn></mrow></math>)
+signals it on 13 July, twelve days after the change (fig. <a href="#qualitycontrol-samples-of-the-simulated-laboratory-on-an-imr-chart-with-an-ewma-chart-overlaid-green-a-shift-of-standard-deviations-from-july-dotted-line-stays-inside-the-shewhart-limits-the-ewma-crosses-its-limit-after-twelve-days">13.5</a>). Shifts of
+this size are exactly the ones that matter for validation, because every
+comparison of analyser and soft sensor with the laboratory inherits them:
+during those twelve days, both would have appeared to be biased by 0.04
+mol %.
+</p>
+<figure class="figure">
+<!-- l. 138 --><p class="noindent" id="qualitycontrol-samples-of-the-simulated-laboratory-on-an-imr-chart-with-an-ewma-chart-overlaid-green-a-shift-of-standard-deviations-from-july-dotted-line-stays-inside-the-shewhart-limits-the-ewma-crosses-its-limit-after-twelve-days"><img alt="Figure 13.5" class="exfig" src="figures/13_monitoring/plot_13_monitoring_3.png"/> <a id="x16-154008r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 13.5. </span></span><span class="content"><span class="ec-lmr-10">Quality-control samples of the simulated laboratory on an I/MR
+chart with an EWMA chart overlaid (green). A shift of 0.8 standard deviations
+from 1 July (dotted line) stays inside the Shewhart limits; the EWMA crosses its
+limit after twelve days.</span> </span></figcaption><!-- tex4ht:label?: x16-154008r5  -->
+</figure>
+<!-- l. 140 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>Validation starts at the top of the hierarchy: a laboratory
+that has shifted unnoticed makes every analyser and soft sensor look
+biased.
+   
+</p>
+<h3 class="sectionHead" id="sec-13-7"><span class="titlemark">13.7   </span> <a id="x16-15500013.7"></a>Level 2: analyser and soft sensor against the laboratory</h3>
+<!-- l. 145 --><p class="nopar">ASTM D6122 extends the same techniques to online analysers: analyser
+results are compared with the results of the primary test method (PTM)
+on the same samples, and the differences are plotted on control charts
+[<a id="x16-155001"></a><a id="page.480"></a><a href="#X0-astmd6122">97</a>]. When a difference leaves the control limits, the analyser result is
+invalid; persistent patterns call for recalibration. The analyser check
+of section <a href="10-validation-and-uncertainty.html#validating-online-analysers">10.6</a>, from our study of online analysers of a refinery [<a id="x16-155002"></a><a href="#X0-kulcsar2013">98</a>],
+is the same procedure with a bias test and an EWMA chart. The soft
+sensor is treated identically: its residual against the laboratory is a paired
+difference.
+<a id="x16-155003r5"></a>
+</p><!-- l. 147 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 13.5 Analyser and soft sensor against the laboratory</span>
+</p><!-- l. 148 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Chart the paired differences of the gas chromatograph and of the
+bias-updated soft sensor against the laboratory over four months.
+</p><!-- l. 150 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>Every laboratory result is paired with the analyser
+reading and the soft sensor estimate at its sampling time; individuals-chart limits
+are set on the first 60 pairs.
+</p>
+<figure class="figure">
+<!-- l. 152 --><p class="noindent" id="paired-differences-of-the-analyser-top-and-the-soft-sensor-bottom-against-the-laboratory-simulated-column-with-the-limits-of-individuals-charts-set-on-the-first-pairs-and-a-running-median-shaded-the-feed-change-the-calibration-drift-of-the-analyser-and-the-thermocouple-drift"><img alt="Figure 13.6" class="exfig" src="figures/13_monitoring/plot_13_monitoring_4.png"/> <a id="x16-155004r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 13.6. </span></span><span class="content"><span class="ec-lmr-10">Paired differences of the analyser (top) and the soft sensor (bottom)
+against the laboratory, simulated column, with the limits of individuals charts set
+on the first 60 pairs and a running median. Shaded: the feed change, the calibration
+drift of the analyser and the thermocouple drift.</span> </span></figcaption><!-- tex4ht:label?: x16-155004r6  -->
+</figure>
+<!-- l. 154 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The analyser difference rises from mid-June, when the gas
+chromatograph starts to drift, crosses the upper limit at the beginning of July
+and returns to zero with the recalibration on 13 July. The soft sensor residuals
+stay inside their limits for most of the period; during the drift of the bottom
+thermocouple in August they scatter more widely, but the bias update keeps
+their mean near zero (fig. <a href="#paired-differences-of-the-analyser-top-and-the-soft-sensor-bottom-against-the-laboratory-simulated-column-with-the-limits-of-individuals-charts-set-on-the-first-pairs-and-a-running-median-shaded-the-feed-change-the-calibration-drift-of-the-analyser-and-the-thermocouple-drift">13.6</a>).
+</p><!-- l. 156 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>The paired-difference chart finds the analyser drift, but only
+through laboratory results, and it cannot say which side of a difference is
+wrong.
+</p><!-- l. 159 --><p class="indent">   The paired-difference charts have two weaknesses. They need laboratory
+results, which come three times a day at best and carry their own error; and they
+cannot say which side of a difference is wrong. The next two levels address these
+weaknesses.
+   
+</p>
+<h3 class="sectionHead" id="sec-13-8"><span class="titlemark">13.8   </span> <a id="x16-15600013.8"></a>Level 3: the validation triangle</h3>
+<!-- l. 163 --><p class="nopar">When three measurement systems report the same quality, every pair can be
+compared (fig. <a href="#simultaneous-and-indirect-validation-of-the-laboratory-the-online-analyser-and-the-soft-sensor-each-edge-is-a-paireddifference-comparison-the-analysersoft-sensor-edge-needs-no-laboratory-and-is-available-continuously">13.7</a>). The comparison of the analyser with the soft sensor needs
+no laboratory at all and is available continuously: this is the <span class="ec-lmbx-10x-x-109">indirect validation</span>
+of the soft sensor by the analyser, and of the analyser by the soft sensor, that we
+proposed in [<a id="x16-156001"></a><a id="page.483"></a><a href="#X0-abonyi2014">113</a>]. The two comparisons with the laboratory anchor the triangle
+to the primary test method. Together, the three differences make the diagnosis
+possible: when two systems agree and the third disagrees with both, the third is
+the suspect.
+</p>
+<figure class="figure">
+<!-- l. 165 --><p class="noindent" id="simultaneous-and-indirect-validation-of-the-laboratory-the-online-analyser-and-the-soft-sensor-each-edge-is-a-paireddifference-comparison-the-analysersoft-sensor-edge-needs-no-laboratory-and-is-available-continuously"><img alt="Figure 13.7" class="exfig" src="figures/concepts/10-triangle.png"/> <a id="x16-156002r7"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 13.7. </span></span><span class="content"><span class="ec-lmr-10">Simultaneous and indirect validation of the laboratory, the online
+analyser  and  the  soft  sensor.  Each  edge  is  a  paired-difference  comparison;  the
+analyser–soft sensor edge needs no laboratory and is available continuously.</span> </span></figcaption><!-- tex4ht:label?: x16-156002r7  -->
+</figure>
+<!-- l. 167 --><p class="indent"> <span class="ec-lmtt-10x-x-109">validate.validation_triangle </span>computes the daily mean of each
+difference, compares it with its behaviour in a reference period – here
+May – using a robust estimate of the standard deviation, and names the
+suspect.
+<a id="x16-156003r6"></a>
+</p><!-- l. 169 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 13.6 The validation triangle of the column</span>
+</p><!-- l. 170 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>Which of the three measurement systems of the column is wrong, day
+by day?
+</p><!-- l. 172 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span><span class="ec-lmtt-10x-x-109">validation_triangle </span>with May as reference
+period.
+</p>
+<!-- l. 174 --><pre class="lstinputlisting" id="listing-61"><span class="label"><a id="x16-156004r248"></a></span><span style="color:#000000"><span class="ec-lmtt-9">tri</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.validate.validation_triangle(</span> 
+</span><span class="label"><a id="x16-156005r249"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">gc,</span> 
+</span><span class="label"><a id="x16-156006r250"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">yhat,</span> 
+</span><span class="label"><a id="x16-156007r251"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">ops.lab[~ops.lab.gross_error],</span> 
+</span><span class="label"><a id="x16-156008r252"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">freq=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">1</span></span><span style="color:#008662"><span class="ec-lmtt-9">D</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x16-156009r253"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">k=3.0,</span> 
+</span><span class="label"><a id="x16-156010r254"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">ref=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">slice</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2026-05-01</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2026-05-31</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span> 
+<span class="label"><a id="x16-156011r255"></a></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x16-156012r256"></a></span><span style="color:#000000"><span class="ec-lmtt-9">suspects</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= tri[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">suspect</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">replace</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">np.nan).dropna()</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                          </span><span class="ec-lmtt-8">13_monitoring/plot_13_monitoring</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/13_monitoring/plot_13_monitoring.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 174 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/13_monitoring/plot_13_monitoring.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 176 --><p class="noindent" id="the-validation-triangle-of-the-simulated-column-daily-mean-differences-of-the-three-pairs-tick-marks-above-the-curves-mark-the-days-on-which-the-triangle-names-a-suspect-blue-analyser-vermilion-soft-sensor-green-laboratory"><img alt="Figure 13.8" class="exfig" src="figures/13_monitoring/plot_13_monitoring_5.png"/> <a id="x16-156015r8"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 13.8.  </span></span><span class="content"><span class="ec-lmr-10">The  validation  triangle  of  the  simulated  column:  daily  mean
+differences  of  the  three  pairs.  Tick  marks  above  the  curves  mark  the  days  on
+which the triangle names a suspect (blue: analyser, vermilion: soft sensor, green:
+laboratory).</span> </span></figcaption><!-- tex4ht:label?: x16-156015r8  -->
+</figure>
+<div class="table">
+<!-- l. 178 --><p class="indent"> </p><figure class="float" id="x16-156016r4"><span id="number-of-days-per-month-on-which-the-validation-triangle-names-each-measurement-system-as-the-suspect"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 13.4. </span></span><span class="content"><span class="ec-lmr-10">Number of days per month on which the validation triangle names
+each measurement system as the suspect.</span> </span></figcaption><!-- tex4ht:label?: x16-156016r4  -->
+<div class="tabular">
+<table class="tabular" id="TBL-80"><colgroup id="TBL-80-1g"><col id="TBL-80-1"/><col id="TBL-80-2"/><col id="TBL-80-3"/><col id="TBL-80-4"/></colgroup><tr id="TBL-80-1-"><td class="td11" id="TBL-80-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-80-1-2" style="text-align:right; white-space:nowrap;"> analyser  </td><td class="td11" id="TBL-80-1-3" style="text-align:right; white-space:nowrap;"> soft sensor  </td><td class="td11" id="TBL-80-1-4" style="text-align:right; white-space:nowrap;"> laboratory  </td>
+</tr><tr id="TBL-80-2-"><td class="td11" id="TBL-80-2-1" style="text-align:left; white-space:nowrap;"> 2026-05  </td><td class="td11" id="TBL-80-2-2" style="text-align:right; white-space:nowrap;">       0  </td><td class="td11" id="TBL-80-2-3" style="text-align:right; white-space:nowrap;">         0  </td><td class="td11" id="TBL-80-2-4" style="text-align:right; white-space:nowrap;">         0  </td>
+</tr><tr id="TBL-80-3-"><td class="td11" id="TBL-80-3-1" style="text-align:left; white-space:nowrap;"> 2026-06  </td><td class="td11" id="TBL-80-3-2" style="text-align:right; white-space:nowrap;">       4  </td><td class="td11" id="TBL-80-3-3" style="text-align:right; white-space:nowrap;">         0  </td><td class="td11" id="TBL-80-3-4" style="text-align:right; white-space:nowrap;">         0  </td>
+</tr><tr id="TBL-80-4-"><td class="td11" id="TBL-80-4-1" style="text-align:left; white-space:nowrap;"> 2026-07  </td><td class="td11" id="TBL-80-4-2" style="text-align:right; white-space:nowrap;">      12  </td><td class="td11" id="TBL-80-4-3" style="text-align:right; white-space:nowrap;">         1  </td><td class="td11" id="TBL-80-4-4" style="text-align:right; white-space:nowrap;">         0  </td>
+</tr><tr id="TBL-80-5-"><td class="td11" id="TBL-80-5-1" style="text-align:left; white-space:nowrap;"> 2026-08  </td><td class="td11" id="TBL-80-5-2" style="text-align:right; white-space:nowrap;">       0  </td><td class="td11" id="TBL-80-5-3" style="text-align:right; white-space:nowrap;">         2  </td><td class="td11" id="TBL-80-5-4" style="text-align:right; white-space:nowrap;">         1  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 180 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The triangle names the analyser on 16 days, all of them
+during its calibration drift (fig. <a href="#the-validation-triangle-of-the-simulated-column-daily-mean-differences-of-the-three-pairs-tick-marks-above-the-curves-mark-the-days-on-which-the-triangle-names-a-suspect-blue-analyser-vermilion-soft-sensor-green-laboratory">13.8</a>, table <a href="#number-of-days-per-month-on-which-the-validation-triangle-names-each-measurement-system-as-the-suspect">13.4</a>); it starts to do so about a
+week after the drift begins, when the analyser has moved by more than
+three robust standard deviations from the other two. The thermocouple
+drift in August is largely hidden: the soft sensor is named on only two
+days.
+</p><!-- l. 182 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>This is not a weakness of the triangle but of the configuration. The
+bias update of the soft sensor corrects it towards the laboratory after every
+result, so the soft sensor keeps agreeing with the laboratory while its inputs are
+wrong – the masking of faults by adaptation discussed in section <a href="14-adaptation-and-maintenance.html#when-adaptation-hides-a-fault">14.4</a>. The
+triangle validates outputs; the fault has to be seen in the inputs (section <a href="#the-applicability-domain">13.2</a>) or
+in the bias correction itself.
+   
+</p>
+<h3 class="sectionHead" id="sec-13-9"><span class="titlemark">13.9   </span> <a id="x16-15700013.9"></a>Level 4: the modified Harris index</h3>
+<!-- l. 187 --><p class="nopar">Control charts answer whether a measurement system has changed. Maintenance
+planning needs a different answer: how much of its error could be removed. A
+residual that is pure white noise cannot be improved by recalibration or
+adaptation; a residual with a bias, a drift or slow oscillations can. Control
+performance assessment faces the same question for control loops and answers it
+with the <span class="ec-lmbx-10x-x-109">Harris index</span>, which compares the variance of the controlled variable
+with the variance a minimum-variance controller would achieve, estimated from
+routine operating data [<a id="x16-157001"></a><a id="page.492"></a><a href="#X0-harris1999">116</a>]. We proposed a modified version of the index for
+analysers and soft sensors [<a id="x16-157002"></a><a href="#X0-abonyi2014">113</a>].
+</p><!-- l. 189 --><p class="indent">   Let <!-- l. 189 --><math display="inline"><mrow><msub><mrow><mi>I</mi></mrow><mrow><mi>t</mi></mrow></msub></mrow></math>
+be the residual of the analyser or soft sensor against the reference,
+<!-- l. 189 --><math display="inline"><mrow><msub><mrow><mi>I</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>=</mo><msubsup><mrow><mi>y</mi></mrow><mrow><mi>t</mi></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">PTM</mtext></mstyle></mrow></msubsup><mo>−</mo><msub><mrow><mo>ŷ</mo></mrow><mrow><mi>t</mi></mrow></msub></mrow></math>. An autoregressive
+model of order <!-- l. 189 --><math display="inline"><mrow><mi>M</mi></mrow></math>
+predicts the next residual from the past ones,
+<!-- l. 189 --><math display="inline"><mrow><msub><mrow><mi>F</mi></mrow><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>f</mi><mo>(</mo><msub><mrow><mi>I</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>,</mo><mo>…</mo><mo>,</mo><msub><mrow><mi>I</mi></mrow><mrow><mi>t</mi><mo>−</mo><mi>M</mi></mrow></msub><mo>)</mo></mrow></math>, with one-step
+prediction error <!-- l. 189 --><math display="inline"><mrow><msub><mrow><mi>e</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>=</mo><msub><mrow><mi>I</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>−</mo><msub><mrow><mi>F</mi></mrow><mrow><mi>t</mi></mrow></msub></mrow></math>.
+The modified Harris index is
+</p>
+<table class="equation"><tr><td>
+<!-- l. 191 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x16-157003r3"></mstyle><!-- endlabel --><mi>η</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>e</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow>
+<mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>I</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(13.3)</td></tr></table>
+<!-- l. 194 --><p class="nopar">
+</p><!-- l. 196 --><p class="indent">   where <!-- l. 196 --><math display="inline"><mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>I</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></math>
+is the mean square of the residuals, bias included, and
+<!-- l. 196 --><math display="inline"><mrow><msubsup><mrow><mi>σ</mi></mrow><mrow><mi>e</mi></mrow><mrow><mn>2</mn></mrow></msubsup></mrow></math> the variance of the
+prediction error. <!-- l. 196 --><math display="inline"><mrow><mi>η</mi><mo>≈</mo><mn>0</mn></mrow></math>
+means that the residuals are unpredictable: the measurement system is as good as its
+noise allows. <!-- l. 196 --><math display="inline"><mrow><mi>η</mi><mo>→</mo><mn>1</mn></mrow></math>
+means that most of the residual is systematic and could be removed.
+<a id="x16-157004r7"></a>
+</p><!-- l. 198 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Example 13.7 Removable and irreducible error</span>
+</p><!-- l. 199 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Task. </span>How much of the residual of the analyser and of the soft sensor could
+be removed by recalibration or adaptation?
+</p><!-- l. 201 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we compute. </span>The modified Harris index over a moving window of 45
+laboratory results, with the root mean square residual, by month.
+</p>
+<!-- l. 203 --><pre class="lstinputlisting" id="listing-62"><span class="label"><a id="x16-157005r299"></a></span><span style="color:#000000"><span class="ec-lmtt-9">L</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= lab.set_index(t)[~lab.gross_error.to_numpy()]</span> 
+</span><span class="label"><a id="x16-157006r300"></a></span><span style="color:#000000"><span class="ec-lmtt-9">res_sensor</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (L.value - L.sensor).dropna()</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">I_t = PTM</span> <!-- l. 300 --><math display="inline"><mo>−</mo></math> <span class="ec-lmtti-10x-x-90">soft sensor</span> 
+</span><span class="label"><a id="x16-157007r301"></a></span><span style="color:#000000"><span class="ec-lmtt-9">res_gc</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= (L.value - L.gc).dropna()</span>  </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">I_t = PTM</span> <!-- l. 301 --><math display="inline"><mo>−</mo></math> <span class="ec-lmtti-10x-x-90">analyser</span> 
+</span><span class="label"><a id="x16-157008r302"></a></span><span style="color:#000000"><span class="ec-lmtt-9">eta_sensor</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.validate.rolling_harris_index(res_sensor, window=45, order=2)</span> 
+</span><span class="label"><a id="x16-157009r303"></a></span><span style="color:#000000"><span class="ec-lmtt-9">eta_gc</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= pss.validate.rolling_harris_index(res_gc, window=45, order=2)</span></span>
+   </pre>
+<p><span class="ec-lmr-8">Example
+                                          </span><span class="ec-lmtt-8">13_monitoring/plot_13_monitoring</span><span class="ec-lmr-8">:</span>
+<a href="https://complexsystemsintelligence.github.io/pysoftsensor/auto_examples/13_monitoring/plot_13_monitoring.html" target="_blank" rel="noopener"><span class="ec-lmr-8">gallery</span></a> <!-- l. 203 --><math display="inline"><mo>⋅</mo></math> <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/pysoftsensor/blob/gh-pages/notebooks/auto_examples/13_monitoring/plot_13_monitoring.ipynb" target="_blank" rel="noopener"><span class="ec-lmr-8">Colab</span></a>
+</p><figure class="figure">
+<!-- l. 205 --><p class="noindent" id="modified-harris-index-of-the-analyser-and-the-soft-sensor-against-the-laboratory-over-a-moving-window-of-results-the-index-of-the-analyser-rises-during-its-calibration-drift-and-falls-after-the-recalibration-that-of-the-biasupdated-soft-sensor-stays-low"><img alt="Figure 13.9" class="exfig" src="figures/13_monitoring/plot_13_monitoring_6.png"/> <a id="x16-157012r9"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 13.9. </span></span><span class="content"><span class="ec-lmr-10">Modified Harris index of the analyser and the soft sensor against
+the laboratory over a moving window of 45 results. The index of the analyser rises
+during its calibration drift and falls after the recalibration; that of the bias-updated
+soft sensor stays low.</span> </span></figcaption><!-- tex4ht:label?: x16-157012r9  -->
+</figure>
+<div class="table">
+<!-- l. 207 --><p class="indent"> </p><figure class="float" id="x16-157013r5"><span id="root-mean-square-residual-against-the-laboratory-and-modified-harris-index-by-month-for-the-analyser-and-the-soft-sensor"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 13.5. </span></span><span class="content"><span class="ec-lmr-10">Root mean square residual against the laboratory and modified Harris
+index, by month, for the analyser and the soft sensor.</span> </span></figcaption><!-- tex4ht:label?: x16-157013r5  -->
+<div class="tabular">
+<table class="tabular" id="TBL-81"><colgroup id="TBL-81-1g"><col id="TBL-81-1"/><col id="TBL-81-2"/><col id="TBL-81-3"/><col id="TBL-81-4"/><col id="TBL-81-5"/></colgroup><tr id="TBL-81-1-"><td class="td11" id="TBL-81-1-1" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-81-1-2" style="text-align:right; white-space:nowrap;"> RMS analyser  </td><td class="td11" id="TBL-81-1-3" style="text-align:right; white-space:nowrap;"> <!-- l. 3 --><math display="inline"><mi>η</mi></math> analyser  </td><td class="td11" id="TBL-81-1-4" style="text-align:right; white-space:nowrap;"> RMS soft sensor  </td><td class="td11" id="TBL-81-1-5" style="text-align:right; white-space:nowrap;"> <!-- l. 3 --><math display="inline"><mi>η</mi></math> soft sensor  </td>
+</tr><tr id="TBL-81-2-"><td class="td11" id="TBL-81-2-1" style="text-align:left; white-space:nowrap;"> 2026-05  </td><td class="td11" id="TBL-81-2-2" style="text-align:right; white-space:nowrap;">         0.06  </td><td class="td11" id="TBL-81-2-3" style="text-align:right; white-space:nowrap;">                                                                    0.04  </td><td class="td11" id="TBL-81-2-4" style="text-align:right; white-space:nowrap;">           0.07  </td><td class="td11" id="TBL-81-2-5" style="text-align:right; white-space:nowrap;">                                                                      0.11  </td>
+</tr><tr id="TBL-81-3-"><td class="td11" id="TBL-81-3-1" style="text-align:left; white-space:nowrap;"> 2026-06  </td><td class="td11" id="TBL-81-3-2" style="text-align:right; white-space:nowrap;">         0.09  </td><td class="td11" id="TBL-81-3-3" style="text-align:right; white-space:nowrap;">                                                                     0.4  </td><td class="td11" id="TBL-81-3-4" style="text-align:right; white-space:nowrap;">           0.07  </td><td class="td11" id="TBL-81-3-5" style="text-align:right; white-space:nowrap;">                                                                      0.01  </td>
+</tr><tr id="TBL-81-4-"><td class="td11" id="TBL-81-4-1" style="text-align:left; white-space:nowrap;"> 2026-07  </td><td class="td11" id="TBL-81-4-2" style="text-align:right; white-space:nowrap;">         0.17  </td><td class="td11" id="TBL-81-4-3" style="text-align:right; white-space:nowrap;">                                                                    0.73  </td><td class="td11" id="TBL-81-4-4" style="text-align:right; white-space:nowrap;">           0.13  </td><td class="td11" id="TBL-81-4-5" style="text-align:right; white-space:nowrap;">                                                                      0.07  </td>
+</tr><tr id="TBL-81-5-"><td class="td11" id="TBL-81-5-1" style="text-align:left; white-space:nowrap;"> 2026-08  </td><td class="td11" id="TBL-81-5-2" style="text-align:right; white-space:nowrap;">         0.07  </td><td class="td11" id="TBL-81-5-3" style="text-align:right; white-space:nowrap;">                                                                    0.07  </td><td class="td11" id="TBL-81-5-4" style="text-align:right; white-space:nowrap;">           0.14  </td><td class="td11" id="TBL-81-5-5" style="text-align:right; white-space:nowrap;">                                                                      0.05  </td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 209 --><p class="indent"> <span class="ec-lmbx-10x-x-109">What we see. </span>The index of the analyser is 0.04 in May, rises to 0.40 in June
+and 0.73 in July, and falls to 0.07 after the recalibration (table <a href="#root-mean-square-residual-against-the-laboratory-and-modified-harris-index-by-month-for-the-analyser-and-the-soft-sensor">13.5</a>, fig. <a href="#modified-harris-index-of-the-analyser-and-the-soft-sensor-against-the-laboratory-over-a-moving-window-of-results-the-index-of-the-analyser-rises-during-its-calibration-drift-and-falls-after-the-recalibration-that-of-the-biasupdated-soft-sensor-stays-low">13.9</a>):
+during the drift, three quarters of its residual variance is removable. The soft
+sensor tells a different story. Its root mean square residual doubles from 0.07 to
+0.14 mol % in July and August, yet its index stays below 0.1. The bias
+update has already removed the predictable part, and what remains is
+the noise added by the drifting thermocouple, which the update cannot
+follow.
+</p><!-- l. 211 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Lesson. </span>Read together, the two numbers form a diagnostic rule:
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">RMS normal, </span><!-- l. 214 --><math display="inline"><mi>η</mi></math>
+<span class="ec-lmbx-10x-x-109">low</span>: the system is in good order.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">RMS high, </span><!-- l. 215 --><math display="inline"><mi>η</mi></math>
+<span class="ec-lmbx-10x-x-109">high</span>: systematic error – recalibrate the analyser, adapt or retrain the
+     soft sensor.
+     </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">RMS high, </span><!-- l. 216 --><math display="inline"><mi>η</mi></math>
+<span class="ec-lmbx-10x-x-109">low</span>: the error is noise-like. For a soft sensor with adaptation, check
+     the inputs and the size of the bias corrections: adaptation may be
+     compensating a fault it cannot remove.</li></ul>
+<!-- l. 220 --><p class="indent">   Because the index needs only the residual sequence, it can be computed for
+every analyser and soft sensor of a plant in the same way and reported as
+one key performance indicator of the whole measurement and control
+system, in the spirit of the automated maintenance reports described
+above.
+   
+</p>
+<h3 class="sectionHead" id="sec-13-10"><span class="titlemark">13.10   </span> <a id="x16-15800013.10"></a>An automated validation report</h3>
+<!-- l. 224 --><p class="nopar">The four levels combine into a routine that runs without manual data extraction.
+Every day, the QC results update the laboratory chart; every laboratory result
+updates the paired-difference charts of the analyser and the soft sensor; the
+analyser–soft sensor difference is charted continuously; the triangle names
+suspects; and once a week the Harris index and the root mean square residual of
+each system are reported with the rule above. Signals become work orders with a
+named owner: the laboratory for level 1, the analyser technician for the
+analyser, the soft sensor owner for the model (section <a href="15-mlops-and-industrial-practice.html#people-and-roles">15.9</a>). The report is a
+natural part of the monitoring layer of chapter <a href="#monitoring-and-continuous-validation">13</a> and of the model card of
+section <a href="15-mlops-and-industrial-practice.html#the-soft-sensor-card">15.3</a>.
+</p><!-- l. 226 --><p class="nopar"><span class="ec-lmbx-10x-x-109">The method in brief</span>
+</p><!-- l. 227 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Continuous validation in four levels. </span>(1) Keep the laboratory in
+statistical control with QC samples on I/MR and EWMA charts (ASTM D6299).
+(2) Chart the paired differences of analyser and soft sensor against the
+primary test method (ASTM D6122), with limits set in a reference period.
+(3) Compare the analyser and the soft sensor continuously and use the
+triangle of the three systems to name the suspect of a disagreement. (4)
+Compute the modified Harris index of each residual sequence to separate
+removable from irreducible error, and read it together with the root mean
+square residual. (5) Turn signals into work orders for named owners, and
+report the indices as key performance indicators of the measurement
+system.
+   
+</p>
+<h3 class="sectionHead" id="sec-13-11"><span class="titlemark">13.11   </span> <a id="x16-15900013.11"></a>From signals to actions</h3>
+<!-- l. 232 --><p class="nopar">Monitoring is useful only if every signal leads to a defined action by a defined
+person. fig. <a href="#monitoring-signals-of-a-deployed-soft-sensor-their-typical-causes-and-actions-inputside-signals-data-health-applicability-domain-drift-come-at-every-time-step-the-residual-chart-confirms-with-laboratory-results">13.10</a> summarises a typical scheme; the details belong in the
+monitoring section of the soft sensor card.
+</p>
+<figure class="figure">
+<!-- l. 234 --><p class="noindent" id="monitoring-signals-of-a-deployed-soft-sensor-their-typical-causes-and-actions-inputside-signals-data-health-applicability-domain-drift-come-at-every-time-step-the-residual-chart-confirms-with-laboratory-results"><img alt="Figure 13.10" class="exfig" src="figures/concepts/11-signals.png"/> <a id="x16-159001r10"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 13.10. </span></span><span class="content"><span class="ec-lmr-10">Monitoring signals of a deployed soft sensor, their typical causes
+and actions. Input-side signals (data health, applicability domain, drift) come at
+every time step; the residual chart confirms with laboratory results.</span> </span></figcaption><!-- tex4ht:label?: x16-159001r10  -->
+</figure>
+<!-- l. 236 --><p class="indent">   Alarm fatigue is as real for soft sensors as for process alarms: a monitoring
+scheme that signals every day will be ignored. Three design rules help.
+<span class="ec-lmbx-10x-x-109">Separate information from alarms </span>– domain and drift statistics
+are displayed, residual-chart alarms are notified. <span class="ec-lmbx-10x-x-109">Combine signals </span>–
+a residual alarm with the inputs inside the domain points to a model
+problem (drift, fouling), one with the inputs outside to a new condition or a
+faulty instrument; contribution analysis of the SPE names the suspect
+input. <span class="ec-lmbx-10x-x-109">Tie alarms to actions </span>– an alarm without a defined response is
+noise.
+</p>
+<div class="box hintbox">
+<!-- l. 238 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Try it in the browser</span>
+</p><!-- l. 238 --><p class="indent">   The interactive app <span class="ec-lmri-10x-x-109">Applicability domain: Hotelling
+T</span><!-- l. 238 --><math display="inline"><mn>2</mn></math> <span class="ec-lmri-10x-x-109">and
+SPE in two dimensions</span>: <a class="url" href="\fcdocs /apps/applicability-domain.html" target="_blank" rel="noopener"><span class="ec-lmtt-10x-x-109">\fcdocs/apps/applicability-domain.html</span></a>
+</p>
+</div>
+<!-- l. 240 --><p class="nopar"><span class="ec-lmbx-10x-x-109">The method in brief</span>
+</p><!-- l. 242 --><p class="indent"> <span class="ec-lmbx-10x-x-109">Monitoring a deployed soft sensor.</span>
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem">Data health: check every input for missing, frozen and out-of-range
+     values at every cycle.
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">Applicability domain: compute T<!-- l. 248 --><math display="inline"><mn>2</mn></math>
+     and SPE of the inputs against the training PCA model at every cycle;
+     flag estimates outside the 99 % limits; use SPE contributions to find
+     suspect inputs.
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem">Drift: compute PSI and KS statistics of the inputs per day or week,
+     as context.
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem">Residuals: when a laboratory result arrives, compute the residual at its
+     sampling time and update EWMA (<!-- l. 252 --><math display="inline"><mi>λ</mi></math>
+<!-- l. 252 --><math display="inline"><mo>≈</mo></math>
+     0.2) and Shewhart charts with <!-- l. 252 --><math display="inline"><mi>σ</mi></math>
+     from the validation residuals; treat isolated large residuals as gross
+     errors.
+                                                                     
+
+                                                                     
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem">Map each signal to a cause and an action and a responsible person;
+     review alarm rates regularly.</dd></dl>
+<!-- l. 260 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Sample prompts for an AI assistant</span>
+</p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmri-10x-x-109">“Our  soft  sensor’s  residual  EWMA  chart  signals,  but  its  inputs
+     are inside the applicability domain. List possible causes in order of
+     likelihood for a [unit] and the checks that would distinguish them.”</span>
+</li>
+<li class="itemize"><span class="ec-lmri-10x-x-109">“Compute the in-control average run length of an EWMA chart with</span>
+<!-- l. 263 --><math display="inline"><mrow><mi>λ</mi><mo>=</mo><mn>0.2</mn></mrow></math>
+<span class="ec-lmri-10x-x-109">and </span><!-- l. 263 --><math display="inline"><mrow><mi>L</mi><mo>=</mo><mn>2.7</mn></mrow></math>
+<span class="ec-lmri-10x-x-109">by simulation in Python, and the out-of-control ARL for shifts of 0.5, 1
+     and 2</span><!-- l. 263 --><math display="inline"><mrow><mi>σ</mi></mrow></math><span class="ec-lmri-10x-x-109">.”</span></li></ul>
+<!-- l. 267 --><p class="indent">   Anomaly detection in general is treated in the <a href="https://complexsystemsintelligence.github.io/data-mining/chapters/11-anomaly-detection.html"><span class="ec-lmri-10x-x-109">Detecting anomalies and
+deviations</span></a> chapter of the <span class="ec-lmri-10x-x-109">Data Science </span>textbook [<a id="x16-159007"></a><a id="page.504"></a><a href="#X0-datasciencebook">11</a>], and the applicability
+domain of reconciliation-based models in the chapter <a href="https://complexsystemsintelligence.github.io/datareconciliation/book/17-monitoring-diagnosis-and-the-applicability.html"><span class="ec-lmri-10x-x-109">Monitoring, diagnosis and
+the applicability domain</span></a> of the data reconciliation book [<a id="x16-159008"></a><a href="#X0-datarecbook">13</a>].
+   
+</p>
+<h3 class="sectionHead" id="sec-13-12"><span class="titlemark">13.12   </span> <a id="x16-16000013.12"></a>Summary</h3>
+<ul class="itemize1">
+<li class="itemize">Soft sensors fail by moving out of their validated input region or by a
+     change of the input–target relation; monitoring combines input-side,
+     output-side and data-health signals.
+     </li>
+<li class="itemize">The applicability domain is described by Hotelling’s <!-- l. 273 --><math display="inline"><mrow><msup><mrow><mi>T</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></math>
+     and the SPE of a PCA model of the training inputs; the SPE detects
+     broken correlations such as a drifting sensor.
+                                                                     
+
+                                                                     
+     </li>
+<li class="itemize">Input drift tests flag every change of operating point and serve as
+     context rather than alarms.
+     </li>
+<li class="itemize">Residual charts against laboratory results confirm and quantify errors;
+     EWMA  and  CUSUM  detect  the  small  persistent  biases  typical  of
+     drifting soft sensors. Isolated large residuals are treated as gross errors,
+     confirmed shifts as real.
+     </li>
+<li class="itemize">The laboratory, the analyser and the soft sensor must be validated
+     continuously  and  against  each  other;  the  laboratory  limits  every
+     validation.
+     </li>
+<li class="itemize">The validation triangle names the suspect when two systems agree and
+     one disagrees; the modified Harris index measures the removable share
+     of the error.
+     </li>
+<li class="itemize">Every  signal  needs  a  cause,  an  action  and  a  responsible  person;
+     separate information from alarms.</li></ul>
+<!-- l. 281 --><p class="nopar"><span class="ec-lmbx-10x-x-109">Next. </span>Monitoring tells <span class="ec-lmri-10x-x-109">that </span>a soft sensor has to change; chapter <a href="14-adaptation-and-maintenance.html#adaptation-and-maintenance">14</a> shows <span class="ec-lmri-10x-x-109">how</span>:
+from bias updates through recursive adaptation to retraining.
+   
+</p>
+<h3 class="likesectionHead" id="review-questions22"> <a id="x16-161000"></a>Review questions</h3>
+<p id="review-questions23"><a id="Q1-16-357"></a>
+<!-- l. 287 --></p><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem">What is the difference between what T<!-- l. 288 --><math display="inline"><mn>2</mn></math>
+     and SPE detect?
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem">Why does an estimate outside the applicability domain not have to be
+                                                                     
+
+                                                                     
+     wrong?
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem">Why are input drift statistics such as the PSI poor alarms for process
+     soft sensors?
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem">How does the EWMA chart trade sensitivity to small shifts against
+     response to large ones?
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem">Why must <!-- l. 296 --><math display="inline"><mi>σ</mi></math>
+     of the residual chart include the laboratory’s error?
+     </dd><dt class="enumerate-enumitem">
+   6. </dt><dd class="enumerate-enumitem">How should a single very large residual be handled in operation?
+     </dd><dt class="enumerate-enumitem">
+   7. </dt><dd class="enumerate-enumitem">Why must the laboratory itself be kept in statistical control before
+     analysers and soft sensors are validated against it?
+     </dd><dt class="enumerate-enumitem">
+   8. </dt><dd class="enumerate-enumitem">How  can  adaptation  hide  a  soft  sensor  fault  from  the  validation
+     triangle?</dd></dl>
+<h3 class="likesectionHead" id="exercises24"> <a id="x16-162000"></a>Exercises</h3>
+<p id="exercises25"><a id="Q1-16-359"></a>
+<!-- l. 307 --></p><p class="nopar">
+</p><dl class="enumerate-enumitem"><dt class="enumerate-enumitem">
+   1. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Contributions.</span>
+     During the thermocouple drift, compute the SPE contributions of the
+     four inputs (<span class="ec-lmtt-10x-x-109">ApplicabilityDomain.contributions</span>). Do they point
+     to the bottom temperature?
+     </dd><dt class="enumerate-enumitem">
+   2. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">ARL by simulation. </span>Estimate the in-control and out-of-control ARL
+     of the EWMA chart with <!-- l. 310 --><math display="inline"><mi>λ</mi></math>
+     = 0.1, 0.2 and 0.4 by simulation, and choose <!-- l. 310 --><math display="inline"><mi>λ</mi></math>
+     for the column sensor.
+     </dd><dt class="enumerate-enumitem">
+   3. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Domain with fewer components. </span>Refit the applicability domain
+     with 1, 2 and 3 principal components. How do the shares outside the
+     domain change?
+                                                                     
+
+                                                                     
+     </dd><dt class="enumerate-enumitem">
+   4. </dt><dd class="enumerate-enumitem"><span class="ec-lmbx-10x-x-109">Alarm design. </span>Write the monitoring section of the column sensor’s
+     card: signals, limits, actions, responsible roles.
+     </dd><dt class="enumerate-enumitem">
+   5. </dt><dd class="enumerate-enumitem">Repeat the QC-sample example with shifts of 0.5, 1 and 2 standard
+     deviations and compare the detection delays of the I/MR, EWMA and
+     CUSUM charts.
+     </dd><dt class="enumerate-enumitem">
+   6. </dt><dd class="enumerate-enumitem">Run the validation triangle with the soft sensor without adaptation
+     (<span class="ec-lmtt-10x-x-109">adapt="none"</span>). Which suspects does it name in August, and why?
+     </dd><dt class="enumerate-enumitem">
+   7. </dt><dd class="enumerate-enumitem">Compute  the  modified  Harris  index  of  the  analyser–soft  sensor
+     difference on hourly means. Why is it high even in May? What does
+     this say about the choice of the reference signal?
+     </dd><dt class="enumerate-enumitem">
+   8. </dt><dd class="enumerate-enumitem">Write the weekly validation report of the column for July as a one-page
+     summary for the plant manager.</dd></dl>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch13.html"></a> </p>
+<nav class='pager'><a class='prev' href='12-deployment-and-industrial-integration.html'><small>Previous</small>Deployment and Industrial Integration</a><a class='next' href='14-adaptation-and-maintenance.html'><small>Next</small>Adaptation and Maintenance</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x16-14900013.1'>13.1 Two kinds of signals</a></li><li><a href='#x16-15000013.2'>13.2 The applicability domain</a></li><li><a href='#x16-15100013.3'>13.3 Input drift tests</a></li><li><a href='#x16-15200013.4'>13.4 Residual control charts</a></li><li><a href='#x16-15300013.5'>13.5 Continuous validation: three measurement systems of one
+quality</a></li><li><a href='#x16-15400013.6'>13.6 Level 1: the laboratory in statistical control</a></li><li><a href='#x16-15500013.7'>13.7 Level 2: analyser and soft sensor against the laboratory</a></li><li><a href='#x16-15600013.8'>13.8 Level 3: the validation triangle</a></li><li><a href='#x16-15700013.9'>13.9 Level 4: the modified Harris index</a></li><li><a href='#x16-15800013.10'>13.10 An automated validation report</a></li><li><a href='#x16-15900013.11'>13.11 From signals to actions</a></li><li><a href='#x16-16000013.12'>13.12 Summary</a></li><li><a href='#x16-161000'>Review questions</a></li><li><a href='#x16-162000'>Exercises</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../pysoftsensor-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">pysoftsensor</a> (MIT) · <code>pip install pysoftsensor</code> · DOI <a href='https://doi.org/10.5281/zenodo.25444307' target="_blank" rel="noopener">10.5281/zenodo.25444307</a></footer>
+</body>
+</html>

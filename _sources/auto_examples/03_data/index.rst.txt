@@ -1,0 +1,50 @@
+
+
+.. _sphx_glr_auto_examples_03_data:
+
+Data for Soft Sensors
+---------------------
+
+Examples of the chapter *Data for Soft Sensors: From the Historian and the Laboratory to a Training Table*.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="How the historian and the laboratory record a (simulated) debutanizer, what makes the data difficult, and how they are cleaned and aligned into the training table of a soft sensor.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_data/images/thumb/sphx_glr_plot_03_data_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_data/plot_03_data`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Data for Soft Sensors</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/03_data/plot_03_data
+

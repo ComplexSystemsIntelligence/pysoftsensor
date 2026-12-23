@@ -1,0 +1,50 @@
+
+
+.. _sphx_glr_auto_examples_19_manufacturing:
+
+Manufacturing and Beyond
+------------------------
+
+Examples of the chapter *Manufacturing and Beyond*.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two soft sensors of discrete manufacturing.  On a simulated wire-harness assembly line, station times recorded by fixture sensors are compared with the standard times of the bill of activities to detect slower activities and operators.  On a CNC machine, a retrofitted vibration sensor tells the operating state; the states are very unequally frequent, so the soft sensor is an imbalanced classification problem, and the minority states are augmented with Borderline-SMOTE.">
+
+.. only:: html
+
+  .. image:: /auto_examples/19_manufacturing/images/thumb/sphx_glr_plot_19_manufacturing_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/19_manufacturing/plot_19_manufacturing`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Manufacturing and Beyond</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/19_manufacturing/plot_19_manufacturing
+

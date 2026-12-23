@@ -1,0 +1,50 @@
+
+
+.. _sphx_glr_auto_examples_20_outlook:
+
+Outlook
+-------
+
+Examples of the chapter *Outlook*.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two open questions of soft sensing made concrete on the simulated debutanizer column: how many laboratory results a soft sensor needs (the small-data problem), and how the laboratory sampling frequency limits an adaptive soft sensor in operation (the sampling-design problem).">
+
+.. only:: html
+
+  .. image:: /auto_examples/20_outlook/images/thumb/sphx_glr_plot_20_outlook_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/20_outlook/plot_20_outlook`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Outlook</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/20_outlook/plot_20_outlook
+

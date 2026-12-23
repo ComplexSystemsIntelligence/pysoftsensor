@@ -1,0 +1,12 @@
+﻿pysoftsensor.prep.smote
+=======================
+
+.. currentmodule:: pysoftsensor.prep
+
+.. autofunction:: smote
+
+.. include:: pysoftsensor.prep.smote.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

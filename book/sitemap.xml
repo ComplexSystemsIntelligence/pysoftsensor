@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/preface.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/how-to-read-this-book.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/01-soft-sensors-closing-the-measurement.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/02-the-pysoftsensor-toolbox-and-the.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/03-data-for-soft-sensors-from.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/04-data-driven-models-from-linear.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/05-hybrid-and-semi-mechanistic-models.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/06-recursive-and-constrained-estimation.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/07-selecting-inputs.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/08-data-reconciliation-and-data-fusion.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/09-where-to-measure-sensor-placement.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/10-validation-and-uncertainty.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/11-interpretable-soft-sensors.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/12-deployment-and-industrial-integration.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/13-monitoring-and-continuous-validation.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/14-adaptation-and-maintenance.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/15-mlops-and-industrial-practice.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/16-product-quality-in-the-process.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/17-spectroscopic-soft-sensors.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/18-energy-monitoring-with-soft-sensors.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/19-manufacturing-and-beyond.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/20-outlook-where-soft-sensing-is.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/a-api-reference.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/b-the-example-gallery.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/c-the-running-cases.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/d-mathematical-summary.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/e-glossary.html</loc></url>
+<url><loc>https://complexsystemsintelligence.github.io/pysoftsensor/book/bibliography.html</loc></url>
+</urlset>

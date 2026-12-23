@@ -1,0 +1,12 @@
+﻿pysoftsensor.select.ols\_ranking
+================================
+
+.. currentmodule:: pysoftsensor.select
+
+.. autofunction:: ols_ranking
+
+.. include:: pysoftsensor.select.ols_ranking.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

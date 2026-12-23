@@ -1,0 +1,12 @@
+﻿pysoftsensor.monitor.drift\_table
+=================================
+
+.. currentmodule:: pysoftsensor.monitor
+
+.. autofunction:: drift_table
+
+.. include:: pysoftsensor.monitor.drift_table.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

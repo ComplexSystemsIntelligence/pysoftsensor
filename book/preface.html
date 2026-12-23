@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Preface · Soft Sensors in Python</title>
+<meta name="description" content="The quality of a product is often known only hours after it has been made. A sample is taken, carried to the laboratory, analysed and entered into the information system – and by the time the result appears on the operator’s…" />
+<meta name="author" content="János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/preface.html" />
+<meta property="og:title" content="Preface · Soft Sensors in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/preface.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/pysoftsensor/book/cover.png" />
+<meta property="og:description" content="The quality of a product is often known only hours after it has been made. A sample is taken, carried to the laboratory, analysed and entered into the information system – and by the time the result appears on the operator’s…" />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-csi="chapter" type="application/ld+json">{"@context":"https://schema.org","@type":"Chapter","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/preface.html#chapter","name":"Preface","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/preface.html","description":"The quality of a product is often known only hours after it has been made. A sample is taken, carried to the laboratory, analysed and entered into the information system – and by the time the result appears on the operator’s…","inLanguage":"en","isAccessibleForFree":true,"isPartOf":{"@type":"Book","@id":"https://complexsystemsintelligence.github.io/pysoftsensor/book/#book","name":"Soft Sensors in Python","url":"https://complexsystemsintelligence.github.io/pysoftsensor/book/"},"about":{"@id":"https://complexsystemsintelligence.github.io/pysoftsensor/#software"},"author":{"@type":"Person","name":"János Abonyi","givenName":"János","familyName":"Abonyi","@id":"https://orcid.org/0000-0001-8593-1493","identifier":"https://orcid.org/0000-0001-8593-1493","sameAs":"https://orcid.org/0000-0001-8593-1493","affiliation":{"@type":"Organization","name":"University of Pannonia, Veszprém, Hungary"}}}</script>
+<link rel="alternate" type="text/markdown" href="https://complexsystemsintelligence.github.io/pysoftsensor/book/preface.md">
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Soft Sensors in Python</b><small>A lifecycle methodology with the pysoftsensor toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../pysoftsensor-book.pdf'>PDF</a><a href='../pysoftsensor-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li class='current'><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='how-to-read-this-book.html'><span class='num'></span>How to Read This Book</a></li><li><a href='01-soft-sensors-closing-the-measurement.html'><span class='num'>1</span>Soft Sensors: Closing the Measurement Gap</a></li><li><a href='02-the-pysoftsensor-toolbox-and-the.html'><span class='num'>2</span>The pysoftsensor Toolbox and the Lifecycle</a></li><li><a href='03-data-for-soft-sensors-from.html'><span class='num'>3</span>Data for Soft Sensors: From the Historian and the Laboratory to
+a Training Table</a></li><li><a href='04-data-driven-models-from-linear.html'><span class='num'>4</span>Data-Driven Models: From Linear Regression to Local
+Learning</a></li><li><a href='05-hybrid-and-semi-mechanistic-models.html'><span class='num'>5</span>Hybrid and Semi-Mechanistic Models</a></li><li><a href='06-recursive-and-constrained-estimation.html'><span class='num'>6</span>Recursive and Constrained Estimation</a></li><li><a href='07-selecting-inputs.html'><span class='num'>7</span>Selecting Inputs</a></li><li><a href='08-data-reconciliation-and-data-fusion.html'><span class='num'>8</span>Data Reconciliation and Data Fusion</a></li><li><a href='09-where-to-measure-sensor-placement.html'><span class='num'>9</span>Where to Measure: Sensor Placement</a></li><li><a href='10-validation-and-uncertainty.html'><span class='num'>10</span>Validation and Uncertainty</a></li><li><a href='11-interpretable-soft-sensors.html'><span class='num'>11</span>Interpretable Soft Sensors</a></li><li><a href='12-deployment-and-industrial-integration.html'><span class='num'>12</span>Deployment and Industrial Integration</a></li><li><a href='13-monitoring-and-continuous-validation.html'><span class='num'>13</span>Monitoring and Continuous Validation</a></li><li><a href='14-adaptation-and-maintenance.html'><span class='num'>14</span>Adaptation and Maintenance</a></li><li><a href='15-mlops-and-industrial-practice.html'><span class='num'>15</span>MLOps and Industrial Practice</a></li><li><a href='16-product-quality-in-the-process.html'><span class='num'>16</span>Product Quality in the Process Industries</a></li><li><a href='17-spectroscopic-soft-sensors.html'><span class='num'>17</span>Spectroscopic Soft Sensors</a></li><li><a href='18-energy-monitoring-with-soft-sensors.html'><span class='num'>18</span>Energy Monitoring with Soft Sensors</a></li><li><a href='19-manufacturing-and-beyond.html'><span class='num'>19</span>Manufacturing and Beyond</a></li><li><a href='20-outlook-where-soft-sensing-is.html'><span class='num'>20</span>Outlook: Where Soft Sensing Is Going</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API Reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The Example Gallery</a></li><li><a href='c-the-running-cases.html'><span class='num'>C</span>The Running Cases</a></li><li><a href='d-mathematical-summary.html'><span class='num'>D</span>Mathematical Summary</a></li><li><a href='e-glossary.html'><span class='num'>E</span>Glossary</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="likechapterHead" id="preface"> <a id="x2-1000"></a>Preface</h2>
+<p id="preface1"><a id="Q1-2-2"></a>
+<!-- l. 3 --></p><p class="noindent">The quality of a product is often known only hours after it has been made. A
+sample is taken, carried to the laboratory, analysed and entered into the
+information system – and by the time the result appears on the operator’s screen,
+the process has moved on. Online analysers close part of the gap, but they are
+expensive, need constant maintenance and fail at the worst moment.
+Between two laboratory results the operator steers by experience and by the
+temperatures, pressures and flows that the control system records every few
+seconds.
+</p><!-- l. 5 --><p class="indent">   A <span class="ec-lmbx-10x-x-109">soft sensor </span>turns these routine measurements into a continuous estimate
+of the hard-to-measure quantity. The idea is half a century old – inferential
+                                                                     
+
+                                                                     
+control was formulated in the 1970s [<a id="x2-1001"></a><a id="page.13"></a><a href="#X0-joseph1978">1</a>] and the term <span class="ec-lmri-10x-x-109">soft sensor </span>became common
+in the early 1990s [<a id="x2-1002"></a><a href="#X0-tham1991">2</a>] – and it has become one of the most widespread
+applications of data-driven modelling in industry [<a id="x2-1003"></a><a href="#X0-kadlec2009">3</a>, <a id="x2-1004"></a><a href="#X0-lawrence2024">4</a>]. Today almost every
+refinery, polymer plant and fermentation facility runs some, and the major
+automation vendors sell soft sensor modules as part of their advanced control and
+digital twin products.
+</p><!-- l. 7 --><p class="indent">   Building a soft sensor is easy: a few lines of Python fit a regression model to
+historical data. Keeping it right for years is not. Laboratory results arrive late
+and occasionally wrong, instruments drift, the feed changes, a heat exchanger
+fouls, a controller is retuned, a new product grade is introduced – and the model
+that looked excellent in the project report slowly becomes a source of confident
+errors. Surveys of industrial practice have long identified maintenance, not
+model building, as the main obstacle to the wider use of soft sensors [<a id="x2-1005"></a><a id="page.14"></a><a href="#X0-kadlec2009">3</a>, <a id="x2-1006"></a><a href="#X0-kadlec2011">5</a>,
+<a id="x2-1007"></a><a href="#X0-kano2010">6</a>].
+</p><!-- l. 9 --><p class="indent">   This book is therefore organised around the <span class="ec-lmbx-10x-x-109">lifecycle </span>of a soft sensor. It
+follows a soft sensor from the definition of its purpose through data preparation,
+input selection, modelling, recursive estimation, validation and release to
+deployment, monitoring, continuous validation, adaptation and, eventually,
+retirement. The guiding principle is that a soft sensor running in a plant is a
+piece of measurement equipment: it needs a data sheet, a known range of validity,
+a calibration procedure, a maintenance plan and someone responsible for it. The
+modern name for this discipline is MLOps, and the book adapts its ideas, in
+particular the CRISP-ML(Q) process model [<a id="x2-1008"></a><a href="#X0-studer2021">7</a>], to the conditions of process
+plants.
+</p><!-- l. 11 --><p class="indent">   The view of a soft sensor taken here is deliberately broad. A soft sensor may
+be a regression model of a quality variable, a recursive estimator of unmeasured
+inputs or parameters, a state estimator built on a first-principles model, or an
+energy target that estimates how much fuel a well-run plant would need. All of
+them estimate what is not measured from what is, and all of them share the
+same lifecycle.
+   
+</p>
+<h3 class="likesectionHead" id="who-is-this-book-for"> <a id="x2-2000"></a>Who is this book for?</h3>
+<!-- l. 15 --><p class="noindent">The book is written for process, control and data engineers who build or
+maintain soft sensors, for MSc and PhD students of chemical, process and control
+engineering and of data science, and for everyone who wants to understand what
+it takes to run a data-driven model next to a process.
+                                                                     
+
+                                                                     
+</p><!-- l. 17 --><p class="indent">   It is written equally for those who will <span class="ec-lmbx-10x-x-109">implement </span>soft sensors in plants.
+Modern process control systems are increasingly open: the NAMUR Open
+Architecture adds a monitoring and optimisation domain beside the core control
+system [<a id="x2-2001"></a><a href="#X0-namur2020">8</a>], OPC UA gives standard, secure access to process data [<a id="x2-2002"></a><a href="#X0-iec62541">9</a>],
+modular plants describe their equipment and services with the Module
+Type Package [<a id="x2-2003"></a><a href="#X0-vdi2658">10</a>], and several control systems and edge platforms run
+Python directly. A soft sensor developed in Python can therefore be
+integrated into the plant with little translation, and the same object that was
+validated in development can run in operation. We see this as one of the
+strengths of the book: its methods, code and lifecycle records are meant to
+serve as a basis for industrial integration, not only for study (section <a href="01-soft-sensors-closing-the-measurement.html#how-soft-sensors-are-built-into-a-plant">1.6</a>
+and chapter <a href="12-deployment-and-industrial-integration.html#deployment-and-industrial-integration">12</a>).
+</p><!-- l. 19 --><p class="indent">   No prior knowledge of soft sensors is assumed. A working knowledge of linear
+algebra, basic statistics and Python helps; the mathematical background of the
+key methods is summarised in chapter <a href="d-mathematical-summary.html#mathematical-summary">D</a>, and the general methods of data
+science on which the book builds are introduced in the companion textbook
+[<a id="x2-2004"></a><a id="page.15"></a><a href="#X0-datasciencebook">11</a>].
+   
+</p>
+<h3 class="likesectionHead" id="how-the-book-is-organised"> <a id="x2-3000"></a>How the book is organised</h3>
+<!-- l. 23 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Part I </span>explains what soft sensors are, why they are needed, how they are built
+into plants, and how the <span class="ec-lmtt-10x-x-109">pysoftsensor </span>toolbox supports their lifecycle. <span class="ec-lmbx-10x-x-109">Part II</span>
+builds a soft sensor step by step: data from the historian and the laboratory,
+data-driven models from simple to complex, first-principles and hybrid models,
+recursive estimation, the selection of inputs, data reconciliation and fusion, and
+the placement of sensors. <span class="ec-lmbx-10x-x-109">Part III </span>is about trust: honest validation,
+uncertainty and interpretability. <span class="ec-lmbx-10x-x-109">Part IV </span>covers operation: deployment and
+industrial integration, monitoring and continuous validation, adaptation, and
+the MLOps practices and industrial organisation that tie the lifecycle
+together. <span class="ec-lmbx-10x-x-109">Part V </span>applies the methodology to product quality, spectroscopy,
+energy monitoring and manufacturing, and closes with an outlook on the
+future of the field. A reading guide with a map of the book follows this
+preface.
+   
+                                                                     
+
+                                                                     
+</p>
+<h3 class="likesectionHead" id="simulated-plants"> <a id="x2-4000"></a>Simulated plants</h3>
+<!-- l. 27 --><p class="noindent">The chapters work on simulated plants generated by the companion package
+(chapter <a href="c-the-running-cases.html#the-running-cases">C</a>); <span class="ec-lmri-10x-x-109">no data of real plants are used, and every data set in the book is
+simulated</span>. Each simulator returns not only the data a plant engineer
+would see – the historian, the laboratory table, the analyser readings –
+but also the <span class="ec-lmri-10x-x-109">true </span>quantity at every time step and a list of the faults
+and drifts that were planted in the data. Every method can therefore be
+judged against the truth, which is impossible with real plant data. A
+simulated debutanizer column (the <span class="ec-lmri-10x-x-109">Pannon Column</span>), whose bottom
+butane content is estimated from tray temperatures, accompanies most
+chapters; a polyethylene reactor, spectra of a blend, a furnace, a blending
+tank, an assembly line and a machine tool appear where their problems
+are discussed. The names of the simulated plants are labels, not real
+units.
+   
+</p>
+<h3 class="likesectionHead" id="the-pysoftsensor-toolbox"> <a id="x2-5000"></a>The pysoftsensor toolbox</h3>
+<!-- l. 31 --><p class="noindent">Every number, table and data figure in the book is computed with <span class="ec-lmtt-10x-x-109">pysoftsensor</span>,
+an open-source Python package written for this book. It covers the whole
+lifecycle – data preparation, input selection, models, recursive and constrained
+estimation, data fusion, validation, explanation, deployment, monitoring,
+continuous validation, adaptation and lifecycle records – and builds only on
+NumPy, pandas, SciPy and scikit-learn [<a id="x2-5001"></a><a id="page.16"></a><a href="#X0-pedregosa2011">12</a>]. Each chapter is backed by an
+example script; the code shown in the book is cut from these scripts, and a link
+under each listing leads to the script in the online gallery and to a notebook
+that runs in Google Colab. chapter <a href="a-api-reference.html#api-reference">A</a> summarises the interface of the
+package, and chapter <a href="b-the-example-gallery.html#the-example-gallery">B</a> lists the example scripts. Install the package
+with
+</p>
+<!-- l. 33 -->
+<pre class="lstlisting" id="listing-1"><span class="label"><a id="x2-5002r1"></a></span><span style="color:#000000"><span class="ec-lmtt-9">pip</span></span><span style="color:#000000"> <span class="ec-lmtt-9">install pysoftsensor</span></span></pre>
+<!-- l. 37 --><p class="indent">   The documentation, the gallery of examples, the interactive apps and the web
+edition of this book are at <a class="url" href="\fcdocs"><span class="ec-lmtt-10x-x-109">\fcdocs</span></a>. Two companion books of the series are
+referred to throughout. <span class="ec-lmri-10x-x-109">Data Reconciliation in Python </span>[<a id="x2-5003"></a><a href="#X0-datarecbook">13</a>] treats balances, gross
+errors, measurement network design and reconciliation-based soft sensors in
+depth, so that reconciliation is treated only briefly here; the <span class="ec-lmri-10x-x-109">Data Science</span>
+textbook [<a id="x2-5004"></a><a href="#X0-datasciencebook">11</a>] introduces the general methods – data preparation, dimensionality
+reduction, regression, classification, model evaluation, anomaly detection, time
+series – on which this book builds. Links in the text point to the relevant
+chapters of both.
+   
+</p>
+<h3 class="likesectionHead" id="conventions"> <a id="x2-6000"></a>Conventions</h3>
+<!-- l. 41 --><p class="noindent">Each chapter opens with a roadmap, the learning outcomes and a task card that
+places the chapter in the lifecycle, and closes with a summary, a short transition
+to the next chapter, review questions and exercises. Methods are introduced
+through numbered <span class="ec-lmri-10x-x-109">examples</span>: each states the task, what is computed, what we see
+and the lesson, and shows the code that computes it – the first examples of the
+book are taken from everyday life. A box titled <span class="ec-lmri-10x-x-109">The method in brief </span>summarises
+each method in a few steps. Boxes with <span class="ec-lmri-10x-x-109">sample prompts </span>show how to ask an AI
+assistant for help with the chapter’s tasks – with the instruction to mark
+uncertainty and never to invent references, because a language model is a
+useful colleague but not a source. The notation is listed after the reading
+guide.
+   
+</p>
+<h3 class="likesectionHead" id="acknowledgements"> <a id="x2-7000"></a>Acknowledgements</h3>
+<!-- l. 45 --><p class="noindent">The book builds on two decades of soft sensor research at the University of
+Pannonia, much of it carried out with industrial partners. We thank our former
+and present colleagues and doctoral students, in particular Barbara Farsang
+and Balázs Feil, whose work on soft sensor development, maintenance
+and semi-mechanistic models is summarised in several chapters, and the
+members of the HUN-REN–PE Complex Systems Research Group for
+many discussions. The research was supported by the National Research,
+                                                                     
+
+                                                                     
+Development and Innovation Office of Hungary (NKFIH) under grant
+ADVANCED_26-157695.
+</p><!-- l. 48 --><p class="noindent"><span class="ec-lmri-10x-x-109">Veszprém, December 2026</span><br class="newline"/><span class="ec-lmri-10x-x-109">János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer</span>
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webli1.html"></a> </p>
+<nav class='pager'><a class='prev' href='index.html'><small>Previous</small>Title page</a><a class='next' href='how-to-read-this-book.html'><small>Next</small>How to Read This Book</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x2-2000'>Who is this book for?</a></li><li><a href='#x2-3000'>How the book is organised</a></li><li><a href='#x2-4000'>Simulated plants</a></li><li><a href='#x2-5000'>The pysoftsensor toolbox</a></li><li><a href='#x2-6000'>Conventions</a></li><li><a href='#x2-7000'>Acknowledgements</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 János Abonyi, Tibor Kulcsár, Pál Péter Hanzelik, Alex Kummer, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../pysoftsensor-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/pysoftsensor' target="_blank" rel="noopener">pysoftsensor</a> (MIT) · <code>pip install pysoftsensor</code> · DOI <a href='https://doi.org/10.5281/zenodo.25444307' target="_blank" rel="noopener">10.5281/zenodo.25444307</a></footer>
+</body>
+</html>

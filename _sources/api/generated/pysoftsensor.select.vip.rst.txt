@@ -1,0 +1,12 @@
+﻿pysoftsensor.select.vip
+=======================
+
+.. currentmodule:: pysoftsensor.select
+
+.. autofunction:: vip
+
+.. include:: pysoftsensor.select.vip.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

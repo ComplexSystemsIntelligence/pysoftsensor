@@ -1,0 +1,12 @@
+﻿pysoftsensor.datasets.make\_blending
+====================================
+
+.. currentmodule:: pysoftsensor.datasets
+
+.. autofunction:: make_blending
+
+.. include:: pysoftsensor.datasets.make_blending.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

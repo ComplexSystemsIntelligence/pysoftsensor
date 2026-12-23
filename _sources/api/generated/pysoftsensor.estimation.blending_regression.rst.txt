@@ -1,0 +1,12 @@
+﻿pysoftsensor.estimation.blending\_regression
+============================================
+
+.. currentmodule:: pysoftsensor.estimation
+
+.. autofunction:: blending_regression
+
+.. include:: pysoftsensor.estimation.blending_regression.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

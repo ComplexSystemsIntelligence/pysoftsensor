@@ -1,0 +1,12 @@
+﻿pysoftsensor.models.logged
+==========================
+
+.. currentmodule:: pysoftsensor.models
+
+.. autofunction:: logged
+
+.. include:: pysoftsensor.models.logged.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

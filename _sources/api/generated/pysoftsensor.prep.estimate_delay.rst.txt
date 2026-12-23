@@ -1,0 +1,12 @@
+﻿pysoftsensor.prep.estimate\_delay
+=================================
+
+.. currentmodule:: pysoftsensor.prep
+
+.. autofunction:: estimate_delay
+
+.. include:: pysoftsensor.prep.estimate_delay.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

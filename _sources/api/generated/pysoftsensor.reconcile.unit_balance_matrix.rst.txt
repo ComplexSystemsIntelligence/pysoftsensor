@@ -1,0 +1,12 @@
+﻿pysoftsensor.reconcile.unit\_balance\_matrix
+============================================
+
+.. currentmodule:: pysoftsensor.reconcile
+
+.. autofunction:: unit_balance_matrix
+
+.. include:: pysoftsensor.reconcile.unit_balance_matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

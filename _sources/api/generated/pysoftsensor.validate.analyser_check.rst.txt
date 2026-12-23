@@ -1,0 +1,12 @@
+﻿pysoftsensor.validate.analyser\_check
+=====================================
+
+.. currentmodule:: pysoftsensor.validate
+
+.. autofunction:: analyser_check
+
+.. include:: pysoftsensor.validate.analyser_check.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

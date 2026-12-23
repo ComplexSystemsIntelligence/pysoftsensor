@@ -1,0 +1,12 @@
+﻿pysoftsensor.validate.oversampled\_cv
+=====================================
+
+.. currentmodule:: pysoftsensor.validate
+
+.. autofunction:: oversampled_cv
+
+.. include:: pysoftsensor.validate.oversampled_cv.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>
