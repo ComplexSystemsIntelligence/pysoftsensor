@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pysoftsensor"
-version = "1.0.0"
+version = "1.1.0"
 description = "Soft sensor (inferential sensor, virtual analyser) development and operation in Python: data preparation and laboratory alignment, input selection, PLS, locally weighted, just-in-time, hybrid and additive models, data reconciliation, time-aware validation with conformal intervals, monitoring, adaptation, lifecycle records and deployment."
 readme = "README.md"
 license = "MIT"

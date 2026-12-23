@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 – 2026-12-23
+
+- Fixed: `adapt.RLSRegressor` no longer winds up. While the inputs stayed constant, forgetting
+  inflated the covariance matrix exponentially, and the first new sample made the model useless.
+  Above the new parameter `max_trace` (default `"auto"`, ten times the trace after `fit`) the
+  forgetting is switched off, and the matrix is kept symmetric. `max_trace=None` restores the old
+  behaviour. With persistently exciting data the result is unchanged.
+- `estimation.ConstrainedRLS` accepts `max_trace="auto"`; its default remains `None`.
 
 - `select.pareto_sensor_placement`: all sensor sets of a small candidate list scored by cost, the
   unexplained share of the target variance (worst regime) and the share after the worst sensor

@@ -18,6 +18,8 @@ import numpy as np
 import pandas as pd
 from sklearn.base import BaseEstimator, RegressorMixin, clone
 
+from .estimation import trace_limit
+
 __all__ = ["BiasCorrector", "RLSRegressor", "MovingWindowRegressor", "RetrainPolicy"]
 
 
@@ -53,12 +55,19 @@ class RLSRegressor(RegressorMixin, BaseEstimator):
     θ_k = θ_{k−1} + K_k (y_k − φ_kᵀ θ_{k−1}),  K_k = P φ / (λ + φᵀ P φ),
     P_k = (P − K φᵀ P)/λ.  A forgetting factor λ < 1 discounts old data with an effective memory
     of about 1/(1 − λ) samples.  Inputs are scaled with the statistics of the initial fit.
+
+    When the inputs carry no new information (constant operation), forgetting inflates P
+    exponentially and the next informative sample spoils the model (wind-up).  Above
+    ``max_trace`` the forgetting is therefore switched off (λ = 1): ``"auto"`` is ten times the
+    trace of P after :meth:`fit`, a number sets the limit, ``None`` removes the protection.
     """
 
-    def __init__(self, forgetting: float = 0.98, delta: float = 100.0, alpha: float = 1.0):
+    def __init__(self, forgetting: float = 0.98, delta: float = 100.0, alpha: float = 1.0,
+                 max_trace: float | str | None = "auto"):
         self.forgetting = forgetting
         self.delta = delta
         self.alpha = alpha
+        self.max_trace = max_trace
 
     def fit(self, X, y):
         A = np.asarray(X, float)
@@ -69,6 +78,7 @@ class RLSRegressor(RegressorMixin, BaseEstimator):
         reg[0, 0] = 0.0
         self.theta_ = np.linalg.solve(Phi.T @ Phi + reg, Phi.T @ y)
         self.P_ = np.linalg.inv(Phi.T @ Phi + reg + 1.0 / self.delta * np.eye(Phi.shape[1]))
+        self.max_trace_ = trace_limit(self.max_trace, self.P_)
         self.n_features_in_ = A.shape[1]
         return self
 
@@ -77,9 +87,11 @@ class RLSRegressor(RegressorMixin, BaseEstimator):
         for x, yk in zip(A, np.asarray(y, float).ravel()):
             phi = np.r_[1.0, (x - self.mu_) / self.sd_]
             Pphi = self.P_ @ phi
-            K = Pphi / (self.forgetting + phi @ Pphi)
+            lam = 1.0 if np.trace(self.P_) > self.max_trace_ else self.forgetting
+            K = Pphi / (lam + phi @ Pphi)
             self.theta_ = self.theta_ + K * (yk - phi @ self.theta_)
-            self.P_ = (self.P_ - np.outer(K, Pphi)) / self.forgetting
+            self.P_ = (self.P_ - np.outer(K, Pphi)) / lam
+            self.P_ = 0.5 * (self.P_ + self.P_.T)
         return self
 
     def predict(self, X):
