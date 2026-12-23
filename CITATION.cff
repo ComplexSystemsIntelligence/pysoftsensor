@@ -7,8 +7,11 @@ date-released: 2026-12-23
 doi: "10.5281/zenodo.25444307"
 identifiers:
   - type: doi
+    value: "10.5281/zenodo.25567325"
+    description: "Version 1.1.0 (Zenodo)"
+  - type: doi
     value: "10.5281/zenodo.25444307"
-    description: "Concept DOI of all versions (Zenodo)"
+    description: "All versions (Zenodo concept DOI)"
 license: MIT
 repository-code: "https://github.com/ComplexSystemsIntelligence/pysoftsensor"
 url: "https://complexsystemsintelligence.github.io/pysoftsensor/"
